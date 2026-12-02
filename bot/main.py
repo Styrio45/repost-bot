@@ -156,6 +156,18 @@ def publish(cfg, clip) -> dict:
     return {"results": results, "errors": errors}
 
 
+def missing_secrets(cfg, posting: bool) -> list[str]:
+    need = ["ANTHROPIC_API_KEY"]
+    t = cfg["targets"]
+    if posting and t.get("instagram", {}).get("enabled"):
+        need += ["IG_USER_ID", "IG_ACCESS_TOKEN"]
+    if posting and t.get("tiktok", {}).get("enabled"):
+        need += ["TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"]
+    if posting and t.get("youtube_shorts", {}).get("enabled"):
+        need += ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"]
+    return [n for n in need if not os.environ.get(n)]
+
+
 def sleep_until(when: datetime):
     secs = (when - datetime.now(timezone.utc)).total_seconds()
     if secs > 0:
@@ -181,6 +193,11 @@ def main():
             log(f"outside posting window ({status}); nothing to do"); return
         if today.isoformat() in hist["post_days"]:
             log("already posted today"); return
+
+    missing = missing_secrets(cfg, posting=not args.dry_run)
+    if missing:
+        log("not set up yet, skipping. Missing GitHub secrets: " + ", ".join(missing))
+        return
 
     if not hist["campaign_start"]:
         hist["campaign_start"] = today.isoformat()
