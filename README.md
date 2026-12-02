@@ -1,6 +1,6 @@
-# Repost bot: YouTube + TikTok → YouTube Shorts + TikTok
+# Repost bot: Warhammer 40k repost bot (YouTube + TikTok → YouTube Shorts + TikTok)
 
-Every day at **12:00 and 12:01 Paris time** it posts 2 basketball clips. Each clip:
+Every day at **12:00 and 12:01 Paris time** it posts 2 clips. Each clip:
 
 1. Comes from your sources (YouTube channels/searches, TikTok profiles), newest first.
 2. **Has not been posted before.** The bot checks the source ID and also compares

@@ -9,11 +9,13 @@ post_times: ["12:00", "12:01"]     # 2 clips per day, 1 minute apart
 sources:
   youtube:
     # Channel / playlist / Shorts URLs, or searches like "ytsearch20:nba dunk highlights"
-    - https://www.youtube.com/@NBA/shorts
-    - "ytsearch15:nba highlights shorts"
+    - "ytsearch20:warhammer 40k shorts"
+    - "ytsearch15:warhammer 40k lore shorts"
+    - "ytsearch15:warhammer 40k meme"
+    - "ytsearch10:warhammer 40k cinematic edit"
   tiktok:
-    # TikTok profile URLs
-    - https://www.tiktok.com/@nba
+    # TikTok profile URLs of creators you repost from, e.g. https://www.tiktok.com/@creatorname
+    []
   per_source_limit: 15             # how many recent videos to look at per source
 
 # Clip filters
@@ -23,9 +25,9 @@ min_duration_sec: 5
 # What "my kind of content" means. Claude also learns from your last posts.
 style:
   description: >
-    Basketball (mainly NBA) highlight clips: dunks, game-winners, crossovers,
-    big blocks, crowd-hype moments. Short, fast, edited clips. No interviews,
-    press conferences, podcasts, or betting content.
+    Warhammer 40k content: memes, cinematic edits, lore explainers, short reviews,
+    and fan animations. Grimdark tone and Imperium/Chaos/Xenos factions.
+    No unrelated gaming, no ads or sponsor reads, no low-effort slideshows.
   recent_posts_to_learn_from: 30
   min_fit_score: 70                # 0-100; clips below this are skipped
   max_clips_judged_per_day: 12     # caps Claude API spend per run
@@ -40,14 +42,17 @@ targets:
   youtube_shorts:
     enabled: true
     privacy: public                # public | unlisted | private
-    category_id: "17"              # 17 = Sports
+    category_id: "20"              # 20 = Gaming
   tiktok:
     enabled: true
     privacy: PUBLIC_TO_EVERYONE    # unaudited TikTok apps must use SELF_ONLY
 
 caption:
-  credit: true                     # adds "🎥 @original_creator" to every post
-  hashtags: ["#nba", "#basketball", "#shorts"]
+  credit: true
+  credit_format: "🎥 @{username}"  # {username} = original creator's username
+  hashtags: ["#warhammer40k", "#warhammer", "#40k", "#shorts"]   # replace with your own
+  # Paste 3-10 of your real past captions here; Claude copies their tone.
+  examples: []
 
 # Test campaign: 2 weeks, then checkpoints at 1, 3, 6, 9, 12 months, then every 3 months.
 campaign:

@@ -120,7 +120,8 @@ def build_caption(cfg, clip) -> tuple[str, str]:
         h = clip.get("uploader_handle") or ""
         handle = h if h.startswith("@") else clip.get("uploader") or h
         if handle:
-            credit = f"🎥 {handle if handle.startswith('@') else '@' + handle.replace(' ', '')}"
+            username = handle.lstrip("@").replace(" ", "")
+            credit = cfg["caption"].get("credit_format", "🎥 @{username}").format(username=username)
     tags = " ".join(cfg["caption"].get("hashtags", []))
     full = " ".join(x for x in [cap, credit, tags] if x)
     return cap, full

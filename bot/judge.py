@@ -45,7 +45,10 @@ def judge(client: anthropic.Anthropic, cfg: dict, history: dict, clip: dict,
     style = cfg["style"]
     text = (
         f"ACCOUNT STYLE:\n{style['description']}\n\n"
-        f"RECENT POSTS (newest first):\n{recent_profile(history, style.get('recent_posts_to_learn_from', 30))}\n\n"
+        + (("EXAMPLE CAPTIONS FROM THIS ACCOUNT (match this tone):\n" +
+            "\n".join(f"- {c}" for c in cfg["caption"]["examples"]) + "\n\n")
+           if cfg["caption"].get("examples") else "")
+        + f"RECENT POSTS (newest first):\n{recent_profile(history, style.get('recent_posts_to_learn_from', 30))}\n\n"
         f"CANDIDATE CLIP:\nplatform: {clip['platform']}\ntitle: {clip['title']}\n"
         f"creator: {clip['uploader']}\nduration: {clip.get('duration')} s\n"
         f"description: {clip.get('description','')[:400]}\n\n"
