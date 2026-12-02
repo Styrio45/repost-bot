@@ -1,4 +1,4 @@
-# Repost bot: Warhammer 40k repost bot (YouTube Shorts + TikTok → Instagram Reels + TikTok)
+# Warhammer 40k repost bot (YouTube Shorts + TikTok → Instagram Reels + TikTok)
 
 Every day at **12:00 and 12:01 Paris time** it posts 2 Warhammer 40k clips to Instagram Reels and TikTok. Each clip:
 
