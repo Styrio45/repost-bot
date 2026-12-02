@@ -9,17 +9,19 @@ post_times: ["12:00", "12:01"]     # 2 clips per day, 1 minute apart
 sources:
   youtube:
     # Channel / playlist / Shorts URLs, or searches like "ytsearch20:nba dunk highlights"
-    - "ytsearch20:warhammer 40k shorts"
-    - "ytsearch15:warhammer 40k lore shorts"
-    - "ytsearch15:warhammer 40k meme"
-    - "ytsearch10:warhammer 40k cinematic edit"
+    # YouTube Shorts: channel Shorts tabs (https://www.youtube.com/@channel/shorts)
+    # or searches. Anything longer than max_duration_sec is skipped.
+    - "ytsearch20:warhammer 40k #shorts"
+    - "ytsearch15:warhammer 40k lore #shorts"
+    - "ytsearch15:warhammer 40k meme #shorts"
+    - "ytsearch10:warhammer 40k cinematic edit #shorts"
   tiktok:
     # TikTok profile URLs of creators you repost from, e.g. https://www.tiktok.com/@creatorname
     []
   per_source_limit: 15             # how many recent videos to look at per source
 
 # Clip filters
-max_duration_sec: 170              # YouTube Shorts max is 180 s
+max_duration_sec: 180              # Shorts are max 3 min; Reels/TikTok accept this too
 min_duration_sec: 5
 
 # What "my kind of content" means. Claude also learns from your last posts.
@@ -39,18 +41,22 @@ dedupe:
 
 # Where it posts
 targets:
-  youtube_shorts:
+  instagram:
     enabled: true
-    privacy: public                # public | unlisted | private
-    category_id: "20"              # 20 = Gaming
+    share_to_feed: true            # Reel also shows in your profile grid
+    api_version: v23.0
   tiktok:
     enabled: true
     privacy: PUBLIC_TO_EVERYONE    # unaudited TikTok apps must use SELF_ONLY
+  youtube_shorts:
+    enabled: false                 # not used; kept in case you want it later
+    privacy: public                # public | unlisted | private
+    category_id: "20"              # 20 = Gaming
 
 caption:
   credit: true
-  credit_format: "🎥 @{username}"  # {username} = original creator's username
-  hashtags: ["#warhammer40k", "#warhammer", "#40k", "#shorts"]   # replace with your own
+  credit_format: "credit: @{username}"  # {username} = original creator's username
+  hashtags: ["#warhammer40k", "#warhammer", "#40k"]   # replace with your own
   # Paste 3-10 of your real past captions here; Claude copies their tone.
   examples: []
 

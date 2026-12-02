@@ -1,0 +1,75 @@
+"""Post a Reel via the Instagram API with Instagram Login (Business/Creator account).
+
+Flow: create a REELS container with resumable upload -> upload the file ->
+wait until processed -> publish.
+"""
+import os
+import subprocess
+import time
+
+import requests
+
+GRAPH = "https://graph.instagram.com"
+RUPLOAD = "https://rupload.facebook.com/ig-api-upload"
+
+
+def _token() -> str:
+    """Refresh the 60-day token each run so it never expires."""
+    token = os.environ["IG_ACCESS_TOKEN"]
+    try:
+        r = requests.get(f"{GRAPH}/refresh_access_token",
+                         params={"grant_type": "ig_refresh_token", "access_token": token}, timeout=30)
+        new = r.json().get("access_token")
+        if new and new != token:
+            pat = os.environ.get("GH_SECRET_PAT")
+            if pat:
+                subprocess.run(["gh", "secret", "set", "IG_ACCESS_TOKEN", "--body", new],
+                               env=os.environ | {"GH_TOKEN": pat}, check=True, capture_output=True)
+                print("[instagram] token refreshed and saved to the IG_ACCESS_TOKEN secret")
+            else:
+                print("[instagram] token refreshed for this run only; add GH_SECRET_PAT so it is saved "
+                      "automatically, or re-run scripts/instagram_auth.py every ~50 days")
+            return new
+    except Exception as e:
+        print(f"[instagram] token refresh skipped: {e}")
+    return token
+
+
+def _check(r: requests.Response) -> dict:
+    j = r.json()
+    if r.status_code >= 400 or "error" in j:
+        raise RuntimeError(f"Instagram API error {r.status_code}: {j}")
+    return j
+
+
+def post(path: str, caption: str, tcfg: dict) -> str:
+    token = _token()
+    v = tcfg.get("api_version", "v23.0")
+    user = os.environ["IG_USER_ID"]
+    auth = {"Authorization": f"Bearer {token}"}
+
+    container = _check(requests.post(f"{GRAPH}/{v}/{user}/media", headers=auth, timeout=60, data={
+        "media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200],
+        "share_to_feed": "true" if tcfg.get("share_to_feed", True) else "false",
+    }))["id"]
+
+    size = os.path.getsize(path)
+    with open(path, "rb") as f:
+        r = requests.post(f"{RUPLOAD}/{v}/{container}", data=f, timeout=600, headers={
+            "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)})
+    if r.status_code >= 400:
+        raise RuntimeError(f"Instagram upload failed: {r.status_code} {r.text[:300]}")
+
+    for _ in range(60):  # up to ~5 min of processing
+        time.sleep(5)
+        st = _check(requests.get(f"{GRAPH}/{v}/{container}", headers=auth, timeout=30,
+                                 params={"fields": "status_code,status"}))
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram processing failed: {st}")
+    else:
+        raise RuntimeError("Instagram processing timed out")
+
+    return _check(requests.post(f"{GRAPH}/{v}/{user}/media_publish", headers=auth, timeout=60,
+                                data={"creation_id": container}))["id"]

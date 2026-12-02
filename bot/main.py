@@ -50,10 +50,10 @@ def write_report(hist, name, start, when):
              f"- Clips rejected (duplicate / off-style / failed): {len(hist['rejected'])}",
              f"- Posting errors: {sum(1 for p in posts if p.get('errors'))}", "",
              "## Content mix", ""] + [f"- {k}: {v}" for k, v in sorted(labels.items(), key=lambda x: -x[1])]
-    lines += ["", "## Posts", "", "| date | label | fit | title | YouTube | TikTok |", "|---|---|---|---|---|---|"]
+    lines += ["", "## Posts", "", "| date | label | fit | title | Instagram | TikTok |", "|---|---|---|---|---|---|"]
     for p in posts:
         r = p.get("results", {})
-        yt = f"https://youtu.be/{r['youtube_shorts']}" if r.get("youtube_shorts") else "-"
+        yt = r.get("instagram", "-")
         lines.append(f"| {p['posted_at'][:16]} | {p.get('label','')} | {p.get('fit_score','')} | "
                      f"{p.get('title','')[:60].replace('|','/')} | {yt} | {r.get('tiktok','-')} |")
     out = ROOT / "reports" / f"checkpoint-{name}.md"
@@ -123,17 +123,23 @@ def build_caption(cfg, clip) -> tuple[str, str]:
             username = handle.lstrip("@").replace(" ", "")
             credit = cfg["caption"].get("credit_format", "🎥 @{username}").format(username=username)
     tags = " ".join(cfg["caption"].get("hashtags", []))
-    full = " ".join(x for x in [cap, credit, tags] if x)
+    full = "\n\n".join(x for x in [cap, credit, tags] if x)
     return cap, full
 
 
 def publish(cfg, clip) -> dict:
-    from .posters import tiktok, youtube
+    from .posters import instagram, tiktok, youtube
     path = media.make_vertical(clip["path"])
     short_cap, full_cap = build_caption(cfg, clip)
     results, errors = {}, {}
     t = cfg["targets"]
-    if t["youtube_shorts"]["enabled"]:
+    if t.get("instagram", {}).get("enabled"):
+        try:
+            results["instagram"] = instagram.post(path, full_cap, t["instagram"])
+            log(f"Instagram Reel posted: media id {results['instagram']}")
+        except Exception as e:
+            errors["instagram"] = str(e)[:500]; log(f"Instagram FAILED: {e}")
+    if t.get("youtube_shorts", {}).get("enabled"):
         try:
             desc = full_cap + f"\n\nOriginal: {clip['url']}"
             results["youtube_shorts"] = youtube.post(path, short_cap, desc,

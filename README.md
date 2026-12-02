@@ -1,6 +1,6 @@
-# Repost bot: Warhammer 40k repost bot (YouTube + TikTok → YouTube Shorts + TikTok)
+# Repost bot: Warhammer 40k repost bot (YouTube Shorts + TikTok → Instagram Reels + TikTok)
 
-Every day at **12:00 and 12:01 Paris time** it posts 2 clips. Each clip:
+Every day at **12:00 and 12:01 Paris time** it posts 2 Warhammer 40k clips to Instagram Reels and TikTok. Each clip:
 
 1. Comes from your sources (YouTube channels/searches, TikTok profiles), newest first.
 2. **Has not been posted before.** The bot checks the source ID and also compares
@@ -9,8 +9,8 @@ Every day at **12:00 and 12:01 Paris time** it posts 2 clips. Each clip:
 3. **Fits what you've been posting lately.** Claude looks at the frames and title,
    compares them with your style description and your last 30 posts, and gives a
    0–100 score. Only clips scoring 70 or more get posted. Claude also writes the caption.
-4. Is turned vertical (9:16) if needed, then posted to YouTube Shorts and TikTok
-   with credit to the original creator.
+4. Is turned vertical (9:16) if needed, then posted to Instagram Reels and TikTok with
+   the caption, `credit: @username` of the original creator, and your hashtags.
 
 Everything is set in `config.yaml`. The post history is saved in `data/history.json`,
 and the bot commits it back to the repo after every run.
@@ -29,9 +29,13 @@ To run straight through without the pause, set `pause_after_test: false`.
 
 1. **Make a private GitHub repo** with these files.
 2. **Claude API key**: create one at console.anthropic.com and add it as the repo secret `ANTHROPIC_API_KEY`.
-3. **YouTube**: follow the steps at the top of `scripts/youtube_auth.py`, then run it on
-   your computer. It prints `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`.
-   Add them as secrets.
+3. **Instagram** (must be a Creator or Business account): follow the steps at the top of
+   `scripts/instagram_auth.py`, then run it on your computer. It prints `IG_USER_ID` and
+   `IG_ACCESS_TOKEN`. Add them as secrets. The Instagram token lasts 60 days, and the bot
+   renews it on every run. To save the renewed token automatically, also add a secret
+   `GH_SECRET_PAT`. Create it at GitHub → Settings → Developer settings → Fine-grained
+   tokens, for this repo only, with the permission "Secrets: Read and write". Without it,
+   re-run the script about every 50 days.
 4. **TikTok**: follow the steps at the top of `scripts/tiktok_auth.py`, then run it. It prints
    `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` and `TIKTOK_REFRESH_TOKEN`. Add them as secrets.
 5. Secrets go in: repo → Settings → Secrets and variables → Actions → New repository secret.
@@ -41,13 +45,14 @@ To run straight through without the pause, set `pause_after_test: false`.
 
 ## Things you must know
 
-- **YouTube API uploads start out private.** Until Google audits your API project
-  (free; request it in Google Cloud → YouTube API → "audit and quota extension"),
-  videos uploaded through the API are locked to private.
+- **Instagram:** while your Meta app is in development mode, only accounts added as testers
+  can use it. Your own account is enough. Instagram allows up to 50 API posts per day.
+- **The credit tags the creator's YouTube/TikTok username.** On Instagram, that @ points to
+  whoever owns that name there, which may be a different person.
 - **TikTok posts start out private (`SELF_ONLY`).** This lasts until TikTok approves
   your app for Direct Post. The bot automatically falls back to whatever privacy TikTok allows.
-- **Copyright.** NBA and other rights holders file takedowns. Strikes on YouTube
-  (3 = channel deleted) and TikTok can end the account. Credit doesn't protect you. Consider
+- **Copyright.** Games Workshop and original creators can file takedowns. Strikes on
+  Instagram and TikTok can end the account. Credit doesn't protect you. Consider
   a test account for the 2-week trial.
 - **Downloading from GitHub servers can get blocked.** YouTube sometimes answers "sign in to
   confirm you're not a bot". If the log shows that, export your browser cookies
