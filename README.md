@@ -12,6 +12,9 @@ Every day at **12:00 and 12:01 Paris time** it posts 2 Warhammer 40k clips to In
 4. Is turned vertical (9:16) if needed, then posted to Instagram Reels and TikTok with
    the caption, `credit: @username` of the original creator, and your hashtags.
 
+Captions and hashtags are learned automatically from your last 20 Instagram posts
+(`hashtags: auto` in `config.yaml`). You can also write your own list there instead.
+
 Everything is set in `config.yaml`. The post history is saved in `data/history.json`,
 and the bot commits it back to the repo after every run.
 

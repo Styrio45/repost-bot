@@ -56,8 +56,13 @@ targets:
 caption:
   credit: true
   credit_format: "credit: @{username}"  # {username} = original creator's username
-  hashtags: ["#warhammer40k", "#warhammer", "#40k"]   # replace with your own
-  # Paste 3-10 of your real past captions here; Claude copies their tone.
+  # "auto" = use the hashtags you use most on your last 20 Instagram posts.
+  # Or write your own list, e.g. ["#warhammer40k", "#40k"]
+  hashtags: auto
+  max_hashtags: 10
+  # Claude copies the tone of your last 20 Instagram captions automatically.
+  # You can also paste examples here instead.
+  learn_from_instagram: true
   examples: []
 
 # Test campaign: 2 weeks, then checkpoints at 1, 3, 6, 9, 12 months, then every 3 months.

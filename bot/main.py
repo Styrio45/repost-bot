@@ -61,6 +61,32 @@ def write_report(hist, name, start, when):
     out.write_text("\n".join(lines) + "\n")
 
 
+def learn_from_instagram(cfg) -> None:
+    """Use your real Instagram captions as style examples, and your usual hashtags."""
+    import re
+    from collections import Counter
+    from .posters import instagram
+    cap_cfg = cfg["caption"]
+    if not cap_cfg.get("learn_from_instagram", True):
+        return
+    caps = instagram.recent_captions(20, cfg["targets"].get("instagram", {}).get("api_version", "v23.0"))
+    if not caps:
+        return
+    if not cap_cfg.get("examples"):
+        # caption text without the hashtags / credit lines
+        cleaned = []
+        for c in caps:
+            text = re.sub(r"#\w+", "", c)
+            text = "\n".join(l for l in text.splitlines() if l.strip() and "credit" not in l.lower()).strip()
+            if text:
+                cleaned.append(text[:200])
+        cap_cfg["examples"] = cleaned[:10]
+    if cap_cfg.get("hashtags") == "auto":
+        counts = Counter(t.lower() for c in caps for t in re.findall(r"#\w+", c))
+        cap_cfg["hashtags"] = [t for t, _ in counts.most_common(cap_cfg.get("max_hashtags", 10))]
+    log(f"learned from {len(caps)} Instagram posts; hashtags: {' '.join(cap_cfg['hashtags'])}")
+
+
 def pick_clips(cfg, hist, n: int) -> list[dict]:
     import anthropic
     from .judge import judge
@@ -204,6 +230,12 @@ def main():
     if not args.dry_run and not checkpoint_gate(cfg, hist, today):
         save_history(hist); return
 
+    try:
+        learn_from_instagram(cfg)
+    except Exception as e:
+        log(f"could not learn from Instagram: {e}")
+    if cfg["caption"].get("hashtags") == "auto":
+        cfg["caption"]["hashtags"] = []
     slots = campaign.slot_times(cfg, today)
     clips = pick_clips(cfg, hist, len(slots))
     save_history(hist)

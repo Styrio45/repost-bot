@@ -73,3 +73,16 @@ def post(path: str, caption: str, tcfg: dict) -> str:
 
     return _check(requests.post(f"{GRAPH}/{v}/{user}/media_publish", headers=auth, timeout=60,
                                 data={"creation_id": container}))["id"]
+
+
+def recent_captions(limit: int = 20, api_version: str = "v23.0") -> list[str]:
+    """Captions of the account's own latest posts (read with the same token)."""
+    token, user = os.environ.get("IG_ACCESS_TOKEN"), os.environ.get("IG_USER_ID")
+    if not token or not user:
+        return []
+    r = requests.get(f"{GRAPH}/{api_version}/{user}/media", timeout=30, params={
+        "fields": "caption", "limit": limit, "access_token": token})
+    if r.status_code >= 400:
+        print(f"[instagram] could not read your recent captions: {r.text[:200]}")
+        return []
+    return [m["caption"] for m in r.json().get("data", []) if m.get("caption")]
