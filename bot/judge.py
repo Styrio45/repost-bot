@@ -1,0 +1,73 @@
+"""'Is this my kind of content?' — Claude looks at frames + metadata and scores the fit."""
+import base64
+import json
+from pathlib import Path
+
+import anthropic
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "label": {"type": "string", "description": "Short content type, e.g. 'dunk highlight'"},
+        "fit_score": {"type": "integer", "description": "0-100 match with the account's style"},
+        "reason": {"type": "string", "description": "One sentence explaining the score"},
+        "caption": {"type": "string", "description": "Short hype caption for the repost, max 90 chars, no hashtags"},
+    },
+    "required": ["label", "fit_score", "reason", "caption"],
+    "additionalProperties": False,
+}
+
+SYSTEM = (
+    "You pick clips for a social media repost account. You are given the account's "
+    "style description, the clips it posted recently, and a candidate clip (frames + "
+    "metadata). Score how well the candidate fits what the account has been posting "
+    "lately. Score low for off-topic content, interviews, ads, low-quality or "
+    "text-heavy clips, and anything unlike recent posts. Write the caption in the "
+    "same tone as recent posts."
+)
+
+
+def _img(p: Path) -> dict:
+    return {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+            "data": base64.standard_b64encode(p.read_bytes()).decode()}}
+
+
+def recent_profile(history: dict, n: int) -> str:
+    recent = history["posted"][-n:]
+    if not recent:
+        return "(no posts yet — rely on the style description)"
+    return "\n".join(f"- [{p.get('label','?')}] {p.get('title','')[:100]} (from {p.get('uploader','?')})"
+                     for p in reversed(recent))
+
+
+def judge(client: anthropic.Anthropic, cfg: dict, history: dict, clip: dict,
+          frame_paths: list[Path]) -> dict | None:
+    style = cfg["style"]
+    text = (
+        f"ACCOUNT STYLE:\n{style['description']}\n\n"
+        f"RECENT POSTS (newest first):\n{recent_profile(history, style.get('recent_posts_to_learn_from', 30))}\n\n"
+        f"CANDIDATE CLIP:\nplatform: {clip['platform']}\ntitle: {clip['title']}\n"
+        f"creator: {clip['uploader']}\nduration: {clip.get('duration')} s\n"
+        f"description: {clip.get('description','')[:400]}\n\n"
+        "The images above are frames from the candidate clip, in order."
+    )
+    content = [_img(p) for p in frame_paths[:4]] + [{"type": "text", "text": text}]
+    resp = client.beta.messages.create(
+        model=cfg["claude"]["model"],
+        max_tokens=2000,
+        system=SYSTEM,
+        messages=[{"role": "user", "content": content}],
+        output_config={"effort": cfg["claude"].get("effort", "low"),
+                       "format": {"type": "json_schema", "schema": SCHEMA}},
+        betas=["server-side-fallback-2026-07-01"],
+        fallbacks="default",
+    )
+    if resp.stop_reason == "refusal":
+        print(f"[judge] {clip['key']}: declined by safety filter, skipping")
+        return None
+    body = next((b.text for b in resp.content if b.type == "text"), None)
+    if not body:
+        return None
+    out = json.loads(body)
+    out["fit_score"] = max(0, min(100, int(out["fit_score"])))
+    return out

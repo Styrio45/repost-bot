@@ -1,0 +1,61 @@
+# ---------------------------------------------------------------
+# Repost bot settings. Edit this file, commit, and the next run uses it.
+# ---------------------------------------------------------------
+
+timezone: Europe/Paris
+post_times: ["12:00", "12:01"]     # 2 clips per day, 1 minute apart
+
+# Where clips come from. Newest videos are checked first.
+sources:
+  youtube:
+    # Channel / playlist / Shorts URLs, or searches like "ytsearch20:nba dunk highlights"
+    - https://www.youtube.com/@NBA/shorts
+    - "ytsearch15:nba highlights shorts"
+  tiktok:
+    # TikTok profile URLs
+    - https://www.tiktok.com/@nba
+  per_source_limit: 15             # how many recent videos to look at per source
+
+# Clip filters
+max_duration_sec: 170              # YouTube Shorts max is 180 s
+min_duration_sec: 5
+
+# What "my kind of content" means. Claude also learns from your last posts.
+style:
+  description: >
+    Basketball (mainly NBA) highlight clips: dunks, game-winners, crossovers,
+    big blocks, crowd-hype moments. Short, fast, edited clips. No interviews,
+    press conferences, podcasts, or betting content.
+  recent_posts_to_learn_from: 30
+  min_fit_score: 70                # 0-100; clips below this are skipped
+  max_clips_judged_per_day: 12     # caps Claude API spend per run
+
+# Duplicate detection (perceptual hash of 5 frames per clip)
+dedupe:
+  frame_distance: 10               # lower = stricter "same frame" match
+  matching_frames: 3               # this many of 5 frames must match => duplicate
+
+# Where it posts
+targets:
+  youtube_shorts:
+    enabled: true
+    privacy: public                # public | unlisted | private
+    category_id: "17"              # 17 = Sports
+  tiktok:
+    enabled: true
+    privacy: PUBLIC_TO_EVERYONE    # unaudited TikTok apps must use SELF_ONLY
+
+caption:
+  credit: true                     # adds "🎥 @original_creator" to every post
+  hashtags: ["#nba", "#basketball", "#shorts"]
+
+# Test campaign: 2 weeks, then checkpoints at 1, 3, 6, 9, 12 months, then every 3 months.
+campaign:
+  checkpoints: ["14d", "1m", "3m", "6m", "9m", "12m"]
+  repeat_every_months_after_last: 3
+  pause_after_test: true           # stop after the 14-day test until you approve it
+  test_approved: false             # set to true to continue past the 2-week test
+
+claude:
+  model: claude-opus-5-5
+  effort: low

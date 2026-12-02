@@ -1,0 +1,76 @@
+name: Daily repost
+
+on:
+  # GitHub cron is UTC and ignores daylight saving, so run at 09:40 AND 10:40 UTC.
+  # The bot only continues in the run that lands ~20 min before 12:00 Paris time,
+  # then waits and posts at exactly 12:00 and 12:01.
+  schedule:
+    - cron: "40 9,10 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "scheduled = wait for 12:00 Paris, now = post immediately, dry-run = no posting"
+        type: choice
+        options: [dry-run, now, scheduled]
+        default: dry-run
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-repost
+  cancel-in-progress: false
+
+jobs:
+  repost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Write yt-dlp cookies (optional)
+        env:
+          YTDLP_COOKIES: ${{ secrets.YTDLP_COOKIES }}
+        run: |
+          if [ -n "$YTDLP_COOKIES" ]; then printf '%s' "$YTDLP_COOKIES" > cookies.txt; fi
+
+      - name: Run bot
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          YTDLP_COOKIES_FILE: cookies.txt
+          MODE: ${{ github.event.inputs.mode || 'scheduled' }}
+        run: |
+          case "$MODE" in
+            now)     python -m bot.main --now ;;
+            dry-run) python -m bot.main --dry-run ;;
+            *)       python -m bot.main ;;
+          esac
+
+      - name: Save post history
+        if: always()
+        run: |
+          rm -f cookies.txt
+          git config user.name "repost-bot"
+          git config user.email "repost-bot@users.noreply.github.com"
+          git add data reports 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Update post history $(date -u +%F)"
+            for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*5)); done
+          fi

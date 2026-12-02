@@ -1,0 +1,218 @@
+"""Daily run: find 2 new on-style clips, post them at 12:00 and 12:01 Paris time.
+
+    python -m bot.main            # scheduled mode (used by GitHub Actions)
+    python -m bot.main --now      # ignore the clock, post right away (testing)
+    python -m bot.main --dry-run  # pick clips and show decisions, post nothing
+"""
+import argparse
+import os
+import shutil
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from . import campaign, dedupe, media, sources
+from .state import ROOT, load_config, load_history, save_history, seen_keys
+
+WORK = ROOT / "work"
+
+
+def log(msg: str) -> None:
+    print(f"{datetime.now(timezone.utc):%H:%M:%S}Z {msg}", flush=True)
+
+
+def checkpoint_gate(cfg, hist, today) -> bool:
+    """Write checkpoint reports; return False if the bot should pause."""
+    start = datetime.fromisoformat(hist["campaign_start"]).date()
+    for name, when in campaign.checkpoint_dates(start, cfg, today):
+        if when <= today and name not in hist["checkpoints_done"]:
+            write_report(hist, name, start, when)
+            hist["checkpoints_done"].append(name)
+            log(f"checkpoint {name} reached -> reports/checkpoint-{name}.md")
+    c = cfg["campaign"]
+    test_end = campaign.checkpoint_dates(start, cfg, today)[0][1]
+    if c.get("pause_after_test") and not c.get("test_approved") and today >= test_end:
+        log("2-week test finished. Paused: set campaign.test_approved: true in config.yaml to continue.")
+        return False
+    return True
+
+
+def write_report(hist, name, start, when):
+    posts = [p for p in hist["posted"] if p["posted_at"][:10] <= when.isoformat()]
+    labels = {}
+    for p in posts:
+        labels[p.get("label", "?")] = labels.get(p.get("label", "?"), 0) + 1
+    lines = [f"# Checkpoint {name}", "", f"Campaign start: {start}  ·  checkpoint date: {when}", "",
+             f"- Clips posted: {len(posts)}",
+             f"- Days with posts: {len({p['posted_at'][:10] for p in posts})}",
+             f"- Clips rejected (duplicate / off-style / failed): {len(hist['rejected'])}",
+             f"- Posting errors: {sum(1 for p in posts if p.get('errors'))}", "",
+             "## Content mix", ""] + [f"- {k}: {v}" for k, v in sorted(labels.items(), key=lambda x: -x[1])]
+    lines += ["", "## Posts", "", "| date | label | fit | title | YouTube | TikTok |", "|---|---|---|---|---|---|"]
+    for p in posts:
+        r = p.get("results", {})
+        yt = f"https://youtu.be/{r['youtube_shorts']}" if r.get("youtube_shorts") else "-"
+        lines.append(f"| {p['posted_at'][:16]} | {p.get('label','')} | {p.get('fit_score','')} | "
+                     f"{p.get('title','')[:60].replace('|','/')} | {yt} | {r.get('tiktok','-')} |")
+    out = ROOT / "reports" / f"checkpoint-{name}.md"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text("\n".join(lines) + "\n")
+
+
+def pick_clips(cfg, hist, n: int) -> list[dict]:
+    import anthropic
+    from .judge import judge
+
+    client = anthropic.Anthropic()
+    seen = seen_keys(hist)
+    cands = [c for c in sources.list_candidates(cfg) if c["key"] not in seen]
+    # de-duplicate keys across sources, keep order (newest first per source)
+    uniq, keys = [], set()
+    for c in cands:
+        if c["key"] not in keys:
+            keys.add(c["key"]); uniq.append(c)
+    log(f"{len(uniq)} new candidates")
+
+    picked, judged = [], 0
+    d = cfg["dedupe"]
+    for c in uniq:
+        if len(picked) >= n or judged >= cfg["style"]["max_clips_judged_per_day"]:
+            break
+        dur = c.get("duration")
+        if dur and not (cfg["min_duration_sec"] <= dur <= cfg["max_duration_sec"]):
+            hist["rejected"][c["key"]] = f"duration {dur}s"
+            continue
+        clip = sources.download(c, WORK)
+        if not clip:
+            continue  # maybe temporary; try again another day
+        info = media.probe(clip["path"])
+        if not (cfg["min_duration_sec"] <= info["duration"] <= cfg["max_duration_sec"]):
+            hist["rejected"][c["key"]] = f"duration {info['duration']:.0f}s"
+            continue
+        frames = media.frames(clip["path"], WORK / "frames")
+        clip["hashes"] = dedupe.frame_hashes(frames)
+        dup = dedupe.is_duplicate(clip["hashes"], hist["posted"] + picked,
+                                  d["frame_distance"], d["matching_frames"])
+        if dup:
+            log(f"SKIP duplicate {c['key']} == already posted {dup['key']} ({dup['posted_at'][:10] if 'posted_at' in dup else 'today'})")
+            hist["rejected"][c["key"]] = f"duplicate of {dup['key']}"
+            continue
+        judged += 1
+        verdict = judge(client, cfg, hist, clip, frames)
+        if not verdict:
+            hist["rejected"][c["key"]] = "not judged (refusal/empty)"
+            continue
+        log(f"{c['key']} fit={verdict['fit_score']} [{verdict['label']}] {verdict['reason']}")
+        if verdict["fit_score"] < cfg["style"]["min_fit_score"]:
+            hist["rejected"][c["key"]] = f"fit {verdict['fit_score']}: {verdict['reason']}"
+            continue
+        clip.update(verdict)
+        picked.append(clip)
+    return picked
+
+
+def build_caption(cfg, clip) -> tuple[str, str]:
+    cap = clip.get("caption") or clip["title"]
+    credit = ""
+    if cfg["caption"].get("credit"):
+        h = clip.get("uploader_handle") or ""
+        handle = h if h.startswith("@") else clip.get("uploader") or h
+        if handle:
+            credit = f"🎥 {handle if handle.startswith('@') else '@' + handle.replace(' ', '')}"
+    tags = " ".join(cfg["caption"].get("hashtags", []))
+    full = " ".join(x for x in [cap, credit, tags] if x)
+    return cap, full
+
+
+def publish(cfg, clip) -> dict:
+    from .posters import tiktok, youtube
+    path = media.make_vertical(clip["path"])
+    short_cap, full_cap = build_caption(cfg, clip)
+    results, errors = {}, {}
+    t = cfg["targets"]
+    if t["youtube_shorts"]["enabled"]:
+        try:
+            desc = full_cap + f"\n\nOriginal: {clip['url']}"
+            results["youtube_shorts"] = youtube.post(path, short_cap, desc,
+                                                     cfg["caption"].get("hashtags", []), t["youtube_shorts"])
+            log(f"YouTube Short posted: https://youtu.be/{results['youtube_shorts']}")
+        except Exception as e:
+            errors["youtube_shorts"] = str(e)[:500]; log(f"YouTube FAILED: {e}")
+    if t["tiktok"]["enabled"]:
+        try:
+            results["tiktok"] = tiktok.post(path, full_cap, t["tiktok"])
+            log(f"TikTok posted: publish_id={results['tiktok']}")
+        except Exception as e:
+            errors["tiktok"] = str(e)[:500]; log(f"TikTok FAILED: {e}")
+    return {"results": results, "errors": errors}
+
+
+def sleep_until(when: datetime):
+    secs = (when - datetime.now(timezone.utc)).total_seconds()
+    if secs > 0:
+        log(f"waiting {secs/60:.1f} min until {when.isoformat()}")
+        time.sleep(secs)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--now", action="store_true", help="post immediately, ignore the 12:00 schedule")
+    ap.add_argument("--dry-run", action="store_true", help="pick clips but do not post")
+    args = ap.parse_args()
+
+    cfg = load_config()
+    hist = load_history()
+    tz = ZoneInfo(cfg["timezone"])
+    now = datetime.now(timezone.utc)
+    today = now.astimezone(tz).date()
+
+    if not args.now and not args.dry_run:
+        status = campaign.window_status(cfg, now)
+        if status != "ok":
+            log(f"outside posting window ({status}); nothing to do"); return
+        if today.isoformat() in hist["post_days"]:
+            log("already posted today"); return
+
+    if not hist["campaign_start"]:
+        hist["campaign_start"] = today.isoformat()
+    if not args.dry_run and not checkpoint_gate(cfg, hist, today):
+        save_history(hist); return
+
+    slots = campaign.slot_times(cfg, today)
+    clips = pick_clips(cfg, hist, len(slots))
+    save_history(hist)
+    if args.dry_run:
+        for c in clips:
+            log(f"WOULD POST {c['key']} fit={c['fit_score']} [{c['label']}] '{build_caption(cfg, c)[1]}'")
+        shutil.rmtree(WORK, ignore_errors=True)
+        return
+    if not clips:
+        log("no suitable new clips found today"); return
+    if len(clips) < len(slots):
+        log(f"only found {len(clips)} clip(s) today")
+
+    for i, clip in enumerate(clips):
+        if not args.now:
+            sleep_until(slots[i])
+        elif i > 0:
+            time.sleep(60)
+        out = publish(cfg, clip)
+        hist["posted"].append({
+            "key": clip["key"], "url": clip["url"], "title": clip["title"],
+            "uploader": clip["uploader"], "label": clip["label"], "fit_score": clip["fit_score"],
+            "hashes": clip["hashes"], "posted_at": datetime.now(tz).isoformat(timespec="seconds"),
+            **out,
+        })
+        save_history(hist)
+
+    hist["post_days"].append(today.isoformat())
+    save_history(hist)
+    shutil.rmtree(WORK, ignore_errors=True)
+    if any(p.get("errors") for p in hist["posted"][-len(clips):]):
+        sys.exit(1)  # makes the GitHub run show red so you notice
+
+
+if __name__ == "__main__":
+    main()

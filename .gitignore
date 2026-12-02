@@ -1,0 +1,5 @@
+__pycache__/
+work/
+client_secret*.json
+cookies.txt
+.env
