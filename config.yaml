@@ -18,9 +18,6 @@ sources:
     - "ytsearch15:warhammer 40k animation #shorts"
     - "ytsearch10:warhammer 40k meme dub #shorts"
     - "ytsearch10:space marine edit #shorts"
-    # Official Warhammer channel (Games Workshop): animations, cinematics, Shorts
-    - https://www.youtube.com/@warhammer/shorts
-    - https://www.youtube.com/@warhammer/videos
     # Creators you credit most often (from your imported history)
     - "ytsearch8:IdioticSynergy warhammer"
     - "ytsearch8:Edwin von Carstein warhammer 40k"
@@ -37,8 +34,8 @@ sources:
 # Official channels: their animations/cinematics are accepted even when the title
 # says "trailer", and long videos are cut to their most action-packed part.
 trusted:
-  sources: ["youtube.com/@warhammer"]
-  uploaders: ["Warhammer"]
+  sources: []          # e.g. "youtube.com/@warhammer" (removed: copyright risk)
+  uploaders: []
   keywords: ["animation", "animated", "cinematic", "trailer", "short film", "animatic", "episode"]
   exclude_keywords: ["painting", "how to paint", "unboxing", "live", "stream", "podcast",
                      "rules", "preview", "faq", "review", "showcase"]
