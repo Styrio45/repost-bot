@@ -88,7 +88,7 @@ def learn_from_instagram(cfg) -> None:
 
 
 def pick_clips(cfg, hist, n: int) -> list[dict]:
-    from .judge import judge, judge_free
+    from .judge import is_trusted, judge, judge_free, judge_trusted
     use_ai = cfg["claude"].get("enabled", True)
     if use_ai:
         import anthropic
@@ -107,15 +107,26 @@ def pick_clips(cfg, hist, n: int) -> list[dict]:
     for c in uniq:
         if len(picked) >= n or judged >= cfg["style"]["max_clips_judged_per_day"]:
             break
+        trusted = is_trusted(cfg, c)
+        lv = cfg.get("long_videos") or {}
+        can_cut = trusted and lv.get("cut_trusted")
+        max_src = lv.get("max_source_minutes", 40) * 60 if can_cut else cfg["max_duration_sec"]
         dur = c.get("duration")
-        if dur and not (cfg["min_duration_sec"] <= dur <= cfg["max_duration_sec"]):
+        if dur and not (cfg["min_duration_sec"] <= dur <= max_src):
             hist["rejected"][c["key"]] = f"duration {dur}s"
+            continue
+        if trusted and judge_trusted(cfg, c)["fit_score"] == 0:   # check the title before downloading
+            hist["rejected"][c["key"]] = judge_trusted(cfg, c)["reason"]
             continue
         clip = sources.download(c, WORK)
         if not clip:
             continue  # maybe temporary; try again another day
         info = media.probe(clip["path"])
-        if not (cfg["min_duration_sec"] <= info["duration"] <= cfg["max_duration_sec"]):
+        if can_cut and info["duration"] > cfg["max_duration_sec"]:
+            clip["path"] = media.best_segment(clip["path"], lv.get("clip_length_sec", 60))
+            log(f"cut {c['key']} ({info['duration']:.0f}s) to its most action-packed {lv.get('clip_length_sec', 60)}s")
+            info = media.probe(clip["path"])
+        if not (cfg["min_duration_sec"] <= info["duration"] <= cfg["max_duration_sec"] + 1):
             hist["rejected"][c["key"]] = f"duration {info['duration']:.0f}s"
             continue
         frames = media.frames(clip["path"], WORK / "frames")
@@ -127,7 +138,12 @@ def pick_clips(cfg, hist, n: int) -> list[dict]:
             hist["rejected"][c["key"]] = f"duplicate of {dup['key']}"
             continue
         judged += 1
-        verdict = judge(client, cfg, hist, clip, frames) if use_ai else judge_free(cfg, clip)
+        if use_ai:
+            verdict = judge(client, cfg, hist, clip, frames)
+        elif trusted:
+            verdict = judge_trusted(cfg, clip)
+        else:
+            verdict = judge_free(cfg, clip)
         if not verdict:
             hist["rejected"][c["key"]] = "not judged (refusal/empty)"
             continue

@@ -18,8 +18,10 @@ sources:
     - "ytsearch15:warhammer 40k animation #shorts"
     - "ytsearch10:warhammer 40k meme dub #shorts"
     - "ytsearch10:space marine edit #shorts"
+    # Official Warhammer channel (Games Workshop): animations, cinematics, Shorts
+    - https://www.youtube.com/@warhammer/shorts
+    - https://www.youtube.com/@warhammer/videos
     # Creators you credit most often (from your imported history)
-    - "ytsearch8:DreadAnon warhammer 40k"
     - "ytsearch8:IdioticSynergy warhammer"
     - "ytsearch8:Edwin von Carstein warhammer 40k"
     - "ytsearch8:Chrono the Harlequin warhammer"
@@ -31,6 +33,20 @@ sources:
     # TikTok profile URLs of creators you repost from, e.g. https://www.tiktok.com/@creatorname
     []
   per_source_limit: 15             # how many recent videos to look at per source
+
+# Official channels: their animations/cinematics are accepted even when the title
+# says "trailer", and long videos are cut to their most action-packed part.
+trusted:
+  sources: ["youtube.com/@warhammer"]
+  uploaders: ["Warhammer"]
+  keywords: ["animation", "animated", "cinematic", "trailer", "short film", "animatic", "episode"]
+  exclude_keywords: ["painting", "how to paint", "unboxing", "live", "stream", "podcast",
+                     "rules", "preview", "faq", "review", "showcase"]
+
+long_videos:
+  cut_trusted: true                # cut long official videos instead of skipping them
+  clip_length_sec: 60
+  max_source_minutes: 40           # don't download anything longer than this
 
 # Clip filters
 max_duration_sec: 180              # Shorts are max 3 min; Reels/TikTok accept this too

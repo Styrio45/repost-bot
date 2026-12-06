@@ -1,5 +1,6 @@
 """ffmpeg helpers: probe, grab frames, convert to vertical 9:16."""
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -46,4 +47,38 @@ def make_vertical(path: str) -> str:
          "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast",
          "-crf", "21", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out],
         check=True)
+    return out
+
+
+def scene_changes(path: str) -> list[float]:
+    """Timestamps (s) of scene cuts, detected on a small copy of the video."""
+    r = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", path, "-an", "-vf",
+         "scale=320:-2,select='gt(scene,0.3)',showinfo", "-f", "null", "-"],
+        capture_output=True, text=True)
+    return [float(m) for m in re.findall(r"pts_time:([0-9.]+)", r.stderr)]
+
+
+def best_segment(path: str, length: float) -> str:
+    """Cut the `length`-second window with the most scene changes (= most action).
+
+    Skips the first 5 s and last 15 s (logos, end cards). Returns the new file path.
+    """
+    dur = probe(path)["duration"]
+    if dur <= length:
+        return path
+    cuts = scene_changes(path)
+    lo, hi = min(5.0, dur - length), max(min(dur - 15.0, dur) - length, 0.0)
+    best_t, best_n = lo, -1
+    t = lo
+    while t <= max(hi, lo):
+        n = sum(1 for c in cuts if t <= c < t + length)
+        if n > best_n:
+            best_t, best_n = t, n
+        t += 2.0
+    out = str(Path(path).with_name(Path(path).stem + "_cut.mp4"))
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{best_t:.2f}", "-i", path, "-t", str(length),
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "128k",
+         "-movflags", "+faststart", out], check=True)
     return out

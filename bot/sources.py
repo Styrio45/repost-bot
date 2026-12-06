@@ -46,6 +46,7 @@ def list_candidates(cfg: dict) -> list[dict]:
                     "uploader_handle": e.get("uploader_id") or e.get("channel_id") or "",
                     "duration": e.get("duration"),
                     "description": (e.get("description") or "")[:500],
+                    "source": url,
                 })
             print(f"[sources] {url}: {len(out) - before} videos")
     return out

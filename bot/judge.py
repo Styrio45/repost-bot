@@ -90,3 +90,26 @@ def judge_free(cfg: dict, clip: dict) -> dict:
     caption = re.sub(r"#\w+", "", clip.get("title", "")).strip(" -|")[:90]
     return {"label": label, "fit_score": score,
             "reason": f"keywords: {', '.join(good) or 'none'}", "caption": caption}
+
+
+def is_trusted(cfg: dict, clip: dict) -> bool:
+    t = cfg.get("trusted") or {}
+    src = (clip.get("source") or clip.get("url") or "").lower()
+    up = (clip.get("uploader") or "").lower()
+    return (any(x.lower() in src for x in t.get("sources", []))
+            or any(x.lower() == up for x in t.get("uploaders", [])))
+
+
+def judge_trusted(cfg: dict, clip: dict) -> dict:
+    """Official channel: accept animations/cinematics, reject rules/painting/etc."""
+    import re
+    t = cfg["trusted"]
+    text = f"{clip.get('title','')} {clip.get('description','')[:200]}".lower()
+    bad = [k for k in t.get("exclude_keywords", []) if k.lower() in text]
+    good = [k for k in t.get("keywords", []) if k.lower() in text]
+    caption = re.sub(r"#\w+", "", clip.get("title", "")).strip(" -|")[:90]
+    if bad or not good:
+        why = f"contains {bad[0]!r}" if bad else "not an animation/cinematic"
+        return {"label": "official (skipped)", "fit_score": 0, "reason": why, "caption": caption}
+    return {"label": f"official {good[0]}", "fit_score": 95,
+            "reason": f"official Warhammer {good[0]}", "caption": caption}

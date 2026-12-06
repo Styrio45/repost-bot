@@ -25,10 +25,16 @@ def credited(caption: str) -> str:
 
 
 def main():
+    if not os.environ.get("IG_ACCESS_TOKEN") or not os.environ.get("IG_USER_ID"):
+        print("Instagram secrets not set, skipping import")
+        return
     token, user = os.environ["IG_ACCESS_TOKEN"].strip(), os.environ["IG_USER_ID"].strip()
     base = _graph(token)
     hist = load_history()
     known = {p["key"] for p in hist["posted"]}
+    # reels the bot published itself are already in history under their source key
+    known |= {f"instagram:{p['results']['instagram']}" for p in hist["posted"]
+              if p.get("results", {}).get("instagram")}
     url = f"{base}/v23.0/{user}/media"
     params = {"fields": "id,caption,media_type,media_url,permalink,timestamp", "limit": 50, "access_token": token}
     items = []
@@ -74,7 +80,7 @@ def main():
                 print(f"{n}/{len(items)}")
     # oldest first, before the bot's own posts
     imported.sort(key=lambda p: p["posted_at"])
-    hist["posted"] = imported + hist["posted"]
+    hist["posted"] = sorted(hist["posted"] + imported, key=lambda p: p["posted_at"])
     save_history(hist)
     print(f"imported {len(imported)} reels; history now has {len(hist['posted'])} posts")
 
