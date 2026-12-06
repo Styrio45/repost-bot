@@ -1,5 +1,5 @@
 {
-  "campaign_start": null,
+  "campaign_start": "2026-12-06",
   "posted": [
     {
       "key": "instagram:18137094736362386",
@@ -10342,7 +10342,42 @@
       "errors": {}
     }
   ],
-  "rejected": {},
+  "rejected": {
+    "youtube:k8yckp7dAzk": "duration 1148s",
+    "youtube:E9cRn3bubbg": "duration 205s",
+    "youtube:WFugMYzB_Xo": "duration 317s",
+    "youtube:xD4cxWCA3MQ": "duration 488s",
+    "youtube:AsM4UrItWPU": "duration 309s",
+    "youtube:zGAm9ONx0y8": "duration 286s",
+    "youtube:VrjdV-ZBirU": "duration 231s",
+    "youtube:NN0tyUPQ1dk": "duration 487s",
+    "youtube:EjeV2GGY_oc": "duration 204s",
+    "youtube:g_NmdROM-Hs": "duration 1268s",
+    "youtube:XCR001fRTMU": "duration 249s",
+    "youtube:reUfd69IqF4": "duration 229s",
+    "youtube:l0hD3KBwoiA": "duration 224s",
+    "youtube:Kzc7-kuwGzU": "duration 1361s",
+    "youtube:0f9Y0IM_4vk": "duration 204s",
+    "youtube:JpK4fcFNKbM": "duration 763s",
+    "youtube:QQ8O5hYd5Xk": "duration 343s",
+    "youtube:MN0WMa2ayS8": "duration 3071s",
+    "youtube:hmv9YA2pS-g": "duration 306s",
+    "youtube:1VbPEaqQ3Yo": "duration 276s",
+    "youtube:ncauRK9f75Q": "duration 194s",
+    "youtube:e9W_tkeo8ek": "duration 6096s",
+    "youtube:SDuRR7kWK14": "duration 235s",
+    "youtube:cLtV92JOW2U": "duration 302s",
+    "youtube:JYadQSwvaNE": "duration 311s",
+    "youtube:ckjq76IOvYs": "duration 264s",
+    "youtube:l1pz6zdmzDM": "duration 347s",
+    "youtube:0X4qe0LIzTM": "duration 8741s",
+    "youtube:W5ZlQHbb0ME": "duration 4600s",
+    "youtube:DVMnM7KCEqo": "duration 3761s",
+    "youtube:Yy-K_f2uq9k": "duration 357s",
+    "youtube:qbWaWS-O8xY": "duration 1101s",
+    "youtube:nw0XPSctJ1I": "duration 2510s",
+    "youtube:NO5EkU0Qk9A": "duration 346s"
+  },
   "post_days": [],
   "checkpoints_done": []
 }
