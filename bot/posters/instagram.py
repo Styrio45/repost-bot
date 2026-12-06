@@ -13,9 +13,20 @@ GRAPH = "https://graph.instagram.com"
 RUPLOAD = "https://rupload.facebook.com/ig-api-upload"
 
 
+def _is_facebook_token(token: str) -> bool:
+    """Unified-login / system-user tokens start with EAA and use graph.facebook.com."""
+    return token.startswith("EAA")
+
+
+def _graph(token: str) -> str:
+    return "https://graph.facebook.com" if _is_facebook_token(token) else GRAPH
+
+
 def _token() -> str:
-    """Refresh the 60-day token each run so it never expires."""
-    token = os.environ["IG_ACCESS_TOKEN"]
+    """Instagram-login tokens last 60 days: refresh each run. System-user tokens never expire."""
+    token = os.environ["IG_ACCESS_TOKEN"].strip()
+    if _is_facebook_token(token):
+        return token
     try:
         r = requests.get(f"{GRAPH}/refresh_access_token",
                          params={"grant_type": "ig_refresh_token", "access_token": token}, timeout=30)
@@ -48,7 +59,8 @@ def post(path: str, caption: str, tcfg: dict) -> str:
     user = os.environ["IG_USER_ID"]
     auth = {"Authorization": f"Bearer {token}"}
 
-    container = _check(requests.post(f"{GRAPH}/{v}/{user}/media", headers=auth, timeout=60, data={
+    graph = _graph(token)
+    container = _check(requests.post(f"{graph}/{v}/{user}/media", headers=auth, timeout=60, data={
         "media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200],
         "share_to_feed": "true" if tcfg.get("share_to_feed", True) else "false",
     }))["id"]
@@ -62,7 +74,7 @@ def post(path: str, caption: str, tcfg: dict) -> str:
 
     for _ in range(60):  # up to ~5 min of processing
         time.sleep(5)
-        st = _check(requests.get(f"{GRAPH}/{v}/{container}", headers=auth, timeout=30,
+        st = _check(requests.get(f"{graph}/{v}/{container}", headers=auth, timeout=30,
                                  params={"fields": "status_code,status"}))
         if st.get("status_code") == "FINISHED":
             break
@@ -71,7 +83,7 @@ def post(path: str, caption: str, tcfg: dict) -> str:
     else:
         raise RuntimeError("Instagram processing timed out")
 
-    return _check(requests.post(f"{GRAPH}/{v}/{user}/media_publish", headers=auth, timeout=60,
+    return _check(requests.post(f"{graph}/{v}/{user}/media_publish", headers=auth, timeout=60,
                                 data={"creation_id": container}))["id"]
 
 
@@ -80,7 +92,7 @@ def recent_captions(limit: int = 20, api_version: str = "v23.0") -> list[str]:
     token, user = os.environ.get("IG_ACCESS_TOKEN"), os.environ.get("IG_USER_ID")
     if not token or not user:
         return []
-    r = requests.get(f"{GRAPH}/{api_version}/{user}/media", timeout=30, params={
+    r = requests.get(f"{_graph(token.strip())}/{api_version}/{user}/media", timeout=30, params={
         "fields": "caption", "limit": limit, "access_token": token})
     if r.status_code >= 400:
         print(f"[instagram] could not read your recent captions: {r.text[:200]}")
