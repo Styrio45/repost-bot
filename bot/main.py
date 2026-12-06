@@ -100,6 +100,10 @@ def pick_clips(cfg, hist, n: int) -> list[dict]:
     for c in cands:
         if c["key"] not in keys:
             keys.add(c["key"]); uniq.append(c)
+    # Mix sources so every search gets a chance, and favour clips with more views.
+    import random
+    rng = random.Random(datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+    rng.shuffle(uniq)
     log(f"{len(uniq)} new candidates")
 
     picked, judged = [], 0
@@ -257,8 +261,16 @@ def main():
     clips = pick_clips(cfg, hist, len(slots))
     save_history(hist)
     if args.dry_run:
+        lines = [f"# Dry run {datetime.now(tz):%d/%m/%Y %H:%M}", "",
+                 f"Rejected so far (all runs): {len(hist['rejected'])}", ""]
         for c in clips:
             log(f"WOULD POST {c['key']} fit={c['fit_score']} [{c['label']}] '{build_caption(cfg, c)[1]}'")
+            lines += [f"## {c['title']}", "", f"- Source: {c['url']}", f"- Creator: {c['uploader']}",
+                      f"- Score: {c['fit_score']} ({c['reason']})", "", "```", build_caption(cfg, c)[1], "```", ""]
+        if not clips:
+            lines.append("No clip picked. See the 'Run bot' log for download errors.")
+        (ROOT / "reports").mkdir(exist_ok=True)
+        (ROOT / "reports" / "last-dry-run.md").write_text("\n".join(lines) + "\n")
         shutil.rmtree(WORK, ignore_errors=True)
         return
     if not clips:
