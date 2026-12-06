@@ -14,8 +14,9 @@ RUPLOAD = "https://rupload.facebook.com/ig-api-upload"
 
 
 def _is_facebook_token(token: str) -> bool:
-    """Unified-login / system-user tokens start with EAA and use graph.facebook.com."""
-    return token.startswith("EAA")
+    """Instagram-login tokens start with "IG" and use graph.instagram.com.
+    Every other token (unified login / Facebook, usually "EA...") uses graph.facebook.com."""
+    return not token.strip().startswith("IG")
 
 
 def _graph(token: str) -> str:
