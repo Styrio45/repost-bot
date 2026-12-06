@@ -88,10 +88,11 @@ def learn_from_instagram(cfg) -> None:
 
 
 def pick_clips(cfg, hist, n: int) -> list[dict]:
-    import anthropic
-    from .judge import judge
-
-    client = anthropic.Anthropic()
+    from .judge import judge, judge_free
+    use_ai = cfg["claude"].get("enabled", True)
+    if use_ai:
+        import anthropic
+        client = anthropic.Anthropic()
     seen = seen_keys(hist)
     cands = [c for c in sources.list_candidates(cfg) if c["key"] not in seen]
     # de-duplicate keys across sources, keep order (newest first per source)
@@ -126,7 +127,7 @@ def pick_clips(cfg, hist, n: int) -> list[dict]:
             hist["rejected"][c["key"]] = f"duplicate of {dup['key']}"
             continue
         judged += 1
-        verdict = judge(client, cfg, hist, clip, frames)
+        verdict = judge(client, cfg, hist, clip, frames) if use_ai else judge_free(cfg, clip)
         if not verdict:
             hist["rejected"][c["key"]] = "not judged (refusal/empty)"
             continue
@@ -183,7 +184,7 @@ def publish(cfg, clip) -> dict:
 
 
 def missing_secrets(cfg, posting: bool) -> list[str]:
-    need = ["ANTHROPIC_API_KEY"]
+    need = ["ANTHROPIC_API_KEY"] if cfg["claude"].get("enabled", True) else []
     t = cfg["targets"]
     if posting and t.get("instagram", {}).get("enabled"):
         need += ["IG_USER_ID", "IG_ACCESS_TOKEN"]

@@ -31,6 +31,12 @@ style:
     and fan animations. Grimdark tone and Imperium/Chaos/Xenos factions.
     No unrelated gaming, no ads or sponsor reads, no low-effort slideshows.
   recent_posts_to_learn_from: 30
+  # Used in free mode (claude.enabled: false): a clip needs at least one keyword
+  # in its title/description, and none of the excluded words.
+  keywords: ["warhammer", "40k", "40000", "space marine", "astartes", "imperium", "emperor",
+             "chaos", "horus", "heresy", "ork", "eldar", "aeldari", "necron", "tyranid",
+             "sororitas", "inquisitor", "custodes", "grimdark", "lore"]
+  exclude_keywords: ["giveaway", "sponsor", "unboxing", "live stream", "podcast"]
   min_fit_score: 70                # 0-100; clips below this are skipped
   max_clips_judged_per_day: 12     # caps Claude API spend per run
 
@@ -73,5 +79,8 @@ campaign:
   test_approved: false             # set to true to continue past the 2-week test
 
 claude:
+  # true  = Claude judges each clip and writes captions in your style (paid, ~$5-10/month)
+  # false = free mode: keyword filter + clip title as caption (duplicate check still works)
+  enabled: false
   model: claude-opus-5-5
   effort: low

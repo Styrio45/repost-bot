@@ -74,3 +74,19 @@ def judge(client: anthropic.Anthropic, cfg: dict, history: dict, clip: dict,
     out = json.loads(body)
     out["fit_score"] = max(0, min(100, int(out["fit_score"])))
     return out
+
+
+def judge_free(cfg: dict, clip: dict) -> dict:
+    """Free mode (no AI): keyword match on title/description, caption = cleaned title."""
+    import re
+    style = cfg["style"]
+    text = f"{clip.get('title','')} {clip.get('description','')}".lower()
+    bad = [k for k in style.get("exclude_keywords", []) if k.lower() in text]
+    good = [k for k in style.get("keywords", []) if k.lower() in text]
+    if bad:
+        return {"label": "excluded", "fit_score": 0, "reason": f"contains {bad[0]!r}", "caption": ""}
+    score = min(100, 60 + 20 * len(good)) if good else 0
+    label = good[0] if good else "no keyword"
+    caption = re.sub(r"#\w+", "", clip.get("title", "")).strip(" -|")[:90]
+    return {"label": label, "fit_score": score,
+            "reason": f"keywords: {', '.join(good) or 'none'}", "caption": caption}
