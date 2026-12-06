@@ -11,10 +11,13 @@ sources:
     # Channel / playlist / Shorts URLs, or searches like "ytsearch20:nba dunk highlights"
     # YouTube Shorts: channel Shorts tabs (https://www.youtube.com/@channel/shorts)
     # or searches. Anything longer than max_duration_sec is skipped.
-    - "ytsearch20:warhammer 40k #shorts"
-    - "ytsearch15:warhammer 40k lore #shorts"
-    - "ytsearch15:warhammer 40k meme #shorts"
-    - "ytsearch10:warhammer 40k cinematic edit #shorts"
+    # Based on your Instagram analysis: primarch / Horus Heresy edits, animatics, memes
+    - "ytsearch20:primarch edit warhammer #shorts"
+    - "ytsearch15:horus heresy edit #shorts"
+    - "ytsearch15:warhammer 40k edit #shorts"
+    - "ytsearch15:warhammer 40k animation #shorts"
+    - "ytsearch10:warhammer 40k meme dub #shorts"
+    - "ytsearch10:space marine edit #shorts"
   tiktok:
     # TikTok profile URLs of creators you repost from, e.g. https://www.tiktok.com/@creatorname
     []
@@ -27,16 +30,24 @@ min_duration_sec: 5
 # What "my kind of content" means. Claude also learns from your last posts.
 style:
   description: >
-    Warhammer 40k content: memes, cinematic edits, lore explainers, short reviews,
-    and fan animations. Grimdark tone and Imperium/Chaos/Xenos factions.
-    No unrelated gaming, no ads or sponsor reads, no low-effort slideshows.
+    Warhammer 40k / Horus Heresy reels for a 73k-follower repost account.
+    Best performers: primarch edits (Sanguinius, Angron, Konrad Curze / Night Lords,
+    Perturabo, Fulgrim, Guilliman, Horus), Space Marine and Chaos edits with epic
+    music, fan animatics, lore quotes, and meme dubs (Techpriest, Custodes jokes).
+    No game trailers, ads, unboxings, painting tutorials or unrelated games.
   recent_posts_to_learn_from: 30
   # Used in free mode (claude.enabled: false): a clip needs at least one keyword
   # in its title/description, and none of the excluded words.
   keywords: ["warhammer", "40k", "40000", "space marine", "astartes", "imperium", "emperor",
              "chaos", "horus", "heresy", "ork", "eldar", "aeldari", "necron", "tyranid",
-             "sororitas", "inquisitor", "custodes", "grimdark", "lore"]
-  exclude_keywords: ["giveaway", "sponsor", "unboxing", "live stream", "podcast"]
+             "sororitas", "inquisitor", "custodes", "grimdark", "lore", "primarch",
+             "sanguinius", "angron", "konrad", "curze", "night lord", "perturabo", "fulgrim",
+             "guilliman", "horus", "lorgar", "magnus", "russ", "lion", "dorn", "vulkan",
+             "ferrus", "corax", "alpharius", "omegon", "khan", "mortarion", "khorne", "nurgle",
+             "tzeentch", "slaanesh", "titus", "astartes", "techpriest", "mechanicus",
+             "black templar", "blood angel", "ultramarine", "world eater", "iron warrior"]
+  exclude_keywords: ["giveaway", "sponsor", "unboxing", "live stream", "podcast",
+                     "painting", "tutorial", "how to paint", "trailer", "review"]
   min_fit_score: 70                # 0-100; clips below this are skipped
   max_clips_judged_per_day: 12     # caps Claude API spend per run
 
@@ -61,15 +72,24 @@ targets:
 
 caption:
   credit: true
-  credit_format: "credit: @{username}"  # {username} = original creator's username
-  # "auto" = use the hashtags you use most on your last 20 Instagram posts.
-  # Or write your own list, e.g. ["#warhammer40k", "#40k"]
-  hashtags: auto
+  credit_format: "All credits to {username}"   # your real format (from your Instagram)
+  # Your exact hashtag line (from your Instagram analysis). "auto" = learn from last 20 posts.
+  hashtags: ["#warhammer40k", "#warhammer40000", "#spacemarines", "#warhammercommunity", "#astraquantinutum40k"]
   max_hashtags: 10
   # Claude copies the tone of your last 20 Instagram captions automatically.
   # You can also paste examples here instead.
   learn_from_instagram: true
-  examples: []
+  examples:
+    - "Space racism"
+    - "Ollanius Pius"
+    - "The 8th Legion Way"
+    - "oh Angron, you never tasted freedom, not even once"
+    - "Konrad rebukes his brother Sanguinius words by reminding him of what they were bred to be"
+    - "Vulkan keep on evading the fraud allegation."
+    - "Weakness is a choice"
+    - "Peak."
+    - "We have come for you."
+    - "The Imperium of Man got 40,000 problems, but manpower ain't one."
 
 # Test campaign: 2 weeks, then checkpoints at 1, 3, 6, 9, 12 months, then every 3 months.
 campaign:

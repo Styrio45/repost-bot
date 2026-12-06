@@ -150,7 +150,7 @@ def build_caption(cfg, clip) -> tuple[str, str]:
             username = handle.lstrip("@").replace(" ", "")
             credit = cfg["caption"].get("credit_format", "🎥 @{username}").format(username=username)
     tags = " ".join(cfg["caption"].get("hashtags", []))
-    full = "\n\n".join(x for x in [cap, credit, tags] if x)
+    full = "\n".join(x for x in [cap, credit, tags] if x)
     return cap, full
 
 
