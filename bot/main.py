@@ -246,10 +246,12 @@ def main():
         log("not set up yet, skipping. Missing GitHub secrets: " + ", ".join(missing))
         return
 
-    if not hist["campaign_start"]:
-        hist["campaign_start"] = today.isoformat()
-    if not args.dry_run and not checkpoint_gate(cfg, hist, today):
-        save_history(hist); return
+    # The 2-week test starts on the first real posting day, never on a dry run.
+    if not args.dry_run:
+        if not hist["campaign_start"]:
+            hist["campaign_start"] = today.isoformat()
+        if not checkpoint_gate(cfg, hist, today):
+            save_history(hist); return
 
     try:
         learn_from_instagram(cfg)
