@@ -43,7 +43,7 @@ jobs:
         env:
           YTDLP_COOKIES: ${{ secrets.YTDLP_COOKIES }}
         run: |
-          if [ -n "$YTDLP_COOKIES" ]; then printf '%s' "$YTDLP_COOKIES" > cookies.txt; fi
+          if [ -n "$YTDLP_COOKIES" ]; then printf '%s' "$YTDLP_COOKIES" > cookies.txt; echo "cookies: $(wc -l < cookies.txt) lines"; else echo "cookies: secret YTDLP_COOKIES is missing"; fi
 
       - name: Import your newest Instagram reels (so manual posts are never reposted)
         env:

@@ -137,6 +137,25 @@ style:
   min_fit_score: 70                # 0-100; clips below this are skipped
   max_clips_judged_per_day: 12     # caps Claude API spend per run
 
+# Big release: repost it as soon as it is out, in full (split in parts if needed).
+event:
+  enabled: true
+  name: "Astartes II"
+  watch_from: "2026-12-17"         # checked every 10 minutes in this window
+  watch_until: "2026-12-21"
+  trailer_id: "sbgYaeerXhg"        # the release must come from the same channel as this trailer
+  channel_id: ""                   # found automatically from the trailer; can be set by hand
+  channel_name: ""
+  search: ["ytsearchdate15:Astartes II", "ytsearchdate15:Astartes 2", "ytsearch10:Astartes 2 trailer"]
+  title_regex: "astartes\\s*(ii|2)\\b"
+  exclude_regex: "trailer|teaser|reaction|react|review|breakdown|explained|announcement"
+  min_duration_sec: 300            # the real episode, not a teaser
+  part_max_sec: 180                # each part at most 3 minutes
+  gap_minutes: 3                   # time between parts
+  credit: ""                       # empty = YouTube channel name
+  hashtags: ["#astartes2", "#astartes", "#warhammer40k", "#warhammer40000", "#spacemarines",
+             "#warhammercommunity", "#astraquantinutum40k"]
+
 # Variety: never recycled, never repetitive
 variety:
   creator_cooldown_days: 7     # same creator at most once a week
