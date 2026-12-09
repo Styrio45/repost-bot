@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import campaign, dedupe, media, sources
+from . import campaign, dedupe, media, sources, variety
 from .state import ROOT, load_config, load_history, save_history, seen_keys
 
 WORK = ROOT / "work"
@@ -111,6 +111,10 @@ def pick_clips(cfg, hist, n: int) -> list[dict]:
     for c in uniq:
         if len(picked) >= n or judged >= cfg["style"]["max_clips_judged_per_day"]:
             break
+        why = variety.check(cfg, c, hist["posted"], picked)
+        if why:            # not rejected forever: the same clip may fit another day
+            log(f"later {c['key']}: {why}")
+            continue
         trusted = is_trusted(cfg, c)
         lv = cfg.get("long_videos") or {}
         can_cut = trusted and lv.get("cut_trusted")
@@ -136,10 +140,15 @@ def pick_clips(cfg, hist, n: int) -> list[dict]:
         frames = media.frames(clip["path"], WORK / "frames")
         clip["hashes"] = dedupe.frame_hashes(frames)
         dup = dedupe.is_duplicate(clip["hashes"], hist["posted"] + picked,
-                                  d["frame_distance"], d["matching_frames"])
+                                  d["frame_distance"], d["matching_frames"],
+                                  mirror_hashes=dedupe.frame_hashes(frames, mirrored=True))
         if dup:
             log(f"SKIP duplicate {c['key']} == already posted {dup['key']} ({dup['posted_at'][:10] if 'posted_at' in dup else 'today'})")
             hist["rejected"][c["key"]] = f"duplicate of {dup['key']}"
+            continue
+        why = variety.check(cfg, clip, hist["posted"], picked)
+        if why:
+            log(f"later {c['key']}: {why}")
             continue
         judged += 1
         if use_ai:
@@ -287,7 +296,7 @@ def main():
             time.sleep(60)
         out = publish(cfg, clip)
         hist["posted"].append({
-            "key": clip["key"], "url": clip["url"], "title": clip["title"],
+            "key": clip["key"], "url": clip["url"], "title": clip.get("caption") or clip["title"],
             "uploader": clip["uploader"], "label": clip["label"], "fit_score": clip["fit_score"],
             "hashes": clip["hashes"], "posted_at": datetime.now(tz).isoformat(timespec="seconds"),
             **out,

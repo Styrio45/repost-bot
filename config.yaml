@@ -137,6 +137,13 @@ style:
   min_fit_score: 70                # 0-100; clips below this are skipped
   max_clips_judged_per_day: 12     # caps Claude API spend per run
 
+# Variety: never recycled, never repetitive
+variety:
+  creator_cooldown_days: 7     # same creator at most once a week
+  topic_window_posts: 10       # look at the last 10 posts...
+  topic_max_in_window: 2       # ...a specific topic (angron, custodes, necron...) max 2 times
+  title_check_posts: 800       # same/near-same title as any of these posts = recycled
+
 # Duplicate detection (perceptual hash of 5 frames per clip)
 dedupe:
   frame_distance: 10               # lower = stricter "same frame" match
