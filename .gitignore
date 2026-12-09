@@ -3,3 +3,8 @@ work/
 client_secret*.json
 cookies.txt
 .env
+local_secrets.env
+cookies_tiktok.txt
+scripts/cookies.txt
+scripts/cookies_tiktok.txt
+scripts/deja_telecharges.txt

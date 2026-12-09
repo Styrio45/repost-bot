@@ -5,6 +5,10 @@
 # Safety switch: nothing is ever published until this is true.
 live: false
 
+# Your PC program (scripts/clipboard_poster.py) shares the history through this repo.
+local:
+  github_repo: Styrio45/repost-bot
+
 timezone: Europe/Paris
 post_times: ["12:00", "12:01"]     # 2 clips per day, 1 minute apart
 

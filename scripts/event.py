@@ -148,6 +148,11 @@ def main():
     else:
         if any(v.get("parts_done") == v.get("parts") for v in events.values()):
             log("already posted, nothing to do"); return
+        from bot import manual
+        title_re = re.compile(ev["title_regex"], re.I)
+        if any(i.get("status") == "posted" and title_re.search(i.get("title", "") + " " + i.get("caption", ""))
+               for i in manual.load()):
+            log(f"{ev.get('name')} was already posted from your PC, nothing to do"); return
         rel = find_release(ev)
         if not rel:
             log(f"{ev.get('name')} is not out yet"); return

@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import campaign, dedupe, language, media, sources, variety
+from . import campaign, dedupe, language, manual, media, sources, variety
 from .state import ROOT, load_config, load_history, save_history, seen_keys
 
 WORK = ROOT / "work"
@@ -87,7 +87,10 @@ def learn_from_instagram(cfg) -> None:
     log(f"learned from {len(caps)} Instagram posts; hashtags: {' '.join(cap_cfg['hashtags'])}")
 
 
-def pick_clips(cfg, hist, n: int) -> list[dict]:
+def pick_clips(cfg, hist, n: int, extra: list | None = None) -> list[dict]:
+    if n <= 0:
+        return []
+    previous = hist["posted"] + (extra or [])
     from .judge import is_trusted, judge, judge_free, judge_trusted
     use_ai = cfg["claude"].get("enabled", True)
     if use_ai:
@@ -111,7 +114,7 @@ def pick_clips(cfg, hist, n: int) -> list[dict]:
     for c in uniq:
         if len(picked) >= n or judged >= cfg["style"]["max_clips_judged_per_day"]:
             break
-        why = variety.check(cfg, c, hist["posted"], picked)
+        why = variety.check(cfg, c, previous, picked)
         if why:            # not rejected forever: the same clip may fit another day
             log(f"later {c['key']}: {why}")
             continue
@@ -149,14 +152,14 @@ def pick_clips(cfg, hist, n: int) -> list[dict]:
             continue
         frames = media.frames(clip["path"], WORK / "frames")
         clip["hashes"] = dedupe.frame_hashes(frames)
-        dup = dedupe.is_duplicate(clip["hashes"], hist["posted"] + picked,
+        dup = dedupe.is_duplicate(clip["hashes"], previous + picked,
                                   d["frame_distance"], d["matching_frames"],
                                   mirror_hashes=dedupe.frame_hashes(frames, mirrored=True))
         if dup:
             log(f"SKIP duplicate {c['key']} == already posted {dup['key']} ({dup['posted_at'][:10] if 'posted_at' in dup else 'today'})")
             hist["rejected"][c["key"]] = f"duplicate of {dup['key']}"
             continue
-        why = variety.check(cfg, clip, hist["posted"], picked)
+        why = variety.check(cfg, clip, previous, picked)
         if why:
             log(f"later {c['key']}: {why}")
             continue
@@ -200,6 +203,14 @@ def build_caption(cfg, clip) -> tuple[str, str]:
 
 def publish(cfg, clip) -> dict:
     from .posters import instagram, tiktok, youtube
+    if clip.get("container_id"):          # sent from your PC, already uploaded
+        try:
+            mid = instagram.publish_container(clip["container_id"], cfg["targets"]["instagram"])
+            log(f"Instagram Reel posted (from your PC queue): media id {mid}")
+            return {"results": {"instagram": mid}, "errors": {}}
+        except Exception as e:
+            log(f"Instagram FAILED (queued item): {e}")
+            return {"results": {}, "errors": {"instagram": str(e)[:500]}}
     path = media.make_vertical(clip["path"])
     short_cap, full_cap = build_caption(cfg, clip)
     results, errors = {}, {}
@@ -365,13 +376,23 @@ def main():
     if cfg["caption"].get("hashtags") == "auto":
         cfg["caption"]["hashtags"] = []
     slots = campaign.slot_times(cfg, today)
-    clips = pick_clips(cfg, hist, len(slots))
+    queued = manual.ready_queue(hist)[:len(slots)]
+    for q in queued:
+        q.setdefault("label", "manual"); q.setdefault("fit_score", None)
+        log(f"from your PC queue: {q['key']} - {q.get('title', '')}")
+    clips = queued + pick_clips(cfg, hist, len(slots) - len(queued),
+                                extra=manual.as_history_entries())
     save_history(hist)
     if args.dry_run:
         title = "Upload test (nothing published)" if args.upload_test else "Dry run"
         lines = [f"# {title} {datetime.now(tz):%d/%m/%Y %H:%M}", "",
                  f"Rejected so far (all runs): {len(hist['rejected'])}", ""]
         for c in clips:
+            if c.get("container_id"):
+                lines += [f"## (from your PC) {c.get('title','')}", "", f"- Source: {c.get('url','')}",
+                          "- Already uploaded from your PC, will be published at the next slot", "",
+                          "```", c.get("caption", ""), "```", ""]
+                continue
             if args.upload_test:
                 from .posters import instagram
                 try:
@@ -407,7 +428,8 @@ def main():
             time.sleep(60)
         out = publish(cfg, clip)
         hist["posted"].append({
-            "key": clip["key"], "url": clip["url"], "title": clip.get("caption") or clip["title"],
+            "key": clip["key"], "url": clip["url"],
+            "title": clip["title"] if clip.get("container_id") else (clip.get("caption") or clip["title"]),
             "uploader": clip["uploader"], "label": clip["label"], "fit_score": clip["fit_score"],
             "hashes": clip["hashes"], "posted_at": datetime.now(tz).isoformat(timespec="seconds"),
             **out,

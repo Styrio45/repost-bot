@@ -79,3 +79,27 @@ python -m bot.main --dry-run      # pick clips, post nothing
 python -m bot.main --now          # post immediately
 python -m bot.main                # scheduled mode (what GitHub runs)
 ```
+
+## Sur ton PC : copier un lien = poster (scripts/clipboard_poster.py)
+
+Ton téléchargeur par presse-papiers, relié au bot. Il tourne avec TA connexion,
+donc YouTube fonctionne.
+
+- Lien **Astartes II** (événement) → la partie la plus dynamique (90 s) est publiée tout de suite.
+- **Tout autre lien** → vérifié (déjà posté ? anglais ? variété ?), envoyé à Instagram sans
+  publier, puis publié par le bot GitHub au prochain créneau 12h00 / 12h01.
+  Maximum 2 en attente (les envois non publiés expirent après 24 h).
+
+Installation (une fois) :
+1. Télécharge le repo : bouton vert **Code → Download ZIP**, puis décompresse-le.
+2. Dans ce dossier : `pip install -r requirements-pc.txt` (FFmpeg doit être installé).
+3. Crée un fichier `local_secrets.env` à côté de `config.yaml` :
+   ```
+   IG_USER_ID=17841469489743486
+   IG_ACCESS_TOKEN=le même code que dans GitHub
+   GITHUB_TOKEN=un token GitHub "fine-grained" (ce repo seulement, Contents : Read and write)
+   ```
+4. Copie tes `cookies.txt` / `cookies_tiktok.txt` dans le dossier `scripts/`.
+5. Lance : `python scripts/clipboard_poster.py`
+
+Rien n'est publié tant que `live: false` dans config.yaml (les envois restent invisibles).

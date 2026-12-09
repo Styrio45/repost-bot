@@ -92,6 +92,21 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True) -> str:
                                 data={"creation_id": container}))["id"]
 
 
+def publish_container(container_id: str, tcfg: dict) -> str:
+    """Publish a Reel that was uploaded earlier with publish=False (e.g. from your PC)."""
+    token = _token()
+    v = tcfg.get("api_version", "v23.0")
+    user = os.environ["IG_USER_ID"]
+    graph = _graph(token)
+    auth = {"Authorization": f"Bearer {token}"}
+    st = _check(requests.get(f"{graph}/{v}/{container_id}", headers=auth, timeout=30,
+                             params={"fields": "status_code"}))
+    if st.get("status_code") != "FINISHED":
+        raise RuntimeError(f"queued upload is not publishable any more: {st}")
+    return _check(requests.post(f"{graph}/{v}/{user}/media_publish", headers=auth, timeout=60,
+                                data={"creation_id": container_id}))["id"]
+
+
 def recent_captions(limit: int = 20, api_version: str = "v23.0") -> list[str]:
     """Captions of the account's own latest posts (read with the same token)."""
     token, user = os.environ.get("IG_ACCESS_TOKEN"), os.environ.get("IG_USER_ID")
