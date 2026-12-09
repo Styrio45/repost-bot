@@ -45,8 +45,54 @@ sources:
     - "ytsearch8:Burial Goods warhammer"
     - "ytsearch8:Dogehammer Fortykay"
   tiktok:
-    # TikTok profile URLs of creators you repost from, e.g. https://www.tiktok.com/@creatorname
-    []
+    # Creators you credited most recently on Instagram + from your TikTok reposts.
+    # Accounts that don't exist on TikTok are skipped automatically.
+    - https://www.tiktok.com/@kenji.wr
+    - https://www.tiktok.com/@hood_guard
+    - https://www.tiktok.com/@zabanen_pzdc
+    - https://www.tiktok.com/@astrell1
+    - https://www.tiktok.com/@waaghedits
+    - https://www.tiktok.com/@aegonsdream
+    - https://www.tiktok.com/@primarch.on.top
+    - https://www.tiktok.com/@the_barberik2.0
+    - https://www.tiktok.com/@adwordx
+    - https://www.tiktok.com/@barbarina333
+    - https://www.tiktok.com/@rxstat
+    - https://www.tiktok.com/@cultofthetraitor
+    - https://www.tiktok.com/@astartesanonymous
+    - https://www.tiktok.com/@primarchs.on.top
+    - https://www.tiktok.com/@averageduckenjoyer
+    - https://www.tiktok.com/@boris40k
+    - https://www.tiktok.com/@gamcrafts
+    - https://www.tiktok.com/@doodxyy
+    - https://www.tiktok.com/@elvis_pretzle
+    - https://www.tiktok.com/@ride420dirty
+    - https://www.tiktok.com/@paul_the_geek
+    - https://www.tiktok.com/@joshredux
+    - https://www.tiktok.com/@scaraboccult
+    - https://www.tiktok.com/@hoodguard
+    - https://www.tiktok.com/@mostuvit
+    - https://www.tiktok.com/@braidsnation
+    - https://www.tiktok.com/@moahammer11
+    - https://www.tiktok.com/@redsun
+    - https://www.tiktok.com/@fanaticalvarez
+    - https://www.tiktok.com/@deadliftsforthedarkgods
+    - https://www.tiktok.com/@marshcodeminitures
+    - https://www.tiktok.com/@bricchaus
+    - https://www.tiktok.com/@nordiccasualgamer
+    - https://www.tiktok.com/@rufusjuice
+    - https://www.tiktok.com/@grayva
+    - https://www.tiktok.com/@wisdompunchfps
+    - https://www.tiktok.com/@atikkz
+    - https://www.tiktok.com/@sodaz
+    - https://www.tiktok.com/@rae
+    - https://www.tiktok.com/@everythingethan
+    - https://www.tiktok.com/@accentandattitude
+    - https://www.tiktok.com/@maxmurray3d
+    - https://www.tiktok.com/@wooflgame
+    - https://www.tiktok.com/@lore_blade
+    - https://www.tiktok.com/@oruzekuvo
+    - https://www.tiktok.com/@salaud95z
   per_source_limit: 15             # how many recent videos to look at per source
 
 # Official channels: their animations/cinematics are accepted even when the title

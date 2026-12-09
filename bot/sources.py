@@ -1,6 +1,9 @@
 """List and download candidate clips from YouTube and TikTok with yt-dlp."""
 import os
+import re
 from pathlib import Path
+
+import requests
 
 from yt_dlp import YoutubeDL
 
@@ -13,6 +16,32 @@ def _base_opts() -> dict:
     return opts
 
 
+def _tiktok_secuid(url: str) -> str | None:
+    """yt-dlp sometimes can't read a TikTok profile page ("secondary user ID");
+    find the account's secUid in the page ourselves and use tiktokuser:<secUid>."""
+    try:
+        html = requests.get(url, timeout=20, headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                          "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"}).text
+    except Exception:
+        return None
+    m = re.search(r'"secUid":"([^"]+)"', html)
+    return m.group(1) if m else None
+
+
+def _extract(url: str, opts: dict):
+    with YoutubeDL(opts) as ydl:
+        info = ydl.extract_info(url, download=False)
+    if not info and "tiktok.com/@" in url:
+        sec = _tiktok_secuid(url)
+        if sec:
+            with YoutubeDL(opts) as ydl:
+                info = ydl.extract_info(f"tiktokuser:{sec}", download=False)
+            if info and not info.get("uploader"):
+                info["uploader"] = url.rstrip("/").split("@")[-1]
+    return info
+
+
 def list_candidates(cfg: dict) -> list[dict]:
     src = cfg["sources"]
     limit = src.get("per_source_limit", 15)
@@ -21,8 +50,7 @@ def list_candidates(cfg: dict) -> list[dict]:
         for url in src.get(platform) or []:
             opts = _base_opts() | {"extract_flat": "in_playlist", "playlistend": limit}
             try:
-                with YoutubeDL(opts) as ydl:
-                    info = ydl.extract_info(url, download=False)
+                info = _extract(url, opts)
             except Exception as e:  # one broken source shouldn't stop the run
                 print(f"[sources] {url}: {e}")
                 continue
@@ -35,6 +63,8 @@ def list_candidates(cfg: dict) -> list[dict]:
                 if not e or not e.get("id"):
                     continue
                 vid_url = e.get("webpage_url") or e.get("url") or ""
+                if platform == "tiktok" and not vid_url.startswith("http"):
+                    vid_url = f"https://www.tiktok.com/@{info.get('uploader') or '_'}/video/{e['id']}"
                 if platform == "youtube" and not vid_url.startswith("http"):
                     vid_url = f"https://www.youtube.com/watch?v={e['id']}"
                 out.append({
