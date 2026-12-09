@@ -54,7 +54,9 @@ def _check(r: requests.Response) -> dict:
     return j
 
 
-def post(path: str, caption: str, tcfg: dict) -> str:
+def post(path: str, caption: str, tcfg: dict, publish: bool = True) -> str:
+    """Upload a Reel. publish=False stops right before publishing (invisible test):
+    the unpublished container expires by itself after 24 h."""
     token = _token()
     v = tcfg.get("api_version", "v23.0")
     user = os.environ["IG_USER_ID"]
@@ -84,6 +86,8 @@ def post(path: str, caption: str, tcfg: dict) -> str:
     else:
         raise RuntimeError("Instagram processing timed out")
 
+    if not publish:
+        return f"container {container} ready (not published)"
     return _check(requests.post(f"{graph}/{v}/{user}/media_publish", headers=auth, timeout=60,
                                 data={"creation_id": container}))["id"]
 

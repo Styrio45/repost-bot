@@ -2,6 +2,9 @@
 # Repost bot settings. Edit this file, commit, and the next run uses it.
 # ---------------------------------------------------------------
 
+# Safety switch: nothing is ever published until this is true.
+live: false
+
 timezone: Europe/Paris
 post_times: ["12:00", "12:01"]     # 2 clips per day, 1 minute apart
 
@@ -187,7 +190,7 @@ targets:
     share_to_feed: true            # Reel also shows in your profile grid
     api_version: v23.0
   tiktok:
-    enabled: true
+    enabled: false                 # turn on once your TikTok pro account is connected
     privacy: PUBLIC_TO_EVERYONE    # unaudited TikTok apps must use SELF_ONLY
   youtube_shorts:
     enabled: false                 # not used; kept in case you want it later

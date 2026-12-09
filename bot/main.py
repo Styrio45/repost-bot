@@ -250,7 +250,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--now", action="store_true", help="post immediately, ignore the 12:00 schedule")
     ap.add_argument("--dry-run", action="store_true", help="pick clips but do not post")
+    ap.add_argument("--upload-test", action="store_true",
+                    help="pick clips and upload them to Instagram WITHOUT publishing (invisible test)")
     args = ap.parse_args()
+    if args.upload_test:
+        args.dry_run = True
 
     cfg = load_config()
     hist = load_history()
@@ -258,6 +262,9 @@ def main():
     now = datetime.now(timezone.utc)
     today = now.astimezone(tz).date()
 
+    if not args.dry_run and not cfg.get("live", False):
+        log("NOT LIVE: set 'live: true' in config.yaml to allow real posts. Nothing posted.")
+        return
     if not args.now and not args.dry_run:
         status = campaign.window_status(cfg, now)
         if status != "ok":
@@ -265,7 +272,7 @@ def main():
         if today.isoformat() in hist["post_days"]:
             log("already posted today"); return
 
-    missing = missing_secrets(cfg, posting=not args.dry_run)
+    missing = missing_secrets(cfg, posting=not args.dry_run or args.upload_test)
     if missing:
         log("not set up yet, skipping. Missing GitHub secrets: " + ", ".join(missing))
         return
@@ -287,16 +294,31 @@ def main():
     clips = pick_clips(cfg, hist, len(slots))
     save_history(hist)
     if args.dry_run:
-        lines = [f"# Dry run {datetime.now(tz):%d/%m/%Y %H:%M}", "",
+        title = "Upload test (nothing published)" if args.upload_test else "Dry run"
+        lines = [f"# {title} {datetime.now(tz):%d/%m/%Y %H:%M}", "",
                  f"Rejected so far (all runs): {len(hist['rejected'])}", ""]
         for c in clips:
+            if args.upload_test:
+                from .posters import instagram
+                try:
+                    path = media.make_vertical(c["path"])
+                    v = media.probe(path)
+                    res = instagram.post(path, build_caption(cfg, c)[1], cfg["targets"]["instagram"], publish=False)
+                    c["upload_test"] = f"OK - {res} - video {v['width']}x{v['height']}, {v['duration']:.0f}s"
+                except Exception as e:
+                    c["upload_test"] = f"FAILED - {str(e)[:400]}"
+                log(f"UPLOAD TEST {c['key']}: {c['upload_test']}")
             log(f"WOULD POST {c['key']} fit={c['fit_score']} [{c['label']}] '{build_caption(cfg, c)[1]}'")
             lines += [f"## {c['title']}", "", f"- Source: {c['url']}", f"- Creator: {c['uploader']}",
-                      f"- Score: {c['fit_score']} ({c['reason']})", "", "```", build_caption(cfg, c)[1], "```", ""]
+                      f"- Score: {c['fit_score']} ({c['reason']})"]
+            if c.get("upload_test"):
+                lines.append(f"- **Instagram upload test: {c['upload_test']}**")
+            lines += ["", "```", build_caption(cfg, c)[1], "```", ""]
         if not clips:
             lines.append("No clip picked. See the 'Run bot' log for download errors.")
         (ROOT / "reports").mkdir(exist_ok=True)
-        (ROOT / "reports" / "last-dry-run.md").write_text("\n".join(lines) + "\n")
+        name = "last-upload-test.md" if args.upload_test else "last-dry-run.md"
+        (ROOT / "reports" / name).write_text("\n".join(lines) + "\n")
         shutil.rmtree(WORK, ignore_errors=True)
         return
     if not clips:

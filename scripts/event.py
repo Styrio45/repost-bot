@@ -129,6 +129,9 @@ def main():
         if not (date.fromisoformat(ev["watch_from"]) <= today <= date.fromisoformat(ev["watch_until"])):
             log(f"outside the watch window {ev['watch_from']} - {ev['watch_until']}"); return
 
+    if not cfg.get("live", False):
+        log("NOT LIVE: set 'live: true' in config.yaml to allow real posts. Nothing posted.")
+        return
     hist = load_history()
     events = hist.setdefault("events", {})
     pending = [k for k, v in events.items() if v.get("parts_done", 0) < v.get("parts", 1)]
