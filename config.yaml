@@ -137,9 +137,12 @@ style:
   min_fit_score: 70                # 0-100; clips below this are skipped
   max_clips_judged_per_day: 12     # caps Claude API spend per run
 
-# Big release: repost it as soon as it is out, in full (split in parts if needed).
+# Big release: repost it as soon as it is out.
+# mode: best = only its most action-packed part (one Reel); all = the whole video in parts
 event:
   enabled: true
+  mode: best
+  best_part_sec: 90
   name: "Astartes II"
   watch_from: "2026-12-17"         # checked every 10 minutes in this window
   watch_until: "2026-12-21"
@@ -155,6 +158,15 @@ event:
   credit: ""                       # empty = YouTube channel name
   hashtags: ["#astartes2", "#astartes", "#warhammer40k", "#warhammer40000", "#spacemarines",
              "#warhammercommunity", "#astraquantinutum40k"]
+
+# Only English content: checks the title/description AND the spoken audio.
+# Music-only clips (no speech) are fine.
+language:
+  required: en
+  check_text: true
+  text_min_confidence: 0.9
+  check_audio: true
+  audio_min_confidence: 0.6
 
 # Variety: never recycled, never repetitive
 variety:

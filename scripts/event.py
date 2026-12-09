@@ -156,7 +156,11 @@ def main():
     save_history(hist)
 
     src = download(url, WORK / f"{vid}.mp4")
-    parts = split(src, ev.get("part_max_sec", 180))
+    if ev.get("mode", "best") == "best":
+        parts = [Path(media.best_segment(str(src), ev.get("best_part_sec", 90)))]
+        log(f"kept the most action-packed {ev.get('best_part_sec', 90)} s")
+    else:
+        parts = split(src, ev.get("part_max_sec", 180))
     rec["parts"] = len(parts)
     save_history(hist)
     log(f"downloaded {media.probe(str(src))['duration']:.0f}s -> {len(parts)} part(s)")

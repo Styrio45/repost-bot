@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import campaign, dedupe, media, sources, variety
+from . import campaign, dedupe, language, media, sources, variety
 from .state import ROOT, load_config, load_history, save_history, seen_keys
 
 WORK = ROOT / "work"
@@ -106,7 +106,7 @@ def pick_clips(cfg, hist, n: int) -> list[dict]:
     rng.shuffle(uniq)
     log(f"{len(uniq)} new candidates")
 
-    picked, judged = [], 0
+    picked, judged, yt_blocked = [], 0, 0
     d = cfg["dedupe"]
     for c in uniq:
         if len(picked) >= n or judged >= cfg["style"]["max_clips_judged_per_day"]:
@@ -126,8 +126,18 @@ def pick_clips(cfg, hist, n: int) -> list[dict]:
         if trusted and judge_trusted(cfg, c)["fit_score"] == 0:   # check the title before downloading
             hist["rejected"][c["key"]] = judge_trusted(cfg, c)["reason"]
             continue
+        why = language.check(cfg, c)           # text only, before downloading
+        if why:
+            hist["rejected"][c["key"]] = f"not English: {why}"
+            continue
+        if c["platform"] == "youtube" and yt_blocked >= 3:
+            continue                            # YouTube refuses this server today; don't waste time
         clip = sources.download(c, WORK)
         if not clip:
+            if c["platform"] == "youtube" and "not a bot" in (sources.LAST_ERROR or ""):
+                yt_blocked += 1
+                if yt_blocked == 3:
+                    log("YouTube is blocking downloads from this server (bot check): skipping YouTube today")
             continue  # maybe temporary; try again another day
         info = media.probe(clip["path"])
         if can_cut and info["duration"] > cfg["max_duration_sec"]:
@@ -149,6 +159,11 @@ def pick_clips(cfg, hist, n: int) -> list[dict]:
         why = variety.check(cfg, clip, hist["posted"], picked)
         if why:
             log(f"later {c['key']}: {why}")
+            continue
+        why = language.check(cfg, clip, clip["path"])   # text + spoken language
+        if why:
+            log(f"SKIP {c['key']}: not English ({why})")
+            hist["rejected"][c["key"]] = f"not English: {why}"
             continue
         judged += 1
         if use_ai:

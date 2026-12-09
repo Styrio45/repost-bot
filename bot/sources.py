@@ -8,6 +8,9 @@ import requests
 from yt_dlp import YoutubeDL
 
 
+LAST_ERROR = ""
+
+
 def _base_opts() -> dict:
     opts = {"quiet": True, "no_warnings": True, "ignoreerrors": True}
     cookies = os.environ.get("YTDLP_COOKIES_FILE")
@@ -96,7 +99,9 @@ def download(cand: dict, workdir: Path) -> dict | None:
         with YoutubeDL(opts) as ydl:
             info = ydl.extract_info(cand["url"], download=True)
     except Exception as e:
-        print(f"[download] {cand['url']}: {e}")
+        global LAST_ERROR
+        LAST_ERROR = str(e)
+        print(f"[download] {cand['url']}: {str(e)[:200]}")
         return None
     path = workdir / f"{safe}.mp4"
     if not path.exists():
