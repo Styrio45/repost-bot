@@ -13,6 +13,10 @@ on:
         type: choice
         options: [dry-run, upload-test, now, scheduled]
         default: dry-run
+      url:
+        description: "Optional: one YouTube/TikTok link to process instead of searching (with upload-test or now)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -67,7 +71,12 @@ jobs:
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           YTDLP_COOKIES_FILE: cookies.txt
           MODE: ${{ github.event.inputs.mode || 'scheduled' }}
+          LINK: ${{ github.event.inputs.url }}
         run: |
+          if [ -n "$LINK" ]; then
+            if [ "$MODE" = "now" ]; then python -m bot.main --now --url "$LINK"; else python -m bot.main --upload-test --url "$LINK"; fi
+            exit 0
+          fi
           case "$MODE" in
             now)     python -m bot.main --now ;;
             dry-run) python -m bot.main --dry-run ;;

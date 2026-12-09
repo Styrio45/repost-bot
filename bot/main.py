@@ -246,13 +246,87 @@ def sleep_until(when: datetime):
         time.sleep(secs)
 
 
+def single_url(cfg, hist, url: str, publish: bool) -> None:
+    """Process ONE given link end to end: download, checks, cut if too long, caption, upload.
+    publish=False stops right before publishing (invisible test)."""
+    import re
+    from .judge import clean_caption
+    from .posters import instagram
+    platform = "tiktok" if "tiktok.com" in url else "youtube"
+    m = re.search(r"(?:v=|youtu\.be/|shorts/|video/)([\w-]+)", url)
+    cand = {"key": f"{platform}:{m.group(1) if m else re.sub(r'\W', '', url)[-20:]}", "platform": platform,
+            "url": url, "title": "", "uploader": "", "uploader_handle": "", "duration": None,
+            "description": "", "source": "manual"}
+    lines = [f"# Single link test {datetime.now(ZoneInfo(cfg['timezone'])):%d/%m/%Y %H:%M}", "", f"- Link: {url}"]
+
+    def report(extra):
+        lines.extend(extra)
+        (ROOT / "reports").mkdir(exist_ok=True)
+        (ROOT / "reports" / "last-link-test.md").write_text("\n".join(lines) + "\n")
+
+    clip = sources.download(cand, WORK)
+    if not clip:
+        why = sources.LAST_ERROR[:300]
+        blocked = "not a bot" in why
+        report([f"- **Download: FAILED** - {'YouTube bot check (blocks GitHub servers)' if blocked else why}"])
+        log(f"download failed: {why}")
+        return
+    info = media.probe(clip["path"])
+    lines += [f"- Title: {clip['title']}", f"- Creator: {clip['uploader']}",
+              f"- Download: OK ({info['width']}x{info['height']}, {info['duration']:.0f}s)"]
+    if info["duration"] > cfg["max_duration_sec"]:
+        clip["path"] = media.best_segment(clip["path"], cfg.get("long_videos", {}).get("clip_length_sec", 60))
+        lines.append(f"- Too long: kept the most action-packed {media.probe(clip['path'])['duration']:.0f}s")
+    frames = media.frames(clip["path"], WORK / "frames")
+    hashes = dedupe.frame_hashes(frames)
+    d = cfg["dedupe"]
+    dup = dedupe.is_duplicate(hashes, hist["posted"], d["frame_distance"], d["matching_frames"],
+                              mirror_hashes=dedupe.frame_hashes(frames, mirrored=True))
+    lines.append(f"- Already posted before: {'YES, same as ' + dup['key'] + ' (' + dup.get('title','') + ')' if dup else 'no'}")
+    lang = language.check(cfg, clip, clip["path"])
+    lines.append(f"- English check: {lang or 'OK'}")
+    vary = variety.check(cfg, clip, hist["posted"], [])
+    lines.append(f"- Variety check: {vary or 'OK'}")
+    clip["caption"] = clean_caption(clip)
+    caption = build_caption(cfg, clip)[1]
+    lines += ["", "Caption:", "```", caption, "```", ""]
+    path = media.make_vertical(clip["path"])
+    v = media.probe(path)
+    lines.append(f"- Final video: {v['width']}x{v['height']}, {v['duration']:.0f}s")
+    if dup and publish:
+        report(["- **Not published: this clip was already posted (no recycled content).**"])
+        return
+    try:
+        res = instagram.post(path, caption, cfg["targets"]["instagram"], publish=publish)
+        lines.append(f"- **Instagram: OK - {res}**")
+        if publish:
+            hist["posted"].append({"key": clip["key"], "url": url, "title": clip["caption"],
+                                   "uploader": clip["uploader"], "label": "manual", "fit_score": None,
+                                   "hashes": hashes, "posted_at": datetime.now(ZoneInfo(cfg["timezone"])).isoformat(timespec="seconds"),
+                                   "results": {"instagram": res}, "errors": {}})
+            save_history(hist)
+    except Exception as e:
+        lines.append(f"- **Instagram: FAILED - {str(e)[:400]}**")
+    report([])
+    log("\n".join(lines))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--now", action="store_true", help="post immediately, ignore the 12:00 schedule")
     ap.add_argument("--dry-run", action="store_true", help="pick clips but do not post")
     ap.add_argument("--upload-test", action="store_true",
                     help="pick clips and upload them to Instagram WITHOUT publishing (invisible test)")
+    ap.add_argument("--url", default="", help="process this one link (with --upload-test or --now)")
     args = ap.parse_args()
+    if args.url:
+        cfg0 = load_config()
+        if not args.upload_test and not cfg0.get("live", False):
+            log("NOT LIVE: set 'live: true' in config.yaml to allow real posts. Running as an invisible test.")
+        single_url(cfg0, load_history(), args.url.strip(),
+                   publish=bool(args.now and not args.upload_test and cfg0.get("live", False)))
+        shutil.rmtree(WORK, ignore_errors=True)
+        return
     if args.upload_test:
         args.dry_run = True
 
