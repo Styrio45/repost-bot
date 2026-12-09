@@ -87,7 +87,7 @@ def judge_free(cfg: dict, clip: dict) -> dict:
         return {"label": "excluded", "fit_score": 0, "reason": f"contains {bad[0]!r}", "caption": ""}
     score = min(100, 60 + 20 * len(good)) if good else 0
     label = good[0] if good else "no keyword"
-    caption = re.sub(r"#\w+", "", clip.get("title", "")).strip(" -|")[:90]
+    caption = clean_caption(clip)
     return {"label": label, "fit_score": score,
             "reason": f"keywords: {', '.join(good) or 'none'}", "caption": caption}
 
@@ -107,9 +107,22 @@ def judge_trusted(cfg: dict, clip: dict) -> dict:
     text = f"{clip.get('title','')} {clip.get('description','')[:200]}".lower()
     bad = [k for k in t.get("exclude_keywords", []) if k.lower() in text]
     good = [k for k in t.get("keywords", []) if k.lower() in text]
-    caption = re.sub(r"#\w+", "", clip.get("title", "")).strip(" -|")[:90]
+    caption = clean_caption(clip)
     if bad or not good:
         why = f"contains {bad[0]!r}" if bad else "not an animation/cinematic"
         return {"label": "official (skipped)", "fit_score": 0, "reason": why, "caption": caption}
     return {"label": f"official {good[0]}", "fit_score": 95,
             "reason": f"official Warhammer {good[0]}", "caption": caption}
+
+
+def clean_caption(clip: dict, limit: int = 120) -> str:
+    """Readable caption from the original post: full text, no hashtags, no '...'."""
+    import re
+    title, desc = clip.get("title") or "", clip.get("description") or ""
+    text = desc if (clip.get("platform") == "tiktok" or title.rstrip().endswith(("...", "…"))) and desc else title
+    text = re.sub(r"#\S*", "", text)                 # hashtags (also cut-off ones)
+    text = re.sub(r"(\.\.\.|…)\s*$", "", text.strip())
+    text = re.sub(r"\s+", " ", text).strip(" -|·")
+    if len(text) > limit:
+        text = text[:limit].rsplit(" ", 1)[0]
+    return text
