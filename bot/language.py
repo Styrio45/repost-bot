@@ -10,6 +10,11 @@ import re
 
 _model = None
 
+EN_WORDS = set("""the a an and or but of to in on at for with from by is are was were be been being
+this that these those it its he she they them his her their you your we our i me my not no
+what when why how who which if then than so just only when all can will would should could
+do does did have has had get got like vs versus when after before into about over""".split())
+
 
 def _clean(text: str) -> str:
     text = re.sub(r"#\S+|@\S+|https?://\S+", " ", text or "")
@@ -25,6 +30,11 @@ def text_language(text: str) -> tuple[str | None, float]:
     latin = len(re.findall(r"[A-Za-z]", t))
     if latin < 0.5 * len(re.findall(r"[^\W\d_]", t)):
         return "non-latin", 1.0
+    words = re.findall(r"[A-Za-z']+", t.lower())
+    # Titles full of names (Custodes, Sanguinius...) fool the detector: any common
+    # English word means it is English, and very short titles are not judged.
+    if len(words) < 4 or sum(1 for w in words if w in EN_WORDS) >= 1:
+        return ("en", 1.0) if len(words) >= 4 else (None, 0.0)
     try:
         from langdetect import DetectorFactory, detect_langs
         DetectorFactory.seed = 0
