@@ -35,17 +35,36 @@ def frames(path: str, outdir: Path, n: int = 5, width: int = 512) -> list[Path]:
 
 
 def make_vertical(path: str) -> str:
-    """Landscape clips get a blurred 9:16 background so they fit Shorts/TikTok."""
+    """Re-encode EVERY clip to Instagram's Reels format, whatever the source.
+
+    Instagram rejects many TikTok/YouTube files as they are (HEVC "bytevc1" video,
+    index at the end of the file, odd frame rates...). Output: H.264 High,
+    yuv420p, max 30 fps, 1080 px wide, AAC 48 kHz stereo, index at the start.
+    Landscape clips get a blurred 9:16 background.
+    """
     info = probe(path)
+    out = str(Path(path).with_name(Path(path).stem + "_ig.mp4"))
     if info["height"] >= info["width"]:
-        return path
-    out = str(Path(path).with_name(Path(path).stem + "_vertical.mp4"))
-    fc = ("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
-          "boxblur=20:5[bg];[0:v]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]")
+        vf = ["-vf", "scale=1080:-2:flags=lanczos,fps=30,format=yuv420p"]
+        maps = ["-map", "0:v:0", "-map", "0:a:0?"]
+    else:
+        fc = ("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+              "boxblur=20:5[bg];[0:v]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,"
+              "fps=30,format=yuv420p[v]")
+        vf = ["-filter_complex", fc]
+        maps = ["-map", "[v]", "-map", "0:a:0?"]
+    has_audio = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
+                                "stream=index", "-of", "csv=p=0", path],
+                               capture_output=True, text=True).stdout.strip() != ""
+    extra_in = [] if has_audio else ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
+    if not has_audio:               # Instagram is more reliable with an audio track
+        maps = [m if m != "0:a:0?" else "1:a:0" for m in maps] + ["-shortest"]
     subprocess.run(
-        ["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-filter_complex", fc,
-         "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast",
-         "-crf", "21", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out],
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", path, *extra_in, *vf, *maps,
+         "-c:v", "libx264", "-profile:v", "high", "-level", "4.1", "-preset", "veryfast", "-crf", "21",
+         "-maxrate", "8M", "-bufsize", "16M", "-g", "60",
+         "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+         "-movflags", "+faststart", out],
         check=True)
     return out
 

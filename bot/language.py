@@ -50,7 +50,17 @@ def audio_language(path: str) -> tuple[str | None, float, float]:
     from faster_whisper import WhisperModel
     if _model is None:
         _model = WhisperModel("tiny", device="cpu", compute_type="int8")
-    segments, info = _model.transcribe(path, beam_size=1, vad_filter=True,
+    # Decode the audio with ffmpeg ourselves (16 kHz mono, first 60 s): avoids the
+    # PyAV library, which breaks on some setups (e.g. Python 3.14 on Windows).
+    import subprocess
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-t", "60", "-vn",
+                          "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    audio = np.frombuffer(raw, dtype=np.float32)
+    if audio.size < 16000:          # no audio track / less than 1 s
+        return None, 0.0, 0.0
+    segments, info = _model.transcribe(audio, beam_size=1, vad_filter=True,
                                        condition_on_previous_text=False)
     speech = sum(s.end - s.start for s in segments)
     if speech < 3:
