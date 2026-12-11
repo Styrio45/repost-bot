@@ -3,7 +3,7 @@
 # ---------------------------------------------------------------
 
 # Safety switch: nothing is ever published until this is true.
-live: false
+live: true
 
 # Your PC program (scripts/clipboard_poster.py) shares the history through this repo.
 local:
