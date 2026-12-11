@@ -116,12 +116,22 @@ def judge_trusted(cfg: dict, clip: dict) -> dict:
 
 
 def clean_caption(clip: dict, limit: int = 120) -> str:
-    """Readable caption from the original post: full text, no hashtags, no '...'."""
+    """Short, clean caption from the original post.
+
+    Keeps the first meaningful part (before '|', a new line or ' - '), drops
+    hashtags, '...', and the creator's chatter ("repost cause it flopped",
+    "follow for more"...). Never ends on a cut word.
+    """
     import re
     title, desc = clip.get("title") or "", clip.get("description") or ""
     text = desc if (clip.get("platform") == "tiktok" or title.rstrip().endswith(("...", "…"))) and desc else title
-    text = re.sub(r"#\S*", "", text)                 # hashtags (also cut-off ones)
-    text = re.sub(r"(\.\.\.|…)\s*$", "", text.strip())
+    text = re.sub(r"#\S*", "", text)
+    chatter = re.compile(r"\b(repost|reposted|flopp|follow|like and|subscribe|link in bio|part \d|credit|"
+                         r"sound|song|music|edit by|my edit|low effort|tiktok|fyp|bullsh)", re.I)
+    parts = [p.strip(" -|·:,") for p in re.split(r"\s*\|\s*|\n+|\s+-\s+", text)]
+    parts = [p for p in parts if p and not chatter.search(p)]
+    text = parts[0] if parts else ""
+    text = re.sub(r"(\.\.\.|…)\s*$", "", text)
     text = re.sub(r"\s+", " ", text).strip(" -|·")
     if len(text) > limit:
         text = text[:limit].rsplit(" ", 1)[0]

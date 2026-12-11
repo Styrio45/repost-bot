@@ -40,11 +40,11 @@ def make_vertical(path: str) -> str:
     Instagram rejects many TikTok/YouTube files as they are (HEVC "bytevc1" video,
     index at the end of the file, odd frame rates...). Output: H.264 High,
     yuv420p, max 30 fps, 1080 px wide, AAC 48 kHz stereo, index at the start.
-    Landscape clips get a blurred 9:16 background.
+    Landscape and square clips get a blurred 9:16 background.
     """
     info = probe(path)
     out = str(Path(path).with_name(Path(path).stem + "_ig.mp4"))
-    if info["height"] >= info["width"]:
+    if info["height"] >= 1.7 * info["width"]:      # already (about) 9:16
         vf = ["-vf", "scale=1080:-2:flags=lanczos,fps=30,format=yuv420p"]
         maps = ["-map", "0:v:0", "-map", "0:a:0?"]
     else:
