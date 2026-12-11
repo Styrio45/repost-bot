@@ -87,6 +87,30 @@ def learn_from_instagram(cfg) -> None:
     log(f"learned from {len(caps)} Instagram posts; hashtags: {' '.join(cap_cfg['hashtags'])}")
 
 
+MEME_RX = (r"meme|parody|dub\b|dubbed|be like|\bvs\.?\b|versus|\bpov\b|virgin|chad|sales pitch|when you|"
+            r"if .{0,30} (was|were)|😂|🤣|\blol\b|lmao|funny|skit|comedy|joke")
+STYLE_RX = {"meme": MEME_RX,
+            "animation": r"animat|episode|short film|cgi|blender",
+            "lore": r"\blore\b|explained|story of|book \d|history of|did you know",
+            "edit": r"\bedit\b|4k|cinematic|tribute|amv"}
+
+
+def preference_score(cfg, c, rng) -> float:
+    """Higher = tried first. Based on what performs on your account (full analysis)."""
+    import re
+    pref = cfg["style"].get("prefer") or {}
+    text = f"{c.get('title', '')} {c.get('description', '')}".lower()
+    score = 0.0
+    for name, rx in STYLE_RX.items():
+        if re.search(rx, text, re.I):
+            score += pref.get("styles", {}).get(name, 0)
+            break
+    for topic, pts in (pref.get("topics") or {}).items():
+        if re.search(rf"\b{re.escape(topic)}", text):
+            score += pts
+    return score + rng.uniform(0, pref.get("randomness", 35))
+
+
 def pick_clips(cfg, hist, n: int, extra: list | None = None) -> list[dict]:
     if n <= 0:
         return []
@@ -107,7 +131,8 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None) -> list[dict]:
     import random
     rng = random.Random(datetime.now(timezone.utc).strftime("%Y-%m-%d"))
     rng.shuffle(uniq)
-    log(f"{len(uniq)} new candidates")
+    uniq.sort(key=lambda c: -preference_score(cfg, c, rng))
+    log(f"{len(uniq)} new candidates (best-performing styles and topics first)")
 
     picked, judged, yt_blocked = [], 0, 0
     d = cfg["dedupe"]

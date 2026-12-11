@@ -18,8 +18,13 @@ sources:
     # Channel / playlist / Shorts URLs, or searches like "ytsearch20:nba dunk highlights"
     # YouTube Shorts: channel Shorts tabs (https://www.youtube.com/@channel/shorts)
     # or searches. Anything longer than max_duration_sec is skipped.
-    # Based on your Instagram analysis: primarch / Horus Heresy edits, animatics, memes
-    - "ytsearch20:primarch edit warhammer #shorts"
+    # Memes / parodies / dubs first (best performers), then edits
+    - "ytsearch20:warhammer 40k meme #shorts"
+    - "ytsearch15:warhammer 40k parody dub #shorts"
+    - "ytsearch15:techpriest meme #shorts"
+    - "ytsearch10:imperial guard vs orks meme"
+    - "ytsearchdate15:warhammer 40k meme"
+    - "ytsearch10:primarch edit warhammer #shorts"
     - "ytsearch15:horus heresy edit #shorts"
     - "ytsearch15:warhammer 40k edit #shorts"
     - "ytsearch15:warhammer 40k animation #shorts"
@@ -52,6 +57,21 @@ sources:
     - "ytsearch8:Burial Goods warhammer"
     - "ytsearch8:Dogehammer Fortykay"
   tiktok:
+    # Meme / dub creators behind your best posts (full analysis) - tried first.
+    - https://www.tiktok.com/@kieranbartonvo
+    - https://www.tiktok.com/@lordbepismaximus
+    - https://www.tiktok.com/@emwattnot
+    - https://www.tiktok.com/@dukenuked
+    - https://www.tiktok.com/@chronotheharlequin
+    - https://www.tiktok.com/@barrywalts
+    - https://www.tiktok.com/@chaoticvoices
+    - https://www.tiktok.com/@idioticsynergy
+    - https://www.tiktok.com/@dogehammerfortykay
+    - https://www.tiktok.com/@curtisccoomber
+    # Meme hashtags
+    - https://www.tiktok.com/tag/warhammermemes
+    - https://www.tiktok.com/tag/40kmemes
+    - https://www.tiktok.com/tag/warhammer40kmemes
     # Creators you credited most recently on Instagram + from your TikTok reposts.
     # Accounts that don't exist on TikTok are skipped automatically.
     - https://www.tiktok.com/@kenji.wr
@@ -123,12 +143,35 @@ min_duration_sec: 5
 # What "my kind of content" means. Claude also learns from your last posts.
 style:
   description: >
-    Warhammer 40k / Horus Heresy reels for a 73k-follower repost account.
-    Best performers: primarch edits (Sanguinius, Angron, Konrad Curze / Night Lords,
-    Perturabo, Fulgrim, Guilliman, Horus), Space Marine and Chaos edits with epic
-    music, fan animatics, lore quotes, and meme dubs (Techpriest, Custodes jokes).
+    Warhammer 40k repost account (73k followers, up to 25M views/month).
+    Full-history analysis (661 posts): MEMES / PARODIES / VOICE DUBS are the best
+    performers by far (+56 % vs average): "virgin vs chad", "X be like", sales pitches,
+    Imperial Guard vs Orks, Techpriest / Adeptus Mechanicus humour, Ultramarines jokes,
+    Ork and Tyranid gags. Edits (-32 %), lore (-80 %) and animations (-86 %) do worse.
     No game trailers, ads, unboxings, painting tutorials or unrelated games.
   recent_posts_to_learn_from: 30
+  # Ranking from your full Instagram analysis: clips are tried in this order of
+  # preference (plus some randomness so the feed stays varied and new things get tested).
+  prefer:
+    styles:      # bonus points when the title/description matches
+      meme: 40     # meme, parody, dub, "be like", vs, pov, virgin/chad...
+      edit: 0
+      lore: -15
+      animation: -15
+    topics:
+      techpriest: 30
+      mechanicus: 30
+      ultramarine: 25
+      ork: 20
+      tyranid: 10
+      eldar: 10
+      custodes: -15
+      sanguinius: -15
+      angron: -15
+      guilliman: -15
+      dorn: -15
+      russ: -15
+    randomness: 35   # 0 = always the "best" first; higher = more exploration
   # Used in free mode (claude.enabled: false): a clip needs at least one keyword
   # in its title/description, and none of the excluded words.
   keywords: ["warhammer", "40k", "40000", "space marine", "astartes", "imperium", "emperor",
@@ -138,7 +181,8 @@ style:
              "guilliman", "horus", "lorgar", "magnus", "russ", "lion", "dorn", "vulkan",
              "ferrus", "corax", "alpharius", "omegon", "khan", "mortarion", "khorne", "nurgle",
              "tzeentch", "slaanesh", "titus", "astartes", "techpriest", "mechanicus",
-             "black templar", "blood angel", "ultramarine", "world eater", "iron warrior"]
+             "black templar", "blood angel", "ultramarine", "world eater", "iron warrior",
+             "imperial guard", "guardsman", "commissar", "tyranids", "orks", "waaagh", "adeptus"]
   exclude_keywords: ["giveaway", "sponsor", "unboxing", "live stream", "podcast",
                      "painting", "tutorial", "how to paint", "trailer", "review"]
   min_fit_score: 70                # 0-100; clips below this are skipped
