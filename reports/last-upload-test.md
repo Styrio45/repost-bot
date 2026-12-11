@@ -1,30 +1,30 @@
-# Upload test (nothing published) 11/12/2026 23:05
+# Upload test (nothing published) 11/12/2026 23:12
 
-Rejected so far (all runs): 104
+Rejected so far (all runs): 107
 
-## I saw how slow the Necrons walk in Dawn of War 4 and got real confide...
+## Ayogima😂 | Repost cause it flopped | I just made sum bullshi | in all...
 
-- Source: https://www.tiktok.com/@fanaticalvarez/video/7717087291105185037
-- Creator: fanaticalvarez
-- Score: 100 (keywords: warhammer, 40k, 40000, necron)
-- **Instagram upload test: FAILED - Instagram upload failed: 400 {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}**
+- Source: https://www.tiktok.com/@waaghedits/video/7712052182454914337
+- Creator: waaghedits
+- Score: 100 (keywords: warhammer, horus, heresy, horus)
+- **Instagram upload test: OK - container 17960325156316325 ready (not published) - video 1080x1920, 21s**
 
 ```
-I saw how slow the Necrons walk in Dawn of War 4 and got real confident for somebody about to get flanked by a
-All credits to fanaticalvarez
+Ayogima😂 | Repost cause it flopped | I just made sum bullshi | in all seriousness, this might be the most low effort
+All credits to waaghedits
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-## New Assassinorum models! #warhammer #warhammer40k #news #hoodguard #i...
+## Legion of the Damned #warhammer40k #warhammertok #warhammeredit #warh...
 
-- Source: https://www.tiktok.com/@hoodguard/video/7717041908194807054
-- Creator: hoodguard
+- Source: https://www.tiktok.com/@barbarina333/video/7716232089238064417
+- Creator: barbarina333
 - Score: 100 (keywords: warhammer, 40k)
-- **Instagram upload test: FAILED - Instagram upload failed: 400 {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}**
+- **Instagram upload test: OK - container 17960325168316325 ready (not published) - video 1080x1080, 19s**
 
 ```
-New Assassinorum models!
-All credits to hoodguard
+Legion of the Damned
+All credits to barbarina333
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
