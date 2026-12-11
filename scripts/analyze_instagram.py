@@ -23,7 +23,7 @@ DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 FIELDS = "id,caption,media_type,media_product_type,like_count,comments_count,timestamp,permalink"
 
 
-def fetch(token, user, version="v23.0", limit=150):
+def fetch(token, user, version="v23.0", limit=int(os.environ.get("LIMIT", "2000"))):
     base = _graph(token)
     prof = requests.get(f"{base}/{version}/{user}", timeout=30, params={
         "fields": "username,followers_count,follows_count,media_count,biography",
@@ -92,6 +92,63 @@ def main():
         credits = Counter(m.lower() for p in posts for m in p["mentions"])
         L += ["## Comptes mentionnés / crédités", ""]
         L += [f"- {m} : {n} fois" for m, n in credits.most_common(20)] + [""]
+
+        # ---- what each post is about (from its caption) ----
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from bot.state import load_config
+        from bot import variety
+        cfg = load_config()
+        STYLES = [("meme", r"meme|dub|lol|lmao|😂|🤣|funny|be like|when you|pov"),
+                  ("animation", r"animat|episode|short film|cgi|blender|3d"),
+                  ("lore", r"lore|explain|story|book|history|why |who is|did you know"),
+                  ("edit", r"edit|4k|cinematic|tribute|amv|music|song")]
+        def style(cap):
+            for name, rx in STYLES:
+                if re.search(rx, cap or "", re.I):
+                    return name
+            return "autre / citation"
+        for p in posts:
+            cap = p.get("caption") or ""
+            p["topic"] = variety.topic(cfg, cap.split("\n")[0]) or variety.topic(cfg, cap) or "général"
+            p["style"] = style(cap)
+            m = re.search(r"credits?\s+(?:to\s+)?@?([^\n#]+)", cap, re.I)
+            p["credit"] = (m.group(1).strip().lower() if m else "")[:40]
+            first = cap.split("\n")[0]
+            p["caplen"] = "courte (≤ 4 mots)" if len(first.split()) <= 4 else "longue (5+ mots)"
+        avg_all = mean(x["likes"] for x in posts)
+
+        def table(title, key, min_n=3, top=25):
+            groups = {}
+            for p in posts:
+                groups.setdefault(p[key], []).append(p["likes"])
+            rows = sorted(((k, mean(v), len(v)) for k, v in groups.items() if len(v) >= min_n and k),
+                          key=lambda r: -r[1])[:top]
+            out = [f"## {title}", "", f"(moyenne du compte : {avg_all:.0f} likes ; seulement les groupes de {min_n}+ posts)", "",
+                   "| | likes moyens | vs moyenne | posts |", "|---|---|---|---|"]
+            out += [f"| {k} | {m:.0f} | {m / avg_all * 100 - 100:+.0f} % | {n} |" for k, m, n in rows]
+            return out + [""]
+        L += table("Par style de contenu", "style", 3)
+        L += table("Par sujet (personnage / faction)", "topic", 3)
+        L += table("Par créateur crédité", "credit", 3)
+        L += table("Par longueur de légende", "caplen", 3)
+        for p in posts:
+            p["month"] = f"{p['dt']:%Y-%m}"
+        groups = {}
+        for p in posts:
+            groups.setdefault(p["month"], []).append(p["likes"])
+        L += ["## Évolution mois par mois", "", "| mois | posts | likes moyens |", "|---|---|---|"]
+        L += [f"| {k} | {len(v)} | {mean(v):.0f} |" for k, v in sorted(groups.items())] + [""]
+
+        # ---- insights (views, reach, saves, shares) if the token allows it ----
+        base = _graph(token)
+        probe = requests.get(f"{base}/v23.0/{posts[0]['id']}/insights", timeout=30,
+                             params={"metric": "reach,saved,shares,views", "access_token": token}).json()
+        if "error" in probe:
+            L += ["## Vues / portée / enregistrements / partages", "",
+                  "Non disponibles : le code Instagram n'a pas l'autorisation « instagram_manage_insights ».",
+                  f"(réponse : {probe['error'].get('message', '')[:150]})", ""]
+        else:
+            L += ["## Vues / portée / enregistrements / partages", "", "Autorisation présente : à exploiter.", ""]
 
         L += ["## Top 15 posts (likes)", "", "| date | likes | comm. | légende | lien |", "|---|---|---|---|---|"]
         for p in sorted(posts, key=lambda p: -p["likes"])[:15]:
