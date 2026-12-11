@@ -11,6 +11,10 @@ on:
         description: "Post this video now (YouTube link, Google Drive share link or direct .mp4). Empty = auto-detect."
         required: false
         default: ""
+      mode:
+        description: "Ignored (lets the cron-job.org body used for Daily repost work here too)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
