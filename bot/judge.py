@@ -28,7 +28,8 @@ SYSTEM = (
 
 
 def _img(p: Path) -> dict:
-    return {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+    return {"type": "image", "source": {"type": "base64",
+            "media_type": "image/png" if p.suffix.lower() == ".png" else "image/jpeg",
             "data": base64.standard_b64encode(p.read_bytes()).decode()}}
 
 

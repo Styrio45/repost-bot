@@ -24,10 +24,10 @@ def frames(path: str, outdir: Path, n: int = 5, width: int = 512) -> list[Path]:
     result = []
     for i in range(n):
         t = dur * (0.1 + 0.8 * i / max(n - 1, 1))
-        out = outdir / f"{stem}_f{i}.jpg"
+        out = outdir / f"{stem}_f{i}.png"     # PNG: newer ffmpeg builds refuse some JPEG inputs
         subprocess.run(
             ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", path,
-             "-frames:v", "1", "-vf", f"scale={width}:-2", "-q:v", "4", str(out)],
+             "-frames:v", "1", "-vf", f"scale={width}:-2,format=rgb24", str(out)],
             check=True)
         if out.exists():
             result.append(out)
