@@ -25,6 +25,20 @@ def creator(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", (name or "").lower())
 
 
+STYLE_RX = {"meme": r"meme|parody|dub\b|dubbed|be like|\bvs\.?\b|versus|\bpov\b|virgin|chad|sales pitch|"
+                    r"when you|😂|🤣|\blol\b|lmao|funny|skit|comedy|joke",
+            "animation": r"animat|episode|short film|cgi|blender",
+            "lore": r"\blore\b|explained|story of|book \d|history of|did you know",
+            "edit": r"\bedit\b|4k|cinematic|tribute|amv"}
+
+
+def style(text: str) -> str:
+    for name, rx in STYLE_RX.items():
+        if re.search(rx, text or "", re.I):
+            return name
+    return "other"
+
+
 def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict]) -> str | None:
     """Return why this clip would make the feed repetitive, or None if it's fine."""
     v = cfg.get("variety") or {}
@@ -57,7 +71,18 @@ def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict]) ->
             if creator(p.get("uploader")) == c:
                 return f"creator {clip.get('uploader')} posted less than {days} days ago"
 
-    # 3. same topic too often (e.g. 3 Angron edits in a row)
+    # 3. keep the mix of styles: never two of the same style on one day,
+    #    and no style taking over the last few posts
+    st = style(f"{clip.get('title','')} {clip.get('description','')}")
+    if st != "other":
+        if any(style(f"{p.get('title','')} {p.get('description','')}") == st for p in today_picks):
+            return f"style '{st}' already picked today"
+        win = posted[-v.get("style_window_posts", 6):]
+        used = sum(1 for p in win if style(p.get("title", "")) == st)
+        if used >= v.get("style_max_in_window", 3):
+            return f"style '{st}' used {used} times in the last {len(win)} posts"
+
+    # 4. same topic too often (e.g. 3 Angron edits in a row)
     tp = topic(cfg, f"{clip.get('title','')} {clip.get('description','')}")
     if tp:
         if any(topic(cfg, f"{p.get('title','')} {p.get('description','')}") == tp for p in today_picks):

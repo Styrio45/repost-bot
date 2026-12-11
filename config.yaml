@@ -147,31 +147,29 @@ style:
     Full-history analysis (661 posts): MEMES / PARODIES / VOICE DUBS are the best
     performers by far (+56 % vs average): "virgin vs chad", "X be like", sales pitches,
     Imperial Guard vs Orks, Techpriest / Adeptus Mechanicus humour, Ultramarines jokes,
-    Ork and Tyranid gags. Edits (-32 %), lore (-80 %) and animations (-86 %) do worse.
+    Ork and Tyranid gags. But the account's strength is VARIETY: keep a mix of memes,
+    cinematic edits, lore moments and animations, factions and characters.
     No game trailers, ads, unboxings, painting tutorials or unrelated games.
   recent_posts_to_learn_from: 30
   # Ranking from your full Instagram analysis: clips are tried in this order of
   # preference (plus some randomness so the feed stays varied and new things get tested).
   prefer:
+    # Light nudges only: DIVERSITY is the strength of the account. Memes did best
+    # on average, but edits, lore and animations keep the feed rich, so every
+    # style stays in rotation (see "variety: style_max_in_window").
     styles:      # bonus points when the title/description matches
-      meme: 40     # meme, parody, dub, "be like", vs, pov, virgin/chad...
-      edit: 0
-      lore: -15
-      animation: -15
+      meme: 12     # meme, parody, dub, "be like", vs, pov, virgin/chad...
+      edit: 5
+      lore: 0
+      animation: 0
     topics:
-      techpriest: 30
-      mechanicus: 30
-      ultramarine: 25
-      ork: 20
-      tyranid: 10
-      eldar: 10
-      custodes: -15
-      sanguinius: -15
-      angron: -15
-      guilliman: -15
-      dorn: -15
-      russ: -15
-    randomness: 35   # 0 = always the "best" first; higher = more exploration
+      techpriest: 10
+      mechanicus: 10
+      ultramarine: 8
+      ork: 6
+      tyranid: 4
+      eldar: 4
+    randomness: 50   # 0 = always the "best" first; higher = more variety and exploration
   # Used in free mode (claude.enabled: false): a clip needs at least one keyword
   # in its title/description, and none of the excluded words.
   keywords: ["warhammer", "40k", "40000", "space marine", "astartes", "imperium", "emperor",
@@ -225,6 +223,9 @@ variety:
   topic_window_posts: 10       # look at the last 10 posts...
   topic_max_in_window: 2       # ...a specific topic (angron, custodes, necron...) max 2 times
   title_check_posts: 800       # same/near-same title as any of these posts = recycled
+  style_window_posts: 6        # in the last 6 posts...
+  style_max_in_window: 3       # ...one style (meme, edit, lore, animation) at most 3 times
+                               # and the 2 clips of a day are never the same style
 
 # Duplicate detection (perceptual hash of 5 frames per clip)
 dedupe:

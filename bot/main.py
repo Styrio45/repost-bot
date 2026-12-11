@@ -87,12 +87,7 @@ def learn_from_instagram(cfg) -> None:
     log(f"learned from {len(caps)} Instagram posts; hashtags: {' '.join(cap_cfg['hashtags'])}")
 
 
-MEME_RX = (r"meme|parody|dub\b|dubbed|be like|\bvs\.?\b|versus|\bpov\b|virgin|chad|sales pitch|when you|"
-            r"if .{0,30} (was|were)|😂|🤣|\blol\b|lmao|funny|skit|comedy|joke")
-STYLE_RX = {"meme": MEME_RX,
-            "animation": r"animat|episode|short film|cgi|blender",
-            "lore": r"\blore\b|explained|story of|book \d|history of|did you know",
-            "edit": r"\bedit\b|4k|cinematic|tribute|amv"}
+from .variety import STYLE_RX  # noqa: E402  (same style definitions as the variety rules)
 
 
 def preference_score(cfg, c, rng) -> float:
