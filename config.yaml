@@ -226,7 +226,7 @@ caption:
 campaign:
   checkpoints: ["14d", "1m", "3m", "6m", "9m", "12m"]
   repeat_every_months_after_last: 3
-  pause_after_test: true           # stop after the 14-day test until you approve it
+  pause_after_test: false          # keeps posting after the 14-day test (report still written)
   test_approved: false             # set to true to continue past the 2-week test
 
 claude:
