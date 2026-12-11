@@ -132,8 +132,8 @@ def download(url):
     try:
         with YoutubeDL(build_opts(url)) as ydl:
             info = ydl.extract_info(url, download=False)
-            if ydl.in_download_archive(info):
-                log(f"Déjà téléchargé : {info.get('title')} "
+            if info is None or ydl.in_download_archive(info):   # yt-dlp returns None for archived links
+                log(f"Déjà téléchargé : {(info or {}).get('title', url)} "
                     f"(retire la ligne de {os.path.basename(ARCHIVE)} pour le refaire)")
                 return
             info = ydl.process_ie_result(info, download=True)
