@@ -24,9 +24,10 @@ def load() -> list[dict]:
 
 def ready_queue(hist: dict, now: datetime | None = None) -> list[dict]:
     now = now or datetime.now(timezone.utc)
-    done = {p["key"] for p in hist["posted"]}
+    items = load()
+    done = {p["key"] for p in hist["posted"]} | {i["key"] for i in items if i.get("status") == "posted"}
     out = []
-    for it in load():
+    for it in items:
         if it.get("status") != "queued" or it["key"] in done:
             continue
         up = datetime.fromisoformat(it["uploaded_at"])

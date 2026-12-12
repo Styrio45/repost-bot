@@ -108,8 +108,9 @@ def slots_ahead(cfg, now: datetime) -> list[datetime]:
     return out
 
 
-def handle(path: str, info: dict, url: str) -> None:
-    """Called after a successful download."""
+def handle(path: str, info: dict, url: str, post_now: bool = False) -> None:
+    """Called after a successful download. post_now=True publishes right away
+    (scripts/post_now.py), even if this link was queued before."""
     from .posters import instagram
     load_secrets()
     cfg = load_config()
@@ -131,8 +132,15 @@ def handle(path: str, info: dict, url: str) -> None:
     event = is_event(cfg, clip["title"])
     say(f"{'ÉVÉNEMENT ' + cfg['event']['name'] if event else 'Vidéo'} : {clip['title'][:80]}")
 
-    if any(p["key"] == clip["key"] for p in previous):
-        say("STOP : ce lien a déjà été posté ou mis en file."); return
+    if any(p["key"] == clip["key"] for p in hist["posted"]) or \
+            any(i["key"] == clip["key"] and i.get("status") == "posted" for i in man_items):
+        say("STOP : ce lien a déjà été posté."); return
+    if any(i["key"] == clip["key"] for i in man_items):
+        if not post_now:
+            say("STOP : ce lien est déjà en file. (Pour le publier tout de suite : "
+                "python scripts/post_now.py <lien>)"); return
+        say("déjà en file : on le publie quand même tout de suite (l'ancien envoi sera ignoré)")
+        previous = [p for p in previous if p["key"] != clip["key"]]
 
     dur = media.probe(path)["duration"]
     if event:
@@ -170,7 +178,7 @@ def handle(path: str, info: dict, url: str) -> None:
     item = {"key": clip["key"], "url": url, "title": clip["caption"], "uploader": clip["uploader"],
             "caption": caption, "hashes": clip["hashes"]}
 
-    if event:
+    if event or post_now:
         if not cfg.get("live"):
             say("live: false -> envoyé SANS publier (test). Mets live: true pour publier pour de vrai.")
             instagram.post(vpath, caption, cfg["targets"]["instagram"], publish=False)
