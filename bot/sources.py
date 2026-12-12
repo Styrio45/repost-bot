@@ -45,12 +45,31 @@ def _extract(url: str, opts: dict):
     return info
 
 
+def profile_creator_urls(cfg: dict) -> list[str]:
+    """TikTok profiles of every creator credited on your account (whole history),
+    best performers first; names that aren't TikTok handles are skipped."""
+    import json
+    p = Path(__file__).resolve().parent.parent / "data" / "account_profile.json"
+    if not p.exists():
+        return []
+    creators = json.loads(p.read_text()).get("creators", {})
+    have = {u.rstrip("/").split("@")[-1].lower() for u in cfg["sources"].get("tiktok") or [] if "@" in u}
+    ranked = sorted(creators.items(), key=lambda kv: (-kv[1].get("score", 0), -kv[1].get("posts", 0)))
+    urls = []
+    for name, _ in ranked:
+        h = name.strip().lstrip("@").strip(".")
+        if re.fullmatch(r"[a-z0-9._]{3,24}", h) and h not in have and h not in ("warhammer", "og", "creator"):
+            urls.append(f"https://www.tiktok.com/@{h}")
+    return urls[: cfg["sources"].get("max_profile_creators", 40)]
+
+
 def list_candidates(cfg: dict) -> list[dict]:
     src = cfg["sources"]
     limit = src.get("per_source_limit", 15)
     out = []
+    extra = profile_creator_urls(cfg)
     for platform in ("youtube", "tiktok"):
-        for url in src.get(platform) or []:
+        for url in (src.get(platform) or []) + (extra if platform == "tiktok" else []):
             opts = _base_opts() | {"extract_flat": "in_playlist", "playlistend": limit}
             try:
                 info = _extract(url, opts)

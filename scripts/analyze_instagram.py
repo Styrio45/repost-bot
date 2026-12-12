@@ -41,6 +41,40 @@ def fetch(token, user, version="v23.0", limit=int(os.environ.get("LIMIT", "2000"
     return prof, posts[:limit]
 
 
+def write_profile(posts):
+    """data/account_profile.json: what the account posts and what performs, recent posts
+    weighted more (half-life 120 days). The daily bot ranks clips with it."""
+    import math
+    from bot import variety
+    now = max(p["dt"] for p in posts)
+    for p in posts:
+        p["w"] = 0.5 ** ((now - p["dt"]).days / 120)
+        p["vstyle"] = variety.style(p.get("caption") or "")
+    W = sum(p["w"] for p in posts) or 1
+    avg = sum(p["likes"] * p["w"] for p in posts) / W or 1
+
+    def groups(key, min_n, lo, hi):
+        g = {}
+        for p in posts:
+            k = p.get(key)
+            if k and k != "général":
+                g.setdefault(k, []).append(p)
+        out = {}
+        for k, ps in g.items():
+            w = sum(x["w"] for x in ps)
+            m = sum(x["likes"] * x["w"] for x in ps) / (w or 1)
+            score = max(lo, min(hi, 25 * math.log2(max(m, 1) / avg))) if len(ps) >= min_n else 0
+            out[k] = {"posts": len(ps), "share": round(w / W, 3), "avg_likes": round(m), "score": round(score, 1)}
+        return out
+    prof = {"generated": datetime.now(TZ).isoformat(timespec="seconds"), "posts": len(posts),
+            "avg_likes_weighted": round(avg),
+            "styles": groups("vstyle", 5, -15, 20), "topics": groups("topic", 3, -12, 15),
+            "creators": groups("credit", 2, -10, 15)}
+    Path("data").mkdir(exist_ok=True)
+    Path("data/account_profile.json").write_text(json.dumps(prof, indent=1, ensure_ascii=False))
+    print(f"profile: {len(prof['styles'])} styles, {len(prof['topics'])} topics, {len(prof['creators'])} creators")
+
+
 def main():
     token, user = os.environ["IG_ACCESS_TOKEN"].strip(), os.environ["IG_USER_ID"].strip()
     prof, posts = fetch(token, user)
@@ -107,8 +141,22 @@ def main():
                 if re.search(rx, cap or "", re.I):
                     return name
             return "autre / citation"
+        # titles you gave to untitled posts (stored in the bot's history) count as their caption
+        hist_titles = {}
+        hp = Path(__file__).resolve().parent.parent / "data" / "history.json"
+        if hp.exists():
+            for hx in json.loads(hp.read_text()).get("posted", []):
+                if hx["key"].startswith("instagram:") and hx.get("title") and not hx["title"].startswith("#"):
+                    hist_titles[hx["key"].split(":", 1)[1]] = hx["title"]
+            for hx in json.loads(hp.read_text()).get("posted", []):   # posts made by the bot
+                iid = (hx.get("results") or {}).get("instagram")
+                if iid and hx.get("title"):
+                    hist_titles.setdefault(str(iid), hx["title"])
         for p in posts:
             cap = p.get("caption") or ""
+            if p["id"] in hist_titles and (not cap.strip() or cap.strip().startswith("#")):
+                cap = hist_titles[p["id"]] + "\n" + cap
+                p["caption"] = cap
             p["topic"] = variety.topic(cfg, cap.split("\n")[0]) or variety.topic(cfg, cap) or "général"
             p["style"] = style(cap)
             m = re.search(r"credits?\s+(?:to\s+)?@?([^\n#]+)", cap, re.I)
@@ -158,6 +206,8 @@ def main():
         for p in posts[:30]:
             L += [f"### {p['dt']:%d/%m/%Y %H:%M} · {p['likes']} likes", "", "```", p.get("caption") or "(vide)", "```", ""]
 
+    if posts:
+        write_profile(posts)
     out = Path("reports/instagram-analysis.md")
     out.parent.mkdir(exist_ok=True)
     out.write_text("\n".join(L) + "\n")

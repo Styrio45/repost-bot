@@ -90,19 +90,41 @@ def learn_from_instagram(cfg) -> None:
 from .variety import STYLE_RX  # noqa: E402  (same style definitions as the variety rules)
 
 
+_PROFILE = None
+
+
+def account_profile() -> dict:
+    """Learned from your whole account (data/account_profile.json, refreshed every day)."""
+    global _PROFILE
+    if _PROFILE is None:
+        import json
+        p = ROOT / "data" / "account_profile.json"
+        _PROFILE = json.loads(p.read_text()) if p.exists() else {}
+    return _PROFILE
+
+
 def preference_score(cfg, c, rng) -> float:
-    """Higher = tried first. Based on what performs on your account (full analysis)."""
+    """Higher = tried first. Mostly learned from your own account (styles, topics, creators
+    you post and how they perform), plus the notes in config (style.prefer), plus randomness."""
     import re
+    from . import variety as _v
     pref = cfg["style"].get("prefer") or {}
+    prof = account_profile()
     text = f"{c.get('title', '')} {c.get('description', '')}".lower()
     score = 0.0
-    for name, rx in STYLE_RX.items():
-        if re.search(rx, text, re.I):
-            score += pref.get("styles", {}).get(name, 0)
-            break
+    st = _v.style(text)
+    score += (prof.get("styles", {}).get(st) or {}).get("score", 0) + pref.get("styles", {}).get(st, 0)
+    tp = _v.topic(cfg, text)
+    if tp:
+        score += (prof.get("topics", {}).get(tp) or {}).get("score", 0)
     for topic, pts in (pref.get("topics") or {}).items():
         if re.search(rf"\b{re.escape(topic)}", text):
             score += pts
+    who = _v.creator(c.get("uploader") or "")
+    for name, row in (prof.get("creators") or {}).items():
+        if who and _v.creator(name) == who:
+            score += row.get("score", 0)
+            break
     return score + rng.uniform(0, pref.get("randomness", 35))
 
 
