@@ -72,13 +72,14 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True) -> str:
     kind = "facebook" if _is_facebook_token(token) else "instagram"
     print(f"[instagram] token kind: {kind} ({token[:4]}...), api host: {graph}, file {size} bytes")
     data = open(path, "rb").read()
-    attempts = [("OAuth", {}), ("Bearer", {}), ("OAuth", {"Content-Type": "application/octet-stream"})]
+    # 'Bearer' works with the current (unified login) code; 'OAuth' is the documented fallback.
+    attempts = [("Bearer", {}), ("OAuth", {}), ("OAuth", {"Content-Type": "application/octet-stream"})]
     last = None
     for scheme, extra in attempts:
         r = requests.post(f"{RUPLOAD}/{v}/{container}", data=data, timeout=600, headers={
             "Authorization": f"{scheme} {token}", "offset": "0", "file_size": str(size), **extra})
         if r.status_code < 400:
-            if scheme != "OAuth" or extra:
+            if scheme != "Bearer" or extra:
                 print(f"[instagram] upload worked with '{scheme}' {extra or ''}")
             break
         last = f"{r.status_code} {r.text[:300]}"
