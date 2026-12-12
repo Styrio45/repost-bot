@@ -9,21 +9,51 @@ API = "https://open.tiktokapis.com/v2"
 MB = 1024 * 1024
 
 
+STATE = os.path.join(os.path.dirname(__file__), "..", "..", "data", "tiktok_state.enc")
+
+
+def _fernet():
+    """Encryption key derived from the TikTok client secret (a GitHub secret): the saved
+    token in the public repo is unreadable without it."""
+    import base64
+    import hashlib
+    from cryptography.fernet import Fernet
+    key = hashlib.sha256(("repost-bot:" + os.environ["TIKTOK_CLIENT_SECRET"].strip()).encode()).digest()
+    return Fernet(base64.urlsafe_b64encode(key))
+
+
+def _saved_refresh_token() -> str | None:
+    try:
+        with open(STATE, "rb") as f:
+            return _fernet().decrypt(f.read()).decode()
+    except Exception:
+        return None
+
+
+def _save_refresh_token(tok: str) -> None:
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    with open(STATE, "wb") as f:
+        f.write(_fernet().encrypt(tok.encode()))
+
+
 def _access_token() -> str:
-    r = requests.post(f"{API}/oauth/token/", data={
-        "client_key": os.environ["TIKTOK_CLIENT_KEY"].strip(),
-        "client_secret": os.environ["TIKTOK_CLIENT_SECRET"].strip(),
-        "grant_type": "refresh_token",
-        "refresh_token": os.environ["TIKTOK_REFRESH_TOKEN"].strip(),
-    }, timeout=30)
-    r.raise_for_status()
-    j = r.json()
-    if "access_token" not in j:
-        raise RuntimeError(f"TikTok token refresh failed: {j}")
-    if j.get("refresh_token") and j["refresh_token"] != os.environ["TIKTOK_REFRESH_TOKEN"].strip():
-        print("[tiktok] NOTE: TikTok issued a new refresh token; update the TIKTOK_REFRESH_TOKEN secret "
-              "before the old one expires (run scripts/tiktok_auth.py again).")
-    return j["access_token"]
+    """TikTok gives a new refresh token on each refresh; the newest one is kept (encrypted)
+    in data/tiktok_state.enc, so the GitHub secret never has to be updated by hand."""
+    candidates = [t for t in (_saved_refresh_token(), os.environ["TIKTOK_REFRESH_TOKEN"].strip()) if t]
+    last = None
+    for rt in dict.fromkeys(candidates):
+        r = requests.post(f"{API}/oauth/token/", data={
+            "client_key": os.environ["TIKTOK_CLIENT_KEY"].strip(),
+            "client_secret": os.environ["TIKTOK_CLIENT_SECRET"].strip(),
+            "grant_type": "refresh_token", "refresh_token": rt}, timeout=30)
+        j = r.json()
+        if "access_token" in j:
+            if j.get("refresh_token"):
+                _save_refresh_token(j["refresh_token"])
+            return j["access_token"]
+        last = j
+    raise RuntimeError(f"TikTok token refresh failed: {last}. Run scripts/tiktok_auth.py again "
+                       "and update the TIKTOK_REFRESH_TOKEN secret.")
 
 
 def _check(r: requests.Response) -> dict:

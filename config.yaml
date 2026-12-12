@@ -256,7 +256,7 @@ targets:
     also_story: true               # every Reel is also posted as a Story (max 60 s)
     api_version: v23.0
   tiktok:
-    enabled: false                 # turn on once your TikTok pro account is connected
+    enabled: true                  # your TikTok pro account is connected (drafts mode)
     mode: draft                    # draft = lands in your TikTok inbox, you tap Post
                                    # direct = posted directly (private until TikTok approves the app)
     privacy: PUBLIC_TO_EVERYONE    # unaudited TikTok apps must use SELF_ONLY
