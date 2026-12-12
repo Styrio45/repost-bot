@@ -387,6 +387,31 @@ def single_url(cfg, hist, url: str, publish: bool) -> None:
     log("\n".join(lines))
 
 
+def tiktok_test() -> None:
+    """Pick one clip and send it to your TikTok drafts (inbox). Nothing is published."""
+    from .posters import tiktok
+    cfg = load_config()
+    hist = load_history()
+    clips = pick_clips(cfg, hist, 1, extra=manual.as_history_entries())
+    lines = [f"# TikTok draft test {datetime.now(ZoneInfo(cfg['timezone'])):%d/%m/%Y %H:%M}", ""]
+    if not clips:
+        lines.append("No clip found to test with.")
+    else:
+        c = clips[0]
+        path = media.make_vertical(c["path"])
+        cap = build_caption(cfg, c)[1]
+        try:
+            pid = tiktok.post(path, cap, dict(cfg["targets"]["tiktok"], mode="draft"))
+            lines += [f"- Clip: {c['title']} ({c['url']})", f"- **TikTok: OK, sent to your drafts (publish_id {pid})**",
+                      "", "Caption to paste:", "```", cap, "```"]
+        except Exception as e:
+            lines.append(f"- **TikTok: FAILED - {str(e)[:500]}**")
+    (ROOT / "reports").mkdir(exist_ok=True)
+    (ROOT / "reports" / "last-tiktok-test.md").write_text("\n".join(lines) + "\n")
+    log("\n".join(lines))
+    shutil.rmtree(WORK, ignore_errors=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--now", action="store_true", help="post immediately, ignore the 12:00 schedule")
@@ -394,6 +419,8 @@ def main():
     ap.add_argument("--upload-test", action="store_true",
                     help="pick clips and upload them to Instagram WITHOUT publishing (invisible test)")
     ap.add_argument("--url", default="", help="process this one link (with --upload-test or --now)")
+    ap.add_argument("--tiktok-test", action="store_true",
+                    help="pick one clip and send it to your TikTok drafts (nothing public)")
     args = ap.parse_args()
     if args.url:
         cfg0 = load_config()
@@ -402,6 +429,9 @@ def main():
         single_url(cfg0, load_history(), args.url.strip(),
                    publish=bool(args.now and not args.upload_test and cfg0.get("live", False)))
         shutil.rmtree(WORK, ignore_errors=True)
+        return
+    if args.tiktok_test:
+        tiktok_test()
         return
     if args.upload_test:
         args.dry_run = True
