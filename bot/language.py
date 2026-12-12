@@ -16,6 +16,15 @@ what when why how who which if then than so just only when all can will would sh
 do does did have has had get got like vs versus when after before into about over""".split())
 
 
+FOREIGN_WORDS = {
+    "fr": set("le la les des une est et pour avec dans sur qui que pas sont ce cette mais ou je tu il elle nous vous ils aux du au leur quand comme très plus".split()),
+    "es": set("el los las una para con por que es pero muy como cuando donde este esta son del al".split()),
+    "de": set("der die das und ist nicht mit ein eine den dem wenn auch noch nur sehr wie ich du er sie wir ihr".split()),
+    "pt": set("os uma não com para que é mas muito como quando onde este esta são do da dos das".split()),
+    "it": set("il gli che non per una sono ma molto come quando dove questo questa del della".split()),
+}
+
+
 def _clean(text: str) -> str:
     text = re.sub(r"#\S+|@\S+|https?://\S+", " ", text or "")
     return re.sub(r"\s+", " ", text).strip()
@@ -35,13 +44,22 @@ def text_language(text: str) -> tuple[str | None, float]:
     # English word means it is English, and very short titles are not judged.
     if len(words) < 4 or sum(1 for w in words if w in EN_WORDS) >= 1:
         return ("en", 1.0) if len(words) >= 4 else (None, 0.0)
-    try:
-        from langdetect import DetectorFactory, detect_langs
-        DetectorFactory.seed = 0
-        best = detect_langs(t)[0]
-        return best.lang, best.prob
-    except Exception:
-        return None, 0.0
+    # Only call it foreign when real function words of that language are there
+    # (langdetect alone calls "Techpriest sales pitch meme" French).
+    hits = {lang: sum(1 for w in words if w in ws) for lang, ws in FOREIGN_WORDS.items()}
+    lang, n = max(hits.items(), key=lambda kv: kv[1])
+    accents = len(re.findall(r"[àâçéèêëîïôûùüÿñæœäöß]", t.lower()))
+    if n >= 2 or (n >= 1 and accents >= 1):
+        try:
+            from langdetect import DetectorFactory, detect_langs
+            DetectorFactory.seed = 0
+            best = detect_langs(t)[0]
+            if best.lang != "en":
+                return best.lang, best.prob
+        except Exception:
+            pass
+        return lang, 0.95
+    return None, 0.0
 
 
 def audio_language(path: str) -> tuple[str | None, float, float]:

@@ -128,7 +128,7 @@ def preference_score(cfg, c, rng) -> float:
     return score + rng.uniform(0, pref.get("randomness", 35))
 
 
-def pick_clips(cfg, hist, n: int, extra: list | None = None) -> list[dict]:
+def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None = None) -> list[dict]:
     if n <= 0:
         return []
     previous = hist["posted"] + (extra or [])
@@ -137,7 +137,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None) -> list[dict]:
     if use_ai:
         import anthropic
         client = anthropic.Anthropic()
-    seen = seen_keys(hist)
+    seen = seen_keys(hist) | (exclude or set())
     all_cands = sources.list_candidates(cfg)
     try:
         added = sources.learn_creators(cfg, all_cands)
@@ -511,12 +511,17 @@ def main():
             hist["rejected"][clip["key"]] = f"Instagram refused the video: {str(out['errors'])[:150]}"
             log(f"Instagram refused {clip['key']}; picking a replacement ({tries}/2)")
             done_today = [p for p in hist["posted"] if p.get("posted_at", "")[:10] == today.isoformat()]
-            repl = pick_clips(cfg, hist, 1, extra=manual.as_history_entries() + done_today)
+            planned = [c for c in clips if c is not clip]          # clips already planned for later slots
+            repl = pick_clips(cfg, hist, 1, extra=manual.as_history_entries() + done_today + planned,
+                              exclude={c["key"] for c in clips})
             save_history(hist)
             if not repl:
                 break
             clip = repl[0]
             out = publish(cfg, clip)
+        if not out["results"].get("instagram"):
+            log(f"nothing could be posted for slot {i + 1}")
+            continue
         hist["posted"].append({
             "key": clip["key"], "url": clip["url"],
             "title": clip["title"] if clip.get("container_id") else (clip.get("caption") or clip["title"]),
