@@ -1,6 +1,6 @@
 # Analyse Instagram @astraquantinutum40k
 
-Généré le 12/12/2026 12:42 · 663 posts analysés
+Généré le 12/12/2026 12:44 · 663 posts analysés
 
 - Abonnés : 73851 · abonnements : 0 · posts au total : 646
 - Bio : Warhammer 40k simulator on steroid. / I'm a simple hooman i like your content i repost. / Dm for removal
@@ -89,7 +89,7 @@ Généré le 12/12/2026 12:42 · 663 posts analysés
 - #warhammer : 18924 likes en moyenne (5 posts)
 - #warhammermemes : 15447 likes en moyenne (311 posts)
 - #spacemarine2 : 13194 likes en moyenne (12 posts)
-- #astraquantinutum40k : 10136 likes en moyenne (616 posts)
+- #astraquantinutum40k : 10137 likes en moyenne (616 posts)
 - #spacemarines : 10040 likes en moyenne (634 posts)
 - #warhammer40000 : 9905 likes en moyenne (644 posts)
 - #warhammer40k : 9777 likes en moyenne (654 posts)
@@ -144,7 +144,7 @@ Généré le 12/12/2026 12:42 · 663 posts analysés
 | eldar | 11600 | +19 % | 6 |
 | général | 9511 | -2 % | 438 |
 | horus | 8955 | -8 % | 20 |
-| world eater | 8882 | -9 % | 6 |
+| world eater | 8885 | -9 % | 6 |
 | black templar | 8396 | -14 % | 10 |
 | iron warrior | 6916 | -29 % | 8 |
 | guardsman | 5965 | -39 % | 14 |
@@ -221,11 +221,11 @@ Généré le 12/12/2026 12:42 · 663 posts analysés
 | 2026-09 | 3 | 2857 |
 | 2026-10 | 53 | 2957 |
 | 2026-11 | 46 | 4547 |
-| 2026-12 | 4 | 3639 |
+| 2026-12 | 4 | 3645 |
 
 ## Vues (posts analysés : 663 sur 663)
 
-- Vues totales sur ces posts : **79 530 894**
+- Vues totales sur ces posts : **79 531 273**
 - Vues moyennes par post : **119 956**
 - Portée moyenne : 38 872
 - Enregistrements moyens : 0 · partages moyens : 331
@@ -234,20 +234,20 @@ Généré le 12/12/2026 12:42 · 663 posts analysés
 
 | date | vues | likes | partages | enreg. | légende |
 |---|---|---|---|---|---|
-| 12/12 12h | 963 | 44 | 0 | 0 | Parry This  Guardsman |
-| 12/12 12h | 699 | 45 | 0 | 0 | Kill My Sons/Your Brothers |
-| 11/12 22h | 112 369 | 12 912 | 2012 | 0 | World Eaters vs Iron Warriors / Iron Hands |
-| 11/12 22h | 14 045 | 1 556 | 446 | 0 | Astartes II Final Trailer / Warhammer+ |
-| 24/11 12h | 30 653 | 2 489 | 288 | 0 | Ollanius Pius  |
-| 24/11 12h | 14 741 | 756 | 56 | 0 | How protective is the Black Carapace？  |
-| 23/11 12h | 396 124 | 56 420 | 14774 | 0 | Space racism  |
-| 23/11 12h | 13 434 | 1 094 | 210 | 0 | SANGUINIUS VS ANGRON - Eternity Gate Animatic (Part two) |
-| 22/11 12h | 8 671 | 783 | 105 | 0 | All credits to astrell1  |
-| 22/11 12h | 15 929 | 909 | 119 | 0 | Guilliman is the reason the Imperium is currently fighting b |
-| 21/11 12h | 16 408 | 1 465 | 183 | 0 | All credits to aegonsdream |
-| 21/11 12h | 7 492 | 500 | 47 | 0 | Monarchia. |
-| 20/11 12h | 28 943 | 2 367 | 423 | 0 | Konrad rebukes his brother Sanguinius words by reminding him |
-| 20/11 12h | 129 909 | 8 694 | 1319 | 0 | The 8th Legion Way |
+| 12/12 12h | 1 025 | 46 | 0 | 0 | Parry This  Guardsman |
+| 12/12 12h | 712 | 45 | 0 | 0 | Kill My Sons/Your Brothers |
+| 11/12 22h | 112 571 | 12 930 | 2096 | 0 | World Eaters vs Iron Warriors / Iron Hands |
+| 11/12 22h | 14 083 | 1 560 | 485 | 0 | Astartes II Final Trailer / Warhammer+ |
+| 24/11 12h | 30 655 | 2 489 | 288 | 0 | Ollanius Pius  |
+| 24/11 12h | 14 742 | 756 | 56 | 0 | How protective is the Black Carapace？  |
+| 23/11 12h | 396 156 | 56 421 | 14741 | 0 | Space racism  |
+| 23/11 12h | 13 436 | 1 094 | 210 | 0 | SANGUINIUS VS ANGRON - Eternity Gate Animatic (Part two) |
+| 22/11 12h | 8 673 | 783 | 105 | 0 | All credits to astrell1  |
+| 22/11 12h | 15 931 | 909 | 119 | 0 | Guilliman is the reason the Imperium is currently fighting b |
+| 21/11 12h | 16 410 | 1 465 | 183 | 0 | All credits to aegonsdream |
+| 21/11 12h | 7 494 | 500 | 47 | 0 | Monarchia. |
+| 20/11 12h | 28 945 | 2 367 | 423 | 0 | Konrad rebukes his brother Sanguinius words by reminding him |
+| 20/11 12h | 129 910 | 8 694 | 1320 | 0 | The 8th Legion Way |
 | 19/11 12h | 12 192 | 1 233 | 323 | 0 | IMPERATOR DOMINATUS  |
 
 ### Top 15 en vues
@@ -275,8 +275,8 @@ Généré le 12/12/2026 12:42 · 663 posts analysés
 | | vues moyennes | posts |
 |---|---|---|
 | meme | 188 199 | 321 |
-| edit | 76 325 | 165 |
-| autre / citation | 41 803 | 126 |
+| edit | 76 326 | 165 |
+| autre / citation | 41 804 | 126 |
 | lore | 28 223 | 22 |
 | animation | 21 968 | 29 |
 
@@ -297,20 +297,20 @@ Généré le 12/12/2026 12:42 · 663 posts analysés
 | eldar | 118 321 | 6 |
 | tzeentch | 111 013 | 3 |
 | black templar | 104 710 | 10 |
-| world eater | 101 579 | 6 |
+| world eater | 101 613 | 6 |
 | iron warrior | 99 061 | 8 |
-| horus | 98 484 | 20 |
-| guardsman | 71 281 | 14 |
-| fulgrim | 56 808 | 4 |
+| horus | 98 485 | 20 |
+| guardsman | 71 286 | 14 |
+| fulgrim | 56 809 | 4 |
 | necron | 51 413 | 8 |
 | guilliman | 48 110 | 13 |
 
 ## Compte : 30 derniers jours
 
-- views : **1 643 793**
+- views : **1 644 034**
 - reach : **531 359**
 - accounts_engaged : **127 517**
-- total_interactions : **264 808**
+- total_interactions : **264 828**
 
 ## Ton public (abonnés)
 
@@ -379,7 +379,7 @@ Généré le 12/12/2026 12:42 · 663 posts analysés
 
 ## 30 dernières légendes (texte complet)
 
-### 12/12/2026 12:02 · 44 likes
+### 12/12/2026 12:02 · 46 likes
 
 ```
 Parry This, Guardsman
@@ -395,14 +395,14 @@ All credits to MeisMorphs
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 11/12/2026 22:46 · 12912 likes
+### 11/12/2026 22:46 · 12930 likes
 
 ```
 World Eaters vs Iron Warriors / Iron Hands
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 11/12/2026 22:41 · 1556 likes
+### 11/12/2026 22:41 · 1560 likes
 
 ```
 Astartes II Final Trailer | Warhammer+
@@ -427,7 +427,7 @@ All credits to @hood_guard
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 23/11/2026 12:01 · 56420 likes
+### 23/11/2026 12:01 · 56421 likes
 
 ```
 Space racism 
