@@ -1,6 +1,6 @@
-# Upload test (nothing published) 12/12/2026 11:08
+# Upload test (nothing published) 12/12/2026 11:29
 
-Rejected so far (all runs): 107
+Rejected so far (all runs): 109
 
 ## (from your PC) Kill My Sons/Your Brothers
 
@@ -13,16 +13,16 @@ All credits to MeisMorphs
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-## Red Thirsty on Main #dogehammer #dogehammer40k #dogehammerfortykay #w...
+## Son Against Father — Angron vs Kharn​​​​​​​​​​​​​​​​ #warhammer #impe...
 
-- Source: https://www.tiktok.com/@dogehammerfortykay/video/7205645247940971781
-- Creator: dogehammerfortykay
-- Score: 100 (keywords: warhammer, 40k, astartes, astartes, adeptus)
-- **Instagram upload test: FAILED - Instagram API error 400: {'error': {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'fbtrace_id': 'ATMy5z33kfm1qLYK_5VBM1Y'}}**
+- Source: https://www.tiktok.com/@cultofthetraitor/video/7638733198247202070
+- Creator: cultofthetraitor
+- Score: 100 (keywords: warhammer, imperium, angron)
+- **Instagram upload test: FAILED - Instagram upload failed: 400 {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}**
 
 ```
-Red Thirsty on Main
-All credits to dogehammerfortykay
+Son Against Father — Angron vs Kharn​​​​​​​​​​​​​​​​
+All credits to cultofthetraitor
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
