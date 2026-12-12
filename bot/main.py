@@ -138,7 +138,14 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None) -> list[dict]:
         import anthropic
         client = anthropic.Anthropic()
     seen = seen_keys(hist)
-    cands = [c for c in sources.list_candidates(cfg) if c["key"] not in seen]
+    all_cands = sources.list_candidates(cfg)
+    try:
+        added = sources.learn_creators(cfg, all_cands)
+        if added:
+            log(f"discovered {added} new creator(s) with content like yours (added to the database)")
+    except Exception as e:
+        log(f"creator discovery skipped: {e}")
+    cands = [c for c in all_cands if c["key"] not in seen]
     # de-duplicate keys across sources, keep order (newest first per source)
     uniq, keys = [], set()
     for c in cands:

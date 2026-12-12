@@ -63,11 +63,66 @@ def profile_creator_urls(cfg: dict) -> list[str]:
     return urls[: cfg["sources"].get("max_profile_creators", 40)]
 
 
+DISCOVERED = Path(__file__).resolve().parent.parent / "data" / "discovered_creators.json"
+
+
+def discovered_creator_urls(cfg: dict) -> list[str]:
+    """A different slice of the creators discovered on hashtags each day, best first."""
+    import json
+    import random
+    from datetime import date
+    if not DISCOVERED.exists():
+        return []
+    found = json.loads(DISCOVERED.read_text())
+    ranked = sorted(found.items(), key=lambda kv: -kv[1].get("score", 0))
+    n = cfg["sources"].get("discovered_per_day", 20)
+    top, rest = ranked[: n // 2], ranked[n // 2:]
+    random.Random(date.today().isoformat()).shuffle(rest)
+    return [f"https://www.tiktok.com/@{h}" for h, _ in top + rest[: n - len(top)]]
+
+
+def learn_creators(cfg: dict, candidates: list[dict]) -> int:
+    """Remember new creators whose clips (seen on hashtags/searches) look like your content."""
+    import json
+    from . import language, variety
+    from .judge import judge_free
+    known = set()
+    for u in cfg["sources"].get("tiktok") or []:
+        if "@" in u:
+            known.add(u.rstrip("/").split("@")[-1].lower())
+    found = json.loads(DISCOVERED.read_text()) if DISCOVERED.exists() else {}
+    added = 0
+    for c in candidates:
+        if c["platform"] != "tiktok" or "/tag/" not in c.get("source", "") and "search" not in c.get("source", ""):
+            continue
+        h = (c.get("uploader") or "").strip().lstrip("@").lower()
+        if not re.fullmatch(r"[a-z0-9._]{3,24}", h) or h in known:
+            continue
+        if judge_free(cfg, c)["fit_score"] < cfg["style"]["min_fit_score"] or language.check(cfg, c):
+            continue                                      # not 40k, excluded words, or not English
+        row = found.setdefault(h, {"clips": 0, "views": 0, "score": 0, "first_seen": ""})
+        if not row["first_seen"]:
+            from datetime import date
+            row["first_seen"] = date.today().isoformat()
+            added += 1
+        row["clips"] += 1
+        row["views"] = max(row["views"], int(c.get("views") or 0))
+        row["topics"] = sorted(set(row.get("topics", [])) | {variety.topic(cfg, c.get("title", "")) or "général"})[:8]
+        # more matching clips and more views = better; log scale so one viral clip doesn't dominate
+        import math
+        row["score"] = round(row["clips"] * 5 + math.log10(max(row["views"], 1)) * 10, 1)
+    if found:
+        DISCOVERED.parent.mkdir(exist_ok=True)
+        keep = dict(sorted(found.items(), key=lambda kv: -kv[1]["score"])[: cfg["sources"].get("discovered_max", 300)])
+        DISCOVERED.write_text(json.dumps(keep, indent=1))
+    return added
+
+
 def list_candidates(cfg: dict) -> list[dict]:
     src = cfg["sources"]
     limit = src.get("per_source_limit", 15)
     out = []
-    extra = profile_creator_urls(cfg)
+    extra = profile_creator_urls(cfg) + discovered_creator_urls(cfg)
     for platform in ("youtube", "tiktok"):
         for url in (src.get(platform) or []) + (extra if platform == "tiktok" else []):
             opts = _base_opts() | {"extract_flat": "in_playlist", "playlistend": limit}
@@ -99,6 +154,7 @@ def list_candidates(cfg: dict) -> list[dict]:
                     "duration": e.get("duration"),
                     "description": (e.get("description") or "")[:500],
                     "source": url,
+                    "views": e.get("view_count") or 0,
                 })
             print(f"[sources] {url}: {len(out) - before} videos")
     return out

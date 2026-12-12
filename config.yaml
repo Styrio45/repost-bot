@@ -77,6 +77,15 @@ sources:
     - https://www.tiktok.com/tag/warhammer40kmemes
     - https://www.tiktok.com/tag/worldeaters
     - https://www.tiktok.com/tag/horusheresy
+    # Broad hashtags: used to DISCOVER new creators with content like yours
+    - https://www.tiktok.com/tag/warhammer40k
+    - https://www.tiktok.com/tag/wh40k
+    - https://www.tiktok.com/tag/warhammercommunity
+    - https://www.tiktok.com/tag/spacemarines
+    - https://www.tiktok.com/tag/adeptusmechanicus
+    - https://www.tiktok.com/tag/warhammeredit
+    - https://www.tiktok.com/tag/40k
+    - https://www.tiktok.com/tag/warhammer40kedit
     # Creators you credited most recently on Instagram + from your TikTok reposts.
     # Accounts that don't exist on TikTok are skipped automatically.
     - https://www.tiktok.com/@kenji.wr
@@ -127,6 +136,8 @@ sources:
     - https://www.tiktok.com/@salaud95z
   per_source_limit: 15             # how many recent videos to look at per source
   max_profile_creators: 40         # + TikTok profiles of creators you credited (whole account)
+  discovered_per_day: 20           # + a daily slice of creators the bot DISCOVERED on hashtags
+  discovered_max: 300              # size of the discovered-creators database
 
 # Official channels: their animations/cinematics are accepted even when the title
 # says "trailer", and long videos are cut to their most action-packed part.
