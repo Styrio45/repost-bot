@@ -189,6 +189,12 @@ def main():
             try:
                 results["instagram"] = instagram.post(vpath, caption, t["instagram"])
                 log(f"Instagram part {i}/{len(parts)} posted ({results['instagram']})")
+                if t["instagram"].get("also_story"):
+                    try:
+                        results["instagram_story"] = instagram.post_story(vpath, t["instagram"])
+                        log("Instagram Story posted")
+                    except Exception as e:
+                        log(f"Instagram Story FAILED: {e}")
             except Exception as e:
                 errors["instagram"] = str(e)[:400]; log(f"Instagram part {i} FAILED: {e}")
         if t.get("tiktok", {}).get("enabled") and os.environ.get("TIKTOK_REFRESH_TOKEN"):

@@ -223,14 +223,22 @@ def build_caption(cfg, clip) -> tuple[str, str]:
 
 def publish(cfg, clip) -> dict:
     from .posters import instagram, tiktok, youtube
+    ig_cfg = cfg["targets"].get("instagram", {})
     if clip.get("container_id"):          # sent from your PC, already uploaded
         try:
-            mid = instagram.publish_container(clip["container_id"], cfg["targets"]["instagram"])
+            mid = instagram.publish_container(clip["container_id"], ig_cfg)
             log(f"Instagram Reel posted (from your PC queue): media id {mid}")
-            return {"results": {"instagram": mid}, "errors": {}}
+            out = {"results": {"instagram": mid}, "errors": {}}
         except Exception as e:
             log(f"Instagram FAILED (queued item): {e}")
             return {"results": {}, "errors": {"instagram": str(e)[:500]}}
+        if ig_cfg.get("also_story") and clip.get("story_container_id"):
+            try:
+                out["results"]["instagram_story"] = instagram.publish_container(clip["story_container_id"], ig_cfg)
+                log("Instagram Story posted (from your PC queue)")
+            except Exception as e:
+                out["errors"]["instagram_story"] = str(e)[:300]; log(f"Instagram Story FAILED: {e}")
+        return out
     path = media.make_vertical(clip["path"])
     short_cap, full_cap = build_caption(cfg, clip)
     results, errors = {}, {}
@@ -241,6 +249,12 @@ def publish(cfg, clip) -> dict:
             log(f"Instagram Reel posted: media id {results['instagram']}")
         except Exception as e:
             errors["instagram"] = str(e)[:500]; log(f"Instagram FAILED: {e}")
+        if results.get("instagram") and t["instagram"].get("also_story"):
+            try:   # a failed story never blocks the Reel
+                results["instagram_story"] = instagram.post_story(path, t["instagram"])
+                log(f"Instagram Story posted: media id {results['instagram_story']}")
+            except Exception as e:
+                errors["instagram_story"] = str(e)[:300]; log(f"Instagram Story FAILED: {e}")
     if t.get("youtube_shorts", {}).get("enabled"):
         try:
             desc = full_cap + f"\n\nOriginal: {clip['url']}"
@@ -428,6 +442,12 @@ def main():
                     v = media.probe(path)
                     res = instagram.post(path, build_caption(cfg, c)[1], cfg["targets"]["instagram"], publish=False)
                     c["upload_test"] = f"OK - {res} - video {v['width']}x{v['height']}, {v['duration']:.0f}s"
+                    if cfg["targets"]["instagram"].get("also_story"):
+                        try:
+                            sres = instagram.post_story(path, cfg["targets"]["instagram"], publish=False)
+                            c["upload_test"] += f" | story: OK ({sres})"
+                        except Exception as e:
+                            c["upload_test"] += f" | story: FAILED - {str(e)[:250]}"
                 except Exception as e:
                     c["upload_test"] = f"FAILED - {str(e)[:400]}"
                 log(f"UPLOAD TEST {c['key']}: {c['upload_test']}")

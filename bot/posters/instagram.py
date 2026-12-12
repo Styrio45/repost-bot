@@ -54,19 +54,20 @@ def _check(r: requests.Response) -> dict:
     return j
 
 
-def post(path: str, caption: str, tcfg: dict, publish: bool = True) -> str:
-    """Upload a Reel. publish=False stops right before publishing (invisible test):
-    the unpublished container expires by itself after 24 h."""
+def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool = False) -> str:
+    """Upload a Reel (or a Story with story=True). publish=False stops right before
+    publishing (invisible test / queue): the unpublished container expires after 24 h."""
     token = _token()
     v = tcfg.get("api_version", "v23.0")
     user = os.environ["IG_USER_ID"]
     auth = {"Authorization": f"Bearer {token}"}
 
     graph = _graph(token)
-    container = _check(requests.post(f"{graph}/{v}/{user}/media", headers=auth, timeout=60, data={
-        "media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200],
-        "share_to_feed": "true" if tcfg.get("share_to_feed", True) else "false",
-    }))["id"]
+    fields = ({"media_type": "STORIES", "upload_type": "resumable"} if story else
+              {"media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200],
+               "share_to_feed": "true" if tcfg.get("share_to_feed", True) else "false"})
+    container = _check(requests.post(f"{graph}/{v}/{user}/media", headers=auth, timeout=60,
+                                     data=fields))["id"]
 
     size = os.path.getsize(path)
     kind = "facebook" if _is_facebook_token(token) else "instagram"
@@ -102,6 +103,22 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True) -> str:
         return f"container {container} ready (not published)"
     return _check(requests.post(f"{graph}/{v}/{user}/media_publish", headers=auth, timeout=60,
                                 data={"creation_id": container}))["id"]
+
+
+STORY_MAX_SEC = 59
+
+
+def story_file(path: str) -> str:
+    """Stories take max 60 s: keep the most action-packed 59 s of longer clips."""
+    from .. import media
+    if media.probe(path)["duration"] <= STORY_MAX_SEC:
+        return path
+    return media.best_segment(path, STORY_MAX_SEC)
+
+
+def post_story(path: str, tcfg: dict, publish: bool = True) -> str:
+    """Also share the clip as a Story (the video itself; the API has no 'share this Reel' sticker)."""
+    return post(story_file(path), "", tcfg, publish=publish, story=True)
 
 
 def container_ok(container_id: str, tcfg: dict) -> bool:

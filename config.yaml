@@ -237,6 +237,7 @@ targets:
   instagram:
     enabled: true
     share_to_feed: true            # Reel also shows in your profile grid
+    also_story: true               # every Reel is also posted as a Story (max 60 s)
     api_version: v23.0
   tiktok:
     enabled: false                 # turn on once your TikTok pro account is connected

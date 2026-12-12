@@ -184,8 +184,15 @@ def handle(path: str, info: dict, url: str, post_now: bool = False) -> None:
             instagram.post(vpath, caption, cfg["targets"]["instagram"], publish=False)
             return
         mid = instagram.post(vpath, caption, cfg["targets"]["instagram"])
+        res = {"instagram": mid}
+        if cfg["targets"]["instagram"].get("also_story"):
+            try:
+                res["instagram_story"] = instagram.post_story(vpath, cfg["targets"]["instagram"])
+                say("Story publiée aussi ✅")
+            except Exception as e:
+                say(f"(story non publiée : {str(e)[:120]})")
         item |= {"status": "posted", "posted_at": datetime.now(tz).isoformat(timespec="seconds"),
-                 "results": {"instagram": mid}}
+                 "results": res}
         repo.add_manual_item(item)
         say(f"PUBLIÉ sur Instagram ✅ (id {mid})")
         return
@@ -202,6 +209,12 @@ def handle(path: str, info: dict, url: str, post_now: bool = False) -> None:
     cid = re.search(r"container (\S+)", container).group(1)
     item |= {"status": "queued", "container_id": cid,
              "uploaded_at": now.isoformat(timespec="seconds")}
+    if cfg["targets"]["instagram"].get("also_story"):
+        try:
+            sc = instagram.post_story(vpath, cfg["targets"]["instagram"], publish=False)
+            item["story_container_id"] = re.search(r"container (\S+)", sc).group(1)
+        except Exception as e:
+            say(f"(story non préparée : {str(e)[:120]})")
     repo.add_manual_item(item)
     nxt = slots_ahead(cfg, now)[len(pending)]
     say(f"EN FILE ✅ : sera publié le {nxt:%d/%m à %H:%M}")
