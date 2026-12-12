@@ -504,6 +504,19 @@ def main():
         elif i > 0:
             time.sleep(60)
         out = publish(cfg, clip)
+        tries = 0
+        while not out["results"].get("instagram") and not clip.get("container_id") and tries < 2:
+            # Instagram refused this video: never lose the slot, take another clip right away
+            tries += 1
+            hist["rejected"][clip["key"]] = f"Instagram refused the video: {str(out['errors'])[:150]}"
+            log(f"Instagram refused {clip['key']}; picking a replacement ({tries}/2)")
+            done_today = [p for p in hist["posted"] if p.get("posted_at", "")[:10] == today.isoformat()]
+            repl = pick_clips(cfg, hist, 1, extra=manual.as_history_entries() + done_today)
+            save_history(hist)
+            if not repl:
+                break
+            clip = repl[0]
+            out = publish(cfg, clip)
         hist["posted"].append({
             "key": clip["key"], "url": clip["url"],
             "title": clip["title"] if clip.get("container_id") else (clip.get("caption") or clip["title"]),
