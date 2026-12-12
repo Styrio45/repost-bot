@@ -205,6 +205,10 @@ event:
   mode: best
   best_part_sec: 90
   name: "Astartes II"
+  release_date: "2026-12-18"
+  # If YouTube blocks the download, take the most viewed English TikTok clip of the
+  # release posted since release_date (credit still goes to the original creator).
+  tiktok_tags: ["astartes2", "astartesii", "astartes", "warhammer40k", "spacemarines"]
   watch_from: "2026-12-17"         # checked every 10 minutes in this window
   watch_until: "2026-12-21"
   trailer_id: "sbgYaeerXhg"        # the release must come from the same channel as this trailer

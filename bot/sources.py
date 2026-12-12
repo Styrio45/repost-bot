@@ -148,6 +148,7 @@ def _list_one(platform: str, url: str, limit: int) -> list[dict]:
             "description": (e.get("description") or "")[:500],
             "source": url,
             "views": e.get("view_count") or 0,
+            "timestamp": e.get("timestamp"),
         })
     print(f"[sources] {url}: {len(out)} videos")
     return out

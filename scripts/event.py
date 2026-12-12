@@ -71,6 +71,40 @@ def find_release(ev):
     return None
 
 
+def tiktok_clip(ev, out: Path):
+    """Release-day fallback: the most viewed English TikTok clip of the release
+    (YouTube often blocks downloads from GitHub). Returns (path, uploader, url) or None."""
+    from bot.sources import _list_one
+    from bot import language
+    from bot.state import load_config
+    cfg = load_config()
+    title_re = re.compile(ev["title_regex"], re.I)
+    excl = re.compile(ev.get("exclude_regex") or r"$^", re.I)
+    seen = []
+    for tag in ev.get("tiktok_tags", []):
+        seen += _list_one("tiktok", f"https://www.tiktok.com/tag/{tag}", 30)
+    since = ev.get("release_date")
+    cands = []
+    for c in seen:
+        text = f"{c.get('title', '')} {c.get('description', '')}"
+        if not title_re.search(text) or excl.search(text) or language.check(cfg, c):
+            continue
+        if since and c.get("timestamp") and datetime.fromtimestamp(c["timestamp"]).date().isoformat() < since:
+            continue                    # older than the release: trailer / teaser clips
+        cands.append(c)
+    cands.sort(key=lambda c: -(c.get("views") or 0))
+    log(f"TikTok fallback: {len(cands)} matching clip(s)")
+    for c in cands[:5]:
+        try:
+            p = download(c["url"], out)
+        except Exception as e:
+            log(f"  {c['url']}: {str(e)[:120]}")
+            continue
+        if media.probe(str(p))["duration"] >= ev.get("min_tiktok_clip_sec", 20):
+            return p, c.get("uploader", ""), c["url"]
+    return None
+
+
 def download(url: str, out: Path) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     if "drive.google.com" in url:
@@ -154,16 +188,35 @@ def main():
                for i in manual.load()):
             log(f"{ev.get('name')} was already posted from your PC, nothing to do"); return
         rel = find_release(ev)
-        if not rel:
+        if rel:
+            vid, title, channel = rel
+            url = f"https://www.youtube.com/watch?v={vid}"
+            log(f"RELEASE FOUND: {title} by {channel} -> {url}")
+        elif ev.get("release_date") and today.isoformat() >= ev["release_date"]:
+            # not visible on YouTube from here: look for clips of it on TikTok
+            vid, title, channel, url = "release-tiktok", ev.get("name", "Video"), ev.get("channel_name") or "", ""
+            log("release not found on YouTube from GitHub; looking on TikTok")
+        else:
             log(f"{ev.get('name')} is not out yet"); return
-        vid, title, channel = rel
-        url = f"https://www.youtube.com/watch?v={vid}"
-        log(f"RELEASE FOUND: {title} by {channel} -> {url}")
 
     rec = events.setdefault(vid, {"title": title, "channel": channel, "url": url, "parts_done": 0})
     save_history(hist)
 
-    src = download(url, WORK / f"{vid}.mp4")
+    try:
+        if not url:
+            raise RuntimeError("no YouTube link")
+        src = download(url, WORK / f"{vid}.mp4")
+    except Exception as e:
+        log(f"download failed ({str(e)[:150]}); trying a TikTok clip of the release")
+        got = tiktok_clip(ev, WORK / f"{vid}_tiktok.mp4")
+        if not got:
+            log("no usable TikTok clip yet; next run (10 min) tries again")
+            return
+        src, tt_creator, tt_url = got
+        rec["source_clip"] = tt_url
+        if not channel and not ev.get("credit"):
+            channel = tt_creator
+        log(f"using TikTok clip {tt_url} (by {tt_creator}); credit stays with {channel or ev.get('credit')}")
     if ev.get("mode", "best") == "best":
         parts = [Path(media.best_segment(str(src), ev.get("best_part_sec", 90)))]
         log(f"kept the most action-packed {ev.get('best_part_sec', 90)} s")
