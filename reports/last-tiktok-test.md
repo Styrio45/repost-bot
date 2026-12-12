@@ -1,11 +1,11 @@
-# TikTok draft test 12/12/2026 20:04
+# TikTok draft test 12/12/2026 20:08
 
-- Clip: Warhammer 40k Meme Dub: The Necron Canoptek Doomstalker Destroys A Br... (https://www.tiktok.com/@idioticsynergy/video/7706701427757944086)
-- **TikTok: OK, sent to your drafts (publish_id v_inbox_file~v2.7718495403464787990)**
+- Clip: The Lamenters Experience Songs used: In the Hall of the Mountain King... (https://www.tiktok.com/@dogehammerfortykay/video/7240087455440063749)
+- **TikTok: OK, sent to your drafts (publish_id v_inbox_file~v2.7718496468654508035)**
 
 Caption to paste:
 ```
-Warhammer 40k Meme Dub: The Necron Canoptek Doomstalker Destroys A Bridge
-All credits to idioticsynergy
+The Lamenters Experience Songs used: In the Hall of the Mountain King...
+All credits to dogehammerfortykay
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
