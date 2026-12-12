@@ -11,16 +11,16 @@ MB = 1024 * 1024
 
 def _access_token() -> str:
     r = requests.post(f"{API}/oauth/token/", data={
-        "client_key": os.environ["TIKTOK_CLIENT_KEY"],
-        "client_secret": os.environ["TIKTOK_CLIENT_SECRET"],
+        "client_key": os.environ["TIKTOK_CLIENT_KEY"].strip(),
+        "client_secret": os.environ["TIKTOK_CLIENT_SECRET"].strip(),
         "grant_type": "refresh_token",
-        "refresh_token": os.environ["TIKTOK_REFRESH_TOKEN"],
+        "refresh_token": os.environ["TIKTOK_REFRESH_TOKEN"].strip(),
     }, timeout=30)
     r.raise_for_status()
     j = r.json()
     if "access_token" not in j:
         raise RuntimeError(f"TikTok token refresh failed: {j}")
-    if j.get("refresh_token") and j["refresh_token"] != os.environ["TIKTOK_REFRESH_TOKEN"]:
+    if j.get("refresh_token") and j["refresh_token"] != os.environ["TIKTOK_REFRESH_TOKEN"].strip():
         print("[tiktok] NOTE: TikTok issued a new refresh token; update the TIKTOK_REFRESH_TOKEN secret "
               "before the old one expires (run scripts/tiktok_auth.py again).")
     return j["access_token"]
