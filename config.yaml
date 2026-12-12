@@ -257,6 +257,8 @@ targets:
     api_version: v23.0
   tiktok:
     enabled: false                 # turn on once your TikTok pro account is connected
+    mode: draft                    # draft = lands in your TikTok inbox, you tap Post
+                                   # direct = posted directly (private until TikTok approves the app)
     privacy: PUBLIC_TO_EVERYONE    # unaudited TikTok apps must use SELF_ONLY
   youtube_shorts:
     enabled: false                 # not used; kept in case you want it later

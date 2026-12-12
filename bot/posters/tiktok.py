@@ -35,8 +35,12 @@ def _check(r: requests.Response) -> dict:
 
 
 def post(path: str, caption: str, tcfg: dict) -> str:
+    """mode 'draft' (default): the video lands in your TikTok inbox, you tap Post in the app.
+    mode 'direct': posted directly (private until TikTok approves the app)."""
     token = _access_token()
     h = {"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8"}
+    if tcfg.get("mode", "draft") == "draft":
+        return _upload(path, h, f"{API}/post/publish/inbox/video/init/", {}, caption)
 
     info = _check(requests.post(f"{API}/post/publish/creator_info/query/", headers=h, timeout=30))
     privacy = tcfg.get("privacy", "PUBLIC_TO_EVERYONE")
@@ -82,4 +86,32 @@ def post(path: str, caption: str, tcfg: dict) -> str:
             break
         if status == "FAILED":
             raise RuntimeError(f"TikTok publish failed: {st}")
+    return publish_id
+
+
+def _upload(path: str, h: dict, init_url: str, extra: dict, caption: str = "") -> str:
+    """Upload a file to TikTok (drafts: caption is not sent, you add it in the app)."""
+    size = os.path.getsize(path)
+    if size <= 64 * MB:
+        chunk, count = size, 1
+    else:
+        chunk = 10 * MB
+        count = size // chunk
+    init = _check(requests.post(init_url, headers=h, timeout=30, json={
+        **extra, "source_info": {"source": "FILE_UPLOAD", "video_size": size,
+                                 "chunk_size": chunk, "total_chunk_count": count}}))
+    publish_id, upload_url = init["publish_id"], init["upload_url"]
+    with open(path, "rb") as f:
+        for i in range(count):
+            start = i * chunk
+            end = size - 1 if i == count - 1 else start + chunk - 1
+            f.seek(start)
+            data = f.read(end - start + 1)
+            r = requests.put(upload_url, data=data, timeout=300, headers={
+                "Content-Type": "video/mp4", "Content-Length": str(len(data)),
+                "Content-Range": f"bytes {start}-{end}/{size}"})
+            if r.status_code not in (200, 201, 206):
+                raise RuntimeError(f"TikTok upload chunk {i} failed: {r.status_code} {r.text[:300]}")
+    if caption:
+        print(f"[tiktok] sent to your TikTok drafts/inbox. Caption to paste:\n{caption}")
     return publish_id
