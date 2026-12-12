@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-12T12:10:13+01:00",
+ "generated": "2026-12-12T12:26:05+01:00",
  "posts": 663,
- "avg_likes_weighted": 4262,
+ "avg_likes_weighted": 4265,
  "styles": {
   "other": {
    "posts": 284,
    "share": 0.792,
-   "avg_likes": 3935,
+   "avg_likes": 3936,
    "score": -2.9
   },
   "meme": {
    "posts": 331,
    "share": 0.147,
-   "avg_likes": 6747,
+   "avg_likes": 6758,
    "score": 16.6
   },
   "edit": {
@@ -38,13 +38,13 @@
   "guardsman": {
    "posts": 14,
    "share": 0.019,
-   "avg_likes": 859,
+   "avg_likes": 865,
    "score": -12
   },
   "world eater": {
    "posts": 6,
    "share": 0.011,
-   "avg_likes": 12314,
+   "avg_likes": 12449,
    "score": 15
   },
   "sanguinius": {
@@ -63,7 +63,7 @@
    "posts": 4,
    "share": 0.034,
    "avg_likes": 3928,
-   "score": -2.9
+   "score": -3.0
   },
   "custodes": {
    "posts": 13,
@@ -80,7 +80,7 @@
   "horus": {
    "posts": 20,
    "share": 0.02,
-   "avg_likes": 3514,
+   "avg_likes": 3515,
    "score": -7.0
   },
   "titus": {
@@ -123,7 +123,7 @@
    "posts": 11,
    "share": 0.008,
    "avg_likes": 5840,
-   "score": 11.4
+   "score": 11.3
   },
   "tzeentch": {
    "posts": 3,
@@ -262,19 +262,19 @@
   "lordbepismaximus": {
    "posts": 7,
    "share": 0.011,
-   "avg_likes": 2591,
+   "avg_likes": 2602,
    "score": -10
   },
   "meismorphs": {
    "posts": 1,
    "share": 0.01,
-   "avg_likes": 17,
+   "avg_likes": 37,
    "score": 0
   },
   "warhammer 40,000": {
    "posts": 1,
    "share": 0.01,
-   "avg_likes": 1494,
+   "avg_likes": 1522,
    "score": 0
   },
   "kenji.wr": {
@@ -292,7 +292,7 @@
   "zabanen_pzdc": {
    "posts": 1,
    "share": 0.009,
-   "avg_likes": 56385,
+   "avg_likes": 56403,
    "score": 0
   },
   "chapter master valrak": {
@@ -310,7 +310,7 @@
   "waaghedits": {
    "posts": 1,
    "share": 0.009,
-   "avg_likes": 908,
+   "avg_likes": 909,
    "score": 0
   },
   "aegonsdream": {
@@ -322,7 +322,7 @@
   "primarch.on.top": {
    "posts": 2,
    "share": 0.018,
-   "avg_likes": 4583,
+   "avg_likes": 4585,
    "score": 2.6
   },
   "the_barberik2.0": {
@@ -334,13 +334,13 @@
   "adwordx": {
    "posts": 1,
    "share": 0.009,
-   "avg_likes": 1232,
+   "avg_likes": 1233,
    "score": 0
   },
   "barbarina333": {
    "posts": 1,
    "share": 0.009,
-   "avg_likes": 1947,
+   "avg_likes": 1948,
    "score": 0
   },
   "rxstat": {
@@ -376,8 +376,8 @@
   "primarchs.on.top": {
    "posts": 2,
    "share": 0.017,
-   "avg_likes": 5479,
-   "score": 9.1
+   "avg_likes": 5480,
+   "score": 9.0
   },
   "averageduckenjoyer": {
    "posts": 1,
@@ -388,7 +388,7 @@
   "boris40k": {
    "posts": 1,
    "share": 0.009,
-   "avg_likes": 3574,
+   "avg_likes": 3575,
    "score": 0
   },
   "gamcrafts": {
@@ -412,7 +412,7 @@
   "doodxyy": {
    "posts": 1,
    "share": 0.009,
-   "avg_likes": 10941,
+   "avg_likes": 10942,
    "score": 0
   },
   "elvis_pretzle": {
@@ -466,7 +466,7 @@
   "moahammer11": {
    "posts": 1,
    "share": 0.008,
-   "avg_likes": 24962,
+   "avg_likes": 24965,
    "score": 0
   },
   "redsun": {
@@ -478,7 +478,7 @@
   "fanaticalvarez": {
    "posts": 1,
    "share": 0.008,
-   "avg_likes": 6420,
+   "avg_likes": 6421,
    "score": 0
   },
   "deadliftsforthedarkgods": {
@@ -892,7 +892,7 @@
   "thediamondman3": {
    "posts": 1,
    "share": 0.0,
-   "avg_likes": 158470,
+   "avg_likes": 158471,
    "score": 0
   },
   "go doom eternal": {
@@ -1319,7 +1319,7 @@
    "posts": 3,
    "share": 0.0,
    "avg_likes": 5155,
-   "score": 6.9
+   "score": 6.8
   },
   "domnaut40k": {
    "posts": 1,
@@ -1390,7 +1390,7 @@
   "the og creator": {
    "posts": 1,
    "share": 0.0,
-   "avg_likes": 185139,
+   "avg_likes": 185138,
    "score": 0
   },
   "oxygenerror": {
