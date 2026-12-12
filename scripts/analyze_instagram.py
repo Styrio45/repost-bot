@@ -26,7 +26,7 @@ FIELDS = "id,caption,media_type,media_product_type,like_count,comments_count,tim
 def fetch(token, user, version="v23.0", limit=int(os.environ.get("LIMIT", "2000"))):
     base = _graph(token)
     prof = requests.get(f"{base}/{version}/{user}", timeout=30, params={
-        "fields": "username,followers_count,follows_count,media_count,biography",
+        "fields": "username,followers_count,follows_count,media_count,biography,profile_picture_url",
         "access_token": token}).json()
     if "error" in prof:
         sys.exit(f"Instagram API error: {prof['error']}")
@@ -182,6 +182,13 @@ def write_profile(posts):
 def main():
     token, user = os.environ["IG_ACCESS_TOKEN"].strip(), os.environ["IG_USER_ID"].strip()
     prof, posts = fetch(token, user)
+    if prof.get("profile_picture_url"):           # keep a copy of your profile logo
+        try:
+            img = requests.get(prof["profile_picture_url"], timeout=30).content
+            Path("reports").mkdir(exist_ok=True)
+            Path("reports/profile-picture.jpg").write_bytes(img)
+        except Exception as e:
+            print(f"profile picture not saved: {e}")
     for p in posts:
         p["dt"] = datetime.fromisoformat(p["timestamp"].replace("+0000", "+00:00")).astimezone(TZ)
         p["likes"] = p.get("like_count") or 0
