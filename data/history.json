@@ -1,5 +1,5 @@
 {
-  "campaign_start": null,
+  "campaign_start": "2026-12-12",
   "posted": [
     {
       "key": "instagram:18137094736362386",
@@ -10380,6 +10380,46 @@
         "instagram": "17936015439161879"
       },
       "errors": {}
+    },
+    {
+      "key": "youtube:2Ymww00QnW8",
+      "url": "https://youtube.com/shorts/2Ymww00QnW8",
+      "title": "Kill My Sons/Your Brothers",
+      "uploader": "Meis Morphs by R. A. Todd",
+      "label": "manual",
+      "fit_score": null,
+      "hashes": [
+        "fcfc072720185f27",
+        "d5f628683ad92b23",
+        "fcfc072701195f26",
+        "d79521662c4f4b1b",
+        "c5c93e9328463b1f"
+      ],
+      "posted_at": "2026-12-12T12:00:09+01:00",
+      "results": {
+        "instagram": "17924596602242012"
+      },
+      "errors": {}
+    },
+    {
+      "key": "tiktok:7677695610740329742",
+      "url": "https://www.tiktok.com/@lordbepismaximus/video/7677695610740329742",
+      "title": "Parry This, Guardsman",
+      "uploader": "lordbepismaximus",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "94a2cf553821c7fc",
+        "a7f1008ef403fec6",
+        "ec936d563b85502d",
+        "ecd3e51679640eb0",
+        "ed1269165bac5aa5"
+      ],
+      "posted_at": "2026-12-12T12:02:29+01:00",
+      "results": {
+        "instagram": "18363862690170013"
+      },
+      "errors": {}
     }
   ],
   "rejected": {
@@ -10491,8 +10531,14 @@
     "tiktok:7561043862370749707": "fit 0: keywords: none",
     "tiktok:7639721113014029598": "fit 0: keywords: none",
     "tiktok:7040816386297318662": "duplicate of instagram:17935742825946970",
-    "tiktok:7712629042201070870": "fit 0: contains 'painting'"
+    "tiktok:7712629042201070870": "fit 0: contains 'painting'",
+    "tiktok:7419527892821986578": "duplicate of instagram:18075365434693408",
+    "tiktok:7667225010251074817": "fit 0: keywords: none",
+    "tiktok:7374812687974403370": "fit 0: keywords: none",
+    "tiktok:7706969667226684705": "duplicate of instagram:18445848802198051"
   },
-  "post_days": [],
+  "post_days": [
+    "2026-12-12"
+  ],
   "checkpoints_done": []
 }
