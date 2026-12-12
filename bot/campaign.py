@@ -47,3 +47,18 @@ def window_status(cfg: dict, now: datetime, early_min: int = 60, late_min: int =
     if delta < -late_min:
         return "late"
     return "ok"
+
+
+def next_slot(cfg: dict, now: datetime, done: list[str], early_min: int = 60, late_min: int = 90):
+    """The posting slot this run is for: starts within the next `early_min` minutes or started
+    less than `late_min` minutes ago, and not posted yet. Returns (slot, reason)."""
+    local = now.astimezone(ZoneInfo(cfg["timezone"]))
+    from datetime import timedelta
+    cands = slot_times(cfg, local.date()) + slot_times(cfg, local.date() + timedelta(days=1))
+    for s in cands:
+        delta = (s - now).total_seconds() / 60
+        if -late_min <= delta <= early_min:
+            if s.isoformat() in done:
+                return None, f"slot {s:%d/%m %H:%M} already posted"
+            return s, "ok"
+    return None, "no slot in this window"

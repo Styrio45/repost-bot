@@ -144,8 +144,18 @@ def write_profile(posts):
     for p in posts:
         p["w"] = 0.5 ** ((now - p["dt"]).days / 120)
         p["vstyle"] = variety.style(p.get("caption") or "")
+    # Learn from VIEWS when Instagram gives them; posts without views get an estimate
+    # from their likes (median views-per-like of the account).
+    with_views = [p for p in posts if p.get("views")]
+    ratio = sorted(p["views"] / max(p["likes"], 1) for p in with_views)[len(with_views) // 2] if with_views else 0
+    for p in posts:
+        p["perf"] = p.get("views") or (p["likes"] * ratio if ratio else p["likes"])
+    metric = "views" if len(with_views) >= len(posts) // 3 else "likes"
+    if metric == "likes":
+        for p in posts:
+            p["perf"] = p["likes"]
     W = sum(p["w"] for p in posts) or 1
-    avg = sum(p["likes"] * p["w"] for p in posts) / W or 1
+    avg = sum(p["perf"] * p["w"] for p in posts) / W or 1
 
     def groups(key, min_n, lo, hi):
         g = {}
@@ -156,12 +166,12 @@ def write_profile(posts):
         out = {}
         for k, ps in g.items():
             w = sum(x["w"] for x in ps)
-            m = sum(x["likes"] * x["w"] for x in ps) / (w or 1)
+            m = sum(x["perf"] * x["w"] for x in ps) / (w or 1)
             score = max(lo, min(hi, 25 * math.log2(max(m, 1) / avg))) if len(ps) >= min_n else 0
-            out[k] = {"posts": len(ps), "share": round(w / W, 3), "avg_likes": round(m), "score": round(score, 1)}
+            out[k] = {"posts": len(ps), "share": round(w / W, 3), f"avg_{metric}": round(m), "score": round(score, 1)}
         return out
     prof = {"generated": datetime.now(TZ).isoformat(timespec="seconds"), "posts": len(posts),
-            "avg_likes_weighted": round(avg),
+            "learned_from": metric, f"avg_{metric}_weighted": round(avg),
             "styles": groups("vstyle", 5, -15, 20), "topics": groups("topic", 3, -12, 15),
             "creators": groups("credit", 2, -10, 15)}
     Path("data").mkdir(exist_ok=True)

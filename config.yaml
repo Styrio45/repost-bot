@@ -10,7 +10,9 @@ local:
   github_repo: Styrio45/repost-bot
 
 timezone: Europe/Paris
-post_times: ["12:00", "12:01"]     # 2 clips per day, 1 minute apart
+# Your audience: 43 % USA, 10 % UK (follower demographics). 12:00 Paris = 6 am New York.
+# 16:00 = 10 am NY / late afternoon Europe; 22:00 = 4 pm NY, 1 pm LA, evening Europe.
+post_times: ["16:00", "22:00"]     # 2 clips per day; the bot runs once per slot
 
 # Where clips come from. Newest videos are checked first.
 sources:

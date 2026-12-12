@@ -132,6 +132,8 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
     if n <= 0:
         return []
     previous = hist["posted"] + (extra or [])
+    today_s = datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat()
+    posted_today = [p for p in hist["posted"] if str(p.get("posted_at", ""))[:10] == today_s]
     from .judge import is_trusted, judge, judge_free, judge_trusted
     use_ai = cfg["claude"].get("enabled", True)
     if use_ai:
@@ -163,7 +165,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
     for c in uniq:
         if len(picked) >= n or judged >= cfg["style"]["max_clips_judged_per_day"]:
             break
-        why = variety.check(cfg, c, previous, picked)
+        why = variety.check(cfg, c, previous, picked + posted_today)
         if why:            # not rejected forever: the same clip may fit another day
             log(f"later {c['key']}: {why}")
             continue
@@ -208,7 +210,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
             log(f"SKIP duplicate {c['key']} == already posted {dup['key']} ({dup['posted_at'][:10] if 'posted_at' in dup else 'today'})")
             hist["rejected"][c["key"]] = f"duplicate of {dup['key']}"
             continue
-        why = variety.check(cfg, clip, previous, picked)
+        why = variety.check(cfg, clip, previous, picked + posted_today)
         if why:
             log(f"later {c['key']}: {why}")
             continue
@@ -413,12 +415,14 @@ def main():
     if not args.dry_run and not cfg.get("live", False):
         log("NOT LIVE: set 'live: true' in config.yaml to allow real posts. Nothing posted.")
         return
+    hist.setdefault("post_slots", [])
+    run_slot = None
     if not args.now and not args.dry_run:
-        status = campaign.window_status(cfg, now)
-        if status != "ok":
-            log(f"outside posting window ({status}); nothing to do"); return
-        if today.isoformat() in hist["post_days"]:
-            log("already posted today"); return
+        run_slot, why = campaign.next_slot(cfg, now, hist["post_slots"])
+        if not run_slot:
+            log(f"nothing to do: {why}"); return
+        today = run_slot.date()
+        log(f"this run is for the {run_slot:%H:%M} slot")
 
     missing = missing_secrets(cfg, posting=not args.dry_run or args.upload_test)
     if missing:
@@ -438,7 +442,7 @@ def main():
         log(f"could not learn from Instagram: {e}")
     if cfg["caption"].get("hashtags") == "auto":
         cfg["caption"]["hashtags"] = []
-    slots = campaign.slot_times(cfg, today)
+    slots = [run_slot] if run_slot else campaign.slot_times(cfg, today)
     queued = []
     from .posters import instagram as _ig
     for q in manual.ready_queue(hist):
@@ -531,7 +535,10 @@ def main():
         })
         save_history(hist)
 
-    hist["post_days"].append(today.isoformat())
+    if run_slot:
+        hist["post_slots"].append(run_slot.isoformat())
+    if today.isoformat() not in hist["post_days"]:
+        hist["post_days"].append(today.isoformat())
     save_history(hist)
     shutil.rmtree(WORK, ignore_errors=True)
     if any(p.get("errors") for p in hist["posted"][-len(clips):]):
