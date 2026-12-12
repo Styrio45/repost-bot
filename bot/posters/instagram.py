@@ -69,11 +69,22 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True) -> str:
     }))["id"]
 
     size = os.path.getsize(path)
-    with open(path, "rb") as f:
-        r = requests.post(f"{RUPLOAD}/{v}/{container}", data=f, timeout=600, headers={
-            "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)})
-    if r.status_code >= 400:
-        raise RuntimeError(f"Instagram upload failed: {r.status_code} {r.text[:300]}")
+    kind = "facebook" if _is_facebook_token(token) else "instagram"
+    print(f"[instagram] token kind: {kind} ({token[:4]}...), api host: {graph}, file {size} bytes")
+    data = open(path, "rb").read()
+    attempts = [("OAuth", {}), ("Bearer", {}), ("OAuth", {"Content-Type": "application/octet-stream"})]
+    last = None
+    for scheme, extra in attempts:
+        r = requests.post(f"{RUPLOAD}/{v}/{container}", data=data, timeout=600, headers={
+            "Authorization": f"{scheme} {token}", "offset": "0", "file_size": str(size), **extra})
+        if r.status_code < 400:
+            if scheme != "OAuth" or extra:
+                print(f"[instagram] upload worked with '{scheme}' {extra or ''}")
+            break
+        last = f"{r.status_code} {r.text[:300]}"
+        print(f"[instagram] upload attempt with '{scheme}' {extra or ''} failed: {last}")
+    else:
+        raise RuntimeError(f"Instagram upload failed: {last}")
 
     for _ in range(60):  # up to ~5 min of processing
         time.sleep(5)
