@@ -53,10 +53,9 @@ def insights_sections(token, user, posts, avg_likes):
                 "Non disponibles : le code Instagram n'a pas l'autorisation « instagram_manage_insights ».",
                 f"(réponse : {probe['error'].get('message', '')[:150]})", ""]
 
-    # per-post insights: the 200 most recent + the 40 most liked (API rate limits)
-    chosen = {p["id"]: p for p in posts[:200]}
-    for p in sorted(posts, key=lambda p: -p["likes"])[:40]:
-        chosen[p["id"]] = p
+    # per-post insights for EVERY post (set INSIGHTS_LIMIT to cap it)
+    lim = int(os.environ.get("INSIGHTS_LIMIT", "100000"))
+    chosen = {p["id"]: p for p in posts[:lim]}
 
     def get(p):
         for metrics in ("views,reach,saved,shares,total_interactions", "views,reach,saved", "views"):
@@ -70,7 +69,9 @@ def insights_sections(token, user, posts, avg_likes):
     with ThreadPoolExecutor(6) as ex:
         list(ex.map(get, chosen.values()))
     got = [p for p in chosen.values() if "views" in p]
-    L = ["## Vues (posts analysés : %d)" % len(got), ""]
+    missing = len(chosen) - len(got)
+    L = ["## Vues (posts analysés : %d sur %d%s)" % (len(got), len(chosen),
+         f" ; {missing} sans statistiques disponibles (anciens posts / photos)" if missing else ""), ""]
     if got:
         tv = sum(p["views"] for p in got)
         L += [f"- Vues totales sur ces posts : **{tv:,}**".replace(",", " "),
