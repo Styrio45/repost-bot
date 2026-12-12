@@ -41,6 +41,99 @@ def fetch(token, user, version="v23.0", limit=int(os.environ.get("LIMIT", "2000"
     return prof, posts[:limit]
 
 
+def insights_sections(token, user, posts, avg_likes):
+    """Views / reach / saves / shares per post, account views, audience age/gender/country/city."""
+    from concurrent.futures import ThreadPoolExecutor
+    base = _graph(token)
+    V = "v23.0"
+    probe = requests.get(f"{base}/{V}/{posts[0]['id']}/insights", timeout=30,
+                         params={"metric": "views", "access_token": token}).json()
+    if "error" in probe:
+        return ["## Vues / portée / enregistrements / partages", "",
+                "Non disponibles : le code Instagram n'a pas l'autorisation « instagram_manage_insights ».",
+                f"(réponse : {probe['error'].get('message', '')[:150]})", ""]
+
+    # per-post insights: the 200 most recent + the 40 most liked (API rate limits)
+    chosen = {p["id"]: p for p in posts[:200]}
+    for p in sorted(posts, key=lambda p: -p["likes"])[:40]:
+        chosen[p["id"]] = p
+
+    def get(p):
+        for metrics in ("views,reach,saved,shares,total_interactions", "views,reach,saved", "views"):
+            j = requests.get(f"{base}/{V}/{p['id']}/insights", timeout=30,
+                             params={"metric": metrics, "access_token": token}).json()
+            if "error" not in j:
+                for row in j.get("data", []):
+                    vals = row.get("values") or [{}]
+                    p[row["name"]] = (row.get("total_value") or {}).get("value", vals[0].get("value", 0)) or 0
+                return
+    with ThreadPoolExecutor(6) as ex:
+        list(ex.map(get, chosen.values()))
+    got = [p for p in chosen.values() if "views" in p]
+    L = ["## Vues (posts analysés : %d)" % len(got), ""]
+    if got:
+        tv = sum(p["views"] for p in got)
+        L += [f"- Vues totales sur ces posts : **{tv:,}**".replace(",", " "),
+              f"- Vues moyennes par post : **{tv // len(got):,}**".replace(",", " "),
+              f"- Portée moyenne : {sum(p.get('reach', 0) for p in got) // len(got):,}".replace(",", " "),
+              f"- Enregistrements moyens : {sum(p.get('saved', 0) for p in got) / len(got):.0f} · "
+              f"partages moyens : {sum(p.get('shares', 0) for p in got) / len(got):.0f}", ""]
+        recent = sorted(got, key=lambda p: p["dt"], reverse=True)
+        L += ["### 15 derniers posts", "", "| date | vues | likes | partages | enreg. | légende |", "|---|---|---|---|---|---|"]
+        for p in recent[:15]:
+            cap = (p.get("caption") or "").split("\n")[0].replace("|", "/")[:60]
+            L.append(f"| {p['dt']:%d/%m %Hh} | {p.get('views', 0):,} | {p['likes']:,} | {p.get('shares', 0)} | {p.get('saved', 0)} | {cap} |".replace(",", " "))
+        L += ["", "### Top 15 en vues", "", "| date | vues | likes | légende |", "|---|---|---|---|"]
+        for p in sorted(got, key=lambda p: -p["views"])[:15]:
+            cap = (p.get("caption") or "").split("\n")[0].replace("|", "/")[:70]
+            L.append(f"| {p['dt']:%d/%m/%y} | {p['views']:,} | {p['likes']:,} | {cap} |".replace(",", " "))
+        L.append("")
+        for key, title in (("style", "Vues moyennes par style"), ("topic", "Vues moyennes par sujet")):
+            g = {}
+            for p in got:
+                g.setdefault(p.get(key) or "?", []).append(p["views"])
+            rows = sorted(((k, sum(v) // len(v), len(v)) for k, v in g.items() if len(v) >= 3), key=lambda r: -r[1])
+            L += [f"### {title}", "", "| | vues moyennes | posts |", "|---|---|---|"]
+            L += [f"| {k} | {m:,} | {n} |".replace(",", " ") for k, m, n in rows[:20]] + [""]
+
+    # account: views over the last 30 days
+    import time as _t
+    until = int(_t.time()); since = until - 29 * 86400
+    j = requests.get(f"{base}/{V}/{user}/insights", timeout=30, params={
+        "metric": "views,reach,accounts_engaged,total_interactions", "period": "day",
+        "metric_type": "total_value", "since": since, "until": until, "access_token": token}).json()
+    L += ["## Compte : 30 derniers jours", ""]
+    if "error" in j:
+        L += [f"(non disponible : {j['error'].get('message', '')[:120]})", ""]
+    else:
+        for row in j.get("data", []):
+            val = (row.get("total_value") or {}).get("value", 0)
+            L.append(f"- {row['name']} : **{val:,}**".replace(",", " "))
+        L.append("")
+
+    # audience demographics
+    L += ["## Ton public (abonnés)", ""]
+    for bd, title in (("age", "Âge"), ("gender", "Sexe"), ("country", "Pays"), ("city", "Villes")):
+        j = requests.get(f"{base}/{V}/{user}/insights", timeout=30, params={
+            "metric": "follower_demographics", "period": "lifetime", "metric_type": "total_value",
+            "breakdown": bd, "access_token": token}).json()
+        if "error" in j:
+            L += [f"- {title} : non disponible ({j['error'].get('message', '')[:100]})"]
+            continue
+        try:
+            res = j["data"][0]["total_value"]["breakdowns"][0]["results"]
+        except (KeyError, IndexError):
+            L += [f"- {title} : aucune donnée"]
+            continue
+        tot = sum(r["value"] for r in res) or 1
+        res = sorted(res, key=lambda r: -r["value"])[:10]
+        names = {"M": "hommes", "F": "femmes", "U": "non précisé"}
+        L += [f"### {title}", ""] + [
+            f"- {names.get(r['dimension_values'][0], r['dimension_values'][0])} : {r['value'] * 100 / tot:.1f} %"
+            for r in res] + [""]
+    return L
+
+
 def write_profile(posts):
     """data/account_profile.json: what the account posts and what performs, recent posts
     weighted more (half-life 120 days). The daily bot ranks clips with it."""
@@ -188,15 +281,7 @@ def main():
         L += [f"| {k} | {len(v)} | {mean(v):.0f} |" for k, v in sorted(groups.items())] + [""]
 
         # ---- insights (views, reach, saves, shares) if the token allows it ----
-        base = _graph(token)
-        probe = requests.get(f"{base}/v23.0/{posts[0]['id']}/insights", timeout=30,
-                             params={"metric": "reach,saved,shares,views", "access_token": token}).json()
-        if "error" in probe:
-            L += ["## Vues / portée / enregistrements / partages", "",
-                  "Non disponibles : le code Instagram n'a pas l'autorisation « instagram_manage_insights ».",
-                  f"(réponse : {probe['error'].get('message', '')[:150]})", ""]
-        else:
-            L += ["## Vues / portée / enregistrements / partages", "", "Autorisation présente : à exploiter.", ""]
+        L += insights_sections(token, user, posts, avg_all)
 
         L += ["## Top 15 posts (likes)", "", "| date | likes | comm. | légende | lien |", "|---|---|---|---|---|"]
         for p in sorted(posts, key=lambda p: -p["likes"])[:15]:
