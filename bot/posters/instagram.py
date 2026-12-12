@@ -66,27 +66,29 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
     fields = ({"media_type": "STORIES", "upload_type": "resumable"} if story else
               {"media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200],
                "share_to_feed": "true" if tcfg.get("share_to_feed", True) else "false"})
-    container = _check(requests.post(f"{graph}/{v}/{user}/media", headers=auth, timeout=60,
-                                     data=fields))["id"]
-
     size = os.path.getsize(path)
     kind = "facebook" if _is_facebook_token(token) else "instagram"
     print(f"[instagram] token kind: {kind} ({token[:4]}...), api host: {graph}, file {size} bytes")
     data = open(path, "rb").read()
+    # A failed upload "burns" its container, so every retry starts with a FRESH container.
     # 'Bearer' works with the current (unified login) code; 'OAuth' is the documented fallback.
-    attempts = [("Bearer", {}), ("OAuth", {}), ("OAuth", {"Content-Type": "application/octet-stream"})]
+    attempts = [("Bearer", {}), ("OAuth", {}), ("Bearer", {}), ("OAuth", {"Content-Type": "application/octet-stream"})]
     last = None
-    for scheme, extra in attempts:
+    for n, (scheme, extra) in enumerate(attempts):
+        if n:
+            time.sleep(10)
+        container = _check(requests.post(f"{graph}/{v}/{user}/media", headers=auth, timeout=60,
+                                         data=fields))["id"]
         r = requests.post(f"{RUPLOAD}/{v}/{container}", data=data, timeout=600, headers={
             "Authorization": f"{scheme} {token}", "offset": "0", "file_size": str(size), **extra})
         if r.status_code < 400:
-            if scheme != "Bearer" or extra:
-                print(f"[instagram] upload worked with '{scheme}' {extra or ''}")
+            if n:
+                print(f"[instagram] upload worked on attempt {n + 1} ('{scheme}' {extra or ''})")
             break
         last = f"{r.status_code} {r.text[:300]}"
-        print(f"[instagram] upload attempt with '{scheme}' {extra or ''} failed: {last}")
+        print(f"[instagram] upload attempt {n + 1} ('{scheme}' {extra or ''}) failed: {last}")
     else:
-        raise RuntimeError(f"Instagram upload failed: {last}")
+        raise RuntimeError(f"Instagram upload failed after {len(attempts)} attempts: {last}")
 
     for _ in range(60):  # up to ~5 min of processing
         time.sleep(5)
