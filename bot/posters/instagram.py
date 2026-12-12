@@ -104,6 +104,17 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True) -> str:
                                 data={"creation_id": container}))["id"]
 
 
+def container_ok(container_id: str, tcfg: dict) -> bool:
+    """True if an upload made earlier (e.g. from the PC) can still be published with the current code."""
+    try:
+        token = _token()
+        r = requests.get(f"{_graph(token)}/{tcfg.get('api_version', 'v23.0')}/{container_id}", timeout=30,
+                         headers={"Authorization": f"Bearer {token}"}, params={"fields": "status_code"})
+        return r.status_code < 400 and r.json().get("status_code") == "FINISHED"
+    except Exception:
+        return False
+
+
 def publish_container(container_id: str, tcfg: dict) -> str:
     """Publish a Reel that was uploaded earlier with publish=False (e.g. from your PC)."""
     token = _token()

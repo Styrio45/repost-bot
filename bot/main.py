@@ -396,7 +396,15 @@ def main():
     if cfg["caption"].get("hashtags") == "auto":
         cfg["caption"]["hashtags"] = []
     slots = campaign.slot_times(cfg, today)
-    queued = manual.ready_queue(hist)[:len(slots)]
+    queued = []
+    from .posters import instagram as _ig
+    for q in manual.ready_queue(hist):
+        if len(queued) >= len(slots):
+            break
+        if args.dry_run or _ig.container_ok(q["container_id"], cfg["targets"]["instagram"]):
+            queued.append(q)
+        else:
+            log(f"queued {q['key']} can't be published any more (expired or old code): a searched clip takes its slot")
     for q in queued:
         q.setdefault("label", "manual"); q.setdefault("fit_score", None)
         log(f"from your PC queue: {q['key']} - {q.get('title', '')}")
