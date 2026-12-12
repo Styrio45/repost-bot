@@ -118,45 +118,55 @@ def learn_creators(cfg: dict, candidates: list[dict]) -> int:
     return added
 
 
+def _list_one(platform: str, url: str, limit: int) -> list[dict]:
+    opts = _base_opts() | {"extract_flat": "in_playlist", "playlistend": limit, "socket_timeout": 20}
+    try:
+        info = _extract(url, opts)
+    except Exception as e:  # one broken source shouldn't stop the run
+        print(f"[sources] {url}: {str(e)[:150]}")
+        return []
+    if not info:
+        print(f"[sources] {url}: nothing returned")
+        return []
+    out = []
+    for e in list(info.get("entries") or [info])[:limit]:
+        if not e or not e.get("id"):
+            continue
+        vid_url = e.get("webpage_url") or e.get("url") or ""
+        if platform == "tiktok" and not vid_url.startswith("http"):
+            vid_url = f"https://www.tiktok.com/@{info.get('uploader') or '_'}/video/{e['id']}"
+        if platform == "youtube" and not vid_url.startswith("http"):
+            vid_url = f"https://www.youtube.com/watch?v={e['id']}"
+        out.append({
+            "key": f"{platform}:{e['id']}",
+            "platform": platform,
+            "url": vid_url,
+            "title": e.get("title") or "",
+            "uploader": e.get("uploader") or e.get("channel") or info.get("uploader") or "",
+            "uploader_handle": e.get("uploader_id") or e.get("channel_id") or "",
+            "duration": e.get("duration"),
+            "description": (e.get("description") or "")[:500],
+            "source": url,
+            "views": e.get("view_count") or 0,
+        })
+    print(f"[sources] {url}: {len(out)} videos")
+    return out
+
+
 def list_candidates(cfg: dict) -> list[dict]:
+    """All sources are read in parallel (about 150 accounts/hashtags/searches)."""
+    import time
+    from concurrent.futures import ThreadPoolExecutor
     src = cfg["sources"]
     limit = src.get("per_source_limit", 15)
-    out = []
     extra = profile_creator_urls(cfg) + discovered_creator_urls(cfg)
-    for platform in ("youtube", "tiktok"):
-        for url in (src.get(platform) or []) + (extra if platform == "tiktok" else []):
-            opts = _base_opts() | {"extract_flat": "in_playlist", "playlistend": limit}
-            try:
-                info = _extract(url, opts)
-            except Exception as e:  # one broken source shouldn't stop the run
-                print(f"[sources] {url}: {e}")
-                continue
-            if not info:
-                print(f"[sources] {url}: nothing returned")
-                continue
-            entries = list(info.get("entries") or [info])
-            before = len(out)
-            for e in entries[:limit]:
-                if not e or not e.get("id"):
-                    continue
-                vid_url = e.get("webpage_url") or e.get("url") or ""
-                if platform == "tiktok" and not vid_url.startswith("http"):
-                    vid_url = f"https://www.tiktok.com/@{info.get('uploader') or '_'}/video/{e['id']}"
-                if platform == "youtube" and not vid_url.startswith("http"):
-                    vid_url = f"https://www.youtube.com/watch?v={e['id']}"
-                out.append({
-                    "key": f"{platform}:{e['id']}",
-                    "platform": platform,
-                    "url": vid_url,
-                    "title": e.get("title") or "",
-                    "uploader": e.get("uploader") or e.get("channel") or info.get("uploader") or "",
-                    "uploader_handle": e.get("uploader_id") or e.get("channel_id") or "",
-                    "duration": e.get("duration"),
-                    "description": (e.get("description") or "")[:500],
-                    "source": url,
-                    "views": e.get("view_count") or 0,
-                })
-            print(f"[sources] {url}: {len(out) - before} videos")
+    jobs = [("youtube", u) for u in src.get("youtube") or []]
+    jobs += [("tiktok", u) for u in (src.get("tiktok") or []) + extra]
+    t0 = time.time()
+    with ThreadPoolExecutor(src.get("parallel_sources", 10)) as ex:
+        results = list(ex.map(lambda j: _list_one(j[0], j[1], limit), jobs))
+    out = [c for r in results for c in r]
+    print(f"[sources] {len(jobs)} sources read in {time.time() - t0:.0f}s, {len(out)} videos")
     return out
 
 
