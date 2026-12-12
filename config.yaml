@@ -25,6 +25,9 @@ sources:
     - "ytsearch10:imperial guard vs orks meme"
     - "ytsearchdate15:warhammer 40k meme"
     - "ytsearch10:primarch edit warhammer #shorts"
+    - "ytsearch10:world eaters vs iron warriors #shorts"
+    - "ytsearch10:world eaters vs iron hands #shorts"
+    - "ytsearchdate10:world eaters edit #shorts"
     - "ytsearch15:horus heresy edit #shorts"
     - "ytsearch15:warhammer 40k edit #shorts"
     - "ytsearch15:warhammer 40k animation #shorts"
@@ -72,6 +75,8 @@ sources:
     - https://www.tiktok.com/tag/warhammermemes
     - https://www.tiktok.com/tag/40kmemes
     - https://www.tiktok.com/tag/warhammer40kmemes
+    - https://www.tiktok.com/tag/worldeaters
+    - https://www.tiktok.com/tag/horusheresy
     # Creators you credited most recently on Instagram + from your TikTok reposts.
     # Accounts that don't exist on TikTok are skipped automatically.
     - https://www.tiktok.com/@kenji.wr
@@ -163,6 +168,10 @@ style:
       lore: 0
       animation: 0
     topics:
+      world eater: 12    # your 22:46 post (World Eaters vs Iron ...): 12.6k likes in 13 h
+      iron warrior: 8
+      iron hand: 8
+      khorne: 6
       techpriest: 10
       mechanicus: 10
       ultramarine: 8
@@ -179,7 +188,7 @@ style:
              "guilliman", "horus", "lorgar", "magnus", "russ", "lion", "dorn", "vulkan",
              "ferrus", "corax", "alpharius", "omegon", "khan", "mortarion", "khorne", "nurgle",
              "tzeentch", "slaanesh", "titus", "astartes", "techpriest", "mechanicus",
-             "black templar", "blood angel", "ultramarine", "world eater", "iron warrior",
+             "black templar", "blood angel", "ultramarine", "world eater", "iron warrior", "iron hand",
              "imperial guard", "guardsman", "commissar", "tyranids", "orks", "waaagh", "adeptus"]
   exclude_keywords: ["giveaway", "sponsor", "unboxing", "live stream", "podcast",
                      "painting", "tutorial", "how to paint", "trailer", "review"]
