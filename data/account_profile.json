@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-12T12:38:03+01:00",
+ "generated": "2026-12-12T12:43:56+01:00",
  "posts": 663,
- "avg_likes_weighted": 4266,
+ "avg_likes_weighted": 4267,
  "styles": {
   "other": {
    "posts": 284,
@@ -12,7 +12,7 @@
   "meme": {
    "posts": 331,
    "share": 0.147,
-   "avg_likes": 6763,
+   "avg_likes": 6766,
    "score": 16.6
   },
   "edit": {
@@ -38,13 +38,13 @@
   "guardsman": {
    "posts": 14,
    "share": 0.019,
-   "avg_likes": 870,
+   "avg_likes": 874,
    "score": -12
   },
   "world eater": {
    "posts": 6,
    "share": 0.011,
-   "avg_likes": 12517,
+   "avg_likes": 12552,
    "score": 15
   },
   "sanguinius": {
@@ -92,7 +92,7 @@
   "fulgrim": {
    "posts": 4,
    "share": 0.009,
-   "avg_likes": 17020,
+   "avg_likes": 17021,
    "score": 15
   },
   "iron warrior": {
@@ -262,7 +262,7 @@
   "lordbepismaximus": {
    "posts": 7,
    "share": 0.011,
-   "avg_likes": 2610,
+   "avg_likes": 2618,
    "score": -10
   },
   "meismorphs": {
@@ -274,7 +274,7 @@
   "warhammer 40,000": {
    "posts": 1,
    "share": 0.01,
-   "avg_likes": 1541,
+   "avg_likes": 1556,
    "score": 0
   },
   "kenji.wr": {
@@ -292,7 +292,7 @@
   "zabanen_pzdc": {
    "posts": 1,
    "share": 0.009,
-   "avg_likes": 56412,
+   "avg_likes": 56420,
    "score": 0
   },
   "chapter master valrak": {
@@ -328,7 +328,7 @@
   "the_barberik2.0": {
    "posts": 1,
    "share": 0.009,
-   "avg_likes": 2366,
+   "avg_likes": 2367,
    "score": 0
   },
   "adwordx": {
@@ -442,7 +442,7 @@
   "scaraboccult": {
    "posts": 1,
    "share": 0.008,
-   "avg_likes": 18006,
+   "avg_likes": 18007,
    "score": 0
   },
   "hoodguard": {
