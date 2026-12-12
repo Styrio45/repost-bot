@@ -1,4 +1,4 @@
-# Upload test (nothing published) 12/12/2026 10:51
+# Upload test (nothing published) 12/12/2026 11:08
 
 Rejected so far (all runs): 107
 
@@ -13,15 +13,15 @@ All credits to MeisMorphs
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-## Custodes vs Clowns #doge #dogehammer #dogehammerfortykay #dogehammer4...
+## Red Thirsty on Main #dogehammer #dogehammer40k #dogehammerfortykay #w...
 
-- Source: https://www.tiktok.com/@dogehammerfortykay/video/7256557398666611974
+- Source: https://www.tiktok.com/@dogehammerfortykay/video/7205645247940971781
 - Creator: dogehammerfortykay
-- Score: 100 (keywords: warhammer, 40k, 40000, eldar, aeldari, custodes, adeptus)
-- **Instagram upload test: FAILED - Instagram API error 400: {'error': {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'fbtrace_id': 'AWINi_-E464Y0Nk6Xvii4Zg'}}**
+- Score: 100 (keywords: warhammer, 40k, astartes, astartes, adeptus)
+- **Instagram upload test: FAILED - Instagram API error 400: {'error': {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'fbtrace_id': 'ATMy5z33kfm1qLYK_5VBM1Y'}}**
 
 ```
-Custodes vs Clowns
+Red Thirsty on Main
 All credits to dogehammerfortykay
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
