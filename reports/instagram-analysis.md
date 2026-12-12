@@ -1,8 +1,8 @@
 # Analyse Instagram @astraquantinutum40k
 
-Généré le 12/12/2026 12:06 · 663 posts analysés
+Généré le 12/12/2026 12:10 · 663 posts analysés
 
-- Abonnés : 73826 · abonnements : 0 · posts au total : 646
+- Abonnés : 73829 · abonnements : 0 · posts au total : 646
 - Bio : Warhammer 40k simulator on steroid. / I'm a simple hooman i like your content i repost. / Dm for removal
 
 - Rythme : 5.9 posts/semaine (du 10/10/2024 au 12/12/2026)
@@ -19,7 +19,7 @@ Généré le 12/12/2026 12:06 · 663 posts analysés
 - mardi : 11848 (80 posts)
 - samedi : 11351 (88 posts)
 - mercredi : 9307 (105 posts)
-- vendredi : 7719 (80 posts)
+- vendredi : 7720 (80 posts)
 - lundi : 7582 (77 posts)
 - jeudi : 6907 (110 posts)
 
@@ -30,7 +30,7 @@ Généré le 12/12/2026 12:06 · 663 posts analysés
 - 08h : 15977 (23 posts)
 - 16h : 15807 (17 posts)
 - 15h : 14133 (29 posts)
-- 22h : 13561 (36 posts)
+- 22h : 13563 (36 posts)
 - 05h : 12695 (19 posts)
 - 10h : 12490 (38 posts)
 - 14h : 11354 (50 posts)
@@ -142,21 +142,21 @@ Généré le 12/12/2026 12:06 · 663 posts analysés
 | tyranid | 12085 | +24 % | 7 |
 | blood angel | 11878 | +22 % | 3 |
 | eldar | 11600 | +19 % | 6 |
-| général | 9476 | -2 % | 441 |
+| général | 9511 | -2 % | 438 |
 | horus | 8955 | -8 % | 20 |
+| world eater | 8838 | -9 % | 6 |
 | black templar | 8396 | -14 % | 10 |
-| world eater | 8076 | -17 % | 5 |
 | iron warrior | 6916 | -29 % | 8 |
-| guardsman | 6331 | -35 % | 15 |
+| guardsman | 5963 | -39 % | 14 |
 | fulgrim | 5143 | -47 % | 4 |
 | necron | 5040 | -48 % | 8 |
 | tzeentch | 4380 | -55 % | 3 |
 | titus | 4377 | -55 % | 11 |
 | guilliman | 4198 | -57 % | 13 |
+| iron hand | 4051 | -58 % | 3 |
 | angron | 3912 | -60 % | 4 |
 | custodes | 2961 | -70 % | 13 |
 | sanguinius | 2827 | -71 % | 14 |
-| slaanesh | 2458 | -75 % | 6 |
 
 ## Par créateur crédité
 
@@ -166,7 +166,7 @@ Généré le 12/12/2026 12:06 · 663 posts analysés
 |---|---|---|---|
 | kieranbartonvo | 46765 | +382 % | 3 |
 | curtis c coomber | 31099 | +220 % | 4 |
-| lordbepismaximus | 30997 | +219 % | 7 |
+| lordbepismaximus | 30999 | +219 % | 7 |
 | emwattnot | 30511 | +214 % | 6 |
 | chrono the harlequin | 22410 | +131 % | 4 |
 | og creator | 18242 | +88 % | 8 |
@@ -188,7 +188,7 @@ Généré le 12/12/2026 12:06 · 663 posts analysés
 | bazingagamingvideos | 2820 | -71 % | 5 |
 | warhammer | 2505 | -74 % | 6 |
 | chaoticvoices | 2270 | -77 % | 7 |
-| og creator. | 1885 | -81 % | 8 |
+| og creator. | 2105 | -78 % | 7 |
 
 ## Par longueur de légende
 
@@ -197,7 +197,7 @@ Généré le 12/12/2026 12:06 · 663 posts analysés
 | | likes moyens | vs moyenne | posts |
 |---|---|---|---|
 | longue (5+ mots) | 9913 | +2 % | 631 |
-| courte (≤ 4 mots) | 5705 | -41 % | 32 |
+| courte (≤ 4 mots) | 5706 | -41 % | 32 |
 
 ## Évolution mois par mois
 
@@ -221,7 +221,7 @@ Généré le 12/12/2026 12:06 · 663 posts analysés
 | 2026-09 | 3 | 2857 |
 | 2026-10 | 53 | 2957 |
 | 2026-11 | 46 | 4545 |
-| 2026-12 | 4 | 3530 |
+| 2026-12 | 4 | 3545 |
 
 ## Vues / portée / enregistrements / partages
 
@@ -250,7 +250,7 @@ Non disponibles : le code Instagram n'a pas l'autorisation « instagram_manage_i
 
 ## 30 dernières légendes (texte complet)
 
-### 12/12/2026 12:02 · 6 likes
+### 12/12/2026 12:02 · 15 likes
 
 ```
 Parry This, Guardsman
@@ -258,7 +258,7 @@ All credits to lordbepismaximus
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 12/12/2026 12:00 · 12 likes
+### 12/12/2026 12:00 · 17 likes
 
 ```
 Kill My Sons/Your Brothers
@@ -266,13 +266,14 @@ All credits to MeisMorphs
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 11/12/2026 22:46 · 12616 likes
+### 11/12/2026 22:46 · 12653 likes
 
 ```
+World Eaters vs Iron Warriors / Iron Hands
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 11/12/2026 22:41 · 1485 likes
+### 11/12/2026 22:41 · 1494 likes
 
 ```
 Astartes II Final Trailer | Warhammer+
@@ -297,7 +298,7 @@ All credits to @hood_guard
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 23/11/2026 12:01 · 56380 likes
+### 23/11/2026 12:01 · 56385 likes
 
 ```
 Space racism 
