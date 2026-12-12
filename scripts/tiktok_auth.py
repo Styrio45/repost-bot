@@ -23,9 +23,14 @@ REDIRECT = "http://localhost:8765/callback"
 
 
 def main():
-    if len(sys.argv) < 3:
-        raise SystemExit("Utilisation : python scripts/tiktok_auth.py CLIENT_KEY CLIENT_SECRET")
-    key, secret = sys.argv[1].strip(), sys.argv[2].strip()
+    if len(sys.argv) >= 3:
+        key, secret = sys.argv[1].strip(), sys.argv[2].strip()
+    else:
+        print("Colle tes clés TikTok (onglet Sandbox > App details > Credentials), puis Entrée.\n")
+        key = input("Client key    : ").strip()
+        secret = input("Client secret : ").strip()
+    if not key or not secret:
+        raise SystemExit("Il manque une clé.")
     verifier = secrets.token_urlsafe(64)[:64]
     challenge = hashlib.sha256(verifier.encode()).hexdigest()   # TikTok desktop: hex SHA-256
     state = secrets.token_urlsafe(8)
