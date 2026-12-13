@@ -39,18 +39,20 @@ def make_vertical(path: str) -> str:
 
     Instagram rejects many TikTok/YouTube files as they are (HEVC "bytevc1" video,
     index at the end of the file, odd frame rates...). Output: H.264 High,
-    yuv420p, max 30 fps, 1080 px wide, AAC 48 kHz stereo, index at the start.
+    yuv420p, source frame rate up to 60 fps, 1080 px wide (the most Instagram/TikTok
+    display: 4K sources are downscaled here with Lanczos, sharper than a 1080p source),
+    high bitrate (CRF 17, up to 20 Mb/s), AAC 192 kb/s, index at the start.
     Landscape and square clips get a blurred 9:16 background.
     """
     info = probe(path)
     out = str(Path(path).with_name(Path(path).stem + "_ig.mp4"))
     if info["height"] >= 1.7 * info["width"]:      # already (about) 9:16
-        vf = ["-vf", "scale=1080:-2:flags=lanczos,fps=30,format=yuv420p"]
+        vf = ["-vf", "scale=1080:-2:flags=lanczos,format=yuv420p"]
         maps = ["-map", "0:v:0", "-map", "0:a:0?"]
     else:
         fc = ("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
               "boxblur=20:5[bg];[0:v]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,"
-              "fps=30,format=yuv420p[v]")
+              "format=yuv420p[v]")
         vf = ["-filter_complex", fc]
         maps = ["-map", "[v]", "-map", "0:a:0?"]
     has_audio = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
@@ -61,9 +63,10 @@ def make_vertical(path: str) -> str:
         maps = [m if m != "0:a:0?" else "1:a:0" for m in maps] + ["-shortest"]
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-i", path, *extra_in, *vf, *maps,
-         "-c:v", "libx264", "-profile:v", "high", "-level", "4.1", "-preset", "veryfast", "-crf", "21",
-         "-maxrate", "8M", "-bufsize", "16M", "-g", "60",
-         "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+         "-fpsmax", "60",                  # keep the source frame rate (60 fps stays 60)
+         "-c:v", "libx264", "-profile:v", "high", "-level", "4.2", "-preset", "medium", "-crf", "17",
+         "-maxrate", "20M", "-bufsize", "40M", "-g", "120",
+         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
          "-movflags", "+faststart", out],
         check=True)
     return out
@@ -98,6 +101,6 @@ def best_segment(path: str, length: float) -> str:
     out = str(Path(path).with_name(Path(path).stem + "_cut.mp4"))
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{best_t:.2f}", "-i", path, "-t", str(length),
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "128k",
+         "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-c:a", "aac", "-b:a", "256k",
          "-movflags", "+faststart", out], check=True)
     return out
