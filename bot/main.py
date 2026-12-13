@@ -552,7 +552,9 @@ def main():
         while not out["results"].get("instagram") and not clip.get("container_id") and tries < 2:
             # Instagram refused this video: never lose the slot, take another clip right away
             tries += 1
-            hist["rejected"][clip["key"]] = f"Instagram refused the video: {str(out['errors'])[:150]}"
+            err = str(out["errors"])
+            if "2207085" not in err and "ProcessingFailedError" not in err:   # Meta's own server errors: the clip is fine, keep it
+                hist["rejected"][clip["key"]] = f"Instagram refused the video: {err[:150]}"
             log(f"Instagram refused {clip['key']}; picking a replacement ({tries}/2)")
             done_today = [p for p in hist["posted"] if p.get("posted_at", "")[:10] == today.isoformat()]
             planned = [c for c in clips if c is not clip]          # clips already planned for later slots
