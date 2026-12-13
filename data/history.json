@@ -10544,7 +10544,9 @@
     "youtube:AbPL93b0BME": "duration 5968s",
     "tiktok:7282465639460179205": "Instagram refused the video: {'instagram': 'Instagram upload failed after 4 attempts: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request proces",
     "youtube:51QdJgLDzBo": "duration 12181s",
-    "tiktok:7205645247940971781": "Instagram refused the video: {'instagram': 'Instagram upload failed after 4 attempts: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request proces"
+    "tiktok:7205645247940971781": "Instagram refused the video: {'instagram': 'Instagram upload failed after 4 attempts: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request proces",
+    "tiktok:7217390955349986566": "Instagram refused the video: {'instagram': 'Instagram upload failed after 4 attempts: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request proces",
+    "tiktok:7714873400346299670": "Instagram refused the video: {'instagram': \"Instagram API error 400: {'error': {'message': 'Fatal', 'code': -1, 'type': 'OAuthException', 'error_subcode': 2207085, 'is_transient':"
   },
   "post_days": [
     "2026-12-12",
