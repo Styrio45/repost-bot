@@ -176,10 +176,7 @@ def download(cand: dict, workdir: Path) -> dict | None:
     workdir.mkdir(parents=True, exist_ok=True)
     safe = cand["key"].replace(":", "_")
     opts = _base_opts() | {
-        # best quality the source offers (4K included); we downscale ourselves with a
-        # high-quality filter, which is sharper than a 1080p source
-        "format": "bestvideo*+bestaudio/best",
-        "format_sort": ["res", "fps", "br"],
+        "format": "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/bv*[height<=1920]+ba/b",
         "merge_output_format": "mp4",
         "outtmpl": str(workdir / f"{safe}.%(ext)s"),
         "ignoreerrors": False,

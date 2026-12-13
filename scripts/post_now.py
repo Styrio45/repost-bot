@@ -34,7 +34,7 @@ def main():
         print(f"Fichier déjà téléchargé : {path.name}")
     else:
         DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
-        dl = opts | {"format": "bestvideo*+bestaudio/best", "format_sort": ["res", "fps", "br"], "merge_output_format": "mp4",
+        dl = opts | {"format": "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b", "merge_output_format": "mp4",
                      "outtmpl": str(DOWNLOAD_DIR / "%(title).100s [%(id)s].%(ext)s"), "windowsfilenames": True}
         with YoutubeDL(dl) as y:
             info = y.extract_info(url, download=True)

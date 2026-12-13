@@ -254,24 +254,11 @@ def build_caption(cfg, clip) -> tuple[str, str]:
 
 
 def post_reel(src, path, caption, tcfg, publish=True):
-    """Instagram Reel with a fallback ladder: high quality -> lighter -> small (<20 MB).
-    Returns (media id, file actually accepted)."""
+    """Instagram Reel, same upload as the version that worked on 12 Dec.
+    Returns (media id, file posted)."""
     from .posters import instagram
-    tiers = [("high quality", lambda: path),
-             ("lighter encode", lambda: media.make_vertical(src, safe=True)),
-             ("small file", lambda: media.make_vertical(src, small=True))]
-    last = None
-    for name, make in tiers:
-        f = make()
-        try:
-            mid = instagram.post(f, caption, tcfg, publish=publish)
-            if name != "high quality":
-                log(f"Instagram accepted the {name} ({media.describe(f)})")
-            return mid, f
-        except Exception as e:
-            last = e
-            log(f"Instagram refused the {name} ({media.describe(f)}): {str(e)[:160]}")
-    raise last
+    return instagram.post(path, caption, tcfg, publish=publish), path
+
 
 def publish(cfg, clip) -> dict:
     from .posters import instagram, tiktok, youtube

@@ -111,7 +111,7 @@ def download(url: str, out: Path) -> Path:
         import gdown
         gdown.download(url, str(out), quiet=False, fuzzy=True)
     elif re.search(r"youtu\.?be", url):
-        opts = _base_opts() | {"format": "bestvideo*+bestaudio/best", "format_sort": ["res", "fps", "br"],
+        opts = _base_opts() | {"format": "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/bv*[height<=1080]+ba/b",
                                "merge_output_format": "mp4", "outtmpl": str(out.with_suffix(".%(ext)s")),
                                "ignoreerrors": False}
         with YoutubeDL(opts) as y:
@@ -145,8 +145,8 @@ def split(path: Path, part_max: float) -> list[Path]:
     for i in range(n):
         out = path.with_name(f"{path.stem}_part{i + 1}.mp4")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{bounds[i]:.2f}", "-i", str(path),
-                        "-t", f"{bounds[i + 1] - bounds[i]:.2f}", "-c:v", "libx264", "-preset", "fast",
-                        "-crf", "12", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(out)],
+                        "-t", f"{bounds[i + 1] - bounds[i]:.2f}", "-c:v", "libx264", "-preset", "veryfast",
+                        "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)],
                        check=True)
         parts.append(out)
     return parts
