@@ -11,7 +11,7 @@ on:
       mode:
         description: "dry-run = no posting · upload-test = upload to Instagram without publishing · now = post immediately · scheduled = wait for 12:00"
         type: choice
-        options: [dry-run, upload-test, tiktok-test, now, scheduled]
+        options: [dry-run, upload-test, tiktok-test, now, scheduled, planned]
         default: dry-run
       url:
         description: "Optional: one YouTube/TikTok link to process instead of searching (with upload-test or now)"
@@ -89,6 +89,7 @@ jobs:
             dry-run) python -m bot.main --dry-run ;;
             upload-test) python -m bot.main --upload-test ;;
             tiktok-test) python -m bot.main --tiktok-test ;;
+            planned) python -m bot.main --planned ;;
             *)       python -m bot.main ;;
           esac
 

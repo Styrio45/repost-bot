@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import campaign, dedupe, language, manual, media, sources, variety
+from . import campaign, dedupe, language, manual, media, planned, sources, variety
 from .state import ROOT, load_config, load_history, save_history, seen_keys
 
 WORK = ROOT / "work"
@@ -303,7 +303,7 @@ def publish(cfg, clip) -> dict:
         except Exception as e:
             errors["youtube_shorts"] = str(e)[:500]; log(f"YouTube FAILED: {e}")
     ig_on = t.get("instagram", {}).get("enabled")
-    if t["tiktok"]["enabled"] and (results.get("instagram") or not ig_on):   # same clip as Instagram, never a refused one
+    if t["tiktok"]["enabled"] and not clip.get("skip_tiktok") and (results.get("instagram") or not ig_on):   # same clip as Instagram, never a refused one
         try:
             results["tiktok"] = tiktok.post(path, full_cap, t["tiktok"])
             log(f"TikTok posted: publish_id={results['tiktok']}")
@@ -428,6 +428,8 @@ def main():
     ap.add_argument("--upload-test", action="store_true",
                     help="pick clips and upload them to Instagram WITHOUT publishing (invisible test)")
     ap.add_argument("--url", default="", help="process this one link (with --upload-test or --now)")
+    ap.add_argument("--planned", action="store_true",
+                    help="post the clip planned in data/planned.json for the coming hour")
     ap.add_argument("--tiktok-test", action="store_true",
                     help="pick one clip and send it to your TikTok drafts (nothing public)")
     args = ap.parse_args()
@@ -456,7 +458,15 @@ def main():
         return
     hist.setdefault("post_slots", [])
     run_slot = None
-    if not args.now and not args.dry_run:
+    plan = planned.load()
+    if args.planned:
+        entry = planned.next_due(plan, now)
+        if not entry:
+            log("nothing planned for this hour"); return
+        run_slot = planned.at(entry)
+        today = run_slot.astimezone(tz).date()
+        log(f"this run is for the planned {run_slot:%d/%m %H:%M} post: {entry['title']}")
+    elif not args.now and not args.dry_run:
         run_slot, why = campaign.next_slot(cfg, now, hist["post_slots"])
         if not run_slot:
             log(f"nothing to do: {why}"); return
@@ -495,8 +505,17 @@ def main():
     for q in queued:
         q.setdefault("label", "manual"); q.setdefault("fit_score", None)
         log(f"from your PC queue: {q['key']} - {q.get('title', '')}")
-    clips = queued + pick_clips(cfg, hist, len(slots) - len(queued),
-                                extra=manual.as_history_entries())
+    entry = planned.due(plan, run_slot) if run_slot else None
+    clips = []
+    if entry:
+        try:
+            clips = [planned.prepare(entry, WORK)]
+            log(f"planned clip for this slot: {entry['title']} ({entry['url']})")
+        except Exception as e:
+            log(f"planned clip could not be prepared ({e}); a searched clip takes the slot")
+    if not clips:
+        clips = queued + pick_clips(cfg, hist, len(slots) - len(queued),
+                                    extra=manual.as_history_entries())
     save_history(hist)
     if args.dry_run:
         title = "Upload test (nothing published)" if args.upload_test else "Dry run"
@@ -568,8 +587,8 @@ def main():
                 hist["rejected"][clip["key"]] = f"Instagram refused the video: {err[:150]}"
             log(f"Instagram refused {clip['key']}; picking a replacement ({tries}/2)")
             done_today = [p for p in hist["posted"] if p.get("posted_at", "")[:10] == today.isoformat()]
-            planned = [c for c in clips if c is not clip]          # clips already planned for later slots
-            repl = pick_clips(cfg, hist, 1, extra=manual.as_history_entries() + done_today + planned,
+            later = [c for c in clips if c is not clip]          # clips already planned for later slots
+            repl = pick_clips(cfg, hist, 1, extra=manual.as_history_entries() + done_today + later,
                               exclude={c["key"] for c in clips})
             save_history(hist)
             if not repl:
@@ -589,6 +608,9 @@ def main():
         })
         save_history(hist)
 
+    if entry:
+        entry["done"] = True; entry["result"] = "posted" if not failed_slots else "failed"
+        planned.save(plan)
     if run_slot:
         hist["post_slots"].append(run_slot.isoformat())
     if today.isoformat() not in hist["post_days"]:
