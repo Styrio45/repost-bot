@@ -1,30 +1,30 @@
-# Upload test (nothing published) 12/12/2026 12:28
+# Upload test (nothing published) 13/12/2026 06:58
 
-Rejected so far (all runs): 117
+Rejected so far (all runs): 118
 
-## The Lamenters Experience Songs used: In the Hall of the Mountain King...
+## the secret Skitarii Cancer no Jutsu #darktide #warhammer40k #40klore
 
-- Source: https://www.tiktok.com/@dogehammerfortykay/video/7240087455440063749
-- Creator: dogehammerfortykay
-- Score: 100 (keywords: warhammer, 40k, 40000, astartes, astartes, adeptus)
-- **Instagram upload test: FAILED - Instagram upload failed after 4 attempts: 400 {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}**
+- Source: https://www.tiktok.com/@dreadanon/video/7651409948336721174
+- Creator: dreadanon
+- Score: 100 (keywords: warhammer, 40k, lore)
+- **Instagram upload test: OK - container 17960554419316325 ready (not published) - video 1080x1920, 38s | story: OK (container 17960554425316325 ready (not published))**
 
 ```
-The Lamenters Experience Songs used: In the Hall of the Mountain King...
-All credits to dogehammerfortykay
+the secret Skitarii Cancer no Jutsu
+All credits to dreadanon
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-## World Eaters edit - Butchers Nails #warhammercommunity #warhammer40k ...
+## The good guys of 40K (tyberos older than necron civilisation) #fyp #e...
 
-- Source: https://www.tiktok.com/@elvis_pretzle/video/7714213175457041685
-- Creator: elvis_pretzle
-- Score: 100 (keywords: warhammer, 40k, world eater)
-- **Instagram upload test: OK - container 17960422125316325 ready (not published) - video 1080x1920, 45s | story: OK (container 17960422155316325 ready (not published))**
+- Source: https://www.tiktok.com/@boris40k/video/7706947152437677344
+- Creator: boris40k
+- Score: 100 (keywords: warhammer, 40k, 40000, necron, curze, lorgar)
+- **Instagram upload test: OK - container 17960554473316325 ready (not published) - video 1080x1920, 26s | story: OK (container 17960554575316325 ready (not published))**
 
 ```
-World Eaters edit
-All credits to elvis_pretzle
+The good guys of 40K (tyberos older than necron civilisation) @✠ @dhitmt @checkers @🦭🇦🇶🇵🇱🇪🇺 @Carl_ @HELL5CREAM
+All credits to boris40k
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
