@@ -538,21 +538,32 @@ def main():
         shutil.rmtree(WORK, ignore_errors=True)
         return
     if not clips:
-        log("no suitable new clips found today"); return
+        log("no suitable new clips found today"); save_history(hist); sys.exit(1)   # red run = you get an email
     if len(clips) < len(slots):
         log(f"only found {len(clips)} clip(s) today")
 
+    failed_slots = 0
     for i, clip in enumerate(clips):
         if not args.now:
             sleep_until(slots[i])
         elif i > 0:
             time.sleep(60)
         out = publish(cfg, clip)
-        tries = 0
-        while not out["results"].get("instagram") and not clip.get("container_id") and tries < 2:
+        tries = waits = 0
+        while not out["results"].get("instagram") and not clip.get("container_id"):
+            err = str(out["errors"])
+            if ("2207085" in err or "ProcessingFailedError" in err) and waits < 5:
+                # Meta's servers are failing (not the clip): another clip would fail the same way,
+                # so wait and retry the same clip, for up to ~2 hours, instead of giving up the slot
+                waits += 1
+                log(f"Instagram servers are failing (Meta-side error); retrying in 20 min ({waits}/5)")
+                time.sleep(20 * 60)
+                out = publish(cfg, clip)
+                continue
+            if tries >= 2:
+                break
             # Instagram refused this video: never lose the slot, take another clip right away
             tries += 1
-            err = str(out["errors"])
             if "2207085" not in err and "ProcessingFailedError" not in err:   # Meta's own server errors: the clip is fine, keep it
                 hist["rejected"][clip["key"]] = f"Instagram refused the video: {err[:150]}"
             log(f"Instagram refused {clip['key']}; picking a replacement ({tries}/2)")
@@ -567,6 +578,7 @@ def main():
             out = publish(cfg, clip)
         if not out["results"].get("instagram"):
             log(f"nothing could be posted for slot {i + 1}")
+            failed_slots += 1
             continue
         hist["posted"].append({
             "key": clip["key"], "url": clip["url"],
@@ -583,7 +595,7 @@ def main():
         hist["post_days"].append(today.isoformat())
     save_history(hist)
     shutil.rmtree(WORK, ignore_errors=True)
-    if any(p.get("errors") for p in hist["posted"][-len(clips):]):
+    if failed_slots or any(p.get("errors") for p in hist["posted"][-len(clips):]):
         sys.exit(1)  # makes the GitHub run show red so you notice
 
 
