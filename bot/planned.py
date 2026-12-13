@@ -63,3 +63,15 @@ def prepare(entry, workdir) -> dict:
                 skip_tiktok=not entry.get("tiktok", True))
     clip["hashes"] = dedupe.frame_hashes(media.frames(clip["path"], workdir / "frames"))
     return clip
+
+
+def keys(plan) -> set:
+    return {key(e) for e in plan if e.get("url")}
+
+
+def history_entries(plan, skip=None) -> list[dict]:
+    """Planned clips not posted yet count for the variety rules of searched clips
+    (creator, style, topic), as if they were already posted on their day."""
+    return [{"key": key(e), "url": e["url"], "title": e["title"], "uploader": e["credit"],
+             "description": e.get("kind", ""), "hashes": [], "posted_at": e["at"]}
+            for e in plan if e.get("url") and not e.get("done") and e is not skip]

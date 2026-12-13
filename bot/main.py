@@ -133,7 +133,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
         return []
     previous = hist["posted"] + (extra or [])
     today_s = datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat()
-    posted_today = [p for p in hist["posted"] if str(p.get("posted_at", ""))[:10] == today_s]
+    posted_today = [p for p in previous if str(p.get("posted_at", ""))[:10] == today_s]   # incl. planned/PC clips of today
     from .judge import is_trusted, judge, judge_free, judge_trusted
     use_ai = cfg["claude"].get("enabled", True)
     if use_ai:
@@ -507,15 +507,26 @@ def main():
         log(f"from your PC queue: {q['key']} - {q.get('title', '')}")
     entry = planned.due(plan, run_slot) if run_slot else None
     clips = []
-    if entry:
+    if entry and entry.get("url"):
         try:
-            clips = [planned.prepare(entry, WORK)]
-            log(f"planned clip for this slot: {entry['title']} ({entry['url']})")
+            pc = planned.prepare(entry, WORK)
+            d = cfg["dedupe"]
+            dup = dedupe.is_duplicate(pc["hashes"], hist["posted"], d["frame_distance"], d["matching_frames"])
+            why = variety.check(cfg, pc, hist["posted"], [])
+            if dup or (why and why.startswith("same title")):   # never a recycled post, even planned
+                log(f"planned clip already on the account ({dup['key'] if dup else why}): a searched clip takes the slot")
+                entry["skipped"] = "already posted"
+            else:
+                clips = [pc]
+                log(f"planned clip for this slot: {entry['title']} ({entry['url']})")
         except Exception as e:
             log(f"planned clip could not be prepared ({e}); a searched clip takes the slot")
     if not clips:
+        if entry:
+            log("planned slot: the bot searches a clip that differs from the rest of the day")
         clips = queued + pick_clips(cfg, hist, len(slots) - len(queued),
-                                    extra=manual.as_history_entries())
+                                    extra=manual.as_history_entries() + planned.history_entries(plan, entry),
+                                    exclude=planned.keys(plan))
     save_history(hist)
     if args.dry_run:
         title = "Upload test (nothing published)" if args.upload_test else "Dry run"
@@ -588,8 +599,8 @@ def main():
             log(f"Instagram refused {clip['key']}; picking a replacement ({tries}/2)")
             done_today = [p for p in hist["posted"] if p.get("posted_at", "")[:10] == today.isoformat()]
             later = [c for c in clips if c is not clip]          # clips already planned for later slots
-            repl = pick_clips(cfg, hist, 1, extra=manual.as_history_entries() + done_today + later,
-                              exclude={c["key"] for c in clips})
+            repl = pick_clips(cfg, hist, 1, extra=manual.as_history_entries() + done_today + later + planned.history_entries(plan, entry),
+                              exclude={c["key"] for c in clips} | planned.keys(plan))
             save_history(hist)
             if not repl:
                 break

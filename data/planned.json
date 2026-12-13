@@ -1,50 +1,41 @@
 [
   {
     "at": "2026-12-14T09:00:00+01:00",
-    "url": "https://www.tiktok.com/@_/video/7205645247940971781",
-    "title": "Red Thirsty on Main",
-    "credit": "dogehammerfortykay",
-    "tiktok": false,
+    "search": true,
+    "title": "(clip choisi par le bot : autre créateur, autre style)",
     "done": false
   },
   {
     "at": "2026-12-14T12:00:00+01:00",
-    "url": "https://www.tiktok.com/@_/video/7718858862727580950",
-    "title": "Moth Mortarion Tries Showing Off To Snake Fulgrim",
-    "credit": "idioticsynergy",
-    "tiktok": true,
-    "done": false
-  },
-  {
-    "at": "2026-12-14T14:00:00+01:00",
-    "url": "https://www.tiktok.com/@_/video/7217390955349986566",
-    "title": "Karl Franz Hates Saurus",
-    "credit": "dogehammerfortykay",
-    "tiktok": true,
+    "search": true,
+    "title": "(clip choisi par le bot : autre créateur, autre style)",
     "done": false
   },
   {
     "at": "2026-12-14T16:00:00+01:00",
-    "url": "https://www.tiktok.com/@_/video/7282465639460179205",
-    "title": "Space Sharks the Outer Dank",
-    "credit": "dogehammerfortykay",
-    "tiktok": false,
+    "search": true,
+    "title": "(clip choisi par le bot : autre créateur, autre style)",
     "done": false
   },
   {
     "at": "2026-12-14T19:00:00+01:00",
-    "url": "https://www.tiktok.com/@_/video/7714873400346299670",
-    "title": "Space Marine Heavy Intercessors Use Armoured Impact Against The Necrons",
-    "credit": "idioticsynergy",
-    "tiktok": true,
+    "search": true,
+    "title": "(clip choisi par le bot : autre créateur, autre style)",
     "done": false
   },
   {
     "at": "2026-12-14T22:00:00+01:00",
-    "url": "https://www.tiktok.com/@_/video/7240087455440063749",
-    "title": "The Lamenters Experience",
+    "search": true,
+    "title": "(clip choisi par le bot : autre créateur, autre style)",
+    "done": false
+  },
+  {
+    "at": "2026-12-20T16:00:00+01:00",
+    "url": "https://www.tiktok.com/@_/video/7217390955349986566",
+    "title": "Karl Franz Hates Saurus",
     "credit": "dogehammerfortykay",
-    "tiktok": false,
+    "kind": "meme",
+    "tiktok": true,
     "done": false
   }
 ]
