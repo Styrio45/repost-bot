@@ -252,6 +252,27 @@ def build_caption(cfg, clip) -> tuple[str, str]:
     return cap, full
 
 
+
+def post_reel(src, path, caption, tcfg, publish=True):
+    """Instagram Reel with a fallback ladder: high quality -> lighter -> small (<20 MB).
+    Returns (media id, file actually accepted)."""
+    from .posters import instagram
+    tiers = [("high quality", lambda: path),
+             ("lighter encode", lambda: media.make_vertical(src, safe=True)),
+             ("small file", lambda: media.make_vertical(src, small=True))]
+    last = None
+    for name, make in tiers:
+        f = make()
+        try:
+            mid = instagram.post(f, caption, tcfg, publish=publish)
+            if name != "high quality":
+                log(f"Instagram accepted the {name} ({media.describe(f)})")
+            return mid, f
+        except Exception as e:
+            last = e
+            log(f"Instagram refused the {name} ({media.describe(f)}): {str(e)[:160]}")
+    raise last
+
 def publish(cfg, clip) -> dict:
     from .posters import instagram, tiktok, youtube
     ig_cfg = cfg["targets"].get("instagram", {})
@@ -276,17 +297,10 @@ def publish(cfg, clip) -> dict:
     t = cfg["targets"]
     if t.get("instagram", {}).get("enabled"):
         try:
-            results["instagram"] = instagram.post(path, full_cap, t["instagram"])
+            results["instagram"], path = post_reel(clip["path"], path, full_cap, t["instagram"])
             log(f"Instagram Reel posted: media id {results['instagram']}")
         except Exception as e:
-            log(f"Instagram refused the high-quality file ({media.describe(path)}): {str(e)[:160]}")
-            try:   # second chance: lighter encode (30 fps, 10 Mb/s), same 1080x1920
-                path = media.make_vertical(clip["path"], safe=True)
-                log(f"retrying with a lighter encode ({media.describe(path)})")
-                results["instagram"] = instagram.post(path, full_cap, t["instagram"])
-                log(f"Instagram Reel posted (lighter encode): media id {results['instagram']}")
-            except Exception as e2:
-                errors["instagram"] = str(e2)[:500]; log(f"Instagram FAILED: {e2}")
+            errors["instagram"] = str(e)[:500]; log(f"Instagram FAILED: {e}")
         if results.get("instagram") and t["instagram"].get("also_story"):
             try:   # a failed story never blocks the Reel
                 results["instagram_story"] = instagram.post_story(path, t["instagram"])
@@ -380,7 +394,7 @@ def single_url(cfg, hist, url: str, publish: bool) -> None:
         report(["- **Not published: this clip was already posted (no recycled content).**"])
         return
     try:
-        res = instagram.post(path, caption, cfg["targets"]["instagram"], publish=publish)
+        res, path = post_reel(clip["path"], path, caption, cfg["targets"]["instagram"], publish=publish)
         lines.append(f"- **Instagram: OK - {res}**")
         if publish:
             hist["posted"].append({"key": clip["key"], "url": url, "title": clip["caption"],
