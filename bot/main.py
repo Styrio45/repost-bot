@@ -315,7 +315,8 @@ def publish(cfg, clip) -> dict:
             log(f"YouTube Short posted: https://youtu.be/{results['youtube_shorts']}")
         except Exception as e:
             errors["youtube_shorts"] = str(e)[:500]; log(f"YouTube FAILED: {e}")
-    if t["tiktok"]["enabled"]:
+    ig_on = t.get("instagram", {}).get("enabled")
+    if t["tiktok"]["enabled"] and (results.get("instagram") or not ig_on):   # same clip as Instagram, never a refused one
         try:
             results["tiktok"] = tiktok.post(path, full_cap, t["tiktok"])
             log(f"TikTok posted: publish_id={results['tiktok']}")
@@ -493,7 +494,8 @@ def main():
         log(f"could not learn from Instagram: {e}")
     if cfg["caption"].get("hashtags") == "auto":
         cfg["caption"]["hashtags"] = []
-    slots = [run_slot] if run_slot else campaign.slot_times(cfg, today)
+    # --now = catch up one missed slot right away (one clip); dry runs preview the whole day
+    slots = [run_slot] if run_slot else ([now] if args.now and not args.dry_run else campaign.slot_times(cfg, today))
     queued = []
     from .posters import instagram as _ig
     for q in manual.ready_queue(hist):
