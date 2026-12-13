@@ -1,11 +1,8 @@
 name: Daily repost
 
 on:
-  # GitHub cron is UTC and ignores daylight saving, so run at 09:40 AND 10:40 UTC.
-  # The bot only continues in the run that lands ~20 min before 12:00 Paris time,
-  # then waits and posts at exactly 12:00 and 12:01.
-  schedule:
-    - cron: "40 9,10 * * *"
+  # Triggered by cron-job.org (15:40 and 21:40 Paris) and by hand. No GitHub timer: it fires
+  # hours late, and a late run waiting in the queue would cancel a planned post waiting there.
   workflow_dispatch:
     inputs:
       mode:
