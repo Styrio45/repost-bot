@@ -1,0 +1,41 @@
+name: Export clips (post them yourself)
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "TikTok/YouTube links, separated by spaces"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Write yt-dlp cookies (optional)
+        env:
+          YTDLP_COOKIES: ${{ secrets.YTDLP_COOKIES }}
+        run: if [ -n "$YTDLP_COOKIES" ]; then printf '%s' "$YTDLP_COOKIES" > cookies.txt; fi
+      - name: Download and prepare the clips
+        env:
+          YTDLP_COOKIES_FILE: cookies.txt
+          URLS: ${{ inputs.urls }}
+        run: python scripts/export_clips.py $URLS
+      - name: Publish them as a download page (Releases)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="clips-$(date -u +%Y%m%d-%H%M)"
+          gh release create "$tag" exports/*.mp4 --title "Clips à poster $(TZ=Europe/Paris date +'%d/%m %H:%M')" --notes-file exports/captions.md
