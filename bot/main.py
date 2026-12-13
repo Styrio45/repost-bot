@@ -279,7 +279,14 @@ def publish(cfg, clip) -> dict:
             results["instagram"] = instagram.post(path, full_cap, t["instagram"])
             log(f"Instagram Reel posted: media id {results['instagram']}")
         except Exception as e:
-            errors["instagram"] = str(e)[:500]; log(f"Instagram FAILED: {e}")
+            log(f"Instagram refused the high-quality file ({media.describe(path)}): {str(e)[:160]}")
+            try:   # second chance: lighter encode (30 fps, 10 Mb/s), same 1080x1920
+                path = media.make_vertical(clip["path"], safe=True)
+                log(f"retrying with a lighter encode ({media.describe(path)})")
+                results["instagram"] = instagram.post(path, full_cap, t["instagram"])
+                log(f"Instagram Reel posted (lighter encode): media id {results['instagram']}")
+            except Exception as e2:
+                errors["instagram"] = str(e2)[:500]; log(f"Instagram FAILED: {e2}")
         if results.get("instagram") and t["instagram"].get("also_story"):
             try:   # a failed story never blocks the Reel
                 results["instagram_story"] = instagram.post_story(path, t["instagram"])
