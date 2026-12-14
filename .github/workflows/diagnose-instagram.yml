@@ -2,6 +2,13 @@ name: Diagnose Instagram (never publishes)
 
 on:
   workflow_dispatch:
+    inputs:
+      seconds:
+        description: "Test video length in seconds (5 = tiny file, 60 = real Reel size)"
+        default: "5"
+      mbps:
+        description: "Video bitrate in Mbit/s (6 gives a file the size of a real clip)"
+        default: "1"
 
 jobs:
   diagnose:
@@ -13,8 +20,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q requests && sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-      - name: Make a tiny, perfectly standard test video (5 s, 1080x1920, H.264 + AAC)
-        run: ffmpeg -loglevel error -f lavfi -i testsrc=size=1080x1920:rate=30 -f lavfi -i sine=frequency=440:sample_rate=48000 -t 5 -c:v libx264 -profile:v high -pix_fmt yuv420p -c:a aac -b:a 128k -ar 48000 -ac 2 -movflags +faststart test.mp4 && ls -l test.mp4
+      - name: Make a perfectly standard test video (1080x1920, H.264 + AAC)
+        run: >-
+          ffmpeg -loglevel error -f lavfi -i "testsrc2=size=1080x1920:rate=30,noise=alls=30:allf=t"
+          -f lavfi -i sine=frequency=440:sample_rate=48000 -t ${{ inputs.seconds || '5' }}
+          -c:v libx264 -profile:v high -pix_fmt yuv420p -b:v ${{ inputs.mbps || '1' }}M
+          -maxrate ${{ inputs.mbps || '1' }}M -bufsize 16M -c:a aac -b:a 128k -ar 48000 -ac 2
+          -movflags +faststart test.mp4 && ls -l test.mp4
       - name: Test every step of a post separately
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
