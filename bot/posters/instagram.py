@@ -107,7 +107,9 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
         return requests.post(f"{graph}/{ver}/{user}/media_publish", headers=auth, timeout=60,
                              data={"creation_id": cid})
 
-    def via_public_url():
+    def via_public_url(tok=None, host=None, uid=None):
+        tok, host, uid = tok or token, host or graph, uid or user
+        hdr = {"Authorization": f"Bearer {tok}"}
         url, cleanup = _host_publicly(path)
         if not url:
             raise RuntimeError("no public hosting outside GitHub")
@@ -115,20 +117,52 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
             flds = ({"media_type": "STORIES", "video_url": url} if story else
                     {"media_type": "REELS", "video_url": url, "caption": caption[:2200],
                      "share_to_feed": "true" if tcfg.get("share_to_feed", True) else "false"})
-            cid = _check(requests.post(f"{graph}/{v}/{user}/media", headers=auth, timeout=60, data=flds))["id"]
+            cid = _check(requests.post(f"{host}/{v}/{uid}/media", headers=hdr, timeout=60, data=flds))["id"]
             for _ in range(60):
                 time.sleep(5)
-                st = _check(requests.get(f"{graph}/{v}/{cid}", headers=auth, timeout=30, params={"fields": "status_code,status"}))
+                st = _check(requests.get(f"{host}/{v}/{cid}", headers=hdr, timeout=30, params={"fields": "status_code,status"}))
                 if st.get("status_code") == "FINISHED":
                     break
                 if st.get("status_code") in ("ERROR", "EXPIRED"):
                     raise RuntimeError(f"processing failed: {st}")
-            return publish_it(cid, v)
+            return requests.post(f"{host}/{v}/{uid}/media_publish", headers=hdr, timeout=60, data={"creation_id": cid})
         finally:
             try:
                 cleanup()
             except Exception:
                 pass
+    # A second authorization (secret IG_LOGIN_TOKEN): an Instagram-login token ("IGAA...",
+    # graph.instagram.com) or a fresh Facebook-login token ("EAA...", graph.facebook.com).
+    # Meta refuses every publish made with the main token since 13 Dec, so this one goes first.
+    alt = os.environ.get("IG_LOGIN_TOKEN", "").strip()
+    if publish and alt:
+        try:
+            if _is_facebook_token(alt):
+                ahost, auid, kind2 = "https://graph.facebook.com", user, "Facebook login"
+            else:
+                ahost, kind2 = GRAPH, "Instagram login"
+                me = _check(requests.get(f"{ahost}/{v}/me", params={"fields": "user_id,username", "access_token": alt}, timeout=30))
+                auid = str(me.get("user_id") or me["id"])
+            print(f"[instagram] trying the second token ({kind2}, {alt[:4]}...)")
+            for how in ("public link", "file upload"):
+                try:
+                    if how == "public link":
+                        r = via_public_url(alt, ahost, auid)
+                    else:
+                        cid = make_container(fields, v, tok=alt, host=ahost, uid=auid)
+                        r = requests.post(f"{ahost}/{v}/{auid}/media_publish", timeout=60,
+                                          headers={"Authorization": f"Bearer {alt}"}, data={"creation_id": cid})
+                except Exception as e:
+                    print(f"[instagram] second token, {how}: failed: {str(e)[:200]}")
+                    continue
+                if r.status_code < 400:
+                    LAST_VARIANT = f"second token ({kind2}), {how}"
+                    print(f"[instagram] PUBLISHED with the second token ({kind2}, {how})")
+                    return r.json()["id"]
+                print(f"[instagram] second token, {how}: refused: {r.text[:200]}")
+        except Exception as e:
+            print(f"[instagram] second token unusable: {str(e)[:200]}")
+
     # Since 14 Dec 2026 Meta's file-upload server (rupload) refuses most videos at random
     # ("ProcessingFailedError"), while a container made from a public link always worked in tests.
     # So the public link is tried FIRST; the file upload stays as the fallback.
@@ -171,22 +205,10 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
     if story or container is None:      # a fresh file upload would only be refused again
         variants = []
     variants.insert(0, ("public URL (Meta downloads the video itself)", "PUBLICURL"))
-    ig_tok = os.environ.get("IG_LOGIN_TOKEN", "").strip()
-    if ig_tok:   # the other door: Instagram login (graph.instagram.com) instead of Facebook login
-        IGH = "https://graph.instagram.com"
-
-        def via_instagram_login():
-            me = _check(requests.get(f"{IGH}/v23.0/me", params={"fields": "user_id,username", "access_token": ig_tok}, timeout=30))
-            uid = str(me.get("user_id") or me["id"])
-            cid = make_container(fields, "v23.0", tok=ig_tok, host=IGH, uid=uid)
-            r2 = requests.post(f"{IGH}/v23.0/{uid}/media_publish", timeout=60,
-                               headers={"Authorization": f"Bearer {ig_tok}"}, data={"creation_id": cid})
-            return r2
-        variants.insert(0, ("Instagram login (graph.instagram.com)", "IGLOGIN"))
     for name, make in variants:
         try:
-            if make in ("IGLOGIN", "PUBLICURL"):
-                r = via_instagram_login() if make == "IGLOGIN" else via_public_url()
+            if make == "PUBLICURL":
+                r = via_public_url()
             else:
                 cid, ver = make()
                 r = publish_it(cid, ver)
