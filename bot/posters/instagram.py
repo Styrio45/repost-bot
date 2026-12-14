@@ -70,41 +70,70 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
     kind = "facebook" if _is_facebook_token(token) else "instagram"
     print(f"[instagram] token kind: {kind} ({token[:4]}...), api host: {graph}, file {size} bytes")
     data = open(path, "rb").read()
-    # A failed upload "burns" its container, so every retry starts with a FRESH container.
-    # 'Bearer' works with the current (unified login) code; 'OAuth' is the documented fallback.
-    attempts = [("Bearer", {}), ("OAuth", {}), ("Bearer", {}), ("OAuth", {"Content-Type": "application/octet-stream"})]
-    last = None
-    for n, (scheme, extra) in enumerate(attempts):
-        if n:
-            time.sleep(10)
-        container = _check(requests.post(f"{graph}/{v}/{user}/media", headers=auth, timeout=60,
-                                         data=fields))["id"]
-        r = requests.post(f"{RUPLOAD}/{v}/{container}", data=data, timeout=600, headers={
-            "Authorization": f"{scheme} {token}", "offset": "0", "file_size": str(size), **extra})
-        if r.status_code < 400:
-            if n:
-                print(f"[instagram] upload worked on attempt {n + 1} ('{scheme}' {extra or ''})")
-            break
-        last = f"{r.status_code} {r.text[:300]}"
-        print(f"[instagram] upload attempt {n + 1} ('{scheme}' {extra or ''}) failed: {last}")
-    else:
-        raise RuntimeError(f"Instagram upload failed after {len(attempts)} attempts: {last}")
 
-    for _ in range(60):  # up to ~5 min of processing
-        time.sleep(5)
-        st = _check(requests.get(f"{graph}/{v}/{container}", headers=auth, timeout=30,
-                                 params={"fields": "status_code,status"}))
-        if st.get("status_code") == "FINISHED":
-            break
-        if st.get("status_code") in ("ERROR", "EXPIRED"):
-            raise RuntimeError(f"Instagram processing failed: {st}")
-    else:
+    def make_container(flds, ver):
+        # A failed upload "burns" its container, so every retry starts with a FRESH container.
+        attempts = [("Bearer", {}), ("OAuth", {}), ("Bearer", {}), ("OAuth", {"Content-Type": "application/octet-stream"})]
+        last = None
+        for n, (scheme, extra) in enumerate(attempts):
+            if n:
+                time.sleep(10)
+            cid = _check(requests.post(f"{graph}/{ver}/{user}/media", headers=auth, timeout=60, data=flds))["id"]
+            r = requests.post(f"{RUPLOAD}/{ver}/{cid}", data=data, timeout=600, headers={
+                "Authorization": f"{scheme} {token}", "offset": "0", "file_size": str(size), **extra})
+            if r.status_code < 400:
+                if n:
+                    print(f"[instagram] upload worked on attempt {n + 1} ('{scheme}' {extra or ''})")
+                break
+            last = f"{r.status_code} {r.text[:300]}"
+            print(f"[instagram] upload attempt {n + 1} ('{scheme}' {extra or ''}) failed: {last}")
+        else:
+            raise RuntimeError(f"Instagram upload failed after {len(attempts)} attempts: {last}")
+        for _ in range(60):  # up to ~5 min of processing
+            time.sleep(5)
+            st = _check(requests.get(f"{graph}/{ver}/{cid}", headers=auth, timeout=30,
+                                     params={"fields": "status_code,status"}))
+            if st.get("status_code") == "FINISHED":
+                return cid
+            if st.get("status_code") in ("ERROR", "EXPIRED"):
+                raise RuntimeError(f"Instagram processing failed: {st}")
         raise RuntimeError("Instagram processing timed out")
 
+    def publish_it(cid, ver):
+        return requests.post(f"{graph}/{ver}/{user}/media_publish", headers=auth, timeout=60,
+                             data={"creation_id": cid})
+
+    container = make_container(fields, v)
     if not publish:
         return f"container {container} ready (not published)"
-    return _check(requests.post(f"{graph}/{v}/{user}/media_publish", headers=auth, timeout=60,
-                                data={"creation_id": container}))["id"]
+    r = publish_it(container, v)
+    if r.status_code < 400 or story or "2207085" not in r.text:
+        return _check(r)["id"]
+    # The video is ready but Meta refuses the final publish ("Fatal" 2207085, seen since 12 Dec 2026).
+    # Try the variants that can get around it, and log which one works.
+    print(f"[instagram] publish refused by Meta ({r.text[:160]}); trying publish variants")
+    no_feed = {k: x for k, x in fields.items() if k != "share_to_feed"}
+    no_tags = dict(no_feed, caption="\n".join(l for l in caption.splitlines() if not l.strip().startswith("#"))[:2200])
+    variants = [("same video, newer API (v27.0)", lambda: (container, "v27.0")),
+                ("new container without share_to_feed (v27.0)", lambda: (make_container(no_feed, "v27.0"), "v27.0")),
+                ("new container, caption without hashtags (v27.0)", lambda: (make_container(no_tags, "v27.0"), "v27.0"))]
+    for name, make in variants:
+        try:
+            cid, ver = make()
+            r = publish_it(cid, ver)
+        except Exception as e:
+            print(f"[instagram] variant '{name}' failed: {str(e)[:200]}")
+            continue
+        if r.status_code < 400:
+            print(f"[instagram] PUBLISHED with variant: {name}")
+            global LAST_VARIANT
+            LAST_VARIANT = name
+            return r.json()["id"]
+        print(f"[instagram] variant '{name}' refused: {r.text[:200]}")
+    return _check(r)["id"]
+
+
+LAST_VARIANT = None
 
 
 STORY_MAX_SEC = 59
