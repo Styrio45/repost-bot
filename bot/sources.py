@@ -45,6 +45,11 @@ def _extract(url: str, opts: dict):
     return info
 
 
+def _blocked_handle(cfg: dict, h: str) -> bool:
+    from .variety import creator
+    return creator(h) in {creator(b) for b in cfg.get("blocked_creators") or []}
+
+
 def profile_creator_urls(cfg: dict) -> list[str]:
     """TikTok profiles of every creator credited on your account (whole history),
     best performers first; names that aren't TikTok handles are skipped."""
@@ -58,7 +63,8 @@ def profile_creator_urls(cfg: dict) -> list[str]:
     urls = []
     for name, _ in ranked:
         h = name.strip().lstrip("@").strip(".")
-        if re.fullmatch(r"[a-z0-9._]{3,24}", h) and h not in have and h not in ("warhammer", "og", "creator"):
+        if re.fullmatch(r"[a-z0-9._]{3,24}", h) and h not in have and h not in ("warhammer", "og", "creator") \
+                and not _blocked_handle(cfg, h):
             urls.append(f"https://www.tiktok.com/@{h}")
     return urls[: cfg["sources"].get("max_profile_creators", 40)]
 
@@ -96,7 +102,7 @@ def learn_creators(cfg: dict, candidates: list[dict]) -> int:
         if c["platform"] != "tiktok" or "/tag/" not in c.get("source", "") and "search" not in c.get("source", ""):
             continue
         h = (c.get("uploader") or "").strip().lstrip("@").lower()
-        if not re.fullmatch(r"[a-z0-9._]{3,24}", h) or h in known:
+        if not re.fullmatch(r"[a-z0-9._]{3,24}", h) or h in known or _blocked_handle(cfg, h):
             continue
         if judge_free(cfg, c)["fit_score"] < cfg["style"]["min_fit_score"] or language.check(cfg, c):
             continue                                      # not 40k, excluded words, or not English

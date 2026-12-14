@@ -54,6 +54,8 @@ def _slim(c: dict) -> dict:
 def evaluate(cfg, hist, item: dict, today_posts: list) -> tuple[str, str]:
     """(status, why) for one clip, from the cheap checks (no download)."""
     k = item["key"]
+    if variety.blocked(cfg, item):
+        return "rejected", "créateur exclu (ta demande)"
     if any(p.get("key") == k for p in hist["posted"]):
         return "posted", "posté"
     if k in hist["rejected"]:
@@ -108,6 +110,14 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
         it["status"], it["why"] = evaluate(cfg, hist, it, today_posts)
         it["checked"] = now_iso()
         it["score"] = round(preference_score(cfg, it, rng), 3) if it["status"] in ("waiting", "later") else None
+    # diversity: at most N ready clips per creator, the rest waits ("later")
+    cap = (cfg.get("pool") or {}).get("per_creator", 4)
+    per = {}
+    for it in sorted((i for i in items.values() if i["status"] == "waiting"), key=lambda i: -(i["score"] or 0)):
+        c = variety.creator(it.get("uploader") or it.get("uploader_handle"))
+        per[c] = per.get(c, 0) + 1
+        if c and per[c] > cap:
+            it["status"], it["why"] = "later", f"réserve : déjà {cap} clips de ce créateur (diversité)"
     # keep the reserve to size: best open clips + recent history of decisions
     size = (cfg.get("pool") or {}).get("size", 200)
     open_ = sorted((i for i in items.values() if i["status"] in ("waiting", "later")),
@@ -163,7 +173,8 @@ def write_report(p: dict) -> None:
 
 def _reason_group(why: str) -> str:
     w = why or ""
-    for pat, label in (("hors Warhammer", "hors Warhammer / pas dans ton style"), ("creator", "créateur déjà posté récemment"),
+    for pat, label in (("créateur exclu", "créateur exclu (LichkeanVO...)"), ("diversité", "trop de clips du même créateur (diversité)"),
+                       ("hors Warhammer", "hors Warhammer / pas dans ton style"), ("creator", "créateur déjà posté récemment"),
                        ("style '", "style déjà pris aujourd'hui / trop souvent"),
                        ("topic", "sujet déjà traité récemment"), ("anglais", "pas en anglais"),
                        ("déjà sur ton compte", "déjà sur ton compte"), ("duplicate", "déjà sur ton compte (même image)"),

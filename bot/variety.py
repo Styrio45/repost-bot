@@ -25,6 +25,14 @@ def creator(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", (name or "").lower())
 
 
+def blocked(cfg: dict, clip: dict) -> bool:
+    """Creators you never want reposted (config: blocked_creators)."""
+    bad = {creator(b) for b in cfg.get("blocked_creators") or []}
+    who = {creator(clip.get("uploader")), creator(clip.get("uploader_handle")), creator(clip.get("credit"))}
+    url = (clip.get("url") or "").lower()
+    return bool(bad & (who - {""})) or any(f"@{b}/" in url or url.endswith(f"@{b}") for b in bad)
+
+
 STYLE_RX = {"meme": r"meme|parody|dub\b|dubbed|be like|\bvs\.?\b|versus|\bpov\b|virgin|chad|sales pitch|"
                     r"when you|😂|🤣|\blol\b|lmao|funny|skit|comedy|joke",
             "animation": r"animat|episode|short film|cgi|blender",

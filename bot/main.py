@@ -143,7 +143,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
     from . import pool
     all_cands = pool.candidates(cfg, hist)      # the reserve (100-200 clips), refreshed every few hours
     log(f"reserve: {len(all_cands)} clips ready to post")
-    cands = [c for c in all_cands if c["key"] not in seen]
+    cands = [c for c in all_cands if c["key"] not in seen and not variety.blocked(cfg, c)]
     # de-duplicate keys across sources, keep order (newest first per source)
     uniq, keys = [], set()
     for c in cands:

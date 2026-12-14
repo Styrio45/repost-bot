@@ -14,6 +14,9 @@ timezone: Europe/Paris
 # 16:00 = 10 am NY / late afternoon Europe; 22:00 = 4 pm NY, 1 pm LA, evening Europe.
 post_times: ["12:00", "16:00", "21:00"]   # 3 clips per day; cron-job.org triggers GitHub at 11:40, 15:40, 20:40
 
+# Creators never reposted, whatever their clips (names or @handles, any case)
+blocked_creators: ["LichkeanVO", "lichkean"]
+
 # Your PC never posts by itself: GitHub (triggered by cron-job.org) is the only automatic poster.
 # The PC tools stay available for manual use (clipboard_poster, post_now).
 pc:
@@ -22,6 +25,7 @@ pc:
 # The reserve: the bot keeps searching and holds 100-200 candidate clips (data/pool.json),
 # each with its status and, if not posted, the reason why (reports/pool.md).
 pool:
+  per_creator: 4       # at most this many ready clips per creator: the reserve stays diverse
   size: 300            # clips kept in reserve (aim: 200+ ready to post)
   refresh_hours: 3     # search TikTok + YouTube again every 3 hours
   min_waiting: 20      # search right away if fewer clips than this are ready
@@ -150,8 +154,8 @@ sources:
     - https://www.tiktok.com/@salaud95z
   per_source_limit: 25             # how many recent videos to look at per source
   max_profile_creators: 40         # + TikTok profiles of creators you credited (whole account)
-  discovered_per_day: 20           # + a daily slice of creators the bot DISCOVERED on hashtags
-  discovered_max: 300              # size of the discovered-creators database
+  discovered_per_day: 60           # + a daily slice of creators the bot DISCOVERED on hashtags
+  discovered_max: 1000             # size of the discovered-creators database
 
 # Official channels: their animations/cinematics are accepted even when the title
 # says "trailer", and long videos are cut to their most action-packed part.
