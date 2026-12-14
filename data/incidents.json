@@ -41,16 +41,16 @@
     "error": "{'instagram': 'Instagram refused every way of posting (ProcessingFailedError / 2207085); last: new container, caption without hashtags (v27.0): {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":2207085,\"is_transient\":false,\"error_user_msg\":\"Une erreur de serveur interne e"
    },
    {
-    "at": "2026-12-14T21:12:54+00:00",
-    "where": "instagram",
-    "error": "{'instagram': 'Instagram refused every way of posting (ProcessingFailedError / 2207085); last: new container, caption without hashtags (v27.0): {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":2207085,\"is_transient\":false,\"error_user_msg\":\"Une erreur de serveur interne e"
-   },
-   {
-    "at": "2026-12-14T21:12:54+00:00",
+    "at": "2026-12-14T23:36:06+00:00",
     "where": "instagram",
     "error": "{'instagram': 'Instagram refused every way of posting (ProcessingFailedError / 2207085); last: public URL (Meta downloads the video itself): {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":2207085,\"is_transient\":false,\"error_user_msg\":\"Une erreur de serveur interne est "
+   },
+   {
+    "at": "2026-12-14T23:36:06+00:00",
+    "where": "instagram",
+    "error": "{'instagram': 'Instagram refused every way of posting (ProcessingFailedError / 2207085); last: new container, caption without hashtags (v27.0): {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":2207085,\"is_transient\":false,\"error_user_msg\":\"Une erreur de serveur interne e"
    }
   ],
-  "last": "2026-12-14T21:12:54+00:00"
+  "last": "2026-12-14T23:36:06+00:00"
  }
 }

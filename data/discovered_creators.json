@@ -1,8 +1,8 @@
 {
  "dhitmt": {
-  "clips": 50,
+  "clips": 75,
   "views": 95800,
-  "score": 299.8,
+  "score": 424.8,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -17,9 +17,9 @@
   ]
  },
  "tsorby27": {
-  "clips": 50,
-  "views": 58600,
-  "score": 297.7,
+  "clips": 75,
+  "views": 58700,
+  "score": 422.7,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -36,9 +36,9 @@
   ]
  },
  "_san.oj": {
-  "clips": 46,
+  "clips": 69,
   "views": 1600000,
-  "score": 292.0,
+  "score": 407.0,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -53,9 +53,9 @@
   ]
  },
  "hell5cream": {
-  "clips": 44,
-  "views": 203700,
-  "score": 273.1,
+  "clips": 66,
+  "views": 204000,
+  "score": 383.1,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -67,9 +67,9 @@
   ]
  },
  "abatilus": {
-  "clips": 42,
-  "views": 555100,
-  "score": 267.4,
+  "clips": 63,
+  "views": 555700,
+  "score": 372.4,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -82,23 +82,10 @@
    "ultramarine"
   ]
  },
- "grizzs.ga": {
-  "clips": 28,
-  "views": 19500,
-  "score": 182.9,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": true,
-  "misses": 0,
-  "last_read": "2026-12-14",
-  "topics": [
-   "général"
-  ]
- },
  "thugwaffle72": {
-  "clips": 25,
-  "views": 167900,
-  "score": 177.3,
+  "clips": 50,
+  "views": 172400,
+  "score": 302.4,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -109,9 +96,9 @@
   ]
  },
  "couldbekharn": {
-  "clips": 21,
-  "views": 76400,
-  "score": 153.8,
+  "clips": 42,
+  "views": 76500,
+  "score": 258.8,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -123,10 +110,57 @@
    "world eater"
   ]
  },
- "gravastartiktok": {
-  "clips": 8,
-  "views": 48000,
-  "score": 86.8,
+ "grizzs.ga": {
+  "clips": 42,
+  "views": 19500,
+  "score": 252.9,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 0,
+  "last_read": "2026-12-14",
+  "topics": [
+   "général"
+  ]
+ },
+ "frdrc04": {
+  "clips": 24,
+  "views": 2100000,
+  "score": 183.2,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 0,
+  "last_read": "2026-12-14",
+  "topics": [
+   "angron",
+   "blood angel",
+   "général",
+   "konrad",
+   "lorgar",
+   "necron"
+  ]
+ },
+ "femboy_licker": {
+  "clips": 24,
+  "views": 597600,
+  "score": 177.8,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 0,
+  "last_read": "2026-12-14",
+  "topics": [
+   "eldar",
+   "général",
+   "lion",
+   "mortarion"
+  ]
+ },
+ "ultramarine_emperor": {
+  "clips": 24,
+  "views": 30300,
+  "score": 164.8,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -137,9 +171,9 @@
   ]
  },
  "dartoys": {
-  "clips": 6,
+  "clips": 12,
   "views": 66800,
-  "score": 78.2,
+  "score": 108.2,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -150,10 +184,96 @@
    "général"
   ]
  },
+ "harkyn82": {
+  "clips": 10,
+  "views": 566900,
+  "score": 107.5,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 0,
+  "last_read": "2026-12-14",
+  "topics": [
+   "blood angel",
+   "général",
+   "iron hand",
+   "ultramarine"
+  ]
+ },
+ "gravastartiktok": {
+  "clips": 12,
+  "views": 48200,
+  "score": 106.8,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 0,
+  "last_read": "2026-12-14",
+  "topics": [
+   "général"
+  ]
+ },
+ "pilsberryhoeboy": {
+  "clips": 7,
+  "views": 318900,
+  "score": 90.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 0,
+  "last_read": "2026-12-14",
+  "topics": [
+   "général"
+  ]
+ },
+ "0dacx0.aep": {
+  "clips": 5,
+  "views": 999200,
+  "score": 85.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 0,
+  "last_read": "2026-12-14",
+  "topics": [
+   "général",
+   "horus",
+   "night lord"
+  ]
+ },
+ "_darshures_": {
+  "clips": 5,
+  "views": 102200,
+  "score": 75.1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 0,
+  "last_read": "2026-12-14",
+  "topics": [
+   "angron",
+   "général"
+  ]
+ },
+ "shroompa.v3": {
+  "clips": 4,
+  "views": 313700,
+  "score": 75.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 0,
+  "last_read": "2026-12-14",
+  "topics": [
+   "général",
+   "necron",
+   "russ"
+  ]
+ },
  "bendy303_": {
-  "clips": 1,
+  "clips": 2,
   "views": 96000,
-  "score": 54.8,
+  "score": 59.8,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -164,9 +284,9 @@
   ]
  },
  "rpgbotdotnet": {
-  "clips": 2,
-  "views": 2122,
-  "score": 43.3,
+  "clips": 3,
+  "views": 2126,
+  "score": 48.3,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -177,9 +297,9 @@
   ]
  },
  "lovethonae": {
-  "clips": 1,
+  "clips": 2,
   "views": 1076,
-  "score": 35.3,
+  "score": 40.3,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -190,9 +310,22 @@
   ]
  },
  "mikhailsavier": {
-  "clips": 2,
+  "clips": 3,
   "views": 258,
-  "score": 34.1,
+  "score": 39.1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 0,
+  "last_read": "2026-12-14",
+  "topics": [
+   "général"
+  ]
+ },
+ "kkhonin": {
+  "clips": 1,
+  "views": 1422,
+  "score": 36.5,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -203,9 +336,9 @@
   ]
  },
  "moviesandmusic03": {
-  "clips": 1,
+  "clips": 2,
   "views": 419,
-  "score": 31.2,
+  "score": 36.2,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -216,9 +349,9 @@
   ]
  },
  "tacti": {
-  "clips": 1,
+  "clips": 2,
   "views": 239,
-  "score": 28.8,
+  "score": 33.8,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -229,9 +362,9 @@
   ]
  },
  "ania": {
-  "clips": 1,
+  "clips": 2,
   "views": 221,
-  "score": 28.4,
+  "score": 33.4,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
@@ -241,14 +374,18 @@
    "général"
   ]
  },
- "christopher": {
-  "clips": 0,
+ "royalke": {
+  "clips": 1,
   "views": 0,
-  "score": 1,
+  "score": 5.0,
   "first_seen": "2026-12-14",
   "via": "mention",
-  "tested": false,
-  "misses": 0
+  "tested": true,
+  "misses": 0,
+  "last_read": "2026-12-14",
+  "topics": [
+   "général"
+  ]
  },
  "comrade": {
   "clips": 0,
@@ -313,115 +450,7 @@
   "tested": false,
   "misses": 0
  },
- "wes": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "royalke": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
  "_obsessed_434": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "ultramarine_emperor": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "frdrc04": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "pilsberryhoeboy": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "jkunhjas": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "kkhonin": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "shroompa.v3": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "0dacx0.aep": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "femboy_licker": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "harkyn82": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "misia": {
   "clips": 0,
   "views": 0,
   "score": 1,
@@ -520,15 +549,6 @@
   "tested": false,
   "misses": 0
  },
- "lovethonae9": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
  "obsidi7n": {
   "clips": 0,
   "views": 0,
@@ -619,15 +639,6 @@
   "tested": false,
   "misses": 0
  },
- "ceph": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
  "brother": {
   "clips": 0,
   "views": 0,
@@ -691,15 +702,6 @@
   "tested": false,
   "misses": 0
  },
- "hellblade": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
  "hobsplay": {
   "clips": 0,
   "views": 0,
@@ -719,15 +721,6 @@
   "misses": 0
  },
  "sons": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "adword": {
   "clips": 0,
   "views": 0,
   "score": 1,
@@ -799,15 +792,6 @@
   "tested": false,
   "misses": 0
  },
- "swoozy.cc": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
  "tacticaltourque": {
   "clips": 0,
   "views": 0,
@@ -835,15 +819,6 @@
   "tested": false,
   "misses": 0
  },
- "pacificrimfansbase": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
  "yamass_015": {
   "clips": 0,
   "views": 0,
@@ -863,15 +838,6 @@
   "misses": 0
  },
  "gleephammer": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "_darshures_": {
   "clips": 0,
   "views": 0,
   "score": 1,
@@ -934,7 +900,727 @@
   "tested": false,
   "misses": 0
  },
- "bungus1000": {
+ "quinn": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "calderdune": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "samwallreadsbooks": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "lionsgate": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "the": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "emax5.ldw.9809": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "amankhan42452": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "kuldeep.uppal": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "user8196108": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "user8196108236133": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "faaa8328": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "sshaukat88": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "shamaparvin.rabba": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "artistqueen81": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "taz68755": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "ane9592": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "mamtagrg25": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "skousara": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "asma89263": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "bubles5080": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "fozia4092": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "farzanamahmood97": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "galavdhanjal6": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "user16367474893193": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "privgs23": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "itz.hz08": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "skari.wsg": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "abzz.bd3": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "5starmuj": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "sim.singh24": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "_c_h_0_p_r_a": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "bestdodde": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "zohra1308": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "ranveer.sc": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "kuljit_s": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "usthatt": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "user_0192924": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "masources": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "punjabibaits.lol": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "bedro.makula": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "starrk": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "rsp4": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "violitz": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "gritto07": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "kharn": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "kharn.13.7": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "divinehotdog": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "bermun_1": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "vorunnnn": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "01ro.mio15": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "mightyw": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "mightywesker": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "kinofanboy": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "tannen.the.candybar": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "starr_skelly": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "ultra.megamilk": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "uhh.156": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "royalke.40k": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "berserk9700": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "d.d.crazy": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "skoomaaddict5": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "corona": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "ash.isnt.trash.at.edits": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "greedy.on.cc": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "_maasi_": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "mr.c0urier6": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "jediobi_": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "salt_wound1": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "its..migi": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "yotsunami_": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "ivorylmfao": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "sentinelpax": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "nyricfx": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "wdjake.ae": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "morage99": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "knight_prime69": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "archedits.ae": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "rachel": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "sftd": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "thatcrumb": {
+  "clips": 0,
+  "views": 0,
+  "score": 1,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": false,
+  "misses": 0
+ },
+ "christopher": {
   "clips": 0,
   "views": 0,
   "score": 0.0,
@@ -944,7 +1630,7 @@
   "misses": 1,
   "last_read": "2026-12-14"
  },
- "dawn": {
+ "wes": {
   "clips": 0,
   "views": 0,
   "score": 0.0,
@@ -954,7 +1640,77 @@
   "misses": 1,
   "last_read": "2026-12-14"
  },
- "hammered": {
+ "jkunhjas": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-14"
+ },
+ "misia": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-14"
+ },
+ "lovethonae9": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-14"
+ },
+ "ceph": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-14"
+ },
+ "hellblade": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-14"
+ },
+ "adword": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-14"
+ },
+ "swoozy.cc": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-14"
+ },
+ "pacificrimfansbase": {
   "clips": 0,
   "views": 0,
   "score": 0.0,
@@ -994,26 +1750,6 @@
   "misses": 1,
   "last_read": "2026-12-14"
  },
- "cam.jwilson": {
-  "clips": 0,
-  "views": 0,
-  "score": 0.0,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": true,
-  "misses": 1,
-  "last_read": "2026-12-14"
- },
- "kseeno": {
-  "clips": 0,
-  "views": 0,
-  "score": 0.0,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": true,
-  "misses": 1,
-  "last_read": "2026-12-14"
- },
  "ccp.warcraft_": {
   "clips": 0,
   "views": 0,
@@ -1024,37 +1760,7 @@
   "misses": 1,
   "last_read": "2026-12-14"
  },
- "rintgof": {
-  "clips": 0,
-  "views": 0,
-  "score": 0.0,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": true,
-  "misses": 1,
-  "last_read": "2026-12-14"
- },
- "rage_crusade": {
-  "clips": 0,
-  "views": 0,
-  "score": 0.0,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": true,
-  "misses": 1,
-  "last_read": "2026-12-14"
- },
  "nightfxrce": {
-  "clips": 0,
-  "views": 0,
-  "score": 0.0,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": true,
-  "misses": 1,
-  "last_read": "2026-12-14"
- },
- "sanguinius": {
   "clips": 0,
   "views": 0,
   "score": 0.0,
@@ -1104,6 +1810,94 @@
   "misses": 1,
   "last_read": "2026-12-14"
  },
+ "bungus1000": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 2,
+  "last_read": "2026-12-14",
+  "dead": true
+ },
+ "dawn": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 2,
+  "last_read": "2026-12-14",
+  "dead": true
+ },
+ "hammered": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 2,
+  "last_read": "2026-12-14",
+  "dead": true
+ },
+ "cam.jwilson": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 2,
+  "last_read": "2026-12-14",
+  "dead": true
+ },
+ "kseeno": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 2,
+  "last_read": "2026-12-14",
+  "dead": true
+ },
+ "rintgof": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 2,
+  "last_read": "2026-12-14",
+  "dead": true
+ },
+ "rage_crusade": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 2,
+  "last_read": "2026-12-14",
+  "dead": true
+ },
+ "sanguinius": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 2,
+  "last_read": "2026-12-14",
+  "dead": true
+ },
  "joytoy_official": {
   "clips": 0,
   "views": 0,
@@ -1111,8 +1905,9 @@
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
-  "misses": 1,
-  "last_read": "2026-12-14"
+  "misses": 2,
+  "last_read": "2026-12-14",
+  "dead": true
  },
  "art_va": {
   "clips": 0,
@@ -1121,8 +1916,9 @@
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
-  "misses": 1,
-  "last_read": "2026-12-14"
+  "misses": 2,
+  "last_read": "2026-12-14",
+  "dead": true
  },
  "aenys": {
   "clips": 0,
