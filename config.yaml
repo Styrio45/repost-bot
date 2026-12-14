@@ -12,7 +12,7 @@ local:
 timezone: Europe/Paris
 # Your audience: 43 % USA, 10 % UK (follower demographics). 12:00 Paris = 6 am New York.
 # 16:00 = 10 am NY / late afternoon Europe; 22:00 = 4 pm NY, 1 pm LA, evening Europe.
-post_times: ["12:00", "16:00", "21:00"]   # 3 clips per day; cron-job.org triggers GitHub at 11:40, 15:40, 20:40
+post_times: ["13:00", "16:00", "22:00"]   # your best hours; cron-job.org triggers GitHub at 12:40, 15:40, 21:40
 
 # Creators never reposted, whatever their clips (names or @handles, any case)
 blocked_creators: ["LichkeanVO", "lichkean"]

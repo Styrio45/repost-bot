@@ -1,7 +1,7 @@
 name: Daily repost
 
 on:
-  # Triggered by cron-job.org (11:40, 15:40 and 20:40 Paris) and by hand. No GitHub timer: it fires
+  # Triggered by cron-job.org (12:40, 15:40 and 21:40 Paris) and by hand. No GitHub timer: it fires
   # hours late, and a late run waiting in the queue would cancel a planned post waiting there.
   workflow_dispatch:
     inputs:
