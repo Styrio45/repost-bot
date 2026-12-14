@@ -494,6 +494,7 @@ def main():
     ap.add_argument("--upload-test", action="store_true",
                     help="pick clips and upload them to Instagram WITHOUT publishing (invisible test)")
     ap.add_argument("--url", default="", help="process this one link (with --upload-test or --now)")
+    ap.add_argument("--slot", default="", help="exact slot this run is for (ISO time; used by the PC bot)")
     ap.add_argument("--planned", action="store_true",
                     help="post the clip planned in data/planned.json for the coming hour")
     ap.add_argument("--tiktok-test", action="store_true",
@@ -525,13 +526,21 @@ def main():
     hist.setdefault("post_slots", [])
     run_slot = None
     plan = planned.load()
+    forced = datetime.fromisoformat(args.slot) if args.slot else None
+    from .pcsync import iso as _iso
+    if forced and _iso(forced) in {_iso(datetime.fromisoformat(x)) for x in hist["post_slots"]}:
+        log(f"slot {forced:%d/%m %H:%M} already posted"); return
     if args.planned:
-        entry = planned.next_due(plan, now)
+        entry = planned.due(plan, forced) if forced else planned.next_due(plan, now)
         if not entry:
             log("nothing planned for this hour"); return
         run_slot = planned.at(entry)
         today = run_slot.astimezone(tz).date()
         log(f"this run is for the planned {run_slot:%d/%m %H:%M} post: {entry['title']}")
+    elif forced:
+        run_slot = forced
+        today = run_slot.astimezone(tz).date()
+        log(f"this run is for the {run_slot:%H:%M} slot")
     elif not args.now and not args.dry_run:
         run_slot, why = campaign.next_slot(cfg, now, hist["post_slots"])
         if not run_slot:

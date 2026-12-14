@@ -176,7 +176,8 @@ def post_slot(remote, cfg, slot, mode):
     for script in ("scripts/import_instagram_history.py", "scripts/analyze_instagram.py"):
         subprocess.run([sys.executable, script], cwd=ROOT, env=env_for_bot(),
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    rc = run_with_heartbeat(remote, slot, ["-m", "bot.main"] + (["--planned"] if mode == "planned" else []))
+    rc = run_with_heartbeat(remote, slot, ["-m", "bot.main", "--slot", slot.isoformat()]
+                            + (["--planned"] if mode == "planned" else []))
     hist = load_history()
     ok = pcsync.iso(slot) in {pcsync.iso(datetime.fromisoformat(s)) for s in hist.get("post_slots", [])} and any(
         datetime.fromisoformat(p["posted_at"]) >= slot - timedelta(minutes=5)
