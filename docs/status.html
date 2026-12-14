@@ -88,6 +88,7 @@
 <nav role="tablist">
   <button role="tab" id="tab-live" aria-selected="true">Posts en direct</button>
   <button role="tab" id="tab-stats" aria-selected="false">Statistiques</button>
+  <button role="tab" id="tab-meta" aria-selected="false">Meta</button>
 </nav>
 <main>
   <section id="live">
@@ -130,6 +131,14 @@
     <h2 id="h-top">Top 10</h2>
     <div class="tablewrap" id="top"></div>
   </section>
+  <section id="meta" hidden>
+    <div class="sub" id="metasub">Chargement…</div>
+    <h2>Ton bot face à Meta</h2>
+    <div id="metabot"></div>
+    <h2>Nouveautés et signalements (API Instagram, publication, automatisation)</h2>
+    <div id="metalist"></div>
+    <div class="sub" id="metanotes"></div>
+  </section>
 </main>
 <script>
 const TZ = "Europe/Paris";
@@ -151,11 +160,32 @@ tick(); setInterval(tick, 1000);
 
 /* ---------- tabs ---------- */
 function show(which) {
-  for (const t of ["live", "stats"]) {
+  for (const t of ["live", "stats", "meta"]) {
     document.getElementById(t).hidden = t !== which;
     document.getElementById("tab-" + t).setAttribute("aria-selected", t === which);
   }
   if (which === "stats") loadStats();
+  if (which === "meta") loadMeta();
+}
+document.getElementById("tab-meta").onclick = () => show("meta");
+async function loadMeta() {
+  try {
+    const r = await fetch("meta-news.json", { cache:"no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json(), g = new Date(d.generated);
+    document.getElementById("metasub").textContent = `Mis à jour ${fmtDay(g)} à ${fmtTime(g)} · toutes les 6 h`;
+    const b = d.bot || { state:"ok", text:"Pas encore de données." };
+    const cls = { blocked:"retrying", watch:"pending", ok:"posted" }[b.state] || "pending";
+    const head = { blocked:"Meta bloque la publication en ce moment", watch:"À surveiller", ok:"Publication OK" }[b.state] || "";
+    document.getElementById("metabot").innerHTML = `<div class="card ${cls}"><div class="dot"></div><div class="body"><div class="state">${esc(head)}</div><div class="detail">${esc(b.text)}</div></div></div>`;
+    document.getElementById("metalist").innerHTML = (d.items || []).map(i => `
+      <div class="card ${i.important ? "pending" : ""}"><div class="body">
+        <div class="creator">${esc(i.date.split("-").reverse().join("/"))} · ${esc(i.source)}${i.important ? " · <b style='color:var(--orange)'>important</b>" : ""}</div>
+        <div class="title"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></div>
+        ${i.summary ? `<div class="detail">${esc(i.summary.slice(0, 220))}${i.summary.length > 220 ? "…" : ""}</div>` : ""}
+      </div></div>`).join("") || '<div class="sub">Rien de nouveau.</div>';
+    document.getElementById("metanotes").textContent = (d.notes || []).join(" · ");
+  } catch (e) { document.getElementById("metasub").innerHTML = '<span class="err">Infos Meta pas encore disponibles (' + esc(e.message) + ')</span>'; }
 }
 document.getElementById("tab-live").onclick = () => show("live");
 document.getElementById("tab-stats").onclick = () => show("stats");

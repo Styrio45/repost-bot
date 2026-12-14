@@ -88,8 +88,15 @@ def github_reports():
         for i in r.json().get("items", []):
             if "Styrio45/repost-bot" in i["html_url"]:
                 continue
-            out.append(item(i["created_at"][:10], "Signalement d'un développeur (GitHub)", i["title"], i["html_url"],
-                            (i.get("body") or "")[:400]))
+            t = f"{i['title']} {i.get('body') or ''}"
+            if not re.search(r"instagram|\big\b|reel", t, re.I) or not re.search(
+                    r"2207085|ProcessingFailedError|media_publish|Request processing failed", t):
+                continue                       # only reports of the same kind of refusal as ours
+            x = item(i["created_at"][:10], "Même problème chez un autre développeur (GitHub)", i["title"], i["html_url"],
+                     (i.get("body") or "")[:400])
+            x["important"] = "2207085" in t           # exactly our error
+            x["closed"] = i.get("state") == "closed"
+            out.append(x)
     seen, uniq = set(), []
     for x in out:
         if x["url"] not in seen:
