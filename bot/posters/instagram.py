@@ -136,7 +136,6 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
         try:
             r = via_public_url()
             if r.status_code < 400:
-                global LAST_VARIANT
                 LAST_VARIANT = "public URL"
                 print("[instagram] PUBLISHED via public link")
                 return r.json()["id"]
