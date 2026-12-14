@@ -14,6 +14,6 @@ for path, merge, tail in (("data/history.json", merge_history, ""), ("data/plann
     r = subprocess.run(["git", "show", f"origin/main:{path}"], cwd=ROOT, capture_output=True, text=True)
     if r.returncode != 0 or not f.exists():
         continue
-    merged = merge(json.loads(r.stdout), json.loads(f.read_text()))
-    f.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + tail)
+    merged = merge(json.loads(r.stdout), json.loads(f.read_text(encoding="utf-8")))
+    f.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + tail, encoding="utf-8")
     print(f"merged {path}")

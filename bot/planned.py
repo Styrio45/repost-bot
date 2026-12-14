@@ -15,11 +15,11 @@ PLAN = ROOT / "data" / "planned.json"
 
 
 def load() -> list[dict]:
-    return json.loads(PLAN.read_text()) if PLAN.exists() else []
+    return json.loads(PLAN.read_text(encoding="utf-8")) if PLAN.exists() else []
 
 
 def save(plan: list[dict]) -> None:
-    PLAN.write_text(json.dumps(plan, indent=2, ensure_ascii=False) + "\n")
+    PLAN.write_text(json.dumps(plan, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def at(entry) -> datetime:

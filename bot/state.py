@@ -9,12 +9,12 @@ CONFIG = ROOT / "config.yaml"
 
 def load_config() -> dict:
     import yaml
-    return yaml.safe_load(CONFIG.read_text())
+    return yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
 
 
 def load_history() -> dict:
     if HISTORY.exists():
-        h = json.loads(HISTORY.read_text())
+        h = json.loads(HISTORY.read_text(encoding="utf-8"))
     else:
         h = {}
     h.setdefault("campaign_start", None)
@@ -28,7 +28,7 @@ def load_history() -> dict:
 def save_history(h: dict) -> None:
     HISTORY.parent.mkdir(parents=True, exist_ok=True)
     tmp = HISTORY.with_suffix(".tmp")
-    tmp.write_text(json.dumps(h, indent=2, ensure_ascii=False))
+    tmp.write_text(json.dumps(h, indent=2, ensure_ascii=False), encoding="utf-8")
     tmp.replace(HISTORY)
 
 

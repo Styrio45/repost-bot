@@ -46,7 +46,7 @@ def now_iso():
 
 
 def load() -> dict:
-    return json.loads(DB.read_text()) if DB.exists() else {}
+    return json.loads(DB.read_text(encoding="utf-8")) if DB.exists() else {}
 
 
 def diagnose(error: str) -> tuple[str, str, str]:
@@ -68,7 +68,7 @@ def record(where: str, error: str, outcome: str) -> dict:
     e["outcomes"][outcome] = e["outcomes"].get(outcome, 0) + 1
     e["examples"] = (e["examples"] + [{"at": now_iso(), "where": where, "error": (error or "")[:300]}])[-5:]
     DB.parent.mkdir(parents=True, exist_ok=True)
-    DB.write_text(json.dumps(db, indent=1, ensure_ascii=False) + "\n")
+    DB.write_text(json.dumps(db, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     write_report(db)
     return {"name": name, "diagnosis": diag, "resolution": fix, "new": name.startswith("new:")}
 
@@ -82,4 +82,4 @@ def write_report(db: dict | None = None) -> None:
         flag = "🆕 " if name.startswith("new:") else ""
         lines.append(f"| {flag}{e['diagnosis']} | {e['count']} | {e.get('last', '')[:16]} | {e['resolution']} | {res} |")
     REPORT.parent.mkdir(exist_ok=True)
-    REPORT.write_text("\n".join(lines) + "\n")
+    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -29,13 +29,13 @@ def now_iso():
 
 def load() -> dict:
     if POOL.exists():
-        return json.loads(POOL.read_text())
+        return json.loads(POOL.read_text(encoding="utf-8"))
     return {"updated": None, "items": {}}
 
 
 def save(p: dict) -> None:
     POOL.parent.mkdir(parents=True, exist_ok=True)
-    POOL.write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n")
+    POOL.write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def age_hours(p: dict) -> float:
@@ -158,7 +158,7 @@ def write_report(p: dict) -> None:
     for r, n in reasons.most_common(15):
         lines.append(f"- {n} × {r}")
     REPORT.parent.mkdir(exist_ok=True)
-    REPORT.write_text("\n".join(lines) + "\n")
+    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def _reason_group(why: str) -> str:
@@ -175,4 +175,4 @@ def _reason_group(why: str) -> str:
 
 if __name__ == "__main__":
     refresh()
-    print(REPORT.read_text())
+    print(REPORT.read_text(encoding="utf-8"))

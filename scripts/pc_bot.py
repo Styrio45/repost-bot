@@ -32,7 +32,7 @@ from bot.state import load_config, load_history  # noqa: E402
 SECRETS = ROOT / "local_secrets.env"
 VERSION = ROOT / ".version"
 # never overwritten by an update: your keys, cookies, downloads list, and the shared data
-KEEP = ("local_secrets.env", "scripts/cookies.txt", "scripts/cookies_tiktok.txt", "cookies.txt",
+KEEP = ("local_secrets.env", "demarrer_bot.bat", "installer_bot.bat", "scripts/cookies.txt", "scripts/cookies_tiktok.txt", "cookies.txt",
         "cookies_tiktok.txt", "scripts/deja_telecharges.txt", ".version")
 START_BEFORE_MIN = 20        # start the run this long before the slot (search + download)
 
@@ -113,7 +113,7 @@ def env_for_bot() -> dict:
 def self_update(remote) -> bool:
     """Download the latest code from GitHub when it changed. True = restart needed."""
     sha = remote.head_sha()
-    if VERSION.exists() and VERSION.read_text().strip() == sha:
+    if VERSION.exists() and VERSION.read_text(encoding="utf-8").strip() == sha:
         return False
     z = zipfile.ZipFile(io.BytesIO(remote.zipball()))
     for m in z.infolist():
@@ -123,7 +123,7 @@ def self_update(remote) -> bool:
         dest = ROOT / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(z.read(m))
-    VERSION.write_text(sha)
+    VERSION.write_text(sha, encoding="utf-8")
     return True
 
 
@@ -236,6 +236,8 @@ def search_if_due(remote, cfg, upcoming, before) -> None:
 
 
 def main() -> None:
+    if not sys.flags.utf8_mode:            # Windows writes files in cp1252 by default: emojis/accents crash
+        sys.exit(subprocess.run([sys.executable, "-X", "utf8", *sys.argv]).returncode)
     lock = single_instance()  # noqa: F841  (kept open while the bot runs)
     print(__doc__)
     setup_secrets()
@@ -288,7 +290,10 @@ def main() -> None:
             say("arrêt demandé")
             return
         except Exception as e:
-            inc = incidents.record("pc", str(e), "handled")
+            try:
+                inc = incidents.record("pc", str(e), "handled")
+            except Exception:
+                inc = {"diagnosis": "problème", "resolution": "nouvel essai", "new": False}
             say(f"souci : {inc['diagnosis']} ({str(e)[:120]}) -> {inc['resolution']} ; je réessaie dans 2 min")
             if inc["new"]:
                 popup(f"Problème inconnu sur le bot :\n{str(e)[:300]}\nIl est noté ; envoie une capture à Claude.")
