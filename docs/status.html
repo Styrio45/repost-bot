@@ -60,6 +60,7 @@
   .delta { font-weight:700; font-size:13px; }
   .delta.up { color:var(--up); } .delta.down { color:var(--down); } .delta.flat { color:var(--muted); }
   .controls { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; }
+  .sticky2 { position:sticky; top:56px; z-index:4; background:var(--bg); padding:6px 0; }
   .seg { display:flex; background:var(--card); border-radius:10px; padding:3px; overflow-x:auto; }
   .seg button { background:none; border:0; color:var(--muted); padding:7px 10px; border-radius:8px; font:600 13px system-ui; white-space:nowrap; }
   .seg button[aria-pressed="true"] { background:#262b36; color:var(--text); }
@@ -106,30 +107,40 @@
 
   <section id="stats" hidden>
     <div class="sub" id="statsub">Chargement des statistiques…</div>
-    <h2>Depuis le début</h2>
-    <div class="tiles" id="kpis"></div>
-    <h2>Comparatifs</h2>
-    <div class="controls">
+    <div class="controls sticky2">
+      <select id="period" aria-label="Période"></select>
       <div class="seg" id="metric"></div>
-      <select id="year" aria-label="Année"></select>
     </div>
-    <div class="tiles" id="compare"></div>
-    <h2 id="h-evo">Évolution depuis le début</h2>
+    <h2 id="h-kpi">Sur la période</h2>
+    <div class="tiles" id="kpis"></div>
+    <h2 id="h-evo">Évolution</h2>
     <div class="chart" id="c-evo"></div>
-    <h2>Année par année</h2>
-    <div class="chart" id="c-years"></div>
-    <h2 id="h-months">Mois par mois</h2>
-    <div class="chart" id="c-months"></div>
-    <button class="linkbtn" id="tbl-btn">Voir le tableau des mois</button>
-    <div class="tablewrap" id="tbl" hidden></div>
-    <h2 id="h-vs">Comparatif avec l'année précédente</h2>
+    <h2 id="h-vs">Comparatif avec la période précédente</h2>
     <div class="chart" id="c-vs"></div>
+    <h2>Analyses poussées</h2>
+    <div class="sub">Moyenne par post sur la période choisie : ce qui marche le mieux chez toi.</div>
+    <h2 id="h-hour">Par heure de publication (Paris)</h2>
+    <div class="chart" id="c-hour"></div>
+    <h2 id="h-wd">Par jour de la semaine</h2>
+    <div class="chart" id="c-wd"></div>
+    <h2 id="h-style">Par style de contenu</h2>
+    <div class="tablewrap" id="t-style"></div>
+    <h2 id="h-topic">Par sujet</h2>
+    <div class="tablewrap" id="t-topic"></div>
+    <h2 id="h-credit">Par créateur crédité</h2>
+    <div class="tablewrap" id="t-credit"></div>
+    <h2 id="h-viral">Viralité : combien de posts par palier</h2>
+    <div class="chart" id="c-viral"></div>
+    <h2>Engagement</h2>
+    <div class="tiles" id="eng"></div>
+    <h2 id="h-top">Top 10 de la période</h2>
+    <div class="tablewrap" id="top"></div>
     <h2 id="h-bestm">Meilleur post de chaque mois</h2>
     <div class="tablewrap" id="bestm"></div>
-    <h2 id="h-topall">Meilleurs posts de tous les temps</h2>
-    <div class="tablewrap" id="topall"></div>
-    <h2 id="h-top">Top 10</h2>
-    <div class="tablewrap" id="top"></div>
+    <h2>Depuis le début du compte</h2>
+    <div class="tiles" id="alltime"></div>
+    <h2>Année par année</h2>
+    <div class="chart" id="c-years"></div>
   </section>
   <section id="meta" hidden>
     <div class="sub" id="metasub">Chargement…</div>
@@ -218,133 +229,166 @@ function renderLive(data) {
 }
 
 /* ---------- statistics ---------- */
-const METRICS = [["views","Vues"],["likes","Likes"],["shares","Partages"],["saved","Enregistrements"],["comments","Commentaires"]];
-let S = null, metric = "views", year = null;
+const METRICS = [["views","Vues"],["likes","Likes"],["shares","Partages"],["comments","Commentaires"],["saved","Enregistrements"]];
+const DAYS = ["lundi","mardi","mercredi","jeudi","vendredi","samedi","dimanche"];
+const STYLE_FR = { meme:"Memes / parodies", edit:"Edits / cinématiques", lore:"Lore", animation:"Animations", other:"Autres" };
+let S = null, metric = "views", period = "30";
 
+const hp = new Intl.DateTimeFormat("en-GB", { timeZone:TZ, hour:"2-digit", hourCycle:"h23", weekday:"short" });
+const WD = { Mon:0, Tue:1, Wed:2, Thu:3, Fri:4, Sat:5, Sun:6 };
 async function loadStats(force) {
   if (S && !force) return render();
   try {
     const r = await fetch("stats.json", { cache:"no-store" });
     if (!r.ok) throw new Error("HTTP " + r.status);
-    const keep = { metric, year };
     S = await r.json();
-    S.posts.forEach(p => { p.at = new Date(p.t); Object.assign(p, parts(p.at)); });
-    // a measure Instagram returns as 0 everywhere is not real data: hide it
+    S.posts.forEach(p => { p.at = new Date(p.t); Object.assign(p, parts(p.at));
+      const q = Object.fromEntries(hp.formatToParts(p.at).map(x => [x.type, x.value])); p.hour = +q.hour; p.wd = WD[q.weekday]; });
     for (let i = METRICS.length - 1; i >= 0; i--) if (!S.posts.some(p => +p[METRICS[i][0]] > 0)) METRICS.splice(i, 1);
     const years = [...new Set(S.posts.map(p => p.y))].sort((a, b) => b - a);
-    year = keep.year && years.includes(keep.year) ? keep.year : years[0];
-    document.getElementById("year").innerHTML = years.map(y => `<option value="${y}"${y === year ? " selected" : ""}>${y}</option>`).join("");
-    document.getElementById("metric").innerHTML = METRICS.map(([k, l]) => `<button data-k="${k}" aria-pressed="${k === metric}">${l}</button>`).join("");
-    document.getElementById("metric").onclick = e => { const k = e.target.dataset.k; if (!k) return; metric = k; render(); };
-    document.getElementById("year").onchange = e => { year = +e.target.value; render(); };
+    const opts = [["7","7 derniers jours"],["30","30 derniers jours"],["90","90 derniers jours"],["365","12 derniers mois"],
+                  ...years.map(y => ["y" + y, "Année " + y]), ["all","Depuis le début"]];
+    document.getElementById("period").innerHTML = opts.map(([v, l]) => `<option value="${v}"${v === period ? " selected" : ""}>${l}</option>`).join("");
+    document.getElementById("period").onchange = e => { period = e.target.value; render(); };
+    document.getElementById("metric").innerHTML = METRICS.map(([k, l]) => `<button data-k="${k}">${l}</button>`).join("");
+    document.getElementById("metric").onclick = e => { const k = e.target.dataset.k; if (k) { metric = k; render(); } };
     render();
   } catch (e) {
-    document.getElementById("statsub").innerHTML = '<span class="err">Statistiques pas encore disponibles (' + esc(e.message) + '). Elles arrivent à la prochaine analyse du compte.</span>';
+    document.getElementById("statsub").innerHTML = '<span class="err">Statistiques indisponibles (' + esc(e.message) + ').</span>';
   }
 }
 
 const val = (p, k) => (p[k] == null ? null : +p[k]);
 const sum = (ps, k) => ps.reduce((a, p) => a + (val(p, k) || 0), 0);
 const has = (ps, k) => ps.filter(p => val(p, k) != null);
+const avgOf = (ps, k) => { const h = has(ps, k); return h.length ? sum(h, k) / h.length : 0; };
 const clean = t => (String(t || "").replace(/#\S+/g, "").replace(/all credits to.*$/i, "").replace(/\s+/g, " ").trim().slice(0, 70)) || "(sans titre)";
-const mname = k => METRICS.find(m => m[0] === k)[1].toLowerCase();
+const link = p => p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(clean(p.title))}</a>` : esc(clean(p.title));
+const DAY = 864e5;
 
 function arrow(cur, prev) {         // ▲ green growth, ▼ red decline (arrow + sign: never colour alone)
   if (!prev) return `<span class="arr flat">—</span>`;
   const d = (cur - prev) / prev * 100, c = Math.abs(d) < 1 ? "flat" : d > 0 ? "up" : "down";
   return `<span class="arr ${c}">${c === "up" ? "▲ +" : c === "down" ? "▼ " : "■ "}${nf.format(Math.round(d))} %</span>`;
 }
-function deltaHTML(cur, prev) {
-  if (!prev) return `<span class="delta flat">— pas de point de comparaison</span>`;
-  const d = (cur - prev) / prev * 100, cls = Math.abs(d) < 1 ? "flat" : d > 0 ? "up" : "down";
-  const sign = cls === "up" ? "▲ +" : cls === "down" ? "▼ " : "■ ";
-  const word = cls === "up" ? "en hausse" : cls === "down" ? "en baisse" : "stable";
-  return `<span class="delta ${cls}">${sign}${d.toFixed(0)} % · ${word}</span>`;
+function times(v, a) { const x = v / (a || 1), up = x >= 1;
+  return `<span class="arr ${up ? "up" : "down"}">${up ? "▲" : "▼"} ×${x.toLocaleString("fr-FR", { maximumFractionDigits:1 })}</span>`; }
+
+// the selected period and the previous one of the same length
+function ranges() {
+  const now = Date.now(), first = Math.min(...S.posts.map(p => +p.at));
+  if (period === "all") return { from:first, to:now, pfrom:null, pto:null, label:"depuis le début" };
+  if (period[0] === "y") {
+    const y = +period.slice(1), from = Date.parse(`${y}-01-01T00:00:00+01:00`), end = Date.parse(`${y + 1}-01-01T00:00:00+01:00`);
+    const to = Math.min(end, now), span = to - from;
+    return { from, to, pfrom:Date.parse(`${y - 1}-01-01T00:00:00+01:00`), pto:Date.parse(`${y - 1}-01-01T00:00:00+01:00`) + span,
+             label:`en ${y}${end > now ? " (à ce jour)" : ""}`, plabel:`${y - 1} à la même date` };
+  }
+  const n = +period * DAY;
+  return { from:now - n, to:now, pfrom:now - 2 * n, pto:now - n, label:`sur les ${period} derniers jours`, plabel:`les ${period} jours d'avant` };
 }
 
 function render() {
   if (!S) return;
   document.querySelectorAll("#metric button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === metric));
-  const P = S.posts, label = METRICS.find(m => m[0] === metric)[1];
-  const withM = has(P, metric);
-  const g = new Date(S.generated);
-  document.getElementById("statsub").textContent = `@${S.profile.username} · ${P.length} posts analysés · chiffres du ${fmtDay(g)} à ${fmtTime(g)}` +
-    (withM.length < P.length ? ` · ${label.toLowerCase()} connus pour ${withM.length} posts (Instagram ne les donne pas pour les plus anciens)` : "");
+  const P = S.posts, label = METRICS.find(m => m[0] === metric)[1], lab = label.toLowerCase();
+  const R = ranges(), inR = (p, a, b) => +p.at >= a && +p.at < b + 1;
+  const cur = P.filter(p => inR(p, R.from, R.to)), prev = R.pfrom ? P.filter(p => inR(p, R.pfrom, R.pto)) : [];
+  const g = new Date(S.generated), allAvg = avgOf(P, metric);
+  let perAvg = 0;
+  document.getElementById("statsub").textContent = `@${S.profile.username} · ${P.length} posts au total · chiffres du ${fmtDay(g)} à ${fmtTime(g)} · ${cur.length} posts ${R.label}`;
 
-  // all-time tiles
+  // KPIs of the period, each compared with the previous period
   const tile = (k, v, s) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s || ""}</div></div>`;
+  const cmp = (c, p) => R.pfrom ? `${arrow(c, p)} <span class="s">vs ${R.plabel}</span>` : "";
+  const rate = (ps, a, b) => { const v = sum(has(ps, b), b); return v ? sum(has(ps, b), a) / v * 100 : 0; };
+  document.getElementById("h-kpi").textContent = `Sur la période (${R.label})`;
   document.getElementById("kpis").innerHTML =
-    tile("Abonnés", nf.format(S.profile.followers_count || 0)) +
-    tile("Posts", nf.format(S.profile.media_count || P.length)) +
-    METRICS.map(([k, l]) => { const h = has(P, k); return tile(l + " au total", cf.format(sum(P, k)), h.length ? "moy. " + nf.format(Math.round(sum(P, k) / h.length)) + " / post" : ""); }).join("");
+    tile("Posts", nf.format(cur.length), cmp(cur.length, prev.length)) +
+    METRICS.map(([k, l]) => tile(l, cf.format(sum(cur, k)), cmp(sum(cur, k), sum(prev, k)))).join("") +
+    tile(`Moyenne ${lab} / post`, nf.format(Math.round(avgOf(cur, metric))), cmp(avgOf(cur, metric), avgOf(prev, metric))) +
+    tile("Abonnés (aujourd'hui)", nf.format(S.profile.followers_count || 0), "Instagram ne donne pas l'historique");
 
-  // comparisons (same period, Paris time)
-  const now = parts(new Date());
-  const inMonth = (p, y, m, upto) => p.y === y && p.m === m && (!upto || p.d <= upto);
-  const pm = now.m === 1 ? { y:now.y - 1, m:12 } : { y:now.y, m:now.m - 1 };
-  const curM = P.filter(p => inMonth(p, now.y, now.m)), prevM = P.filter(p => inMonth(p, pm.y, pm.m, now.d));
-  const ytd = (y) => P.filter(p => p.y === y && (p.m < now.m || (p.m === now.m && p.d <= now.d)));
-  const avg = ps => { const h = has(ps, metric); return h.length ? sum(h, metric) / h.length : 0; };
-  document.getElementById("compare").innerHTML =
-    tile(`${label} ce mois-ci`, cf.format(sum(curM, metric)), `vs ${cf.format(sum(prevM, metric))} du 1er au ${now.d} ${MONTHS[pm.m - 1]}<br>` + deltaHTML(sum(curM, metric), sum(prevM, metric))) +
-    tile(`${label} ${now.y} à ce jour`, cf.format(sum(ytd(now.y), metric)), `vs ${cf.format(sum(ytd(now.y - 1), metric))} en ${now.y - 1} à la même date<br>` + deltaHTML(sum(ytd(now.y), metric), sum(ytd(now.y - 1), metric))) +
-    tile(`Moyenne par post (${MONTHS[now.m - 1]})`, nf.format(Math.round(avg(curM))), `vs ${nf.format(Math.round(avg(P)))} depuis le début<br>` + deltaHTML(avg(curM), avg(P))) +
-    tile(`Posts ce mois-ci`, nf.format(curM.length), `vs ${prevM.length} du 1er au ${now.d} ${MONTHS[pm.m - 1]}<br>` + deltaHTML(curM.length, prevM.length));
+  // evolution over the period: day / week / month depending on the length
+  const span = R.to - R.from, unit = span <= 32 * DAY ? "day" : span <= 125 * DAY ? "week" : "month";
+  const bucket = (t, base) => unit === "month" ? (() => { const q = parts(new Date(t)); return q.y * 12 + q.m; })()
+                                               : Math.floor((t - base) / (unit === "day" ? DAY : 7 * DAY));
+  const series = (ps, a, b) => {
+    const n = unit === "month" ? bucket(b, a) - bucket(a, a) + 1 : bucket(b, a) + 1, out = Array.from({ length:n }, () => ({ v:0, n:0 }));
+    const b0 = bucket(a, a);
+    for (const p of ps) { const k = bucket(+p.at, a) - b0; if (k >= 0 && k < n) { out[k].v += val(p, metric) || 0; out[k].n++; } }
+    return out;
+  };
+  const cs = series(cur, R.from, R.to);
+  const xl = k => { const t = R.from + (unit === "day" ? k * DAY : unit === "week" ? k * 7 * DAY : 0);
+    if (unit === "month") { const q = parts(new Date(R.from)), m = (q.m - 1 + k) % 12, y = q.y + Math.floor((q.m - 1 + k) / 12); return `${MONTHS[m]} ${String(y).slice(2)}`; }
+    const d = new Date(t); return d.toLocaleDateString("fr-FR", { timeZone:TZ, day:"numeric", month:"short" }); };
+  const evo = cs.map((c, k) => ({ x:xl(k), v:c.v, n:c.n, prev:k ? cs[k - 1].v : null }));
+  document.getElementById("h-evo").innerHTML = `Évolution ${R.label} · ${unit === "day" ? "jour par jour" : unit === "week" ? "semaine par semaine" : "mois par mois"}`;
+  if (evo.length > 1) curve("c-evo", evo, label); else document.getElementById("c-evo").innerHTML = '<div class="sub">Pas assez de données.</div>';
 
-  // year by year
+  // period vs previous period (cumulative, aligned on the same day of the period)
+  const vsEl = document.getElementById("c-vs");
+  if (R.pfrom) {
+    const ps = series(prev, R.pfrom, R.pto), cum = arr => { let a = 0; return arr.map(c => (a += c.v)); };
+    const n = Math.max(cs.length, ps.length);
+    lines2("c-vs", [{ name:"Période choisie", color:"var(--series-1)", vals:cum(cs) }, { name:"Période précédente", color:"var(--series-2)", vals:cum(ps).slice(0, n) }],
+           Array.from({ length:n }, (_, k) => xl(k)), label);
+    document.getElementById("h-vs").innerHTML = `Comparatif avec ${R.plabel} · ${lab} cumulés ${arrow(sum(cur, metric), sum(prev, metric))}`;
+  } else { vsEl.innerHTML = '<div class="sub">Choisis une période (7 j, 30 j, une année…) pour la comparer à la précédente.</div>'; document.getElementById("h-vs").textContent = "Comparatif"; }
+
+  // in-depth analyses (average per post over the period)
+  perAvg = avgOf(cur, metric) || allAvg;
+  const groupAvg = (keyf, keys) => keys.map(k => { const ps = cur.filter(p => keyf(p) === k); return { x:k, v:Math.round(avgOf(ps, metric)), n:ps.length }; });
+  const hours = groupAvg(p => p.hour, [...Array(24).keys()]).map(d => ({ ...d, x:String(d.x).padStart(2, "0") + "h" }));
+  bars("c-hour", hours, `${label} moyennes / post`, false);
+  const bh = hours.filter(h => h.n >= 2).sort((a, b) => b.v - a.v)[0];
+  document.getElementById("h-hour").textContent = `Par heure de publication (Paris)${bh ? " · meilleure : " + bh.x : ""}`;
+  const wds = groupAvg(p => p.wd, [0, 1, 2, 3, 4, 5, 6]).map(d => ({ ...d, x:DAYS[d.x].slice(0, 3) + "." }));
+  bars("c-wd", wds, `${label} moyennes / post`, true);
+  const table = (rows, name) => rows.length ? `<table><tr><th>${name}</th><th class="n">Posts</th><th class="n">${label} moy.</th><th class="n">vs moy. période</th></tr>` +
+    rows.map(r => `<tr><td>${esc(r.x)}</td><td class="n">${r.n}</td><td class="n">${nf.format(r.v)}</td><td class="n">${times(r.v, perAvg)}</td></tr>`).join("") + "</table>"
+    : '<div class="sub">Pas assez de posts sur la période.</div>';
+  const grp = (keyf, min) => { const m = new Map(); for (const p of cur) { const k = keyf(p); if (!k) continue; (m.get(k) || m.set(k, []).get(k)).push(p); }
+    return [...m].filter(([, ps]) => ps.length >= min).map(([k, ps]) => ({ x:k, n:ps.length, v:Math.round(avgOf(ps, metric)) })).sort((a, b) => b.v - a.v); };
+  document.getElementById("t-style").innerHTML = table(grp(p => STYLE_FR[p.style || "other"] || p.style, 1), "Style");
+  document.getElementById("t-topic").innerHTML = table(grp(p => p.topic, 2).slice(0, 15), "Sujet");
+  document.getElementById("t-credit").innerHTML = table(grp(p => p.credit && "@" + p.credit, 2).slice(0, 15), "Créateur");
+
+  const tiers = [[0, 1e4, "< 10 k"], [1e4, 5e4, "10–50 k"], [5e4, 1e5, "50–100 k"], [1e5, 5e5, "100–500 k"], [5e5, 1e6, "500 k–1 M"], [1e6, Infinity, "> 1 M"]];
+  const scale = metric === "views" ? 1 : metric === "likes" ? 0.1 : 0.01;
+  bars("c-viral", tiers.map(([a, b, l]) => ({ x:metric === "views" ? l : `${cf.format(a * scale)}+`, v:has(cur, metric).filter(p => val(p, metric) >= a * scale && val(p, metric) < b * scale).length, n:0 })), "posts", true);
+  document.getElementById("h-viral").textContent = `Viralité : nombre de posts par palier de ${lab}`;
+
+  const engT = (k, a, b, hint) => tile(k, rate(cur, a, b).toLocaleString("fr-FR", { maximumFractionDigits:1 }) + " %",
+    (R.pfrom ? arrow(rate(cur, a, b), rate(prev, a, b)) + " vs " + R.plabel + "<br>" : "") + hint);
+  document.getElementById("eng").innerHTML = engT("Likes / vues", "likes", "views", "part des vues qui likent") +
+    engT("Partages / vues", "shares", "views", "le signal le plus fort pour Instagram") +
+    engT("Commentaires / vues", "comments", "views", "") +
+    tile("Posts > 100 k vues", nf.format(cur.filter(p => (p.views || 0) >= 1e5).length), `sur ${cur.length} posts`);
+
+  // best posts
+  const best = (ps, n) => has(ps, metric).sort((a, b) => val(b, metric) - val(a, metric)).slice(0, n);
+  const topTable = (ps, withYear) => ps.length ? `<table><tr><th>Date</th><th>Post</th><th class="n">${label}</th><th class="n">× ta moy.</th></tr>` +
+    ps.map(p => `<tr><td>${p.d}/${p.m}${withYear ? "/" + String(p.y).slice(2) : ""}</td><td>${link(p)}${p.credit ? `<div class="creator">@${esc(p.credit)}</div>` : ""}</td><td class="n">${nf.format(val(p, metric))}</td><td class="n">${times(val(p, metric), allAvg)}</td></tr>`).join("") + "</table>"
+    : `<div class="sub">Aucun post sur la période.</div>`;
+  document.getElementById("h-top").textContent = `Top 10 ${R.label} · ${lab}`;
+  document.getElementById("top").innerHTML = topTable(best(cur, 10), true);
+  const months = new Map(); for (const p of cur) { const k = p.y * 12 + p.m; (months.get(k) || months.set(k, []).get(k)).push(p); }
+  const bm = [...months].sort((a, b) => b[0] - a[0]).map(([k, ps]) => ({ k, p:best(ps, 1)[0] })).filter(r => r.p);
+  document.getElementById("bestm").innerHTML = bm.length ? `<table><tr><th>Mois</th><th>Post</th><th class="n">${label}</th><th class="n">× ta moy.</th></tr>` +
+    bm.map(r => `<tr><td>${MONTHS[(r.k - 1) % 12]} ${String(Math.floor((r.k - 1) / 12)).slice(2)}</td><td>${link(r.p)}</td><td class="n">${nf.format(val(r.p, metric))}</td><td class="n">${times(val(r.p, metric), allAvg)}</td></tr>`).join("") + "</table>"
+    : '<div class="sub">Aucun post sur la période.</div>';
+
+  // all time + year by year
+  document.getElementById("alltime").innerHTML =
+    tile("Abonnés", nf.format(S.profile.followers_count || 0)) + tile("Posts", nf.format(S.profile.media_count || P.length)) +
+    METRICS.map(([k, l]) => tile(l + " au total", cf.format(sum(P, k)), "moy. " + nf.format(Math.round(avgOf(P, k))) + " / post")).join("");
   const years = [...new Set(P.map(p => p.y))].sort();
   const yd = years.map(y => ({ x:String(y), v:sum(P.filter(p => p.y === y), metric), n:P.filter(p => p.y === y).length }));
   yd.forEach((d, i) => d.prev = i ? yd[i - 1].v : null);
   bars("c-years", yd, label, true);
-
-  // evolution since the first post: one white curve, month by month
-  const first = P.reduce((a, p) => (p.y * 12 + p.m < a ? p.y * 12 + p.m : a), 1e9), last = now.y * 12 + now.m;
-  const evo = [];
-  for (let k = first; k <= last; k++) { const y = Math.floor((k - 1) / 12), m = (k - 1) % 12 + 1;
-    const ps = P.filter(p => p.y === y && p.m === m); evo.push({ x:`${MONTHS[m - 1]} ${String(y).slice(2)}`, v:sum(ps, metric), n:ps.length }); }
-  evo.forEach((d, i) => d.prev = i ? evo[i - 1].v : null);
-  curve("c-evo", evo, label);
-  const l3 = evo.slice(-3).reduce((a, d) => a + d.v, 0), p3 = evo.slice(-6, -3).reduce((a, d) => a + d.v, 0);
-  document.getElementById("h-evo").innerHTML = `Évolution depuis le début · 3 derniers mois ${arrow(l3, p3)}`;
-
-  // month by month for the selected year
-  const months = MONTHS.map((m, i) => { const ps = P.filter(p => p.y === year && p.m === i + 1); return { x:m, v:sum(ps, metric), n:ps.length }; });
-  const decPrev = sum(P.filter(p => p.y === year - 1 && p.m === 12), metric);
-  months.forEach((d, i) => d.prev = i ? months[i - 1].v : decPrev);
-  if (year === now.y) {                // the month in progress is compared on the same days
-    const i = now.m - 1, pmo = i ? { y:year, m:i } : { y:year - 1, m:12 };
-    months[i].prev = sum(P.filter(p => p.y === pmo.y && p.m === pmo.m && p.d <= now.d), metric);
-    months[i].x += " (en cours)";
-  }
-  document.getElementById("h-months").textContent = `Mois par mois · ${year}`;
-  bars("c-months", months, label, false);
-  document.getElementById("tbl").innerHTML = `<table><tr><th>Mois ${year}</th><th class="n">${label}</th><th class="n">Posts</th><th class="n">Moy./post</th><th class="n">vs mois préc.</th></tr>` +
-    months.map(r => `<tr><td>${r.x}</td><td class="n">${nf.format(r.v)}</td><td class="n">${r.n}</td><td class="n">${r.n ? nf.format(Math.round(r.v / r.n)) : "—"}</td><td class="n">${r.n ? arrow(r.v, r.prev) : "—"}</td></tr>`).join("") + "</table>";
-
-  // selected year vs previous year
-  document.getElementById("h-vs").textContent = `Comparatif ${year} vs ${year - 1} · cumul mois par mois`;
-  const cum = y => { let a = 0; return MONTHS.map((m, i) => { if (y === now.y && i + 1 > now.m) return null; a += sum(P.filter(p => p.y === y && p.m === i + 1), metric); return a; }); };
-  lines("c-vs", [{ name:String(year), color:"var(--series-1)", vals:cum(year) }, { name:String(year - 1), color:"var(--series-2)", vals:cum(year - 1) }], label);
-
-  // best performing posts: value and how many times your average
-  const allAvg = avg(P);
-  const topTable = (ps, withYear) => ps.length ? `<table><tr><th>Date</th><th>Post</th><th class="n">${label}</th><th class="n">× ta moy.</th></tr>` +
-    ps.map(p => `<tr><td>${p.d}/${p.m}${withYear ? "/" + String(p.y).slice(2) : ""}</td><td>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(clean(p.title))}</a>` : esc(clean(p.title))}</td><td class="n">${nf.format(val(p, metric))}</td><td class="n"><span class="arr ${val(p, metric) >= allAvg ? "up" : "down"}">${val(p, metric) >= allAvg ? "▲" : "▼"} ×${(val(p, metric) / (allAvg || 1)).toLocaleString("fr-FR", { maximumFractionDigits:1 })}</span></td></tr>`).join("") + "</table>"
-    : `<div class="sub">Pas de ${label.toLowerCase()} disponibles.</div>`;
-  const best = (ps, n) => has(ps, metric).sort((a, b) => val(b, metric) - val(a, metric)).slice(0, n);
-  // best post of each month of the selected year
-  const link = p => p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(clean(p.title))}</a>` : esc(clean(p.title));
-  const bm = MONTHS.map((m, i) => ({ m, p:best(P.filter(p => p.y === year && p.m === i + 1), 1)[0] })).filter(r => r.p).reverse();
-  document.getElementById("h-bestm").textContent = `Meilleur post de chaque mois · ${year} · ${label.toLowerCase()}`;
-  document.getElementById("bestm").innerHTML = bm.length ? `<table><tr><th>Mois</th><th>Post</th><th class="n">${label}</th><th class="n">× ta moy.</th></tr>` +
-    bm.map(r => `<tr><td>${r.m}</td><td>${link(r.p)}</td><td class="n">${nf.format(val(r.p, metric))}</td><td class="n"><span class="arr ${val(r.p, metric) >= allAvg ? "up" : "down"}">${val(r.p, metric) >= allAvg ? "▲" : "▼"} ×${(val(r.p, metric) / (allAvg || 1)).toLocaleString("fr-FR", { maximumFractionDigits:1 })}</span></td></tr>`).join("") + "</table>"
-    : `<div class="sub">Aucun post en ${year}.</div>`;
-  document.getElementById("h-topall").textContent = `Meilleurs posts de tous les temps · ${label.toLowerCase()}`;
-  document.getElementById("topall").innerHTML = topTable(best(P, 10), true);
-  document.getElementById("h-top").textContent = `Top 10 ${year} · ${label.toLowerCase()}`;
-  document.getElementById("top").innerHTML = topTable(best(P.filter(p => p.y === year), 10), false);
 }
-document.getElementById("tbl-btn").onclick = () => { const t = document.getElementById("tbl"); t.hidden = !t.hidden; document.getElementById("tbl-btn").textContent = t.hidden ? "Voir le tableau des mois" : "Masquer le tableau"; };
 
 /* ---------- charts (inline SVG, one axis, tap/hover tooltips) ---------- */
 function frame(id) {
@@ -389,7 +433,7 @@ function bars(id, data, label, labelAll) {
       s += `<text x="${x + bw / 2}" y="${y - 19}" text-anchor="middle" font-size="11" font-weight="700" fill="${up ? "var(--up)" : "var(--down)"}">${up ? "▲ +" : "▼ "}${g.toFixed(0)} %</text>`; }
   });
   f.el.innerHTML = `<svg viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(label)}">${s}</svg>`;
-  tipper(f, f.el.querySelector("svg"), n, f.L, step, i => `${esc(data[i].x)} · <b>${nf.format(data[i].v)}</b> ${esc(label.toLowerCase())}<br>${data[i].n} posts` +
+  tipper(f, f.el.querySelector("svg"), n, f.L, step, i => `${esc(data[i].x)} · <b>${nf.format(data[i].v)}</b> ${esc(label.toLowerCase())}${data[i].n ? "<br>" + data[i].n + " posts" : ""}` +
     (data[i].prev != null ? ` · ${arrow(data[i].v, data[i].prev)} vs préc.` : ""));
 }
 function curve(id, data, label) {        // the white evolution curve (one series, no legend)
@@ -441,6 +485,31 @@ function lines(id, series, label) {
   tipper(f, f.el.querySelector("svg"), n, f.L, step, i => {
     const rows = series.filter(se => se.vals[i] != null).map(se => `${esc(se.name)} : <b>${nf.format(se.vals[i])}</b>`);
     return rows.length ? `fin ${MONTHS[i]} · cumul ${esc(label.toLowerCase())}<br>` + rows.join("<br>") : "";
+  });
+}
+function lines2(id, series, xl, label) {
+  const f = frame(id), all = series.flatMap(s => s.vals.filter(v => v != null)), max = niceMax(Math.max(1, ...all) * 1.1);
+  const n = xl.length, step = (f.W - f.L - f.R - 60) / n, ph = f.H - f.T - f.B;
+  const X = i => f.L + step * (i + .5), Y = v => f.T + ph - v / max * ph;
+  let s = grid(f, max);
+  const every = Math.max(1, Math.ceil(n / 5));
+  xl.forEach((t, i) => { if (i % every === 0) s += `<text x="${X(i)}" y="${f.H - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(t)}</text>`; });
+  const ends = [];
+  series.forEach(se => {
+    const pts = se.vals.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean);
+    if (!pts.length) return;
+    s += `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${se.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const l = pts[pts.length - 1];
+    s += `<circle cx="${l[0]}" cy="${l[1]}" r="4" fill="${se.color}" stroke="var(--card)" stroke-width="2"/>`;
+    ends.push({ x:l[0], y:l[1], v:se.vals[se.vals.length - 1] });
+  });
+  ends.sort((a, b) => a.y - b.y).forEach((e, k, arr) => { if (k && e.y - arr[k - 1].y < 13) e.y = arr[k - 1].y + 13;
+    s += `<text x="${e.x + 8}" y="${e.y + 4}" font-size="11" fill="var(--text)">${cf.format(e.v)}</text>`; });
+  f.el.innerHTML = `<div class="cap">${series.map(se => `<span><i style="background:${se.color}"></i>${esc(se.name)}</span>`).join("")}</div>` +
+    `<svg viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(label)} cumulés">${s}</svg>`;
+  tipper(f, f.el.querySelector("svg"), n, f.L, step, i => {
+    const rows = series.filter(se => se.vals[i] != null).map(se => `${esc(se.name)} : <b>${nf.format(se.vals[i])}</b>`);
+    return rows.length ? `${esc(xl[i])} · cumul ${esc(label.toLowerCase())}<br>` + rows.join("<br>") : "";
   });
 }
 addEventListener("resize", () => { if (!document.getElementById("stats").hidden) render(); });
