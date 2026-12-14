@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T16:35:31+00:00",
+ "updated": "2026-12-14T17:02:25+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -25,8 +25,8 @@
    "state": "retrying",
    "title": "Warhammer 40K and Masculinity",
    "creator": "griffnote",
-   "updated": "2026-12-14T16:35:31+00:00",
-   "detail": "Meta refuse la publication (erreur 2207085) - nouvel essai 2/5 dans 20 min"
+   "updated": "2026-12-14T17:02:25+00:00",
+   "detail": "Meta refuse la publication (erreur 2207085) - nouvel essai 3/5 dans 20 min"
   },
   "2026-12-14T22:00:00+01:00": {
    "state": "pending",
