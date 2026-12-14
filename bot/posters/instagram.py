@@ -71,16 +71,18 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
     print(f"[instagram] token kind: {kind} ({token[:4]}...), api host: {graph}, file {size} bytes")
     data = open(path, "rb").read()
 
-    def make_container(flds, ver):
+    def make_container(flds, ver, tok=None, host=None, uid=None):
+        tok, host, uid = tok or token, host or graph, uid or user
+        hdr = {"Authorization": f"Bearer {tok}"}
         # A failed upload "burns" its container, so every retry starts with a FRESH container.
         attempts = [("Bearer", {}), ("OAuth", {}), ("Bearer", {}), ("OAuth", {"Content-Type": "application/octet-stream"})]
         last = None
         for n, (scheme, extra) in enumerate(attempts):
             if n:
                 time.sleep(10)
-            cid = _check(requests.post(f"{graph}/{ver}/{user}/media", headers=auth, timeout=60, data=flds))["id"]
+            cid = _check(requests.post(f"{host}/{ver}/{uid}/media", headers=hdr, timeout=60, data=flds))["id"]
             r = requests.post(f"{RUPLOAD}/{ver}/{cid}", data=data, timeout=600, headers={
-                "Authorization": f"{scheme} {token}", "offset": "0", "file_size": str(size), **extra})
+                "Authorization": f"{scheme} {tok}", "offset": "0", "file_size": str(size), **extra})
             if r.status_code < 400:
                 if n:
                     print(f"[instagram] upload worked on attempt {n + 1} ('{scheme}' {extra or ''})")
@@ -91,7 +93,7 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
             raise RuntimeError(f"Instagram upload failed after {len(attempts)} attempts: {last}")
         for _ in range(60):  # up to ~5 min of processing
             time.sleep(5)
-            st = _check(requests.get(f"{graph}/{ver}/{cid}", headers=auth, timeout=30,
+            st = _check(requests.get(f"{host}/{ver}/{cid}", headers=hdr, timeout=30,
                                      params={"fields": "status_code,status"}))
             if st.get("status_code") == "FINISHED":
                 return cid
@@ -117,7 +119,30 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
     variants = [("same video, newer API (v27.0)", lambda: (container, "v27.0")),
                 ("new container without share_to_feed (v27.0)", lambda: (make_container(no_feed, "v27.0"), "v27.0")),
                 ("new container, caption without hashtags (v27.0)", lambda: (make_container(no_tags, "v27.0"), "v27.0"))]
+    ig_tok = os.environ.get("IG_LOGIN_TOKEN", "").strip()
+    if ig_tok:   # the other door: Instagram login (graph.instagram.com) instead of Facebook login
+        IGH = "https://graph.instagram.com"
+
+        def via_instagram_login():
+            me = _check(requests.get(f"{IGH}/v23.0/me", params={"fields": "user_id,username", "access_token": ig_tok}, timeout=30))
+            uid = str(me.get("user_id") or me["id"])
+            cid = make_container(fields, "v23.0", tok=ig_tok, host=IGH, uid=uid)
+            r2 = requests.post(f"{IGH}/v23.0/{uid}/media_publish", timeout=60,
+                               headers={"Authorization": f"Bearer {ig_tok}"}, data={"creation_id": cid})
+            return r2
+        variants.insert(0, ("Instagram login (graph.instagram.com)", "IGLOGIN"))
     for name, make in variants:
+        if make == "IGLOGIN":
+            try:
+                r = via_instagram_login()
+            except Exception as e:
+                print(f"[instagram] variant '{name}' failed: {str(e)[:200]}")
+                continue
+            if r.status_code < 400:
+                print(f"[instagram] PUBLISHED with variant: {name}")
+                return r.json()["id"]
+            print(f"[instagram] variant '{name}' refused: {r.text[:200]}")
+            continue
         try:
             cid, ver = make()
             r = publish_it(cid, ver)
