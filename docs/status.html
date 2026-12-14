@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Astra Quantinutum 40k · Posts en direct</title>
+<title>Astra Quantinutum 40k · Gestion</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f1115">
 <link rel="apple-touch-icon" href="app-icon-180.png">
@@ -13,103 +13,338 @@
 <meta name="apple-mobile-web-app-title" content="Astra posts">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-  :root { --bg:#0f1115; --card:#181b22; --text:#e9ebf0; --muted:#8a91a0;
-          --orange:#f59e0b; --green:#22c55e; --red:#ef4444; --grey:#4b5563; }
+  :root { color-scheme:dark;
+    --bg:#0f1115; --card:#181b22; --text:#efefef; --muted:#9c9c9c;
+    --orange:#f59e0b; --green:#22c55e; --red:#ef4444; --grey:#4b5563;
+    --series-1:#338ced; --series-2:#e76624; --grid:#303030; --axis:#474747;
+    --up:#53c556; --down:#dc3c3d; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  header { padding:calc(18px + env(safe-area-inset-top)) 16px 8px; max-width:720px; margin:auto; }
-  h1 { font-size:19px; margin:0 0 4px; }
+  header { padding:calc(14px + env(safe-area-inset-top)) 16px 6px; max-width:760px; margin:auto; }
   .top { display:flex; align-items:center; gap:12px; }
-  .logo { width:46px; height:46px; border-radius:50%; flex:0 0 46px; }
-  .sub { color:var(--muted); font-size:13px; }
-  main { max-width:720px; margin:auto; padding:0 12px 40px; }
-  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:22px 4px 8px; }
-  .card { display:flex; gap:12px; align-items:flex-start; background:var(--card); border-radius:12px;
-          padding:12px 14px; margin:8px 0; border-left:5px solid var(--grey); }
+  .logo { width:44px; height:44px; border-radius:50%; flex:0 0 44px; }
+  h1 { font-size:18px; margin:0; }
+  .clock { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
+  nav { position:sticky; top:0; z-index:5; background:var(--bg); display:flex; gap:6px; padding:8px 12px; max-width:760px; margin:auto; }
+  nav button { flex:1; background:var(--card); color:var(--muted); border:0; border-radius:10px; padding:10px; font:600 14px system-ui; }
+  nav button[aria-selected="true"] { color:var(--text); background:#262b36; }
+  main { max-width:760px; margin:auto; padding:0 12px 48px; }
+  section[hidden] { display:none; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:20px 4px 8px; }
+  .sub { color:var(--muted); font-size:13px; margin:4px; }
+  .err { color:var(--red); font-size:13px; }
+  a { color:#93c5fd; }
+  /* live posts */
+  .card { display:flex; gap:12px; align-items:flex-start; background:var(--card); border-radius:12px; padding:12px 14px; margin:8px 0; border-left:5px solid var(--grey); }
   .dot { width:14px; height:14px; border-radius:50%; flex:0 0 14px; margin-top:4px; background:var(--grey); }
-  .time { font-weight:700; font-size:17px; min-width:52px; }
+  .time { font-weight:700; font-size:17px; min-width:52px; font-variant-numeric:tabular-nums; }
   .body { flex:1; min-width:0; }
   .title { font-weight:600; overflow-wrap:anywhere; }
   .creator, .detail { color:var(--muted); font-size:13px; }
   .state { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
-  a { color:#93c5fd; }
-  .pending    { border-left-color:var(--orange); } .pending .dot { background:var(--orange); } .pending .state { color:var(--orange); }
-  .working    { border-left-color:var(--orange); } .working .dot { background:var(--orange); } .working .state { color:var(--orange); }
-  .confirming { border-left-color:var(--green); }  .confirming .dot { background:var(--green); } .confirming .state { color:var(--green); }
-  .posted     { border-left-color:var(--green); }  .posted .dot { background:var(--green); } .posted .state { color:var(--green); }
-  .retrying   { border-left-color:var(--red); }    .retrying .dot { background:var(--red); } .retrying .state { color:var(--red); }
-  .failed     { border-left-color:var(--red); }    .failed .dot { background:var(--red); } .failed .state { color:var(--red); }
-  .working .dot, .confirming .dot, .retrying .dot,
-  .working .state, .confirming .state, .retrying .state { animation:blink 1s ease-in-out infinite; }
+  .pending, .working { border-left-color:var(--orange); } .pending .dot, .working .dot { background:var(--orange); } .pending .state, .working .state { color:var(--orange); }
+  .confirming, .posted { border-left-color:var(--green); } .confirming .dot, .posted .dot { background:var(--green); } .confirming .state, .posted .state { color:var(--green); }
+  .retrying, .failed { border-left-color:var(--red); } .retrying .dot, .failed .dot { background:var(--red); } .retrying .state, .failed .state { color:var(--red); }
+  .working .dot, .confirming .dot, .retrying .dot, .working .state, .confirming .state, .retrying .state, .blink { animation:blink 1s ease-in-out infinite; }
   @keyframes blink { 50% { opacity:.15; } }
-  @media (prefers-reduced-motion: reduce) { .dot, .state { animation:none !important; } }
-  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--muted); margin-top:10px; }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; } }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--muted); margin:6px 4px; }
   .legend span { display:inline-flex; align-items:center; gap:6px; }
   .legend i { width:10px; height:10px; border-radius:50%; display:inline-block; }
-  .empty { color:var(--muted); padding:14px 4px; }
-  .err { color:var(--red); font-size:13px; }
+  /* stats */
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .tile { background:var(--card); border-radius:12px; padding:12px; }
+  .tile .k { color:var(--muted); font-size:12px; }
+  .tile .v { font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .tile .s { color:var(--muted); font-size:12px; }
+  .delta { font-weight:700; font-size:13px; }
+  .delta.up { color:var(--up); } .delta.down { color:var(--down); } .delta.flat { color:var(--muted); }
+  .controls { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; }
+  .seg { display:flex; background:var(--card); border-radius:10px; padding:3px; overflow-x:auto; }
+  .seg button { background:none; border:0; color:var(--muted); padding:7px 10px; border-radius:8px; font:600 13px system-ui; white-space:nowrap; }
+  .seg button[aria-pressed="true"] { background:#262b36; color:var(--text); }
+  select { background:var(--card); color:var(--text); border:0; border-radius:10px; padding:9px 10px; font:600 13px system-ui; }
+  .chart { background:var(--card); border-radius:12px; padding:10px 8px 6px; position:relative; }
+  .chart svg { display:block; width:100%; height:auto; touch-action:pan-y; }
+  .chart .cap { color:var(--muted); font-size:12px; margin:0 6px 6px; display:flex; gap:14px; flex-wrap:wrap; }
+  .chart .cap i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+  .tip { position:absolute; pointer-events:none; background:#262b36; border:1px solid rgba(255,255,255,.1); border-radius:8px; padding:6px 9px; font-size:12px; white-space:nowrap; transform:translateX(-50%); display:none; z-index:2; }
+  .tip b { font-variant-numeric:tabular-nums; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--grid); }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .tablewrap { background:var(--card); border-radius:12px; padding:4px 8px; overflow-x:auto; }
+  .linkbtn { background:none; border:0; color:#93c5fd; font:13px system-ui; padding:6px 4px; }
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><img class="logo" src="app-icon-192.png" alt=""><h1>Astra Quantinutum 40k · posts en direct</h1></div>
-  <div class="sub" id="sub">Chargement…</div>
-  <div class="legend">
-    <span><i style="background:var(--orange)"></i>en attente</span>
-    <span><i style="background:var(--orange);animation:blink 1s infinite"></i>en cours</span>
-    <span><i style="background:var(--green);animation:blink 1s infinite"></i>vérification sur le compte</span>
-    <span><i style="background:var(--green)"></i>publié et confirmé</span>
-    <span><i style="background:var(--red);animation:blink 1s infinite"></i>problème, le bot réessaie</span>
-    <span><i style="background:var(--red)"></i>échec</span>
+  <div class="top">
+    <img class="logo" src="app-icon-192.png" alt="">
+    <div><h1>Astra Quantinutum 40k</h1><div class="clock" id="clock">—</div></div>
   </div>
 </header>
-<main id="list"><div class="empty">Chargement…</div></main>
-<script>
-const API = "https://api.github.com/repos/Styrio45/repost-bot/contents/data/slots.json?ref=pc-status";
-const LABEL = { pending:"En attente", working:"En cours", confirming:"Vérification sur le compte",
-                posted:"Publié ✓", retrying:"Problème · nouvel essai", failed:"Échec" };
-const tz = "Europe/Paris";
-const fmtDay = d => d.toLocaleDateString("fr-FR", { timeZone:tz, weekday:"long", day:"numeric", month:"long" });
-const fmtTime = d => d.toLocaleTimeString("fr-FR", { timeZone:tz, hour:"2-digit", minute:"2-digit" });
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+<nav role="tablist">
+  <button role="tab" id="tab-live" aria-selected="true">Posts en direct</button>
+  <button role="tab" id="tab-stats" aria-selected="false">Statistiques</button>
+</nav>
+<main>
+  <section id="live">
+    <div class="sub" id="livesub">Chargement…</div>
+    <div class="legend">
+      <span><i style="background:var(--orange)"></i>en attente</span>
+      <span><i class="blink" style="background:var(--orange)"></i>en cours</span>
+      <span><i class="blink" style="background:var(--green)"></i>vérification sur le compte</span>
+      <span><i style="background:var(--green)"></i>publié et confirmé</span>
+      <span><i class="blink" style="background:var(--red)"></i>problème, le bot réessaie</span>
+      <span><i style="background:var(--red)"></i>échec</span>
+    </div>
+    <div id="list"></div>
+  </section>
 
-async function load() {
+  <section id="stats" hidden>
+    <div class="sub" id="statsub">Chargement des statistiques…</div>
+    <h2>Depuis le début</h2>
+    <div class="tiles" id="kpis"></div>
+    <h2>Comparatifs</h2>
+    <div class="controls">
+      <div class="seg" id="metric"></div>
+      <select id="year" aria-label="Année"></select>
+    </div>
+    <div class="tiles" id="compare"></div>
+    <h2>Année par année</h2>
+    <div class="chart" id="c-years"></div>
+    <h2 id="h-months">Mois par mois</h2>
+    <div class="chart" id="c-months"></div>
+    <button class="linkbtn" id="tbl-btn">Voir le tableau des mois</button>
+    <div class="tablewrap" id="tbl" hidden></div>
+    <h2 id="h-vs">Comparatif avec l'année précédente</h2>
+    <div class="chart" id="c-vs"></div>
+    <h2 id="h-top">Top 10</h2>
+    <div class="tablewrap" id="top"></div>
+  </section>
+</main>
+<script>
+const TZ = "Europe/Paris";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const nf = new Intl.NumberFormat("fr-FR");
+const cf = new Intl.NumberFormat("fr-FR", { notation:"compact", maximumFractionDigits:1 });
+const fmtDay = d => d.toLocaleDateString("fr-FR", { timeZone:TZ, weekday:"long", day:"numeric", month:"long" });
+const fmtTime = d => d.toLocaleTimeString("fr-FR", { timeZone:TZ, hour:"2-digit", minute:"2-digit" });
+const MONTHS = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const parts = d => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit" }).formatToParts(d).map(x => [x.type, x.value])); return { y:+p.year, m:+p.month, d:+p.day }; };
+
+/* ---------- live Paris clock ---------- */
+function tick() {
+  const n = new Date();
+  document.getElementById("clock").textContent = fmtDay(n) + " · " +
+    n.toLocaleTimeString("fr-FR", { timeZone:TZ, hour:"2-digit", minute:"2-digit", second:"2-digit" }) + " (Paris)";
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- tabs ---------- */
+function show(which) {
+  for (const t of ["live", "stats"]) {
+    document.getElementById(t).hidden = t !== which;
+    document.getElementById("tab-" + t).setAttribute("aria-selected", t === which);
+  }
+  if (which === "stats") loadStats();
+}
+document.getElementById("tab-live").onclick = () => show("live");
+document.getElementById("tab-stats").onclick = () => show("stats");
+
+/* ---------- live posts ---------- */
+const API = "https://api.github.com/repos/Styrio45/repost-bot/contents/data/slots.json?ref=pc-status";
+const LABEL = { pending:"En attente", working:"En cours", confirming:"Vérification sur le compte", posted:"Publié ✓", retrying:"Problème · nouvel essai", failed:"Échec" };
+async function loadLive() {
   try {
     const r = await fetch(API, { headers:{ Accept:"application/vnd.github.raw+json" }, cache:"no-store" });
     if (!r.ok) throw new Error(r.status === 403 ? "trop de rafraîchissements, réessai dans une minute" : "HTTP " + r.status);
-    render(await r.json());
-  } catch (e) {
-    document.getElementById("sub").innerHTML = '<span class="err">Impossible de lire le statut (' + esc(e.message) + ')</span>';
-  }
+    renderLive(await r.json());
+  } catch (e) { document.getElementById("livesub").innerHTML = '<span class="err">Statut illisible (' + esc(e.message) + ')</span>'; }
 }
-
-function render(data) {
-  const slots = Object.entries(data.slots || {}).map(([k, v]) => ({ at:new Date(k), ...v }))
-                      .sort((a, b) => b.at - a.at);
+function renderLive(data) {
+  const slots = Object.entries(data.slots || {}).map(([k, v]) => ({ at:new Date(k), ...v })).sort((a, b) => b.at - a.at);
   const days = {};
   for (const s of slots) (days[fmtDay(s.at)] ||= []).push(s);
-  const list = document.getElementById("list");
-  if (!slots.length) { list.innerHTML = '<div class="empty">Aucun post pour l’instant.</div>'; return; }
-  list.innerHTML = Object.entries(days).slice(0, 4).map(([day, items]) =>
+  document.getElementById("list").innerHTML = slots.length ? Object.entries(days).slice(0, 4).map(([day, items]) =>
     `<h2>${esc(day)}</h2>` + items.sort((a, b) => a.at - b.at).map(s => `
-      <div class="card ${esc(s.state)}">
-        <div class="dot"></div>
-        <div class="time">${fmtTime(s.at)}</div>
-        <div class="body">
-          <div class="state">${esc(LABEL[s.state] || s.state)}</div>
+      <div class="card ${esc(s.state)}"><div class="dot"></div><div class="time">${fmtTime(s.at)}</div>
+        <div class="body"><div class="state">${esc(LABEL[s.state] || s.state)}</div>
           <div class="title">${esc(s.title) || "<span class='creator'>clip choisi par le bot au moment du post</span>"}</div>
           ${s.creator ? `<div class="creator">Crédit : ${esc(s.creator)}</div>` : ""}
           ${s.detail ? `<div class="detail">${esc(s.detail)}</div>` : ""}
           ${s.link ? `<div class="detail"><a href="${esc(s.link)}" target="_blank" rel="noopener">Voir sur Instagram</a></div>` : ""}
-        </div>
-      </div>`).join("")).join("");
+        </div></div>`).join("")).join("") : '<div class="sub">Aucun post pour l’instant.</div>';
   const upd = data.updated ? new Date(data.updated) : null;
-  document.getElementById("sub").textContent = "Mis à jour par le bot " + (upd ? "le " + fmtDay(upd) + " à " + fmtTime(upd) : "—")
-    + " · la page se rafraîchit toute seule";
+  document.getElementById("livesub").textContent = "Mis à jour par le bot " + (upd ? fmtDay(upd) + " à " + fmtTime(upd) : "—") + " · rafraîchi toutes les 90 s";
 }
-load();
-setInterval(load, 90000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });   // fresh when reopened
+
+/* ---------- statistics ---------- */
+const METRICS = [["views","Vues"],["likes","Likes"],["shares","Partages"],["saved","Enregistrements"],["comments","Commentaires"]];
+let S = null, metric = "views", year = null;
+
+async function loadStats(force) {
+  if (S && !force) return render();
+  try {
+    const r = await fetch("stats.json", { cache:"no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    S = await r.json();
+    S.posts.forEach(p => { p.at = new Date(p.t); Object.assign(p, parts(p.at)); });
+    // a measure Instagram returns as 0 everywhere is not real data: hide it
+    for (let i = METRICS.length - 1; i >= 0; i--) if (!S.posts.some(p => +p[METRICS[i][0]] > 0)) METRICS.splice(i, 1);
+    const years = [...new Set(S.posts.map(p => p.y))].sort((a, b) => b - a);
+    year = years[0];
+    document.getElementById("year").innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join("");
+    document.getElementById("metric").innerHTML = METRICS.map(([k, l]) => `<button data-k="${k}" aria-pressed="${k === metric}">${l}</button>`).join("");
+    document.getElementById("metric").onclick = e => { const k = e.target.dataset.k; if (!k) return; metric = k; render(); };
+    document.getElementById("year").onchange = e => { year = +e.target.value; render(); };
+    render();
+  } catch (e) {
+    document.getElementById("statsub").innerHTML = '<span class="err">Statistiques pas encore disponibles (' + esc(e.message) + '). Elles arrivent à la prochaine analyse du compte.</span>';
+  }
+}
+
+const val = (p, k) => (p[k] == null ? null : +p[k]);
+const sum = (ps, k) => ps.reduce((a, p) => a + (val(p, k) || 0), 0);
+const has = (ps, k) => ps.filter(p => val(p, k) != null);
+const mname = k => METRICS.find(m => m[0] === k)[1].toLowerCase();
+
+function deltaHTML(cur, prev) {
+  if (!prev) return `<span class="delta flat">— pas de point de comparaison</span>`;
+  const d = (cur - prev) / prev * 100, cls = Math.abs(d) < 1 ? "flat" : d > 0 ? "up" : "down";
+  const sign = cls === "up" ? "▲ +" : cls === "down" ? "▼ " : "■ ";
+  const word = cls === "up" ? "en hausse" : cls === "down" ? "en baisse" : "stable";
+  return `<span class="delta ${cls}">${sign}${d.toFixed(0)} % · ${word}</span>`;
+}
+
+function render() {
+  if (!S) return;
+  document.querySelectorAll("#metric button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === metric));
+  const P = S.posts, label = METRICS.find(m => m[0] === metric)[1];
+  const withM = has(P, metric);
+  const g = new Date(S.generated);
+  document.getElementById("statsub").textContent = `@${S.profile.username} · ${P.length} posts analysés · chiffres du ${fmtDay(g)} à ${fmtTime(g)}` +
+    (withM.length < P.length ? ` · ${label.toLowerCase()} connus pour ${withM.length} posts (Instagram ne les donne pas pour les plus anciens)` : "");
+
+  // all-time tiles
+  const tile = (k, v, s) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s || ""}</div></div>`;
+  document.getElementById("kpis").innerHTML =
+    tile("Abonnés", nf.format(S.profile.followers_count || 0)) +
+    tile("Posts", nf.format(S.profile.media_count || P.length)) +
+    METRICS.map(([k, l]) => { const h = has(P, k); return tile(l + " au total", cf.format(sum(P, k)), h.length ? "moy. " + nf.format(Math.round(sum(P, k) / h.length)) + " / post" : ""); }).join("");
+
+  // comparisons (same period, Paris time)
+  const now = parts(new Date());
+  const inMonth = (p, y, m, upto) => p.y === y && p.m === m && (!upto || p.d <= upto);
+  const pm = now.m === 1 ? { y:now.y - 1, m:12 } : { y:now.y, m:now.m - 1 };
+  const curM = P.filter(p => inMonth(p, now.y, now.m)), prevM = P.filter(p => inMonth(p, pm.y, pm.m, now.d));
+  const ytd = (y) => P.filter(p => p.y === y && (p.m < now.m || (p.m === now.m && p.d <= now.d)));
+  const avg = ps => { const h = has(ps, metric); return h.length ? sum(h, metric) / h.length : 0; };
+  document.getElementById("compare").innerHTML =
+    tile(`${label} ce mois-ci`, cf.format(sum(curM, metric)), `vs ${cf.format(sum(prevM, metric))} du 1er au ${now.d} ${MONTHS[pm.m - 1]}<br>` + deltaHTML(sum(curM, metric), sum(prevM, metric))) +
+    tile(`${label} ${now.y} à ce jour`, cf.format(sum(ytd(now.y), metric)), `vs ${cf.format(sum(ytd(now.y - 1), metric))} en ${now.y - 1} à la même date<br>` + deltaHTML(sum(ytd(now.y), metric), sum(ytd(now.y - 1), metric))) +
+    tile(`Moyenne par post (${MONTHS[now.m - 1]})`, nf.format(Math.round(avg(curM))), `vs ${nf.format(Math.round(avg(P)))} depuis le début<br>` + deltaHTML(avg(curM), avg(P))) +
+    tile(`Posts ce mois-ci`, nf.format(curM.length), `vs ${prevM.length} du 1er au ${now.d} ${MONTHS[pm.m - 1]}<br>` + deltaHTML(curM.length, prevM.length));
+
+  // year by year
+  const years = [...new Set(P.map(p => p.y))].sort();
+  bars("c-years", years.map(y => ({ x:String(y), v:sum(P.filter(p => p.y === y), metric), n:P.filter(p => p.y === y).length })), label, true);
+
+  // month by month for the selected year
+  const months = MONTHS.map((m, i) => { const ps = P.filter(p => p.y === year && p.m === i + 1); return { x:m, v:sum(ps, metric), n:ps.length }; });
+  document.getElementById("h-months").textContent = `Mois par mois · ${year}`;
+  bars("c-months", months, label, false);
+  document.getElementById("tbl").innerHTML = `<table><tr><th>Mois ${year}</th><th class="n">${label}</th><th class="n">Posts</th><th class="n">Moy./post</th></tr>` +
+    months.map(r => `<tr><td>${r.x}</td><td class="n">${nf.format(r.v)}</td><td class="n">${r.n}</td><td class="n">${r.n ? nf.format(Math.round(r.v / r.n)) : "—"}</td></tr>`).join("") + "</table>";
+
+  // selected year vs previous year
+  document.getElementById("h-vs").textContent = `Comparatif ${year} vs ${year - 1} · cumul mois par mois`;
+  const cum = y => { let a = 0; return MONTHS.map((m, i) => { if (y === now.y && i + 1 > now.m) return null; a += sum(P.filter(p => p.y === y && p.m === i + 1), metric); return a; }); };
+  lines("c-vs", [{ name:String(year), color:"var(--series-1)", vals:cum(year) }, { name:String(year - 1), color:"var(--series-2)", vals:cum(year - 1) }], label);
+
+  // top 10
+  const top = has(P.filter(p => p.y === year), metric).sort((a, b) => val(b, metric) - val(a, metric)).slice(0, 10);
+  document.getElementById("h-top").textContent = `Top 10 ${year} · ${label.toLowerCase()}`;
+  document.getElementById("top").innerHTML = top.length ? `<table><tr><th>Date</th><th>Post</th><th class="n">${label}</th></tr>` +
+    top.map(p => `<tr><td>${p.d}/${p.m}</td><td>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title || "(sans titre)")}</a>` : esc(p.title)}</td><td class="n">${nf.format(val(p, metric))}</td></tr>`).join("") + "</table>"
+    : `<div class="sub">Pas de ${label.toLowerCase()} disponibles pour ${year}.</div>`;
+}
+document.getElementById("tbl-btn").onclick = () => { const t = document.getElementById("tbl"); t.hidden = !t.hidden; document.getElementById("tbl-btn").textContent = t.hidden ? "Voir le tableau des mois" : "Masquer le tableau"; };
+
+/* ---------- charts (inline SVG, one axis, tap/hover tooltips) ---------- */
+function frame(id) {
+  const el = document.getElementById(id), W = Math.max(300, el.clientWidth - 16), H = 210;
+  return { el, W, H, L:44, R:10, T:16, B:26 };
+}
+function niceMax(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); return Math.ceil(v / p * 2) / 2 * p; }
+function grid(f, max) {
+  let s = "";
+  for (let i = 0; i <= 4; i++) {
+    const y = f.T + (f.H - f.T - f.B) * (1 - i / 4);
+    s += `<line x1="${f.L}" x2="${f.W - f.R}" y1="${y}" y2="${y}" stroke="${i ? "var(--grid)" : "var(--axis)"}" stroke-width="1"/>` +
+         `<text x="${f.L - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${cf.format(max * i / 4)}</text>`;
+  }
+  return s;
+}
+function tipper(f, svg, n, x0, step, html) {
+  const tip = document.createElement("div"); tip.className = "tip"; f.el.appendChild(tip);
+  const move = e => {
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * f.W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.floor((x - x0) / step)));
+    const h = html(i); if (!h) { tip.style.display = "none"; return; }
+    tip.innerHTML = h; tip.style.display = "block";
+    tip.style.left = Math.min(Math.max((x0 + step * (i + .5)) * r.width / f.W + 8, 70), r.width - 60) + "px";
+    tip.style.top = "8px";
+  };
+  svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move);
+  svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") tip.style.display = "none"; });   // touch: stays until the next tap
+  document.addEventListener("pointerdown", e => { if (!svg.contains(e.target)) tip.style.display = "none"; });
+}
+function bars(id, data, label, labelAll) {
+  const f = frame(id), max = niceMax(Math.max(...data.map(d => d.v)));
+  const n = data.length, step = (f.W - f.L - f.R) / n, bw = Math.max(4, Math.min(36, step - 2)), ph = f.H - f.T - f.B;
+  let s = grid(f, max);
+  const best = data.reduce((a, d, i) => d.v > data[a].v ? i : a, 0);
+  data.forEach((d, i) => {
+    const h = d.v / max * ph, x = f.L + step * i + (step - bw) / 2, y = f.T + ph - h, r = Math.min(4, bw / 2, h);
+    if (h > 0) s += `<path d="M${x},${f.T + ph} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${f.T + ph} Z" fill="var(--series-1)"/>`;
+    if (step >= 30 || i % 2 === 0) s += `<text x="${x + bw / 2}" y="${f.H - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(d.x)}</text>`;
+    if ((labelAll || i === best) && d.v > 0) s += `<text x="${x + bw / 2}" y="${y - 5}" text-anchor="middle" font-size="11" fill="var(--text)">${cf.format(d.v)}</text>`;
+  });
+  f.el.innerHTML = `<svg viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(label)}">${s}</svg>`;
+  tipper(f, f.el.querySelector("svg"), n, f.L, step, i => `${esc(data[i].x)} · <b>${nf.format(data[i].v)}</b> ${esc(label.toLowerCase())}<br>${data[i].n} posts`);
+}
+function lines(id, series, label) {
+  const f = frame(id), all = series.flatMap(s => s.vals.filter(v => v != null)), max = niceMax(Math.max(1, ...all));
+  const n = 12, step = (f.W - f.L - f.R - 34) / n, ph = f.H - f.T - f.B;
+  const X = i => f.L + step * (i + .5), Y = v => f.T + ph - v / max * ph;
+  let s = grid(f, max);
+  MONTHS.forEach((m, i) => { if (i % 2 === 0) s += `<text x="${X(i)}" y="${f.H - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${m}</text>`; });
+  const ends = [];
+  series.forEach(se => {
+    const pts = se.vals.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean);
+    if (!pts.length) return;
+    s += `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${se.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const last = pts[pts.length - 1];
+    s += `<circle cx="${last[0]}" cy="${last[1]}" r="4" fill="${se.color}" stroke="var(--card)" stroke-width="2"/>`;
+    ends.push({ y:last[1], x:last[0], name:se.name });
+  });
+  ends.sort((a, b) => a.y - b.y).forEach((e, k, arr) => { if (k && e.y - arr[k - 1].y < 13) e.y = arr[k - 1].y + 13;
+    s += `<text x="${e.x + 8}" y="${e.y + 4}" font-size="11" fill="var(--text)">${esc(e.name)}</text>`; });
+  f.el.innerHTML = `<div class="cap">${series.map(se => `<span><i style="background:${se.color}"></i>${esc(se.name)}</span>`).join("")}</div>` +
+    `<svg viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(label)} cumulés">${s}</svg>`;
+  tipper(f, f.el.querySelector("svg"), n, f.L, step, i => {
+    const rows = series.filter(se => se.vals[i] != null).map(se => `${esc(se.name)} : <b>${nf.format(se.vals[i])}</b>`);
+    return rows.length ? `fin ${MONTHS[i]} · cumul ${esc(label.toLowerCase())}<br>` + rows.join("<br>") : "";
+  });
+}
+addEventListener("resize", () => { if (!document.getElementById("stats").hidden) render(); });
+
+/* ---------- start ---------- */
+loadLive();
+setInterval(loadLive, 90000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadLive(); if (S) loadStats(true); } });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>
 </body>
