@@ -49,6 +49,22 @@ def key(entry) -> str:
     return f"{platform}:{m.group(1) if m else re.sub(r'\W', '', entry['url'])[-20:]}"
 
 
+def credit_name(clip, url="") -> str:
+    """The creator's @name, never a numeric account id (TikTok's uploader_id is a number)."""
+    m = re.search(r"tiktok\.com/@([\w.]+)/", url or "")
+    names = [m.group(1) if m and m.group(1) != "_" else "",
+             clip.get("uploader_handle"), clip.get("uploader"), clip.get("channel")]
+    for n in names:
+        n = (n or "").strip().lstrip("@")
+        if n and not n.isdigit() and not (n.startswith(("MS4w", "UC")) and len(n) > 20) and " " not in n:
+            return n
+    for n in names[1:]:                                   # a display name is better than a number
+        n = (n or "").strip().lstrip("@")
+        if n and not n.isdigit() and not (n.startswith(("MS4w", "UC")) and len(n) > 20):
+            return n
+    return ""
+
+
 def prepare(entry, workdir) -> dict:
     """Download the planned clip; returns a clip ready for main.publish()."""
     k = key(entry)
@@ -60,7 +76,7 @@ def prepare(entry, workdir) -> dict:
         raise RuntimeError(f"download failed: {sources.LAST_ERROR[:200]}")
     from .judge import clean_caption
     title = entry.get("title") or clean_caption(clip)               # a link alone is enough:
-    credit = entry.get("credit") or (clip.get("uploader_handle") or clip.get("uploader") or "").lstrip("@")
+    credit = entry.get("credit") or credit_name(clip, entry["url"])
     clip.update(caption=title, title=title, uploader=credit,
                 uploader_handle="", label="planned", fit_score=None, plan_at=entry["at"],
                 skip_tiktok=not entry.get("tiktok", True))
