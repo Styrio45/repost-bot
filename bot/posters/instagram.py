@@ -119,6 +119,28 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
     variants = [("same video, newer API (v27.0)", lambda: (container, "v27.0")),
                 ("new container without share_to_feed (v27.0)", lambda: (make_container(no_feed, "v27.0"), "v27.0")),
                 ("new container, caption without hashtags (v27.0)", lambda: (make_container(no_tags, "v27.0"), "v27.0"))]
+    def via_public_url():
+        url, cleanup = _host_publicly(path)
+        if not url:
+            raise RuntimeError("no public hosting outside GitHub")
+        try:
+            flds = {"media_type": "REELS", "video_url": url, "caption": caption[:2200],
+                    "share_to_feed": "true" if tcfg.get("share_to_feed", True) else "false"}
+            cid = _check(requests.post(f"{graph}/{v}/{user}/media", headers=auth, timeout=60, data=flds))["id"]
+            for _ in range(60):
+                time.sleep(5)
+                st = _check(requests.get(f"{graph}/{v}/{cid}", headers=auth, timeout=30, params={"fields": "status_code,status"}))
+                if st.get("status_code") == "FINISHED":
+                    break
+                if st.get("status_code") in ("ERROR", "EXPIRED"):
+                    raise RuntimeError(f"processing failed: {st}")
+            return publish_it(cid, v)
+        finally:
+            try:
+                cleanup()
+            except Exception:
+                pass
+    variants.insert(0, ("public URL (Meta downloads the video itself)", "PUBLICURL"))
     ig_tok = os.environ.get("IG_LOGIN_TOKEN", "").strip()
     if ig_tok:   # the other door: Instagram login (graph.instagram.com) instead of Facebook login
         IGH = "https://graph.instagram.com"
@@ -132,9 +154,9 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
             return r2
         variants.insert(0, ("Instagram login (graph.instagram.com)", "IGLOGIN"))
     for name, make in variants:
-        if make == "IGLOGIN":
+        if make in ("IGLOGIN", "PUBLICURL"):
             try:
-                r = via_instagram_login()
+                r = via_instagram_login() if make == "IGLOGIN" else via_public_url()
             except Exception as e:
                 print(f"[instagram] variant '{name}' failed: {str(e)[:200]}")
                 continue
@@ -159,6 +181,29 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
 
 
 LAST_VARIANT = None
+
+
+def _host_publicly(path: str):
+    """Put the video at a public URL (a GitHub release asset) so Meta can download it itself.
+    Returns (url, cleanup) or (None, None) outside GitHub Actions."""
+    tok, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not (tok and repo):
+        return None, None
+    h = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}
+    api = f"https://api.github.com/repos/{repo}"
+    r = requests.get(f"{api}/releases/tags/video-hosting", headers=h, timeout=30)
+    if r.status_code == 404:
+        r = requests.post(f"{api}/releases", headers=h, timeout=30, json={
+            "tag_name": "video-hosting", "target_commitish": "main", "name": "Temporary video hosting (bot)",
+            "body": "Videos are put here for a few minutes so Instagram can download them, then deleted.",
+            "prerelease": True})
+    rel = r.json()
+    name = f"{int(time.time())}_{os.path.basename(path)}"
+    up = requests.post(f"https://uploads.github.com/repos/{repo}/releases/{rel['id']}/assets", params={"name": name},
+                       headers={**h, "Content-Type": "video/mp4"}, data=open(path, "rb").read(), timeout=600)
+    up.raise_for_status()
+    asset = up.json()
+    return asset["browser_download_url"], lambda: requests.delete(f"{api}/releases/assets/{asset['id']}", headers=h, timeout=30)
 
 
 def confirm(media_id: str, tcfg: dict) -> str | None:
