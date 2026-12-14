@@ -1,0 +1,132 @@
+{
+ "generated": "2026-12-14T10:14+00:00",
+ "bot": {
+  "state": "blocked",
+  "text": "Meta a refusé 8 publication(s) du bot (dernière fois : 2026-12-14 10:13 UTC). même clip réessayé toutes les 20 min pendant ~2 h, clip gardé dans la réserve.",
+  "first": "2026-12-14T10:13:50+00:00",
+  "last": "2026-12-14T10:13:50+00:00"
+ },
+ "items": [
+  {
+   "date": "2026-12-14",
+   "source": "Signalement d'un développeur (GitHub)",
+   "title": "roadmap: iOS 1.19.1 approved, 1.19.2 waits per store, recap posted, reels by mail, Xcode 27",
+   "url": "https://github.com/MWest2020/bazibo/pull/397",
+   "summary": "Daily roadmap refresh for westerweel.work/nu, against the facts since 12 Dec 2026. I made one live check per store on 14 Dec: Apple's lookup shows 1.19.1, and the public Play page still shows 1.19.0. **Marked done (with evidence)** - The Sunday recap: recap-2026-12-13 was posted on 13 Dec, https://www.instagram.com/p/Dg5htQlDcNR/ (#392, #393). - Reels, reworded to Mark's division of 13 Dec (\"reel",
+   "important": true
+  },
+  {
+   "date": "2026-12-14",
+   "source": "Signalement d'un développeur (GitHub)",
+   "title": "Revue Meta : consigne de la vidéo de démo pour Gemini",
+   "url": "https://github.com/BriceMialon/Clipoa/pull/30",
+   "summary": "_Requested by **Brice** · [project thread](https://claude.ai/code/project/chan_012DbfJ6NrPem7oc5C3AzAQk?thread=cmsg_012DbfJ6NrPem7oc5C3AzAQk53fshPgF8TMKWB3EPcRuCt)_ Consigne pour Gemini (Antigravity) : filmer la vidéo de démo de la revue d'app Meta. Ajoute `docs/META_REVIEW_DEMO.md` et une entrée dans `docs/HANDOFF.md`. La fin",
+   "important": false
+  },
+  {
+   "date": "2026-12-14",
+   "source": "Signalement d'un développeur (GitHub)",
+   "title": "Reel Instagram: si aspetta se il video è arrivato; niente avviso se parte la riserva",
+   "url": "https://github.com/areacriticaprontosoccorso/Newsletter-NIV/pull/72",
+   "summary": "## Cosa cambia - **Reel Instagram:** se il caricamento diretto risponde «ProcessingFailedError» ma il contenitore risulta in elaborazione (o già pronto), il video è arrivato: si aspetta la fine dell'elaborazione invece di buttare il contenitore e ricaricare. Se poi il contenitore viene rifiutato o l'attesa scade, si riprova con uno nuovo, come prima. Nessun rischio di doppioni: la pubblicazione av",
+   "important": true
+  },
+  {
+   "date": "2026-12-14",
+   "source": "Signalement d'un développeur (GitHub)",
+   "title": "Reel Instagram: si aspetta se il video è arrivato; niente avviso se parte la riserva",
+   "url": "https://github.com/areacriticaprontosoccorso/newsletter-pocus/pull/61",
+   "summary": "## Cosa cambia - **Reel Instagram:** se il caricamento diretto risponde «ProcessingFailedError» ma il contenitore risulta in elaborazione (o già pronto), il video è arrivato: si aspetta la fine dell'elaborazione invece di buttare il contenitore e ricaricare. Se poi il contenitore viene rifiutato o l'attesa scade, si riprova con uno nuovo, come prima. Nessun rischio di doppioni: la pubblicazione av",
+   "important": true
+  },
+  {
+   "date": "2026-12-14",
+   "source": "Signalement d'un développeur (GitHub)",
+   "title": "Reel Instagram: si aspetta se il video è arrivato; niente avviso se parte la riserva",
+   "url": "https://github.com/areacriticaprontosoccorso/newsletter-ps/pull/68",
+   "summary": "## Cosa cambia - **Reel Instagram:** se il caricamento diretto risponde «ProcessingFailedError» ma il contenitore risulta in elaborazione (o già pronto), il video è arrivato: si aspetta la fine dell'elaborazione invece di buttare il contenitore e ricaricare. Se poi il contenitore viene rifiutato o l'attesa scade, si riprova con uno nuovo, come prima. Nessun rischio di doppioni: la pubblicazione av",
+   "important": true
+  },
+  {
+   "date": "2026-12-14",
+   "source": "Signalement d'un développeur (GitHub)",
+   "title": "게시: 인스타 업로드 실패 시 새 컨테이너로 재시도",
+   "url": "https://github.com/a87330815/richup-insurance-reels/pull/18",
+   "summary": "_Requested by **지점장** · [project thread](https://claude.ai/code/project/chan_016ZydtLA2wyZ3xJFddLD8TU?thread=cmsg_016ZydtLA2wyZ3xJFddLD8TU9Ys75WtvYKNyBpMgoxsPtR)_ ## 무엇이 문제였나 12/14 13:31~15:44 KST 인스타 게시가 4번 연속 `rupload.facebook.com` HTTP 400 `ProcessingFailedError` 로 실패했습니다. - 업로드 첫 시도는 원래도 자주 실패합니다. 12/9·12/13 성공 건도 첫 요청은 400이었",
+   "important": false
+  },
+  {
+   "date": "2026-12-14",
+   "source": "Signalement d'un développeur (GitHub)",
+   "title": "News Bell: long videos to Facebook in pieces; retry Meta errors; Instagram's reasons",
+   "url": "https://github.com/silent4-u/Manish8u/pull/16",
+   "summary": "## What the first day of the new schedule showed (14 Dec) **The 12:00 full news video was made but not posted.** It had 14 stories and ran 437 s: ``` video: bulletin-vertical.mp4, 437 s, 1080x1920 facebook: FAILED Facebook video: HTTP 413 instagram: FAILED Instagram upload: HTTP 400 ... ProcessingFailedError ``` Instagram fell back to its direct upload because the Facebook video didn't exist.",
+   "important": true
+  },
+  {
+   "date": "2026-12-13",
+   "source": "Signalement d'un développeur (GitHub)",
+   "title": "roadmap: Kamertje and the fact-check live, the first reel on bazibo_app",
+   "url": "https://github.com/MWest2020/bazibo/pull/377",
+   "summary": "Daily roadmap freshness for westerweel.work/nu (facts of 11-13 Dec 2026). - **Kamertje verhuren**: live on bazibo.nl since the promote of 603d212 (12 Dec, 15:56, `prod/2026-12-12T145038Z`); checked 13 Dec: https://bazibo.nl/nl/spellen/kamertje-verhuren/ answers 200. - **Every learning claim sourced** (#361): live since the promote of e2240ac (12 Dec, 20:27, `prod/2026-12-12T192151Z`); checked 13",
+   "important": true
+  },
+  {
+   "date": "2026-12-13",
+   "source": "Signalement d'un développeur (GitHub)",
+   "title": "Admit past-due videos the arm note was blocking",
+   "url": "https://github.com/jtl6713/SM-Pipeline-V2/pull/4556",
+   "summary": "The worker is on. The minute cron has been rewriting a dispatch note on these tips every minute, and fresh video treats any dispatch note as a prior attempt once a tip is five minutes past its slot. That is why Past Due became the normal state instead of a short exception. Worker 0.10.1256, rebased onto the City Island guarded-cron release (0.10.1255). An arm,",
+   "important": false
+  },
+  {
+   "date": "2026-12-12",
+   "source": "Signalement d'un développeur (GitHub)",
+   "title": "Instagram: mark-posted records a post Mark put online himself in the app",
+   "url": "https://github.com/MWest2020/bazibo/pull/375",
+   "summary": "The API kept refusing `reel-updates-open` with `-1/2207085` (#364). Mark then posted it himself on @bazibo_app in the Instagram app on 13 Dec, using the mailed video, cover and caption. This PR adds a command that records that post, so neither the round, `post-now`, the story fallback nor X tries it a second time. **`npm run insta -- mark-posted --media `** - The post must be `a",
+   "important": true
+  },
+  {
+   "date": "2026-12-12",
+   "source": "Signalement d'un développeur (GitHub)",
+   "title": "Reel reel-updates-open: may the video be re-encoded, without a separate cover, so it can be published?",
+   "url": "https://github.com/MWest2020/bazibo/issues/374",
+   "summary": "`media_publish` keeps answering `-1/2207085 Fatal` for the approved `reel-updates-open` (#364): 9 tries on 5 containers, with and without the Collab, from `video_url` and as an uploaded file (#372), with retries. Everything that leaves the approved content as it is has been tried. What is left changes the file: a re-encode (no B-frames, first frame at 0, AAC 128 kb/s; same pictures, sound and leng",
+   "important": true
+  },
+  {
+   "date": "2026-12-12",
+   "source": "Signalement d'un développeur (GitHub)",
+   "title": "Instagram: post-now on Mark's command; reels as a resumable upload; 2207085 tried again (#364)",
+   "url": "https://github.com/MWest2020/bazibo/pull/372",
+   "summary": "Mark, 12 Dec 2026: \"gaat die bouw in open reel nog live? dat moet ook op commando kunnen indien het niet automatisch lukt\". Issue #364: `media_publish` answered `-1/2207085 Fatal` to three FINISHED containers of the approved `reel-updates-open` (with and without the Collab). **What #364 showed (read-only checks tonight)** - Token: `instagram_basic`, `instagram_content_publish` granted; quota 0/10",
+   "important": true
+  },
+  {
+   "date": "2026-12-12",
+   "source": "Signalement d'un développeur (GitHub)",
+   "title": "log: 2026-12-12 20:00 health run",
+   "url": "https://github.com/nickdotname/ugc-factory/pull/307",
+   "summary": "Health-only run: all live accounts posting, one one-off algorithm.races 2207085 failure (next post booked 21:06 UTC), no flags, no new accounts, six pages ready. --- _Generated by [Claude Code](https://claude.ai/code)_",
+   "important": true
+  },
+  {
+   "date": "2026-12-12",
+   "source": "Signalement d'un développeur (GitHub)",
+   "title": "Reels: media_publish answers -1/2207085 \"Fatal\" on a FINISHED reel container (reel-updates-open, 12 Dec)",
+   "url": "https://github.com/MWest2020/bazibo/issues/364",
+   "summary": "The first reel through the API, `reel-updates-open` (approved by Mark), did not go out on 12 Dec. **Facts** - `POST /17841466631602586/media_publish` → `HTTP 400 OAuthException -1/2207085: Fatal` (Meta does not document 2207085; other projects report it as \"Generic internal error\" for reels). - 19:05 and 19:21: container `17932210287221054` with `collaborators=[\"markwesterweel\"]`, `status_code=FI",
+   "important": true
+  },
+  {
+   "date": "2026-12-12",
+   "source": "Signalement d'un développeur (GitHub)",
+   "title": "Instagram: the Sunday recap before the updates reel (reel publish failed on 12 Dec)",
+   "url": "https://github.com/MWest2020/bazibo/pull/363",
+   "summary": "The approved reel `reel-updates-open` could not be published tonight: `media_publish` answered `HTTP 400 OAuthException -1/2207085: Fatal` on a FINISHED container, with the Collab (19:05, 19:21) and, after #362's fallback, without it (19:56). Nothing went online (checked the account's recent media after each try). `recap-2026-12-13` expires on 13 Dec, the reel does not, so the recap goes in front",
+   "important": true
+  }
+ ],
+ "notes": []
+}
