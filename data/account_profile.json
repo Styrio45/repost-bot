@@ -1,25 +1,25 @@
 {
- "generated": "2026-12-14T11:08:38+01:00",
+ "generated": "2026-12-14T09:18:18+01:00",
  "posts": 665,
  "learned_from": "views",
- "avg_views_weighted": 45458,
+ "avg_views_weighted": 45364,
  "styles": {
   "other": {
    "posts": 286,
    "share": 0.797,
-   "avg_views": 39131,
+   "avg_views": 39041,
    "score": -5.4
   },
   "meme": {
    "posts": 331,
    "share": 0.144,
-   "avg_views": 88285,
+   "avg_views": 88144,
    "score": 20
   },
   "edit": {
    "posts": 12,
    "share": 0.016,
-   "avg_views": 53695,
+   "avg_views": 53578,
    "score": 6.0
   },
   "lore": {
@@ -39,37 +39,37 @@
   "fulgrim": {
    "posts": 5,
    "share": 0.019,
-   "avg_views": 76126,
+   "avg_views": 75955,
    "score": 15
   },
   "guardsman": {
    "posts": 14,
    "share": 0.019,
-   "avg_views": 16263,
+   "avg_views": 16186,
    "score": -12
   },
   "world eater": {
    "posts": 6,
    "share": 0.011,
-   "avg_views": 186124,
+   "avg_views": 184610,
    "score": 15
   },
   "sanguinius": {
    "posts": 14,
    "share": 0.036,
-   "avg_views": 19298,
+   "avg_views": 19264,
    "score": -12
   },
   "guilliman": {
    "posts": 13,
    "share": 0.019,
-   "avg_views": 17268,
+   "avg_views": 17262,
    "score": -12
   },
   "angron": {
    "posts": 4,
    "share": 0.033,
-   "avg_views": 38348,
+   "avg_views": 38279,
    "score": -6.1
   },
   "custodes": {
@@ -81,13 +81,13 @@
   "vulkan": {
    "posts": 3,
    "share": 0.009,
-   "avg_views": 23157,
+   "avg_views": 23149,
    "score": -12
   },
   "horus": {
    "posts": 20,
    "share": 0.02,
-   "avg_views": 35373,
+   "avg_views": 35332,
    "score": -9.0
   },
   "titus": {
@@ -117,14 +117,14 @@
   "konrad": {
    "posts": 2,
    "share": 0.007,
-   "avg_views": 13357,
+   "avg_views": 13351,
    "score": 0
   },
   "ultramarine": {
    "posts": 11,
    "share": 0.008,
-   "avg_views": 65915,
-   "score": 13.4
+   "avg_views": 65914,
+   "score": 13.5
   },
   "tzeentch": {
    "posts": 3,
@@ -207,7 +207,7 @@
   "lion": {
    "posts": 2,
    "share": 0.0,
-   "avg_views": 161699,
+   "avg_views": 161696,
    "score": 0
   },
   "eldar": {
@@ -263,151 +263,151 @@
   "dogehammerfortykay": {
    "posts": 1,
    "share": 0.01,
-   "avg_views": 16298,
+   "avg_views": 13227,
    "score": 0
   },
   "idioticsynergy": {
    "posts": 27,
    "share": 0.015,
-   "avg_views": 34130,
+   "avg_views": 33948,
    "score": -10
   },
   "lordbepismaximus": {
    "posts": 7,
    "share": 0.011,
-   "avg_views": 40540,
-   "score": -4.1
+   "avg_views": 40405,
+   "score": -4.2
   },
   "meismorphs": {
    "posts": 1,
    "share": 0.01,
-   "avg_views": 5368,
+   "avg_views": 5286,
    "score": 0
   },
   "warhammer 40,000": {
    "posts": 1,
    "share": 0.01,
-   "avg_views": 33555,
+   "avg_views": 32728,
    "score": 0
   },
   "kenji.wr": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 32272,
+   "avg_views": 32178,
    "score": 0
   },
   "hood_guard": {
    "posts": 3,
    "share": 0.009,
-   "avg_views": 24762,
+   "avg_views": 24742,
    "score": -10
   },
   "zabanen_pzdc": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 419623,
+   "avg_views": 418428,
    "score": 0
   },
   "chapter master valrak": {
    "posts": 2,
    "share": 0.018,
-   "avg_views": 12475,
+   "avg_views": 12454,
    "score": -10
   },
   "astrell1": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 9024,
+   "avg_views": 9016,
    "score": 0
   },
   "waaghedits": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 16476,
+   "avg_views": 16463,
    "score": 0
   },
   "aegonsdream": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 17129,
+   "avg_views": 17092,
    "score": 0
   },
   "primarch.on.top": {
    "posts": 2,
    "share": 0.018,
-   "avg_views": 72379,
+   "avg_views": 72188,
    "score": 15
   },
   "the_barberik2.0": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 30022,
+   "avg_views": 29952,
    "score": 0
   },
   "adwordx": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 12664,
+   "avg_views": 12650,
    "score": 0
   },
   "barbarina333": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 18611,
+   "avg_views": 18575,
    "score": 0
   },
   "rxstat": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 9875,
+   "avg_views": 9855,
    "score": 0
   },
   "skinnycat1337": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 6982,
+   "avg_views": 6973,
    "score": 0
   },
   "kharn13.7": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 5725,
+   "avg_views": 5720,
    "score": 0
   },
   "cultofthetraitor": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 12897,
+   "avg_views": 12891,
    "score": 0
   },
   "astartesanonymous": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 13309,
+   "avg_views": 13301,
    "score": 0
   },
   "primarchs.on.top": {
    "posts": 2,
    "share": 0.017,
-   "avg_views": 51208,
+   "avg_views": 51143,
    "score": 4.3
   },
   "averageduckenjoyer": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 100696,
+   "avg_views": 100503,
    "score": 0
   },
   "boris40k": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 30509,
+   "avg_views": 30477,
    "score": 0
   },
   "gamcrafts": {
    "posts": 1,
    "share": 0.009,
-   "avg_views": 16388,
+   "avg_views": 16384,
    "score": 0
   },
   "jago sevatarion": {
@@ -419,55 +419,55 @@
   "primarchs on top": {
    "posts": 2,
    "share": 0.017,
-   "avg_views": 33381,
+   "avg_views": 33359,
    "score": -10
   },
   "doodxyy": {
    "posts": 1,
    "share": 0.008,
-   "avg_views": 108328,
+   "avg_views": 108171,
    "score": 0
   },
   "elvis_pretzle": {
    "posts": 1,
    "share": 0.008,
-   "avg_views": 82112,
+   "avg_views": 81892,
    "score": 0
   },
   "ride420dirty": {
    "posts": 1,
    "share": 0.008,
-   "avg_views": 8323,
+   "avg_views": 8319,
    "score": 0
   },
   "paul_the_geek": {
    "posts": 1,
    "share": 0.008,
-   "avg_views": 68131,
+   "avg_views": 68117,
    "score": 0
   },
   "joshredux": {
    "posts": 1,
    "share": 0.008,
-   "avg_views": 9971,
+   "avg_views": 9966,
    "score": 0
   },
   "scaraboccult": {
    "posts": 1,
    "share": 0.008,
-   "avg_views": 170474,
+   "avg_views": 170420,
    "score": 0
   },
   "hoodguard": {
    "posts": 2,
    "share": 0.008,
-   "avg_views": 30117,
+   "avg_views": 30104,
    "score": -10
   },
   "mostuvit": {
    "posts": 1,
    "share": 0.008,
-   "avg_views": 10337,
+   "avg_views": 10336,
    "score": 0
   },
   "braidsnation": {
@@ -479,7 +479,7 @@
   "moahammer11": {
    "posts": 1,
    "share": 0.008,
-   "avg_views": 188537,
+   "avg_views": 188237,
    "score": 0
   },
   "redsun": {
@@ -491,7 +491,7 @@
   "fanaticalvarez": {
    "posts": 1,
    "share": 0.008,
-   "avg_views": 105861,
+   "avg_views": 105493,
    "score": 0
   },
   "deadliftsforthedarkgods": {
@@ -521,13 +521,13 @@
   "rufusjuice": {
    "posts": 1,
    "share": 0.008,
-   "avg_views": 36579,
+   "avg_views": 36576,
    "score": 0
   },
   "grayva": {
    "posts": 2,
    "share": 0.015,
-   "avg_views": 23291,
+   "avg_views": 23286,
    "score": -10
   },
   "wisdompunchfps": {
@@ -563,19 +563,19 @@
   "prizzaa gaming videos": {
    "posts": 1,
    "share": 0.008,
-   "avg_views": 45359,
+   "avg_views": 45357,
    "score": 0
   },
   "dogehammer fortykay": {
    "posts": 8,
    "share": 0.009,
-   "avg_views": 74538,
+   "avg_views": 74534,
    "score": 15
   },
   "badcompany shorts": {
    "posts": 1,
    "share": 0.008,
-   "avg_views": 125514,
+   "avg_views": 125510,
    "score": 0
   },
   "rae": {
@@ -617,13 +617,13 @@
   "wooflgame": {
    "posts": 1,
    "share": 0.008,
-   "avg_views": 15104,
+   "avg_views": 15102,
    "score": 0
   },
   "lore_blade": {
    "posts": 1,
    "share": 0.007,
-   "avg_views": 7178,
+   "avg_views": 7177,
    "score": 0
   },
   "1pudgod": {
@@ -659,19 +659,19 @@
   "peaklight_0": {
    "posts": 1,
    "share": 0.007,
-   "avg_views": 16804,
+   "avg_views": 16773,
    "score": 0
   },
   "paul almighty": {
    "posts": 1,
    "share": 0.007,
-   "avg_views": 6810,
+   "avg_views": 6804,
    "score": 0
   },
   "invictus117": {
    "posts": 1,
    "share": 0.007,
-   "avg_views": 15798,
+   "avg_views": 15781,
    "score": 0
   },
   "benefactorch": {
@@ -701,7 +701,7 @@
   "bubbybob": {
    "posts": 1,
    "share": 0.002,
-   "avg_views": 7665,
+   "avg_views": 7660,
    "score": 0
   },
   "imm0rtalistenebris": {
@@ -719,7 +719,7 @@
   "rushattack41": {
    "posts": 1,
    "share": 0.001,
-   "avg_views": 301965,
+   "avg_views": 301958,
    "score": 0
   },
   "rappo": {
@@ -767,7 +767,7 @@
   "burialgoods": {
    "posts": 7,
    "share": 0.001,
-   "avg_views": 57002,
+   "avg_views": 57000,
    "score": 8.2
   },
   "bruva alfabusa": {
@@ -803,7 +803,7 @@
   "dacx": {
    "posts": 1,
    "share": 0.0,
-   "avg_views": 467521,
+   "avg_views": 467481,
    "score": 0
   },
   "moskoni": {
@@ -899,13 +899,13 @@
   "thediamondman3": {
    "posts": 1,
    "share": 0.0,
-   "avg_views": 1897031,
+   "avg_views": 1897010,
    "score": 0
   },
   "go doom eternal": {
    "posts": 1,
    "share": 0.0,
-   "avg_views": 353415,
+   "avg_views": 353411,
    "score": 0
   },
   "rob zombii animation": {
@@ -971,7 +971,7 @@
   "masterofrolfness": {
    "posts": 1,
    "share": 0.0,
-   "avg_views": 203534,
+   "avg_views": 203528,
    "score": 0
   },
   "emwattnot": {
@@ -1091,7 +1091,7 @@
   "warhammer @warhammerofficial": {
    "posts": 1,
    "share": 0.0,
-   "avg_views": 162798,
+   "avg_views": 162797,
    "score": 0
   },
   "full moon studios": {
@@ -1115,7 +1115,7 @@
   "wombobox for this edit 🔥🔥": {
    "posts": 1,
    "share": 0.0,
-   "avg_views": 81651,
+   "avg_views": 81648,
    "score": 0
   },
   "tilanps": {
@@ -1211,7 +1211,7 @@
   "kira": {
    "posts": 1,
    "share": 0.0,
-   "avg_views": 321145,
+   "avg_views": 321132,
    "score": 0
   },
   "chrono the harlequin": {
@@ -1397,7 +1397,7 @@
   "the og creator": {
    "posts": 1,
    "share": 0.0,
-   "avg_views": 4019969,
+   "avg_views": 4019950,
    "score": 0
   },
   "oxygenerror": {
@@ -1439,7 +1439,7 @@
   "galaxygoblingaming": {
    "posts": 1,
    "share": 0.0,
-   "avg_views": 10040,
+   "avg_views": 10031,
    "score": 0
   },
   "jäger": {
@@ -1493,7 +1493,7 @@
   "ghost of reykjavik": {
    "posts": 1,
    "share": 0.0,
-   "avg_views": 802321,
+   "avg_views": 802315,
    "score": 0
   },
   "tim swinehart": {
@@ -1661,7 +1661,7 @@
   "whoever this clip belongs to 👍": {
    "posts": 1,
    "share": 0.0,
-   "avg_views": 2189556,
+   "avg_views": 2189555,
    "score": 0
   },
   "teuton_ 👍": {
