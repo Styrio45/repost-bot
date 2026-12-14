@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T22:37:46+00:00",
+ "updated": "2026-12-14T23:03:02+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -38,8 +38,8 @@
   "2026-12-14T22:00:00+01:00": {
    "state": "retrying",
    "creator": "acronym925",
-   "updated": "2026-12-14T22:37:46+00:00",
-   "detail": "Meta refuse la publication (erreur 2207085) - nouvel essai 4/5 dans 20 min"
+   "updated": "2026-12-14T23:03:02+00:00",
+   "detail": "Meta refuse la publication (erreur 2207085) - nouvel essai 5/5 dans 20 min"
   }
  }
 }
