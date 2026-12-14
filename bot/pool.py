@@ -64,6 +64,10 @@ def evaluate(cfg, hist, item: dict, today_posts: list) -> tuple[str, str]:
     why = language.check(cfg, item)
     if why:
         return "rejected", f"pas en anglais : {why}"
+    from .judge import judge_free
+    v = judge_free(cfg, item)                      # Warhammer and your style, from title/hashtags
+    if v["fit_score"] < cfg["style"]["min_fit_score"]:
+        return "rejected", f"pas dans ton style / hors Warhammer ({v['reason']})"
     why = variety.check(cfg, item, hist["posted"], today_posts)
     if why:
         if why.startswith("same title"):
@@ -159,7 +163,8 @@ def write_report(p: dict) -> None:
 
 def _reason_group(why: str) -> str:
     w = why or ""
-    for pat, label in (("creator", "créateur déjà posté récemment"), ("style", "style déjà pris aujourd'hui / trop souvent"),
+    for pat, label in (("hors Warhammer", "hors Warhammer / pas dans ton style"), ("creator", "créateur déjà posté récemment"),
+                       ("style '", "style déjà pris aujourd'hui / trop souvent"),
                        ("topic", "sujet déjà traité récemment"), ("anglais", "pas en anglais"),
                        ("déjà sur ton compte", "déjà sur ton compte"), ("duplicate", "déjà sur ton compte (même image)"),
                        ("durée", "durée hors limites"), ("duration", "durée hors limites"), ("fit", "pas assez dans ton style")):

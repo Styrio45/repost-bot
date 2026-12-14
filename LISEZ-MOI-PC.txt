@@ -1,0 +1,39 @@
+LE BOT SUR TON PC - installation (une seule fois, 5 minutes)
+============================================================
+
+Ce qu'il fait tout seul, en continu :
+  - cherche des clips sur TikTok ET YouTube toutes les 3 heures et garde une réserve de
+    100 à 200 clips (chacun avec son statut : prêt / plus tard / écarté / posté, et pourquoi)
+  - poste 3 fois par jour (16h, 19h, 22h) + les posts programmés : Reel + Story Instagram
+    + brouillon TikTok, avec ta légende, varié, jamais déjà posté, en anglais
+  - réapprend de ton compte (vues) avant chaque post
+  - note chaque problème, ce qu'il a fait pour le régler et si ça a marché
+  - se met à jour tout seul quand Claude améliore le code
+  - GitHub reste en secours : si ton PC est éteint, GitHub poste. Chacun sait ce que
+    l'autre a fait. Jamais de doublon.
+
+INSTALLATION
+1. Télécharge le dossier : https://github.com/Styrio45/repost-bot/archive/refs/heads/main.zip
+   Décompresse-le où tu veux (par exemple dans Documents).
+   Si tu as déjà un fichier local_secrets.env dans ton ancien dossier, copie-le dans le nouveau.
+2. Double-clique sur  installer_bot.bat
+   - il installe les modules Python
+   - il fait démarrer le bot avec Windows
+   - il lance le bot
+3. La première fois, la fenêtre "Repost bot" te demande ce qui lui manque :
+     IG_USER_ID            l'identifiant de ton compte Instagram
+     IG_ACCESS_TOKEN       ton jeton Instagram (commence par EAG)
+     GITHUB_TOKEN          ton jeton GitHub (Contents : lecture et écriture sur repost-bot)
+     TIKTOK_CLIENT_KEY     Client key de l'appli TikTok
+     TIKTOK_CLIENT_SECRET  Client secret de l'appli TikTok
+   Ils sont enregistrés dans local_secrets.env, sur ton PC uniquement (jamais sur GitHub).
+
+ENSUITE
+  - Laisse la fenêtre "Repost bot" ouverte (tu peux la réduire). Elle affiche chaque post.
+  - Le bot empêche le PC de se mettre en veille. Si tu éteins le PC, GitHub prend le relais.
+  - Pour l'arrêter : ferme la fenêtre. Pour le relancer : demarrer_bot.bat.
+  - En cas d'échec, une fenêtre d'alerte s'ouvre et GitHub essaie à son tour.
+
+Rapports (sur GitHub, dossier reports/) :
+  pool.md       la réserve : les prochains clips et pourquoi les autres ne sont pas postés
+  incidents.md  les problèmes rencontrés, la solution appliquée et le résultat
