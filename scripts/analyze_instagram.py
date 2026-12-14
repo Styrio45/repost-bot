@@ -8,7 +8,7 @@ import os
 import re
 import sys
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from statistics import mean
 from zoneinfo import ZoneInfo
@@ -56,6 +56,9 @@ def insights_sections(token, user, posts, avg_likes):
     # per-post insights for EVERY post (set INSIGHTS_LIMIT to cap it)
     lim = int(os.environ.get("INSIGHTS_LIMIT", "100000"))
     chosen = {p["id"]: p for p in posts[:lim]}
+    if os.environ.get("LIGHT") == "1":          # frequent refresh: only the posts of the last 45 days
+        cut = datetime.now(TZ) - timedelta(days=45)
+        chosen = {k: p for k, p in chosen.items() if p["dt"] >= cut}
 
     def get(p):
         for metrics in ("views,reach,saved,shares,total_interactions", "views,reach,saved", "views"):
@@ -182,6 +185,19 @@ def write_profile(posts):
 def write_app_stats(prof, posts):
     """Every post with its numbers, for the stats tab of the app (docs/stats.json)."""
     import json
+    old = {}
+    f = Path("docs/stats.json")
+    if f.exists():                               # posts not re-read keep their last known numbers
+        try:
+            old = {r["link"]: r for r in json.loads(f.read_text(encoding="utf-8"))["posts"] if r.get("link")}
+        except Exception:
+            old = {}
+    for p in posts:
+        o = old.get(p.get("permalink"))
+        if o:
+            for k in ("views", "reach", "shares", "saved"):
+                if p.get(k) is None and o.get(k) is not None:
+                    p[k] = o[k]
     rows = []
     for p in posts:
         rows.append({"t": p["dt"].isoformat(timespec="minutes"), "type": p.get("media_product_type") or p.get("media_type"),
@@ -315,6 +331,11 @@ def main():
         L += [f"| {k} | {len(v)} | {mean(v):.0f} |" for k, v in sorted(groups.items())] + [""]
 
         # ---- insights (views, reach, saves, shares) if the token allows it ----
+        if os.environ.get("LIGHT") == "1":
+            insights_sections(token, user, posts, avg_all)
+            write_app_stats(prof, posts)
+            print(f"light refresh: stats.json updated ({len(posts)} posts, {prof.get('followers_count')} followers)")
+            return
         L += insights_sections(token, user, posts, avg_all)
 
         L += ["## Top 15 posts (likes)", "", "| date | likes | comm. | légende | lien |", "|---|---|---|---|---|"]

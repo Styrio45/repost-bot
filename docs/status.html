@@ -123,6 +123,8 @@
     <div class="tablewrap" id="tbl" hidden></div>
     <h2 id="h-vs">Comparatif avec l'année précédente</h2>
     <div class="chart" id="c-vs"></div>
+    <h2 id="h-bestm">Meilleur post de chaque mois</h2>
+    <div class="tablewrap" id="bestm"></div>
     <h2 id="h-topall">Meilleurs posts de tous les temps</h2>
     <div class="tablewrap" id="topall"></div>
     <h2 id="h-top">Top 10</h2>
@@ -194,13 +196,14 @@ async function loadStats(force) {
   try {
     const r = await fetch("stats.json", { cache:"no-store" });
     if (!r.ok) throw new Error("HTTP " + r.status);
+    const keep = { metric, year };
     S = await r.json();
     S.posts.forEach(p => { p.at = new Date(p.t); Object.assign(p, parts(p.at)); });
     // a measure Instagram returns as 0 everywhere is not real data: hide it
     for (let i = METRICS.length - 1; i >= 0; i--) if (!S.posts.some(p => +p[METRICS[i][0]] > 0)) METRICS.splice(i, 1);
     const years = [...new Set(S.posts.map(p => p.y))].sort((a, b) => b - a);
-    year = years[0];
-    document.getElementById("year").innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join("");
+    year = keep.year && years.includes(keep.year) ? keep.year : years[0];
+    document.getElementById("year").innerHTML = years.map(y => `<option value="${y}"${y === year ? " selected" : ""}>${y}</option>`).join("");
     document.getElementById("metric").innerHTML = METRICS.map(([k, l]) => `<button data-k="${k}" aria-pressed="${k === metric}">${l}</button>`).join("");
     document.getElementById("metric").onclick = e => { const k = e.target.dataset.k; if (!k) return; metric = k; render(); };
     document.getElementById("year").onchange = e => { year = +e.target.value; render(); };
@@ -299,6 +302,13 @@ function render() {
     ps.map(p => `<tr><td>${p.d}/${p.m}${withYear ? "/" + String(p.y).slice(2) : ""}</td><td>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(clean(p.title))}</a>` : esc(clean(p.title))}</td><td class="n">${nf.format(val(p, metric))}</td><td class="n"><span class="arr ${val(p, metric) >= allAvg ? "up" : "down"}">${val(p, metric) >= allAvg ? "▲" : "▼"} ×${(val(p, metric) / (allAvg || 1)).toLocaleString("fr-FR", { maximumFractionDigits:1 })}</span></td></tr>`).join("") + "</table>"
     : `<div class="sub">Pas de ${label.toLowerCase()} disponibles.</div>`;
   const best = (ps, n) => has(ps, metric).sort((a, b) => val(b, metric) - val(a, metric)).slice(0, n);
+  // best post of each month of the selected year
+  const link = p => p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(clean(p.title))}</a>` : esc(clean(p.title));
+  const bm = MONTHS.map((m, i) => ({ m, p:best(P.filter(p => p.y === year && p.m === i + 1), 1)[0] })).filter(r => r.p).reverse();
+  document.getElementById("h-bestm").textContent = `Meilleur post de chaque mois · ${year} · ${label.toLowerCase()}`;
+  document.getElementById("bestm").innerHTML = bm.length ? `<table><tr><th>Mois</th><th>Post</th><th class="n">${label}</th><th class="n">× ta moy.</th></tr>` +
+    bm.map(r => `<tr><td>${r.m}</td><td>${link(r.p)}</td><td class="n">${nf.format(val(r.p, metric))}</td><td class="n"><span class="arr ${val(r.p, metric) >= allAvg ? "up" : "down"}">${val(r.p, metric) >= allAvg ? "▲" : "▼"} ×${(val(r.p, metric) / (allAvg || 1)).toLocaleString("fr-FR", { maximumFractionDigits:1 })}</span></td></tr>`).join("") + "</table>"
+    : `<div class="sub">Aucun post en ${year}.</div>`;
   document.getElementById("h-topall").textContent = `Meilleurs posts de tous les temps · ${label.toLowerCase()}`;
   document.getElementById("topall").innerHTML = topTable(best(P, 10), true);
   document.getElementById("h-top").textContent = `Top 10 ${year} · ${label.toLowerCase()}`;
@@ -408,6 +418,7 @@ addEventListener("resize", () => { if (!document.getElementById("stats").hidden)
 /* ---------- start ---------- */
 loadLive();
 setInterval(loadLive, 90000);
+setInterval(() => { if (S) loadStats(true); }, 300000);       // statistics: re-read every 5 min
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadLive(); if (S) loadStats(true); } });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>
