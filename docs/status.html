@@ -72,8 +72,9 @@
   .tip b { font-variant-numeric:tabular-nums; }
   table { width:100%; border-collapse:collapse; font-size:13px; }
   th, td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--grid); }
-  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .tablewrap { background:var(--card); border-radius:12px; padding:4px 8px; overflow-x:auto; }
+  .arr { font-weight:700; white-space:nowrap; } .arr.up { color:var(--up); } .arr.down { color:var(--down); } .arr.flat { color:var(--muted); }
   .linkbtn { background:none; border:0; color:#93c5fd; font:13px system-ui; padding:6px 4px; }
 </style>
 </head>
@@ -112,6 +113,8 @@
       <select id="year" aria-label="Année"></select>
     </div>
     <div class="tiles" id="compare"></div>
+    <h2 id="h-evo">Évolution depuis le début</h2>
+    <div class="chart" id="c-evo"></div>
     <h2>Année par année</h2>
     <div class="chart" id="c-years"></div>
     <h2 id="h-months">Mois par mois</h2>
@@ -120,6 +123,8 @@
     <div class="tablewrap" id="tbl" hidden></div>
     <h2 id="h-vs">Comparatif avec l'année précédente</h2>
     <div class="chart" id="c-vs"></div>
+    <h2 id="h-topall">Meilleurs posts de tous les temps</h2>
+    <div class="tablewrap" id="topall"></div>
     <h2 id="h-top">Top 10</h2>
     <div class="tablewrap" id="top"></div>
   </section>
@@ -208,8 +213,14 @@ async function loadStats(force) {
 const val = (p, k) => (p[k] == null ? null : +p[k]);
 const sum = (ps, k) => ps.reduce((a, p) => a + (val(p, k) || 0), 0);
 const has = (ps, k) => ps.filter(p => val(p, k) != null);
+const clean = t => (String(t || "").replace(/#\S+/g, "").replace(/all credits to.*$/i, "").replace(/\s+/g, " ").trim().slice(0, 70)) || "(sans titre)";
 const mname = k => METRICS.find(m => m[0] === k)[1].toLowerCase();
 
+function arrow(cur, prev) {         // ▲ green growth, ▼ red decline (arrow + sign: never colour alone)
+  if (!prev) return `<span class="arr flat">—</span>`;
+  const d = (cur - prev) / prev * 100, c = Math.abs(d) < 1 ? "flat" : d > 0 ? "up" : "down";
+  return `<span class="arr ${c}">${c === "up" ? "▲ +" : c === "down" ? "▼ " : "■ "}${nf.format(Math.round(d))} %</span>`;
+}
 function deltaHTML(cur, prev) {
   if (!prev) return `<span class="delta flat">— pas de point de comparaison</span>`;
   const d = (cur - prev) / prev * 100, cls = Math.abs(d) < 1 ? "flat" : d > 0 ? "up" : "down";
@@ -249,26 +260,49 @@ function render() {
 
   // year by year
   const years = [...new Set(P.map(p => p.y))].sort();
-  bars("c-years", years.map(y => ({ x:String(y), v:sum(P.filter(p => p.y === y), metric), n:P.filter(p => p.y === y).length })), label, true);
+  const yd = years.map(y => ({ x:String(y), v:sum(P.filter(p => p.y === y), metric), n:P.filter(p => p.y === y).length }));
+  yd.forEach((d, i) => d.prev = i ? yd[i - 1].v : null);
+  bars("c-years", yd, label, true);
+
+  // evolution since the first post: one white curve, month by month
+  const first = P.reduce((a, p) => (p.y * 12 + p.m < a ? p.y * 12 + p.m : a), 1e9), last = now.y * 12 + now.m;
+  const evo = [];
+  for (let k = first; k <= last; k++) { const y = Math.floor((k - 1) / 12), m = (k - 1) % 12 + 1;
+    const ps = P.filter(p => p.y === y && p.m === m); evo.push({ x:`${MONTHS[m - 1]} ${String(y).slice(2)}`, v:sum(ps, metric), n:ps.length }); }
+  evo.forEach((d, i) => d.prev = i ? evo[i - 1].v : null);
+  curve("c-evo", evo, label);
+  const l3 = evo.slice(-3).reduce((a, d) => a + d.v, 0), p3 = evo.slice(-6, -3).reduce((a, d) => a + d.v, 0);
+  document.getElementById("h-evo").innerHTML = `Évolution depuis le début · 3 derniers mois ${arrow(l3, p3)}`;
 
   // month by month for the selected year
   const months = MONTHS.map((m, i) => { const ps = P.filter(p => p.y === year && p.m === i + 1); return { x:m, v:sum(ps, metric), n:ps.length }; });
+  const decPrev = sum(P.filter(p => p.y === year - 1 && p.m === 12), metric);
+  months.forEach((d, i) => d.prev = i ? months[i - 1].v : decPrev);
+  if (year === now.y) {                // the month in progress is compared on the same days
+    const i = now.m - 1, pmo = i ? { y:year, m:i } : { y:year - 1, m:12 };
+    months[i].prev = sum(P.filter(p => p.y === pmo.y && p.m === pmo.m && p.d <= now.d), metric);
+    months[i].x += " (en cours)";
+  }
   document.getElementById("h-months").textContent = `Mois par mois · ${year}`;
   bars("c-months", months, label, false);
-  document.getElementById("tbl").innerHTML = `<table><tr><th>Mois ${year}</th><th class="n">${label}</th><th class="n">Posts</th><th class="n">Moy./post</th></tr>` +
-    months.map(r => `<tr><td>${r.x}</td><td class="n">${nf.format(r.v)}</td><td class="n">${r.n}</td><td class="n">${r.n ? nf.format(Math.round(r.v / r.n)) : "—"}</td></tr>`).join("") + "</table>";
+  document.getElementById("tbl").innerHTML = `<table><tr><th>Mois ${year}</th><th class="n">${label}</th><th class="n">Posts</th><th class="n">Moy./post</th><th class="n">vs mois préc.</th></tr>` +
+    months.map(r => `<tr><td>${r.x}</td><td class="n">${nf.format(r.v)}</td><td class="n">${r.n}</td><td class="n">${r.n ? nf.format(Math.round(r.v / r.n)) : "—"}</td><td class="n">${r.n ? arrow(r.v, r.prev) : "—"}</td></tr>`).join("") + "</table>";
 
   // selected year vs previous year
   document.getElementById("h-vs").textContent = `Comparatif ${year} vs ${year - 1} · cumul mois par mois`;
   const cum = y => { let a = 0; return MONTHS.map((m, i) => { if (y === now.y && i + 1 > now.m) return null; a += sum(P.filter(p => p.y === y && p.m === i + 1), metric); return a; }); };
   lines("c-vs", [{ name:String(year), color:"var(--series-1)", vals:cum(year) }, { name:String(year - 1), color:"var(--series-2)", vals:cum(year - 1) }], label);
 
-  // top 10
-  const top = has(P.filter(p => p.y === year), metric).sort((a, b) => val(b, metric) - val(a, metric)).slice(0, 10);
+  // best performing posts: value and how many times your average
+  const allAvg = avg(P);
+  const topTable = (ps, withYear) => ps.length ? `<table><tr><th>Date</th><th>Post</th><th class="n">${label}</th><th class="n">× ta moy.</th></tr>` +
+    ps.map(p => `<tr><td>${p.d}/${p.m}${withYear ? "/" + String(p.y).slice(2) : ""}</td><td>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(clean(p.title))}</a>` : esc(clean(p.title))}</td><td class="n">${nf.format(val(p, metric))}</td><td class="n"><span class="arr ${val(p, metric) >= allAvg ? "up" : "down"}">${val(p, metric) >= allAvg ? "▲" : "▼"} ×${(val(p, metric) / (allAvg || 1)).toLocaleString("fr-FR", { maximumFractionDigits:1 })}</span></td></tr>`).join("") + "</table>"
+    : `<div class="sub">Pas de ${label.toLowerCase()} disponibles.</div>`;
+  const best = (ps, n) => has(ps, metric).sort((a, b) => val(b, metric) - val(a, metric)).slice(0, n);
+  document.getElementById("h-topall").textContent = `Meilleurs posts de tous les temps · ${label.toLowerCase()}`;
+  document.getElementById("topall").innerHTML = topTable(best(P, 10), true);
   document.getElementById("h-top").textContent = `Top 10 ${year} · ${label.toLowerCase()}`;
-  document.getElementById("top").innerHTML = top.length ? `<table><tr><th>Date</th><th>Post</th><th class="n">${label}</th></tr>` +
-    top.map(p => `<tr><td>${p.d}/${p.m}</td><td>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title || "(sans titre)")}</a>` : esc(p.title)}</td><td class="n">${nf.format(val(p, metric))}</td></tr>`).join("") + "</table>"
-    : `<div class="sub">Pas de ${label.toLowerCase()} disponibles pour ${year}.</div>`;
+  document.getElementById("top").innerHTML = topTable(best(P.filter(p => p.y === year), 10), false);
 }
 document.getElementById("tbl-btn").onclick = () => { const t = document.getElementById("tbl"); t.hidden = !t.hidden; document.getElementById("tbl-btn").textContent = t.hidden ? "Voir le tableau des mois" : "Masquer le tableau"; };
 
@@ -302,7 +336,7 @@ function tipper(f, svg, n, x0, step, html) {
   document.addEventListener("pointerdown", e => { if (!svg.contains(e.target)) tip.style.display = "none"; });
 }
 function bars(id, data, label, labelAll) {
-  const f = frame(id), max = niceMax(Math.max(...data.map(d => d.v)));
+  const f = frame(id), max = niceMax(Math.max(...data.map(d => d.v)) * (labelAll ? 1.25 : 1));   // room for value + arrow
   const n = data.length, step = (f.W - f.L - f.R) / n, bw = Math.max(4, Math.min(36, step - 2)), ph = f.H - f.T - f.B;
   let s = grid(f, max);
   const best = data.reduce((a, d, i) => d.v > data[a].v ? i : a, 0);
@@ -311,9 +345,39 @@ function bars(id, data, label, labelAll) {
     if (h > 0) s += `<path d="M${x},${f.T + ph} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${f.T + ph} Z" fill="var(--series-1)"/>`;
     if (step >= 30 || i % 2 === 0) s += `<text x="${x + bw / 2}" y="${f.H - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(d.x)}</text>`;
     if ((labelAll || i === best) && d.v > 0) s += `<text x="${x + bw / 2}" y="${y - 5}" text-anchor="middle" font-size="11" fill="var(--text)">${cf.format(d.v)}</text>`;
+    if (labelAll && d.prev) { const g = (d.v - d.prev) / d.prev * 100, up = g >= 0;
+      s += `<text x="${x + bw / 2}" y="${y - 19}" text-anchor="middle" font-size="11" font-weight="700" fill="${up ? "var(--up)" : "var(--down)"}">${up ? "▲ +" : "▼ "}${g.toFixed(0)} %</text>`; }
   });
   f.el.innerHTML = `<svg viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(label)}">${s}</svg>`;
-  tipper(f, f.el.querySelector("svg"), n, f.L, step, i => `${esc(data[i].x)} · <b>${nf.format(data[i].v)}</b> ${esc(label.toLowerCase())}<br>${data[i].n} posts`);
+  tipper(f, f.el.querySelector("svg"), n, f.L, step, i => `${esc(data[i].x)} · <b>${nf.format(data[i].v)}</b> ${esc(label.toLowerCase())}<br>${data[i].n} posts` +
+    (data[i].prev != null ? ` · ${arrow(data[i].v, data[i].prev)} vs préc.` : ""));
+}
+function curve(id, data, label) {        // the white evolution curve (one series, no legend)
+  const f = frame(id), max = niceMax(Math.max(1, ...data.map(d => d.v)) * 1.2);
+  const n = data.length, step = (f.W - f.L - f.R) / n, ph = f.H - f.T - f.B;
+  const X = i => f.L + step * (i + .5), Y = v => f.T + ph - v / max * ph;
+  let s = grid(f, max);
+  const every = Math.max(1, Math.ceil(n / 6));
+  data.forEach((d, i) => { if ((n - 1 - i) % every === 0) s += `<text x="${i === n - 1 ? f.W - f.R : X(i)}" y="${f.H - 8}" text-anchor="${i === n - 1 ? "end" : "middle"}" font-size="11" fill="var(--muted)">${esc(d.x)}</text>`; });
+  const pts = data.map((d, i) => [X(i), Y(d.v)]);
+  // smooth curve (Catmull-Rom -> Bézier)
+  let path = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const cl = y => Math.max(f.T, Math.min(f.T + ph, y));
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, cl(p1[1] + (p2[1] - p0[1]) / 6)];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, cl(p2[1] - (p3[1] - p1[1]) / 6)];
+    path += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
+  }
+  s += `<path d="${path}" fill="none" stroke="var(--text)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const bi = data.reduce((a, d, i) => d.v > data[a].v ? i : a, 0), li = n - 1;
+  for (const i of new Set([bi, li])) {
+    s += `<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="4" fill="var(--text)" stroke="var(--card)" stroke-width="2"/>`;
+    s += `<text x="${Math.min(pts[i][0], f.W - 30)}" y="${pts[i][1] - 9}" text-anchor="middle" font-size="11" fill="var(--text)">${i === bi ? "record " : ""}${cf.format(data[i].v)}</text>`;
+  }
+  f.el.innerHTML = `<svg viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(label)} par mois depuis le début">${s}</svg>`;
+  tipper(f, f.el.querySelector("svg"), n, f.L, step, i => `${esc(data[i].x)} · <b>${nf.format(data[i].v)}</b> ${esc(label.toLowerCase())}<br>${data[i].n} posts` +
+    (data[i].prev != null ? ` · ${arrow(data[i].v, data[i].prev)} vs mois préc.` : ""));
 }
 function lines(id, series, label) {
   const f = frame(id), all = series.flatMap(s => s.vals.filter(v => v != null)), max = niceMax(Math.max(1, ...all));
