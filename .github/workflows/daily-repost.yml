@@ -25,7 +25,7 @@ concurrency:
 jobs:
   repost:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
 
@@ -93,17 +93,39 @@ jobs:
 
       - name: Save post history
         if: always()
+        run: bash scripts/save_history.sh
+
+      # The 15:40 run (cron-job.org) also covers the 19:00 slot: it stays, then posts at 19:00.
+      # So GitHub covers 16:00, 19:00 and 22:00 with the two cron-job.org triggers.
+      - name: Stay for the 19:00 slot
+        if: ${{ always() && (github.event.inputs.mode || 'scheduled') == 'scheduled' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_SECRET_PAT: ${{ secrets.GH_SECRET_PAT }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          YTDLP_COOKIES_FILE: cookies.txt
+          MODE: ${{ github.event.inputs.mode || 'scheduled' }}
+          LINK: ${{ github.event.inputs.url }}
         run: |
-          rm -f cookies.txt
-          git config user.name "repost-bot"
-          git config user.email "repost-bot@users.noreply.github.com"
-          # your PC may have pushed meanwhile: merge history/planned posts (never lose a post), then push
-          for i in 1 2 3 4 5; do
-            git fetch -q origin main
-            python scripts/merge_shared.py || true
-            git add data reports 2>/dev/null || true
-            git diff --cached --quiet || git commit -q -m "Update post history $(date -u +%F)"
-            git rebase -q -X theirs origin/main || { git rebase --abort; sleep $((i*5)); continue; }
-            git push -q origin HEAD:main && break
-            sleep $((i*5))
-          done
+          now=$(date +%s); from=$(TZ=Europe/Paris date -d "today 15:00" +%s); until=$(TZ=Europe/Paris date -d "today 18:55" +%s)
+          if [ "$now" -lt "$from" ] || [ "$now" -gt "$until" ]; then echo "not the afternoon run: nothing more to do"; exit 0; fi
+          start=$(TZ=Europe/Paris date -d "today 18:38" +%s)
+          [ "$start" -gt "$now" ] && { echo "waiting until 18:38 Paris for the 19:00 slot"; sleep $((start - now)); }
+          git fetch -q origin main && git rebase -q -X theirs origin/main || git rebase --abort || true
+          IMPORT_LIMIT=30 python scripts/import_instagram_history.py || true
+          python scripts/analyze_instagram.py > /dev/null || true
+          rc=0; python -m bot.main || rc=$?
+          bash scripts/save_history.sh
+          exit $rc                                   # red run (= email) if the 19:00 slot failed
+
+      - name: Clean up
+        if: always()
+        run: rm -f cookies.txt
