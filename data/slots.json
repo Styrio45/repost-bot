@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T21:15:34+00:00",
+ "updated": "2026-12-14T21:20:51+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -36,9 +36,10 @@
    "detail": "Instagram (Meta) refuse les vidéos à cause d'une panne de son côté, pas à cause du clip"
   },
   "2026-12-14T22:00:00+01:00": {
-   "state": "working",
+   "state": "retrying",
    "creator": "acronym925",
-   "updated": "2026-12-14T21:15:34+00:00"
+   "updated": "2026-12-14T21:20:51+00:00",
+   "detail": "Meta refuse la publication (erreur 2207085) - nouvel essai 1/5 dans 20 min"
   }
  }
 }
