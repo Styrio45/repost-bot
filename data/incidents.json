@@ -1,0 +1,19 @@
+{
+ "new:ERROR: Unsupported URL: https://www.tiktok.com/@iraq_lobster_/video/MS#wLjABAAAA": {
+  "diagnosis": "problème inconnu",
+  "resolution": "noté ; tu es prévenu pour qu'on ajoute la solution",
+  "count": 1,
+  "first": "2026-12-14T00:13:58+00:00",
+  "outcomes": {
+   "handled": 1
+  },
+  "examples": [
+   {
+    "at": "2026-12-14T00:13:58+00:00",
+    "where": "download",
+    "error": "ERROR: Unsupported URL: https://www.tiktok.com/@iraq_lobster_/video/MS4wLjABAAAAMbic1WO-T_iyzM3TM71_Gf67akeUlXt95VVATZ__mBQmFNKFcBr2pnpTx4fhnEx1"
+   }
+  ],
+  "last": "2026-12-14T00:13:58+00:00"
+ }
+}
