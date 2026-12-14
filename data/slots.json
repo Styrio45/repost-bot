@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:32:38+00:00",
+ "updated": "2026-12-14T19:02:49+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -27,6 +27,12 @@
    "creator": "griffnote",
    "updated": "2026-12-14T18:32:38+00:00",
    "detail": "Instagram (Meta) refuse les vidéos à cause d'une panne de son côté, pas à cause du clip"
+  },
+  "2026-12-14T19:02:19.516367+00:00": {
+   "state": "pending",
+   "updated": "2026-12-14T19:02:49+00:00",
+   "title": "Dante's Just Showing Off Now",
+   "creator": "curtisccoomber"
   },
   "2026-12-14T22:00:00+01:00": {
    "state": "pending",
