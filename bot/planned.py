@@ -52,13 +52,16 @@ def key(entry) -> str:
 def prepare(entry, workdir) -> dict:
     """Download the planned clip; returns a clip ready for main.publish()."""
     k = key(entry)
-    cand = {"key": k, "platform": k.split(":")[0], "url": entry["url"], "title": entry["title"],
-            "uploader": entry["credit"], "uploader_handle": "", "duration": None,
+    cand = {"key": k, "platform": k.split(":")[0], "url": entry["url"], "title": entry.get("title", ""),
+            "uploader": entry.get("credit", ""), "uploader_handle": "", "duration": None,
             "description": "", "source": "planned"}
     clip = sources.download(cand, workdir)
     if not clip:
         raise RuntimeError(f"download failed: {sources.LAST_ERROR[:200]}")
-    clip.update(caption=entry["title"], title=entry["title"], uploader=entry["credit"],
+    from .judge import clean_caption
+    title = entry.get("title") or clean_caption(clip)               # a link alone is enough:
+    credit = entry.get("credit") or (clip.get("uploader_handle") or clip.get("uploader") or "").lstrip("@")
+    clip.update(caption=title, title=title, uploader=credit,
                 uploader_handle="", label="planned", fit_score=None, plan_at=entry["at"],
                 skip_tiktok=not entry.get("tiktok", True))
     clip["hashes"] = dedupe.frame_hashes(media.frames(clip["path"], workdir / "frames"))
@@ -72,6 +75,6 @@ def keys(plan) -> set:
 def history_entries(plan, skip=None) -> list[dict]:
     """Planned clips not posted yet count for the variety rules of searched clips
     (creator, style, topic), as if they were already posted on their day."""
-    return [{"key": key(e), "url": e["url"], "title": e["title"], "uploader": e["credit"],
+    return [{"key": key(e), "url": e["url"], "title": e.get("title", ""), "uploader": e.get("credit", ""),
              "description": e.get("kind", ""), "hashes": [], "posted_at": e["at"]}
             for e in plan if e.get("url") and not e.get("done") and e is not skip]
