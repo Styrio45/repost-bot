@@ -360,6 +360,9 @@ def _github_report(slot: datetime, result: str, title: str = "", creator: str = 
 
 
 def github_backup_turn(cfg, slot: datetime) -> bool:
+    if not (cfg.get("pc") or {}).get("auto_post", False):
+        _claim_slot(slot)                 # (an old PC version still running sees it and stays out)
+        return True                       # your PC never posts by itself: GitHub posts every slot
     ok = _backup_turn(cfg, slot)
     if not ok:
         _github_report(slot, "left-to-pc", why="ton PC s'en est occupé")

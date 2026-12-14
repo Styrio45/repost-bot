@@ -237,9 +237,42 @@ def search_if_due(remote, cfg, upcoming, before) -> None:
     pcsync.sync_up(remote, ROOT, before, "reserve refreshed")
 
 
+def disable_on_this_pc() -> None:
+    """Automatic posting from the PC is off: remove it from Windows startup, tell GitHub, stop."""
+    startup = Path(os.environ.get("APPDATA", "")) / "Microsoft/Windows/Start Menu/Programs/Startup/repost-bot.bat"
+    try:
+        if startup.exists():
+            startup.unlink()
+    except Exception:
+        pass
+    try:
+        setup_secrets_quiet()
+        remote = pcsync.Remote(load_config()["local"]["github_repo"], os.environ["GITHUB_TOKEN"])
+        remote.put(pcsync.STATUS, (json.dumps({"state": "disabled", "last_seen": "2026-01-01T00:00:00+00:00"},
+                                              indent=2) + "\n").encode(), "PC: automatic posting off",
+                   branch=pcsync.STATUS_BRANCH)
+    except Exception:
+        pass
+    print("\nLe bot automatique sur ton PC est désactivé : il ne poste plus rien tout seul.\n"
+          "C'est GitHub (déclenché par cron-job.org) qui poste à 16h, 19h et 22h.\n"
+          "Il ne démarre plus avec Windows. Tu peux fermer cette fenêtre.\n")
+    time.sleep(15)
+
+
+def setup_secrets_quiet() -> None:
+    if SECRETS.exists():
+        for line in SECRETS.read_text(encoding="utf-8").splitlines():
+            if "=" in line and not line.strip().startswith("#"):
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip())
+
+
 def main() -> None:
     if not sys.flags.utf8_mode:            # Windows writes files in cp1252 by default: emojis/accents crash
         sys.exit(subprocess.run([sys.executable, "-X", "utf8", *sys.argv]).returncode)
+    if not (load_config().get("pc") or {}).get("auto_post", False):
+        disable_on_this_pc()
+        sys.exit(4)                        # demarrer_bot.bat stops for good
     lock = single_instance()  # noqa: F841  (kept open while the bot runs)
     print(__doc__)
     setup_secrets()
