@@ -57,6 +57,8 @@ def _check(r: requests.Response) -> dict:
 def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool = False) -> str:
     """Upload a Reel (or a Story with story=True). publish=False stops right before
     publishing (invisible test / queue): the unpublished container expires after 24 h."""
+    global LAST_VARIANT
+    LAST_VARIANT = None
     token = _token()
     v = tcfg.get("api_version", "v23.0")
     user = os.environ["IG_USER_ID"]
@@ -105,6 +107,43 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
         return requests.post(f"{graph}/{ver}/{user}/media_publish", headers=auth, timeout=60,
                              data={"creation_id": cid})
 
+    def via_public_url():
+        url, cleanup = _host_publicly(path)
+        if not url:
+            raise RuntimeError("no public hosting outside GitHub")
+        try:
+            flds = ({"media_type": "STORIES", "video_url": url} if story else
+                    {"media_type": "REELS", "video_url": url, "caption": caption[:2200],
+                     "share_to_feed": "true" if tcfg.get("share_to_feed", True) else "false"})
+            cid = _check(requests.post(f"{graph}/{v}/{user}/media", headers=auth, timeout=60, data=flds))["id"]
+            for _ in range(60):
+                time.sleep(5)
+                st = _check(requests.get(f"{graph}/{v}/{cid}", headers=auth, timeout=30, params={"fields": "status_code,status"}))
+                if st.get("status_code") == "FINISHED":
+                    break
+                if st.get("status_code") in ("ERROR", "EXPIRED"):
+                    raise RuntimeError(f"processing failed: {st}")
+            return publish_it(cid, v)
+        finally:
+            try:
+                cleanup()
+            except Exception:
+                pass
+    # Since 14 Dec 2026 Meta's file-upload server (rupload) refuses most videos at random
+    # ("ProcessingFailedError"), while a container made from a public link always worked in tests.
+    # So the public link is tried FIRST; the file upload stays as the fallback.
+    if publish and tcfg.get("public_url_first", True):
+        try:
+            r = via_public_url()
+            if r.status_code < 400:
+                global LAST_VARIANT
+                LAST_VARIANT = "public URL"
+                print("[instagram] PUBLISHED via public link")
+                return r.json()["id"]
+            print(f"[instagram] public-link publish refused: {r.text[:200]}; trying the file upload")
+        except Exception as e:
+            print(f"[instagram] public-link route failed: {str(e)[:200]}; trying the file upload")
+
     try:
         container = make_container(fields, v)
     except RuntimeError as e:
@@ -130,28 +169,6 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
     variants = ([("same video, newer API (v27.0)", lambda: (container, "v27.0"))] if container else []) + [
                 ("new container without share_to_feed (v27.0)", lambda: (make_container(no_feed, "v27.0"), "v27.0")),
                 ("new container, caption without hashtags (v27.0)", lambda: (make_container(no_tags, "v27.0"), "v27.0"))]
-    def via_public_url():
-        url, cleanup = _host_publicly(path)
-        if not url:
-            raise RuntimeError("no public hosting outside GitHub")
-        try:
-            flds = ({"media_type": "STORIES", "video_url": url} if story else
-                    {"media_type": "REELS", "video_url": url, "caption": caption[:2200],
-                     "share_to_feed": "true" if tcfg.get("share_to_feed", True) else "false"})
-            cid = _check(requests.post(f"{graph}/{v}/{user}/media", headers=auth, timeout=60, data=flds))["id"]
-            for _ in range(60):
-                time.sleep(5)
-                st = _check(requests.get(f"{graph}/{v}/{cid}", headers=auth, timeout=30, params={"fields": "status_code,status"}))
-                if st.get("status_code") == "FINISHED":
-                    break
-                if st.get("status_code") in ("ERROR", "EXPIRED"):
-                    raise RuntimeError(f"processing failed: {st}")
-            return publish_it(cid, v)
-        finally:
-            try:
-                cleanup()
-            except Exception:
-                pass
     if story or container is None:      # a fresh file upload would only be refused again
         variants = []
     variants.insert(0, ("public URL (Meta downloads the video itself)", "PUBLICURL"))
@@ -167,7 +184,6 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
                                headers={"Authorization": f"Bearer {ig_tok}"}, data={"creation_id": cid})
             return r2
         variants.insert(0, ("Instagram login (graph.instagram.com)", "IGLOGIN"))
-    global LAST_VARIANT
     for name, make in variants:
         try:
             if make in ("IGLOGIN", "PUBLICURL"):
