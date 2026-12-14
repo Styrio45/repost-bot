@@ -17,7 +17,7 @@ API = "https://api.github.com"
 STATUS = "data/pc_status.json"
 SHARED = ["data/history.json", "data/planned.json", "data/account_profile.json",
           "data/discovered_creators.json", "data/tiktok_state.enc", "data/manual.json",
-          "data/tiktok_creators.json", "data/tiktok_repost_ids.txt"]
+          "data/tiktok_creators.json", "data/tiktok_repost_ids.txt", "data/pool.json", "data/incidents.json"]
 ALIVE_MIN = 20          # PC seen less than this ago = alive
 BEAT_MIN = 15           # PC handling a slot sends a heartbeat at least this often
 
@@ -178,6 +178,7 @@ def set_status(remote: Remote, **fields) -> dict:
 
 
 GITHUB_CLAIM = "data/github_claim.json"   # on the pc-status branch: "GitHub is posting this slot"
+GITHUB_STATUS = "data/github_status.json"  # on the pc-status branch: what GitHub did for its last slot
 
 
 def github_claimed(remote: Remote, slot: datetime) -> bool:

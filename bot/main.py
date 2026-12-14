@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import campaign, dedupe, language, manual, media, planned, sources, variety
+from . import campaign, dedupe, incidents, language, manual, media, planned, sources, variety
 from .state import ROOT, load_config, load_history, save_history, seen_keys
 
 WORK = ROOT / "work"
@@ -140,13 +140,9 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
         import anthropic
         client = anthropic.Anthropic()
     seen = seen_keys(hist) | (exclude or set())
-    all_cands = sources.list_candidates(cfg)
-    try:
-        added = sources.learn_creators(cfg, all_cands)
-        if added:
-            log(f"discovered {added} new creator(s) with content like yours (added to the database)")
-    except Exception as e:
-        log(f"creator discovery skipped: {e}")
+    from . import pool
+    all_cands = pool.candidates(cfg, hist)      # the reserve (100-200 clips), refreshed every few hours
+    log(f"reserve: {len(all_cands)} clips ready to post")
     cands = [c for c in all_cands if c["key"] not in seen]
     # de-duplicate keys across sources, keep order (newest first per source)
     uniq, keys = [], set()
@@ -184,14 +180,15 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
         if why:
             hist["rejected"][c["key"]] = f"not English: {why}"
             continue
-        if c["platform"] == "youtube" and yt_blocked >= 3:
-            continue                            # YouTube refuses this server today; don't waste time
+        if c["platform"] == "youtube" and (yt_blocked >= 3 or os.environ.get("GITHUB_ACTIONS") == "true"):
+            continue                            # YouTube refuses GitHub's servers: your PC posts those
         clip = sources.download(c, WORK)
         if not clip:
             if c["platform"] == "youtube" and "not a bot" in (sources.LAST_ERROR or ""):
                 yt_blocked += 1
                 if yt_blocked == 3:
                     log("YouTube is blocking downloads from this server (bot check): skipping YouTube today")
+            incidents.record("download", sources.LAST_ERROR or "download failed", "handled")
             continue  # maybe temporary; try again another day
         info = media.probe(clip["path"])
         if can_cut and info["duration"] > cfg["max_duration_sec"]:
@@ -347,8 +344,25 @@ def _claim_slot(slot: datetime) -> None:
         log(f"could not mark the slot as taken by GitHub: {e}")
 
 
+def _github_report(slot: datetime, result: str, title: str = "", creator: str = "", why: str = "") -> None:
+    """GitHub tells your PC what it did for a slot (data/github_status.json, pc-status branch)."""
+    import json
+    from . import pcsync
+    try:
+        r = pcsync.Remote(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"])
+        r.ensure_branch(pcsync.STATUS_BRANCH)
+        body = {"slot": pcsync.iso(slot), "result": result, "title": title, "creator": creator, "why": why,
+                "at": pcsync.iso(pcsync.utcnow()), "run": os.environ.get("GITHUB_RUN_ID")}
+        r.put(pcsync.GITHUB_STATUS, json.dumps(body, ensure_ascii=False).encode(), f"GitHub: slot {result}",
+              branch=pcsync.STATUS_BRANCH)
+    except Exception as e:
+        log(f"could not tell the PC what GitHub did: {e}")
+
+
 def github_backup_turn(cfg, slot: datetime) -> bool:
     ok = _backup_turn(cfg, slot)
+    if not ok:
+        _github_report(slot, "left-to-pc", why="ton PC s'en est occupé")
     if ok:
         _claim_slot(slot)
     return ok
@@ -636,6 +650,7 @@ def main():
         log(f"only found {len(clips)} clip(s) today")
 
     failed_slots = 0
+    last_error = ""
     for i, clip in enumerate(clips):
         if not args.now:
             sleep_until(slots[i])
@@ -643,8 +658,10 @@ def main():
             time.sleep(60)
         out = publish(cfg, clip)
         tries = waits = 0
+        seen_errors = []
         while not out["results"].get("instagram") and not clip.get("container_id"):
             err = str(out["errors"])
+            seen_errors.append(err)
             if ("2207085" in err or "ProcessingFailedError" in err) and waits < 5:
                 # Meta's servers are failing (not the clip): another clip would fail the same way,
                 # so wait and retry the same clip, for up to ~2 hours, instead of giving up the slot
@@ -669,9 +686,16 @@ def main():
                 break
             clip = repl[0]
             out = publish(cfg, clip)
+        for err in dict.fromkeys(seen_errors):            # problem -> diagnosis -> resolution -> recorded
+            inc = incidents.record("instagram", err, "resolved" if out["results"].get("instagram") else "unresolved")
+            log(f"problem: {inc['diagnosis']} -> {inc['resolution']}")
+        for k in ("instagram_story", "tiktok"):
+            if out["errors"].get(k):
+                incidents.record(k, out["errors"][k], "unresolved")
         if not out["results"].get("instagram"):
             log(f"nothing could be posted for slot {i + 1}")
             failed_slots += 1
+            last_error = seen_errors[-1] if seen_errors else str(out["errors"])
             continue
         hist["posted"].append({
             "key": clip["key"], "url": clip["url"],
@@ -685,6 +709,10 @@ def main():
     if entry:
         entry["done"] = True; entry["result"] = "posted" if not failed_slots else "failed"
         planned.save(plan)
+    if run_slot and os.environ.get("GITHUB_ACTIONS") == "true":   # tell your PC what GitHub did
+        last = hist["posted"][-1] if hist["posted"] and not failed_slots else {}
+        _github_report(run_slot, "failed" if failed_slots else "posted", last.get("title", ""),
+                       last.get("uploader", ""), incidents.diagnose(last_error)[1] if failed_slots else "")
     if run_slot:
         hist["post_slots"].append(run_slot.isoformat())
     if today.isoformat() not in hist["post_days"]:

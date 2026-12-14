@@ -1,0 +1,173 @@
+"""The clip reserve (data/pool.json): 100-200 candidate clips found by searching all the time.
+
+Every clip has a status, and if it is not posted, the reason why:
+    waiting   - can be posted (best score first)
+    later     - fine, but not now (creator posted this week, style already used today...)
+    rejected  - never (already on your account, not English, too long...)
+    posted    - done
+Each refresh searches TikTok + YouTube again, adds the new clips and re-checks the old ones.
+At posting time the bot takes the best clip of the reserve that fits the day.
+
+    python -m bot.pool            # refresh now and write reports/pool.md
+"""
+import json
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+
+from . import language, sources, variety
+from .state import ROOT, load_config, load_history, save_history, seen_keys
+
+POOL = ROOT / "data" / "pool.json"
+REPORT = ROOT / "reports" / "pool.md"
+KEEP_FIELDS = ("key", "platform", "url", "title", "uploader", "uploader_handle", "duration", "views",
+               "timestamp", "source", "description")
+
+
+def now_iso():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def load() -> dict:
+    if POOL.exists():
+        return json.loads(POOL.read_text())
+    return {"updated": None, "items": {}}
+
+
+def save(p: dict) -> None:
+    POOL.parent.mkdir(parents=True, exist_ok=True)
+    POOL.write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n")
+
+
+def age_hours(p: dict) -> float:
+    try:
+        return (datetime.now(timezone.utc) - datetime.fromisoformat(p["updated"])).total_seconds() / 3600
+    except Exception:
+        return 1e9
+
+
+def _slim(c: dict) -> dict:
+    out = {k: c.get(k) for k in KEEP_FIELDS}
+    out["description"] = (out.get("description") or "")[:300]
+    return out
+
+
+def evaluate(cfg, hist, item: dict, today_posts: list) -> tuple[str, str]:
+    """(status, why) for one clip, from the cheap checks (no download)."""
+    k = item["key"]
+    if any(p.get("key") == k for p in hist["posted"]):
+        return "posted", "posté"
+    if k in hist["rejected"]:
+        return "rejected", hist["rejected"][k]
+    d = item.get("duration")
+    if d and not (cfg["min_duration_sec"] <= d <= max(cfg["max_duration_sec"], 60 * 40)):
+        return "rejected", f"durée {d:.0f}s"
+    why = language.check(cfg, item)
+    if why:
+        return "rejected", f"pas en anglais : {why}"
+    why = variety.check(cfg, item, hist["posted"], today_posts)
+    if why:
+        if why.startswith("same title"):
+            return "rejected", f"déjà sur ton compte ({why})"
+        return "later", why
+    return "waiting", ""
+
+
+def refresh(cfg=None, hist=None, search=True) -> dict:
+    """Search all sources, add new clips, re-check every clip. Returns the pool."""
+    from .main import preference_score
+    import random
+    cfg = cfg or load_config()
+    hist = hist or load_history()
+    p = load()
+    items = p["items"]
+    if search:
+        cands = sources.list_candidates(cfg)
+        try:
+            sources.learn_creators(cfg, cands)
+        except Exception as e:
+            print(f"[pool] creator discovery skipped: {e}")
+        seen = seen_keys(hist)
+        new = 0
+        for c in cands:
+            if c["key"] not in items and c["key"] not in seen:
+                items[c["key"]] = _slim(c) | {"found": now_iso()}
+                new += 1
+            elif c["key"] in items:                    # fresher view counts
+                items[c["key"]]["views"] = c.get("views") or items[c["key"]].get("views")
+        print(f"[pool] {len(cands)} clips seen, {new} new in the reserve")
+    tz = cfg["timezone"]
+    from zoneinfo import ZoneInfo
+    today = datetime.now(ZoneInfo(tz)).date().isoformat()
+    today_posts = [x for x in hist["posted"] if str(x.get("posted_at", ""))[:10] == today]
+    rng = random.Random(datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+    for it in items.values():
+        it["status"], it["why"] = evaluate(cfg, hist, it, today_posts)
+        it["checked"] = now_iso()
+        it["score"] = round(preference_score(cfg, it, rng), 3) if it["status"] in ("waiting", "later") else None
+    # keep the reserve to size: best open clips + recent history of decisions
+    size = (cfg.get("pool") or {}).get("size", 200)
+    open_ = sorted((i for i in items.values() if i["status"] in ("waiting", "later")),
+                   key=lambda i: -(i["score"] or 0))[:size]
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
+    closed = [i for i in items.values() if i["status"] in ("posted", "rejected") and i.get("checked", "") >= cutoff]
+    p["items"] = {i["key"]: i for i in open_ + closed[-1000:]}
+    p["updated"] = now_iso()
+    save(p)
+    save_history(hist)
+    write_report(p)
+    return p
+
+
+def candidates(cfg, hist) -> list[dict]:
+    """Clips to try at posting time: the reserve (refreshed when too old), best first."""
+    pc = cfg.get("pool") or {}
+    p = load()
+    if age_hours(p) > pc.get("refresh_hours", 3) or sum(
+            1 for i in p["items"].values() if i.get("status") == "waiting") < pc.get("min_waiting", 20):
+        p = refresh(cfg, hist)
+    else:
+        p = refresh(cfg, hist, search=False)          # re-check statuses only (fast)
+    out = [dict(i) for i in p["items"].values() if i.get("status") == "waiting"]
+    out.sort(key=lambda i: -(i.get("score") or 0))
+    return out
+
+
+def note(key: str, status: str, why: str) -> None:
+    """Record what happened to a clip at posting time (posted / why not)."""
+    p = load()
+    if key in p["items"]:
+        p["items"][key].update(status=status, why=why, checked=now_iso())
+        save(p)
+
+
+def write_report(p: dict) -> None:
+    items = list(p["items"].values())
+    by = Counter(i["status"] for i in items)
+    lines = [f"# Réserve de clips ({datetime.now(timezone.utc):%d/%m %H:%M} UTC)", "",
+             f"- **{by['waiting']} prêts** à poster, {by['later']} pour plus tard, "
+             f"{by['rejected']} écartés, {by['posted']} postés", ""]
+    lines += ["## Les 20 prochains (meilleur score d'abord)", ""]
+    for i in sorted((i for i in items if i["status"] == "waiting"), key=lambda i: -(i["score"] or 0))[:20]:
+        lines.append(f"- {i['title'][:70]} — {i.get('uploader') or '?'} ({i['platform']}, {i.get('views') or '?'} vues)")
+    lines += ["", "## Pourquoi pas encore postés", ""]
+    reasons = Counter(_reason_group(i["why"]) for i in items if i["status"] in ("later", "rejected"))
+    for r, n in reasons.most_common(15):
+        lines.append(f"- {n} × {r}")
+    REPORT.parent.mkdir(exist_ok=True)
+    REPORT.write_text("\n".join(lines) + "\n")
+
+
+def _reason_group(why: str) -> str:
+    w = why or ""
+    for pat, label in (("creator", "créateur déjà posté récemment"), ("style", "style déjà pris aujourd'hui / trop souvent"),
+                       ("topic", "sujet déjà traité récemment"), ("anglais", "pas en anglais"),
+                       ("déjà sur ton compte", "déjà sur ton compte"), ("duplicate", "déjà sur ton compte (même image)"),
+                       ("durée", "durée hors limites"), ("duration", "durée hors limites"), ("fit", "pas assez dans ton style")):
+        if pat in w:
+            return label
+    return w[:60] or "autre"
+
+
+if __name__ == "__main__":
+    refresh()
+    print(REPORT.read_text())

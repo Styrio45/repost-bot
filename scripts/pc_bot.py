@@ -26,7 +26,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from bot import campaign, pcsync, planned  # noqa: E402
+from bot import campaign, incidents, pcsync, planned, pool  # noqa: E402
 from bot.state import load_config, load_history  # noqa: E402
 
 SECRETS = ROOT / "local_secrets.env"
@@ -180,6 +180,44 @@ def single_instance():
     return s
 
 
+def github_news(remote, shown: set) -> None:
+    """Show what GitHub did (each event once): posted, failed, or left the slot to the PC."""
+    try:
+        raw = remote.get(pcsync.GITHUB_STATUS, pcsync.STATUS_BRANCH)
+    except Exception:
+        return
+    if not raw:
+        return
+    g = json.loads(raw)
+    if not g.get("at") or g["at"] in shown:
+        return
+    shown.add(g["at"])
+    if g.get("result") == "left-to-pc":
+        return
+    hh = datetime.fromisoformat(g["slot"]).astimezone(ZoneInfo("Europe/Paris")).strftime("%d/%m %H:%M")
+    if g.get("result") == "posted":
+        say(f"GitHub a posté le créneau de {hh} (ton PC était éteint) : {g.get('title', '')} ({g.get('creator', '')})")
+    else:
+        say(f"GitHub n'a pas pu poster le créneau de {hh} : {g.get('why', '')}")
+        popup(f"Le post de {hh} n'a pas pu être publié (ni par le PC ni par GitHub).\n{g.get('why', '')}")
+
+
+def search_if_due(remote, cfg, upcoming, before) -> None:
+    """Keep the reserve full: search again every few hours, when no post is close."""
+    pc = cfg.get("pool") or {}
+    if pool.age_hours(pool.load()) < pc.get("refresh_hours", 3):
+        return
+    if upcoming and (upcoming - pcsync.utcnow()).total_seconds() < 45 * 60:
+        return                                 # a post is close: search later
+    say("je cherche de nouveaux clips (TikTok + YouTube)...")
+    subprocess.run([sys.executable, "-m", "bot.pool"], cwd=ROOT, env=env_for_bot(),
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    p = pool.load()
+    n = sum(1 for i in p["items"].values() if i.get("status") == "waiting")
+    say(f"réserve : {n} clips prêts à poster (détail : reports/pool.md)")
+    pcsync.sync_up(remote, ROOT, before, "reserve refreshed")
+
+
 def main() -> None:
     lock = single_instance()  # noqa: F841  (kept open while the bot runs)
     print(__doc__)
@@ -188,6 +226,7 @@ def main() -> None:
     remote = pcsync.Remote(load_config()["local"]["github_repo"], os.environ["GITHUB_TOKEN"])
     last_update = 0.0
     skipped = set()          # slots GitHub took while the PC was off
+    shown = set()            # GitHub news already shown
     while True:
         try:
             if time.time() - last_update > 3600:
@@ -219,6 +258,8 @@ def main() -> None:
                 say(f"historique envoyé sur GitHub ({len(sent)} fichier(s))")
                 continue
             pcsync.set_status(remote, state="idle")
+            github_news(remote, shown)
+            search_if_due(remote, cfg, what, before)
             if what:
                 wait = (what - now).total_seconds() / 60 - START_BEFORE_MIN
                 say(f"prochain post à {what.astimezone(ZoneInfo(cfg['timezone'])):%d/%m %H:%M} "
@@ -230,7 +271,10 @@ def main() -> None:
             say("arrêt demandé")
             return
         except Exception as e:
-            say(f"souci : {e} - je réessaie dans 2 min")
+            inc = incidents.record("pc", str(e), "handled")
+            say(f"souci : {inc['diagnosis']} ({str(e)[:120]}) -> {inc['resolution']} ; je réessaie dans 2 min")
+            if inc["new"]:
+                popup(f"Problème inconnu sur le bot :\n{str(e)[:300]}\nIl est noté ; envoie une capture à Claude.")
             time.sleep(120)
 
 

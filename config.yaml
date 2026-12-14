@@ -12,7 +12,14 @@ local:
 timezone: Europe/Paris
 # Your audience: 43 % USA, 10 % UK (follower demographics). 12:00 Paris = 6 am New York.
 # 16:00 = 10 am NY / late afternoon Europe; 22:00 = 4 pm NY, 1 pm LA, evening Europe.
-post_times: ["16:00", "22:00"]     # 2 clips per day; the bot runs once per slot
+post_times: ["16:00", "19:00", "22:00"]   # 3 clips per day (10 am / 1 pm / 4 pm New York)
+
+# The reserve: the bot keeps searching and holds 100-200 candidate clips (data/pool.json),
+# each with its status and, if not posted, the reason why (reports/pool.md).
+pool:
+  size: 200            # clips kept in reserve
+  refresh_hours: 3     # search TikTok + YouTube again every 3 hours
+  min_waiting: 20      # search right away if fewer clips than this are ready
 
 # Where clips come from. Newest videos are checked first.
 sources:
