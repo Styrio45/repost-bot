@@ -22,7 +22,7 @@ pc:
 # The reserve: the bot keeps searching and holds 100-200 candidate clips (data/pool.json),
 # each with its status and, if not posted, the reason why (reports/pool.md).
 pool:
-  size: 200            # clips kept in reserve
+  size: 300            # clips kept in reserve (aim: 200+ ready to post)
   refresh_hours: 3     # search TikTok + YouTube again every 3 hours
   min_waiting: 20      # search right away if fewer clips than this are ready
 
@@ -148,7 +148,7 @@ sources:
     - https://www.tiktok.com/@lore_blade
     - https://www.tiktok.com/@oruzekuvo
     - https://www.tiktok.com/@salaud95z
-  per_source_limit: 15             # how many recent videos to look at per source
+  per_source_limit: 25             # how many recent videos to look at per source
   max_profile_creators: 40         # + TikTok profiles of creators you credited (whole account)
   discovered_per_day: 20           # + a daily slice of creators the bot DISCOVERED on hashtags
   discovered_max: 300              # size of the discovered-creators database
