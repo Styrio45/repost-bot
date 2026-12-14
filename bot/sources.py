@@ -73,54 +73,93 @@ DISCOVERED = Path(__file__).resolve().parent.parent / "data" / "discovered_creat
 
 
 def discovered_creator_urls(cfg: dict) -> list[str]:
-    """A different slice of the creators discovered on hashtags each day, best first."""
+    """Each day: the best discovered creators + creators not tested yet + a random slice."""
     import json
     import random
     from datetime import date
     if not DISCOVERED.exists():
         return []
-    found = json.loads(DISCOVERED.read_text())
-    ranked = sorted(found.items(), key=lambda kv: -kv[1].get("score", 0))
+    found = {h: r for h, r in json.loads(DISCOVERED.read_text(encoding="utf-8")).items() if not r.get("dead")}
     n = cfg["sources"].get("discovered_per_day", 20)
-    top, rest = ranked[: n // 2], ranked[n // 2:]
+    ranked = sorted(found.items(), key=lambda kv: -kv[1].get("score", 0))
+    untested = [kv for kv in ranked if not kv[1].get("tested")]
+    tested = [kv for kv in ranked if kv[1].get("tested")]
+    pick = tested[: n // 3] + untested[: n // 3]
+    rest = [kv for kv in ranked if kv not in pick]
     random.Random(date.today().isoformat()).shuffle(rest)
-    return [f"https://www.tiktok.com/@{h}" for h, _ in top + rest[: n - len(top)]]
+    pick += rest[: n - len(pick)]
+    return [f"https://www.tiktok.com/@{h}" for h, _ in pick]
+
+
+def _handle(c: dict) -> str:
+    m = re.search(r"tiktok\.com/@([^/?]+)", c.get("url") or "")
+    h = m.group(1) if m else (c.get("uploader_handle") or c.get("uploader") or "")
+    return h.strip().lstrip("@").lower()
 
 
 def learn_creators(cfg: dict, candidates: list[dict]) -> int:
-    """Remember new creators whose clips (seen on hashtags/searches) look like your content."""
+    """Grow the creator database continuously:
+    - creators whose clips were just read are scored on how many of them fit your account
+      (Warhammer, English); after 2 reads with nothing that fits they are dropped
+    - every @mention in a fitting clip's caption (credits, duets, collabs) becomes a new
+      creator to test
+    Returns the number of new creators added."""
     import json
+    import math
+    from datetime import date
     from . import language, variety
     from .judge import judge_free
-    known = set()
-    for u in cfg["sources"].get("tiktok") or []:
-        if "@" in u:
-            known.add(u.rstrip("/").split("@")[-1].lower())
-    found = json.loads(DISCOVERED.read_text()) if DISCOVERED.exists() else {}
+    known = {u.rstrip("/").split("@")[-1].lower()
+             for u in (cfg["sources"].get("tiktok") or []) + profile_creator_urls(cfg) if "@" in u}
+    found = json.loads(DISCOVERED.read_text(encoding="utf-8")) if DISCOVERED.exists() else {}
+    today = date.today().isoformat()
     added = 0
+    seen_now = {}
     for c in candidates:
-        if c["platform"] != "tiktok" or "/tag/" not in c.get("source", "") and "search" not in c.get("source", ""):
+        if c["platform"] != "tiktok":
             continue
-        h = (c.get("uploader") or "").strip().lstrip("@").lower()
-        if not re.fullmatch(r"[a-z0-9._]{3,24}", h) or h in known or _blocked_handle(cfg, h):
-            continue
-        if judge_free(cfg, c)["fit_score"] < cfg["style"]["min_fit_score"] or language.check(cfg, c):
-            continue                                      # not 40k, excluded words, or not English
-        row = found.setdefault(h, {"clips": 0, "views": 0, "score": 0, "first_seen": ""})
-        if not row["first_seen"]:
-            from datetime import date
-            row["first_seen"] = date.today().isoformat()
+        ok = judge_free(cfg, c)["fit_score"] >= cfg["style"]["min_fit_score"] and not language.check(cfg, c)
+        h = _handle(c)
+        if re.fullmatch(r"[a-z0-9._]{3,24}", h) and h not in known and not _blocked_handle(cfg, h):
+            st = seen_now.setdefault(h, {"ok": 0, "views": 0, "topics": set()})
+            if ok:
+                st["ok"] += 1
+                st["views"] = max(st["views"], int(c.get("views") or 0))
+                st["topics"].add(variety.topic(cfg, c.get("title", "")) or "général")
+        if ok:   # creators mentioned in a fitting clip: new ones to test
+            text = f"{c.get('title', '')} {c.get('description', '')}".lower()
+            for m in re.findall(r"@([a-z0-9._]{3,24})", text):
+                m = m.strip(".")
+                if len(m) >= 3 and m not in known and m not in found and not _blocked_handle(cfg, m):
+                    found[m] = {"clips": 0, "views": 0, "score": 1, "first_seen": today, "via": "mention",
+                                "tested": False, "misses": 0}
+                    added += 1
+    for h, st in seen_now.items():
+        row = found.get(h)
+        if row is None:
+            if not st["ok"]:
+                continue
+            row = found[h] = {"clips": 0, "views": 0, "score": 0, "first_seen": today, "via": "seen", "misses": 0}
             added += 1
-        row["clips"] += 1
-        row["views"] = max(row["views"], int(c.get("views") or 0))
-        row["topics"] = sorted(set(row.get("topics", [])) | {variety.topic(cfg, c.get("title", "")) or "général"})[:8]
-        # more matching clips and more views = better; log scale so one viral clip doesn't dominate
-        import math
-        row["score"] = round(row["clips"] * 5 + math.log10(max(row["views"], 1)) * 10, 1)
+        row["tested"] = True
+        row["last_read"] = today
+        if st["ok"]:
+            row["clips"] = row.get("clips", 0) + st["ok"]
+            row["views"] = max(row.get("views", 0), st["views"])
+            row["topics"] = sorted(set(row.get("topics", [])) | st["topics"])[:8]
+            row["misses"] = 0
+            row.pop("dead", None)
+        else:
+            row["misses"] = row.get("misses", 0) + 1
+            if row["misses"] >= 2:
+                row["dead"] = True                 # nothing for your account: stop reading it
+        # more fitting clips and more views = better; log scale so one viral clip doesn't dominate
+        row["score"] = round(row.get("clips", 0) * 5 + math.log10(max(row.get("views", 0), 1)) * 10, 1)
     if found:
         DISCOVERED.parent.mkdir(exist_ok=True)
-        keep = dict(sorted(found.items(), key=lambda kv: -kv[1]["score"])[: cfg["sources"].get("discovered_max", 300)])
-        DISCOVERED.write_text(json.dumps(keep, indent=1))
+        keep = dict(sorted(found.items(), key=lambda kv: (bool(kv[1].get("dead")), -kv[1].get("score", 0)))
+                    [: cfg["sources"].get("discovered_max", 300)])
+        DISCOVERED.write_text(json.dumps(keep, indent=1, ensure_ascii=False), encoding="utf-8")
     return added
 
 
