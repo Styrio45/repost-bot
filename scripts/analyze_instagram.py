@@ -179,6 +179,22 @@ def write_profile(posts):
     print(f"profile: {len(prof['styles'])} styles, {len(prof['topics'])} topics, {len(prof['creators'])} creators")
 
 
+def write_app_stats(prof, posts):
+    """Every post with its numbers, for the stats tab of the app (docs/stats.json)."""
+    import json
+    rows = []
+    for p in posts:
+        rows.append({"t": p["dt"].isoformat(timespec="minutes"), "type": p.get("media_product_type") or p.get("media_type"),
+                     "likes": p.get("likes", 0), "comments": p.get("comments", 0), "views": p.get("views"),
+                     "reach": p.get("reach"), "shares": p.get("shares"), "saved": p.get("saved"),
+                     "title": (p.get("caption") or "").split("\n")[0][:90], "link": p.get("permalink", "")})
+    out = {"generated": datetime.now(TZ).isoformat(timespec="minutes"),
+           "profile": {k: prof.get(k) for k in ("username", "followers_count", "follows_count", "media_count")},
+           "posts": rows}
+    Path("docs").mkdir(exist_ok=True)
+    Path("docs/stats.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def main():
     token, user = os.environ["IG_ACCESS_TOKEN"].strip(), os.environ["IG_USER_ID"].strip()
     prof, posts = fetch(token, user)
@@ -311,6 +327,7 @@ def main():
 
     if posts:
         write_profile(posts)
+        write_app_stats(prof, posts)
     out = Path("reports/instagram-analysis.md")
     out.parent.mkdir(exist_ok=True)
     out.write_text("\n".join(L) + "\n")

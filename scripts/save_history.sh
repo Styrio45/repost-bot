@@ -6,7 +6,7 @@ git config user.email "repost-bot@users.noreply.github.com"
 for i in 1 2 3 4 5; do
   git fetch -q origin main
   python scripts/merge_shared.py || true
-  git add data reports 2>/dev/null || true
+  git add data reports docs/stats.json 2>/dev/null || true
   git diff --cached --quiet || git commit -q -m "Update post history $(date -u +%F)"
   git rebase -q -X theirs origin/main || { git rebase --abort; sleep $((i*5)); continue; }
   git push -q origin HEAD:main && break
