@@ -1,0 +1,27 @@
+{
+ "updated": "2026-12-14T10:05:00+00:00",
+ "slots": {
+  "2026-12-14T09:00:00+01:00": {
+   "state": "retrying",
+   "title": "clip du matin (créateur World Eaters)",
+   "detail": "Meta refuse la publication (erreur 2207085) - le bot réessaie toutes les 20 min",
+   "updated": "2026-12-14T10:05:00+00:00"
+  },
+  "2026-12-14T13:00:00+01:00": {
+   "state": "pending",
+   "title": "Episode 2: Konrad Curze vs. Lion El'Jonson",
+   "updated": "2026-12-14T10:05:00+00:00"
+  },
+  "2026-12-14T16:00:00+01:00": {
+   "state": "pending",
+   "title": "Warhammer 40K and Masculinity",
+   "creator": "griffnote",
+   "updated": "2026-12-14T10:05:00+00:00"
+  },
+  "2026-12-14T22:00:00+01:00": {
+   "state": "pending",
+   "creator": "acronym925",
+   "updated": "2026-12-14T10:05:00+00:00"
+  }
+ }
+}
