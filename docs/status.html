@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astra Quantinutum 40k · Posts en direct</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --text:#e9ebf0; --muted:#8a91a0;
+          --orange:#f59e0b; --green:#22c55e; --red:#ef4444; --grey:#4b5563; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header { padding:18px 16px 8px; max-width:720px; margin:auto; }
+  h1 { font-size:19px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:13px; }
+  main { max-width:720px; margin:auto; padding:0 12px 40px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:22px 4px 8px; }
+  .card { display:flex; gap:12px; align-items:flex-start; background:var(--card); border-radius:12px;
+          padding:12px 14px; margin:8px 0; border-left:5px solid var(--grey); }
+  .dot { width:14px; height:14px; border-radius:50%; flex:0 0 14px; margin-top:4px; background:var(--grey); }
+  .time { font-weight:700; font-size:17px; min-width:52px; }
+  .body { flex:1; min-width:0; }
+  .title { font-weight:600; overflow-wrap:anywhere; }
+  .creator, .detail { color:var(--muted); font-size:13px; }
+  .state { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+  a { color:#93c5fd; }
+  .pending    { border-left-color:var(--orange); } .pending .dot { background:var(--orange); } .pending .state { color:var(--orange); }
+  .working    { border-left-color:var(--orange); } .working .dot { background:var(--orange); } .working .state { color:var(--orange); }
+  .confirming { border-left-color:var(--green); }  .confirming .dot { background:var(--green); } .confirming .state { color:var(--green); }
+  .posted     { border-left-color:var(--green); }  .posted .dot { background:var(--green); } .posted .state { color:var(--green); }
+  .retrying   { border-left-color:var(--red); }    .retrying .dot { background:var(--red); } .retrying .state { color:var(--red); }
+  .failed     { border-left-color:var(--red); }    .failed .dot { background:var(--red); } .failed .state { color:var(--red); }
+  .working .dot, .confirming .dot, .retrying .dot,
+  .working .state, .confirming .state, .retrying .state { animation:blink 1s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity:.15; } }
+  @media (prefers-reduced-motion: reduce) { .dot, .state { animation:none !important; } }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--muted); margin-top:10px; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .legend i { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .empty { color:var(--muted); padding:14px 4px; }
+  .err { color:var(--red); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Astra Quantinutum 40k · posts en direct</h1>
+  <div class="sub" id="sub">Chargement…</div>
+  <div class="legend">
+    <span><i style="background:var(--orange)"></i>en attente</span>
+    <span><i style="background:var(--orange);animation:blink 1s infinite"></i>en cours</span>
+    <span><i style="background:var(--green);animation:blink 1s infinite"></i>vérification sur le compte</span>
+    <span><i style="background:var(--green)"></i>publié et confirmé</span>
+    <span><i style="background:var(--red);animation:blink 1s infinite"></i>problème, le bot réessaie</span>
+    <span><i style="background:var(--red)"></i>échec</span>
+  </div>
+</header>
+<main id="list"><div class="empty">Chargement…</div></main>
+<script>
+const API = "https://api.github.com/repos/Styrio45/repost-bot/contents/data/slots.json?ref=pc-status";
+const LABEL = { pending:"En attente", working:"En cours", confirming:"Vérification sur le compte",
+                posted:"Publié ✓", retrying:"Problème · nouvel essai", failed:"Échec" };
+const tz = "Europe/Paris";
+const fmtDay = d => d.toLocaleDateString("fr-FR", { timeZone:tz, weekday:"long", day:"numeric", month:"long" });
+const fmtTime = d => d.toLocaleTimeString("fr-FR", { timeZone:tz, hour:"2-digit", minute:"2-digit" });
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+
+async function load() {
+  try {
+    const r = await fetch(API, { headers:{ Accept:"application/vnd.github.raw+json" }, cache:"no-store" });
+    if (!r.ok) throw new Error(r.status === 403 ? "trop de rafraîchissements, réessai dans une minute" : "HTTP " + r.status);
+    render(await r.json());
+  } catch (e) {
+    document.getElementById("sub").innerHTML = '<span class="err">Impossible de lire le statut (' + esc(e.message) + ')</span>';
+  }
+}
+
+function render(data) {
+  const slots = Object.entries(data.slots || {}).map(([k, v]) => ({ at:new Date(k), ...v }))
+                      .sort((a, b) => b.at - a.at);
+  const days = {};
+  for (const s of slots) (days[fmtDay(s.at)] ||= []).push(s);
+  const list = document.getElementById("list");
+  if (!slots.length) { list.innerHTML = '<div class="empty">Aucun post pour l’instant.</div>'; return; }
+  list.innerHTML = Object.entries(days).slice(0, 4).map(([day, items]) =>
+    `<h2>${esc(day)}</h2>` + items.sort((a, b) => a.at - b.at).map(s => `
+      <div class="card ${esc(s.state)}">
+        <div class="dot"></div>
+        <div class="time">${fmtTime(s.at)}</div>
+        <div class="body">
+          <div class="state">${esc(LABEL[s.state] || s.state)}</div>
+          <div class="title">${esc(s.title) || "<span class='creator'>clip choisi par le bot au moment du post</span>"}</div>
+          ${s.creator ? `<div class="creator">Crédit : ${esc(s.creator)}</div>` : ""}
+          ${s.detail ? `<div class="detail">${esc(s.detail)}</div>` : ""}
+          ${s.link ? `<div class="detail"><a href="${esc(s.link)}" target="_blank" rel="noopener">Voir sur Instagram</a></div>` : ""}
+        </div>
+      </div>`).join("")).join("");
+  const upd = data.updated ? new Date(data.updated) : null;
+  document.getElementById("sub").textContent = "Mis à jour par le bot " + (upd ? "le " + fmtDay(upd) + " à " + fmtTime(upd) : "—")
+    + " · la page se rafraîchit toute seule";
+}
+load();
+setInterval(load, 90000);
+</script>
+</body>
+</html>

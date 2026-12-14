@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import campaign, dedupe, incidents, language, manual, media, planned, sources, variety
+from . import campaign, dedupe, incidents, language, manual, media, planned, sources, status, variety
 from .state import ROOT, load_config, load_history, save_history, seen_keys
 
 WORK = ROOT / "work"
@@ -393,6 +393,14 @@ def _backup_turn(cfg, slot: datetime) -> bool:
     return False
 
 
+def slots_for_page(cfg, plan, tz) -> list:
+    """Today's posting times (daily + planned) for the status page."""
+    today = datetime.now(tz).date()
+    out = set(campaign.slot_times(cfg, today))
+    out |= {planned.at(e) for e in plan if not e.get("done") and planned.at(e).astimezone(tz).date() == today}
+    return sorted(out)
+
+
 def sleep_until(when: datetime):
     secs = (when - datetime.now(timezone.utc)).total_seconds()
     if secs > 0:
@@ -664,10 +672,15 @@ def main():
     failed_slots = 0
     last_error = ""
     for i, clip in enumerate(clips):
+        sl = slots[i] if i < len(slots) and slots[i] else datetime.now(tz)
+        upcoming = [x for x in slots_for_page(cfg, plan, tz) if x > sl]
+        status.update(sl, "pending", clip.get("caption") or clip.get("title", ""), clip.get("uploader", ""),
+                      upcoming=upcoming)
         if not args.now:
             sleep_until(slots[i])
         elif i > 0:
             time.sleep(60)
+        status.update(sl, "working", clip.get("caption") or clip.get("title", ""), clip.get("uploader", ""))
         out = publish(cfg, clip)
         tries = waits = 0
         seen_errors = []
@@ -679,6 +692,7 @@ def main():
                 # so wait and retry the same clip, for up to ~2 hours, instead of giving up the slot
                 waits += 1
                 log(f"Instagram servers are failing (Meta-side error); retrying in 20 min ({waits}/5)")
+                status.update(sl, "retrying", detail=f"Meta refuse la publication (erreur 2207085) - nouvel essai {waits}/5 dans 20 min")
                 time.sleep(20 * 60)
                 out = publish(cfg, clip)
                 continue
@@ -708,7 +722,16 @@ def main():
             log(f"nothing could be posted for slot {i + 1}")
             failed_slots += 1
             last_error = seen_errors[-1] if seen_errors else str(out["errors"])
+            status.update(sl, "failed", detail=incidents.diagnose(last_error)[1])
             continue
+        if not clip.get("container_id"):
+            status.update(sl, "confirming", clip.get("caption") or clip.get("title", ""), clip.get("uploader", ""),
+                          detail="publié, vérification sur ton compte...")
+            from .posters import instagram as _igc
+            link = _igc.confirm(out["results"]["instagram"], cfg["targets"]["instagram"])
+            status.update(sl, "posted" if link else "failed", link=link or "",
+                          detail="" if link else "publié selon Meta mais introuvable sur le compte")
+            log(f"confirmed on the account: {link}" if link else "WARNING: not found on the account")
         hist["posted"].append({
             "key": clip["key"], "url": clip["url"],
             "title": clip["title"] if clip.get("container_id") else (clip.get("caption") or clip["title"]),

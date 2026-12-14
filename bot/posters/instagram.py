@@ -161,6 +161,23 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
 LAST_VARIANT = None
 
 
+def confirm(media_id: str, tcfg: dict) -> str | None:
+    """Check the post really is on the account: returns its link, or None."""
+    token = _token()
+    graph = _graph(token)
+    v = tcfg.get("api_version", "v23.0")
+    for _ in range(6):
+        try:
+            r = requests.get(f"{graph}/{v}/{media_id}", timeout=30, headers={"Authorization": f"Bearer {token}"},
+                             params={"fields": "permalink,timestamp"})
+            if r.status_code < 400 and r.json().get("permalink"):
+                return r.json()["permalink"]
+        except Exception:
+            pass
+        time.sleep(10)
+    return None
+
+
 STORY_MAX_SEC = 59
 
 
