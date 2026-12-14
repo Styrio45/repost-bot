@@ -37,8 +37,8 @@ KEEP = ("local_secrets.env", "scripts/cookies.txt", "scripts/cookies_tiktok.txt"
 START_BEFORE_MIN = 20        # start the run this long before the slot (search + download)
 
 NEEDED = [
-    ("IG_USER_ID", "l'identifiant de ton compte Instagram (le secret IG_USER_ID sur GitHub)"),
     ("IG_ACCESS_TOKEN", "ton jeton Instagram (celui qui commence par EAG, le secret IG_ACCESS_TOKEN)"),
+    ("IG_USER_ID", "l'identifiant de ton compte Instagram (le secret IG_USER_ID sur GitHub)"),
     ("GITHUB_TOKEN", "ton jeton GitHub (accès Contents en lecture/écriture au dépôt repost-bot)"),
     ("TIKTOK_CLIENT_KEY", "la Client key de ton appli TikTok (developers.tiktok.com)"),
     ("TIKTOK_CLIENT_SECRET", "le Client secret de ton appli TikTok"),
@@ -75,12 +75,29 @@ def setup_secrets() -> None:
     if missing:
         print("\nIl me manque quelques informations (à donner une seule fois, elles restent sur ton PC) :\n")
         for k, d in missing:
+            if k == "IG_USER_ID" and have.get("IG_ACCESS_TOKEN"):
+                have[k] = find_ig_user_id(have["IG_ACCESS_TOKEN"]) or ""
+                if have[k]:
+                    print(f"  IG_USER_ID trouvé tout seul à partir du jeton : {have[k]}")
             while not have.get(k):
                 have[k] = input(f"  {d}\n  {k} = ").strip()
         SECRETS.write_text("".join(f"{k}={v}\n" for k, v in have.items()), encoding="utf-8")
         print(f"\nEnregistré dans {SECRETS.name} (ce fichier n'est jamais envoyé sur GitHub).\n")
     for k, v in have.items():
         os.environ[k] = v
+
+
+def find_ig_user_id(token: str) -> str | None:
+    """The Instagram account id, read from the token (no need to look for it)."""
+    import requests
+    try:
+        r = requests.get("https://graph.facebook.com/v23.0/me/accounts", timeout=30, params={
+            "fields": "instagram_business_account{id,username}", "access_token": token.strip()}).json()
+        accts = [p["instagram_business_account"] for p in r.get("data", []) if p.get("instagram_business_account")]
+        best = [a for a in accts if a.get("username") == "astraquantinutum40k"] or accts
+        return best[0]["id"] if best else None
+    except Exception:
+        return None
 
 
 def env_for_bot() -> dict:

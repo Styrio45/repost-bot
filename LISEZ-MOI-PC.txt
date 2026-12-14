@@ -21,8 +21,8 @@ INSTALLATION
    - il fait démarrer le bot avec Windows
    - il lance le bot
 3. La première fois, la fenêtre "Repost bot" te demande ce qui lui manque :
-     IG_USER_ID            l'identifiant de ton compte Instagram
      IG_ACCESS_TOKEN       ton jeton Instagram (commence par EAG)
+     IG_USER_ID            l'identifiant Instagram (trouvé tout seul à partir du jeton)
      GITHUB_TOKEN          ton jeton GitHub (Contents : lecture et écriture sur repost-bot)
      TIKTOK_CLIENT_KEY     Client key de l'appli TikTok
      TIKTOK_CLIENT_SECRET  Client secret de l'appli TikTok
