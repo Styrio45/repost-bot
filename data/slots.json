@@ -2,17 +2,17 @@
  "updated": "2026-12-14T13:21:22+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
-   "state": "retrying",
+   "state": "failed",
    "title": "clip du matin (créateur World Eaters)",
-   "detail": "Meta refuse la publication (erreur 2207085) - le bot réessaie toutes les 20 min",
+   "detail": "Meta a refusé la publication (erreur 2207085) - abandonné",
    "updated": "2026-12-14T10:05:00+00:00"
   },
   "2026-12-14T10:18:55.671839+00:00": {
-   "state": "retrying",
+   "state": "failed",
    "updated": "2026-12-14T10:22:40+00:00",
    "title": "Warhammer 40K World Eaters edit",
    "creator": "averageduckenjoyer",
-   "detail": "Meta refuse la publication (erreur 2207085) - nouvel essai 1/5 dans 20 min"
+   "detail": "Meta a refusé la publication (erreur 2207085) - abandonné"
   },
   "2026-12-14T13:00:00+01:00": {
    "state": "retrying",
@@ -26,10 +26,6 @@
    "title": "Warhammer 40K and Masculinity",
    "creator": "griffnote",
    "updated": "2026-12-14T10:05:00+00:00"
-  },
-  "2026-12-14T19:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-14T10:19:18+00:00"
   },
   "2026-12-14T22:00:00+01:00": {
    "state": "pending",
