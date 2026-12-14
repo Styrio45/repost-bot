@@ -138,10 +138,11 @@ def slots_around(cfg, plan, now):
     return sorted(daily | extra), daily
 
 
-def next_job(cfg, plan, hist, now):
-    """(slot, mode) to start now, or (None, next slot) if nothing is due yet."""
+def next_job(cfg, plan, hist, now, skip=frozenset()):
+    """(slot, mode) to start now, or (None, next slot) if nothing is due yet.
+    `skip`: slots GitHub took (the PC leaves them alone)."""
     all_slots, daily = slots_around(cfg, plan, now)
-    done = {pcsync.iso(datetime.fromisoformat(s)) for s in hist.get("post_slots", [])}
+    done = {pcsync.iso(datetime.fromisoformat(s)) for s in hist.get("post_slots", [])} | set(skip)
     upcoming = None
     for s in all_slots:
         if pcsync.iso(s) in done:
@@ -256,13 +257,11 @@ def main() -> None:
             before = pcsync.sync_down(remote, ROOT)
             cfg, plan, hist = load_config(), planned.load(), load_history()
             now = pcsync.utcnow()
-            slot, what = next_job(cfg, plan, hist, now)
+            slot, what = next_job(cfg, plan, hist, now, skipped)
             if slot and pcsync.github_claimed(remote, slot):
                 say(f"le créneau de {slot.astimezone(ZoneInfo(cfg['timezone'])):%H:%M} est déjà pris par GitHub (ton PC était éteint) : je le laisse")
                 skipped.add(pcsync.iso(slot))
-                slot = None
-            if slot and pcsync.iso(slot) in skipped:
-                slot = None
+                slot, what = next_job(cfg, plan, hist, now, skipped)   # what = the next slot (a time)
             if slot:
                 ok, rc, last = post_slot(remote, cfg, slot, what)
                 sent = pcsync.sync_up(remote, ROOT, before, f"slot {slot.astimezone(ZoneInfo(cfg['timezone'])):%d/%m %H:%M}")
