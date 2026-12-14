@@ -105,18 +105,29 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
         return requests.post(f"{graph}/{ver}/{user}/media_publish", headers=auth, timeout=60,
                              data={"creation_id": cid})
 
-    container = make_container(fields, v)
-    if not publish:
-        return f"container {container} ready (not published)"
-    r = publish_it(container, v)
-    if r.status_code < 400 or story or "2207085" not in r.text:
-        return _check(r)["id"]
-    # The video is ready but Meta refuses the final publish ("Fatal" 2207085, seen since 12 Dec 2026).
-    # Try the variants that can get around it, and log which one works.
-    print(f"[instagram] publish refused by Meta ({r.text[:160]}); trying publish variants")
+    try:
+        container = make_container(fields, v)
+    except RuntimeError as e:
+        # Since 14 Dec 2026 Meta also refuses the file upload itself ("ProcessingFailedError").
+        # A Reel can still be sent another way: Meta downloading the video from a public link.
+        if not publish or "ProcessingFailedError" not in str(e):
+            raise
+        print("[instagram] file upload refused by Meta; trying the other ways to send the video")
+        container, r = None, None
+        last_error = str(e)
+    else:
+        if not publish:
+            return f"container {container} ready (not published)"
+        r = publish_it(container, v)
+        if r.status_code < 400 or story or "2207085" not in r.text:
+            return _check(r)["id"]
+        # The video is ready but Meta refuses the final publish ("Fatal" 2207085, seen since 12 Dec 2026).
+        # Try the variants that can get around it, and log which one works.
+        print(f"[instagram] publish refused by Meta ({r.text[:160]}); trying publish variants")
+        last_error = r.text[:300]
     no_feed = {k: x for k, x in fields.items() if k != "share_to_feed"}
     no_tags = dict(no_feed, caption="\n".join(l for l in caption.splitlines() if not l.strip().startswith("#"))[:2200])
-    variants = [("same video, newer API (v27.0)", lambda: (container, "v27.0")),
+    variants = ([("same video, newer API (v27.0)", lambda: (container, "v27.0"))] if container else []) + [
                 ("new container without share_to_feed (v27.0)", lambda: (make_container(no_feed, "v27.0"), "v27.0")),
                 ("new container, caption without hashtags (v27.0)", lambda: (make_container(no_tags, "v27.0"), "v27.0"))]
     def via_public_url():
@@ -124,8 +135,9 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
         if not url:
             raise RuntimeError("no public hosting outside GitHub")
         try:
-            flds = {"media_type": "REELS", "video_url": url, "caption": caption[:2200],
-                    "share_to_feed": "true" if tcfg.get("share_to_feed", True) else "false"}
+            flds = ({"media_type": "STORIES", "video_url": url} if story else
+                    {"media_type": "REELS", "video_url": url, "caption": caption[:2200],
+                     "share_to_feed": "true" if tcfg.get("share_to_feed", True) else "false"})
             cid = _check(requests.post(f"{graph}/{v}/{user}/media", headers=auth, timeout=60, data=flds))["id"]
             for _ in range(60):
                 time.sleep(5)
@@ -140,6 +152,8 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
                 cleanup()
             except Exception:
                 pass
+    if story or container is None:      # a fresh file upload would only be refused again
+        variants = []
     variants.insert(0, ("public URL (Meta downloads the video itself)", "PUBLICURL"))
     ig_tok = os.environ.get("IG_LOGIN_TOKEN", "").strip()
     if ig_tok:   # the other door: Instagram login (graph.instagram.com) instead of Facebook login
@@ -153,31 +167,25 @@ def post(path: str, caption: str, tcfg: dict, publish: bool = True, story: bool 
                                headers={"Authorization": f"Bearer {ig_tok}"}, data={"creation_id": cid})
             return r2
         variants.insert(0, ("Instagram login (graph.instagram.com)", "IGLOGIN"))
+    global LAST_VARIANT
     for name, make in variants:
-        if make in ("IGLOGIN", "PUBLICURL"):
-            try:
-                r = via_instagram_login() if make == "IGLOGIN" else via_public_url()
-            except Exception as e:
-                print(f"[instagram] variant '{name}' failed: {str(e)[:200]}")
-                continue
-            if r.status_code < 400:
-                print(f"[instagram] PUBLISHED with variant: {name}")
-                return r.json()["id"]
-            print(f"[instagram] variant '{name}' refused: {r.text[:200]}")
-            continue
         try:
-            cid, ver = make()
-            r = publish_it(cid, ver)
+            if make in ("IGLOGIN", "PUBLICURL"):
+                r = via_instagram_login() if make == "IGLOGIN" else via_public_url()
+            else:
+                cid, ver = make()
+                r = publish_it(cid, ver)
         except Exception as e:
+            last_error = f"{name}: {str(e)[:250]}"
             print(f"[instagram] variant '{name}' failed: {str(e)[:200]}")
             continue
         if r.status_code < 400:
             print(f"[instagram] PUBLISHED with variant: {name}")
-            global LAST_VARIANT
             LAST_VARIANT = name
             return r.json()["id"]
+        last_error = f"{name}: {r.text[:250]}"
         print(f"[instagram] variant '{name}' refused: {r.text[:200]}")
-    return _check(r)["id"]
+    raise RuntimeError(f"Instagram refused every way of posting (ProcessingFailedError / 2207085); last: {last_error}")
 
 
 LAST_VARIANT = None
