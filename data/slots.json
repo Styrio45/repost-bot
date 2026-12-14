@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T15:14:02+00:00",
+ "updated": "2026-12-14T15:14:04+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -22,10 +22,10 @@
    "detail": "Instagram (Meta) refuse les vidéos à cause d'une panne de son côté, pas à cause du clip"
   },
   "2026-12-14T16:00:00+01:00": {
-   "state": "pending",
+   "state": "working",
    "title": "Warhammer 40K and Masculinity",
    "creator": "griffnote",
-   "updated": "2026-12-14T15:14:02+00:00"
+   "updated": "2026-12-14T15:14:04+00:00"
   },
   "2026-12-14T22:00:00+01:00": {
    "state": "pending",
