@@ -39,7 +39,7 @@ def _save_refresh_token(tok: str) -> None:
 def _access_token() -> str:
     """TikTok gives a new refresh token on each refresh; the newest one is kept (encrypted)
     in data/tiktok_state.enc, so the GitHub secret never has to be updated by hand."""
-    candidates = [t for t in (_saved_refresh_token(), os.environ["TIKTOK_REFRESH_TOKEN"].strip()) if t]
+    candidates = [t for t in (_saved_refresh_token(), os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()) if t]
     last = None
     for rt in dict.fromkeys(candidates):
         r = requests.post(f"{API}/oauth/token/", data={

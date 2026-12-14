@@ -9,7 +9,7 @@ import os
 import shutil
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -318,10 +318,62 @@ def missing_secrets(cfg, posting: bool) -> list[str]:
     if posting and t.get("instagram", {}).get("enabled"):
         need += ["IG_USER_ID", "IG_ACCESS_TOKEN"]
     if posting and t.get("tiktok", {}).get("enabled"):
-        need += ["TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"]
+        need += ["TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET"]
+        if not (ROOT / "data" / "tiktok_state.enc").exists():
+            need.append("TIKTOK_REFRESH_TOKEN")
     if posting and t.get("youtube_shorts", {}).get("enabled"):
         need += ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"]
     return [n for n in need if not os.environ.get(n)]
+
+
+def _origin_json(path: str, ref: str = "main"):
+    import json
+    import subprocess
+    subprocess.run(["git", "fetch", "-q", "origin", ref], cwd=ROOT, capture_output=True)
+    r = subprocess.run(["git", "show", f"origin/{ref}:{path}"], cwd=ROOT, capture_output=True, text=True)
+    return json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else None
+
+
+def _claim_slot(slot: datetime) -> None:
+    """Tell the PC that GitHub is posting this slot (so it never posts it too)."""
+    import json
+    from . import pcsync
+    try:
+        r = pcsync.Remote(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"])
+        r.ensure_branch(pcsync.STATUS_BRANCH)
+        body = {"slot": pcsync.iso(slot), "at": pcsync.iso(pcsync.utcnow()), "run": os.environ.get("GITHUB_RUN_ID")}
+        r.put(pcsync.GITHUB_CLAIM, json.dumps(body).encode(), "GitHub: posting slot", branch=pcsync.STATUS_BRANCH)
+    except Exception as e:
+        log(f"could not mark the slot as taken by GitHub: {e}")
+
+
+def github_backup_turn(cfg, slot: datetime) -> bool:
+    ok = _backup_turn(cfg, slot)
+    if ok:
+        _claim_slot(slot)
+    return ok
+
+
+def _backup_turn(cfg, slot: datetime) -> bool:
+    """On GitHub only: when your PC runs the bot, the PC posts and GitHub is the backup.
+    Returns True if GitHub must post this slot (PC off, or the PC gave up on it)."""
+    from . import pcsync
+    status = _origin_json(pcsync.STATUS, "pc-status") or {}
+    if not pcsync.pc_alive(status):
+        return True                                          # PC off: GitHub posts as usual
+    log(f"your PC is on: it posts the {slot:%H:%M} slot, GitHub only steps in if it doesn't")
+    deadline = slot + timedelta(minutes=150)
+    while datetime.now(timezone.utc) < deadline:
+        hist_remote = _origin_json("data/history.json") or {}
+        d = pcsync.backup_decision(status, hist_remote, slot, datetime.now(timezone.utc))
+        if d == "skip":
+            log("your PC posted this slot: nothing to do"); return False
+        if d == "post":
+            log("your PC did not post this slot: GitHub posts it (backup)"); return True
+        time.sleep(300)
+        status = _origin_json(pcsync.STATUS, "pc-status") or {}
+    log("your PC is still working on this slot after 2.5 h: GitHub leaves it to the PC")
+    return False
 
 
 def sleep_until(when: datetime):
@@ -472,6 +524,17 @@ def main():
             log(f"nothing to do: {why}"); return
         today = run_slot.date()
         log(f"this run is for the {run_slot:%H:%M} slot")
+
+    if run_slot and os.environ.get("GITHUB_ACTIONS") == "true":
+        if not github_backup_turn(cfg, run_slot):
+            return
+        from . import pcsync
+        remote = _origin_json("data/history.json")          # the PC may have posted meanwhile
+        if remote:
+            hist = pcsync.merge_history(remote, hist); save_history(hist)
+        remote_plan = _origin_json("data/planned.json")
+        if remote_plan:
+            plan = pcsync.merge_planned(remote_plan, plan)
 
     missing = missing_secrets(cfg, posting=not args.dry_run or args.upload_test)
     if missing:

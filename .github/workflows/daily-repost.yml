@@ -63,6 +63,7 @@ jobs:
 
       - name: Run bot
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -96,8 +97,13 @@ jobs:
           rm -f cookies.txt
           git config user.name "repost-bot"
           git config user.email "repost-bot@users.noreply.github.com"
-          git add data reports 2>/dev/null || true
-          if ! git diff --cached --quiet; then
-            git commit -m "Update post history $(date -u +%F)"
-            for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((i*5)); done
-          fi
+          # your PC may have pushed meanwhile: merge history/planned posts (never lose a post), then push
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            python scripts/merge_shared.py || true
+            git add data reports 2>/dev/null || true
+            git diff --cached --quiet || git commit -q -m "Update post history $(date -u +%F)"
+            git rebase -q -X theirs origin/main || { git rebase --abort; sleep $((i*5)); continue; }
+            git push -q origin HEAD:main && break
+            sleep $((i*5))
+          done

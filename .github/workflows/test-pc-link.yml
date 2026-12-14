@@ -1,0 +1,43 @@
+name: Test PC link
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Write and read the PC status / GitHub claim (then put things back)
+        env:
+          GT: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, sys
+          from datetime import datetime
+          sys.path.insert(0, ".")
+          from bot import pcsync
+          r = pcsync.Remote(os.environ["GITHUB_REPOSITORY"], os.environ["GT"])
+          old = r.get(pcsync.STATUS, "pc-status")
+          st = pcsync.set_status(r, state="link-test")
+          assert pcsync.pc_alive(json.loads(r.get(pcsync.STATUS, "pc-status"))), "status not written"
+          slot = datetime.fromisoformat("2026-01-01T16:00:00+01:00")
+          r.put(pcsync.GITHUB_CLAIM, json.dumps({"slot": pcsync.iso(slot), "at": pcsync.iso(pcsync.utcnow())}).encode(),
+                "test claim", branch="pc-status")
+          assert pcsync.github_claimed(r, slot), "claim not readable"
+          subprocess.run(["git", "fetch", "-q", "origin", "pc-status"], check=True)
+          seen = json.loads(subprocess.run(["git", "show", "origin/pc-status:data/pc_status.json"], capture_output=True, text=True).stdout)
+          assert seen["state"] == "link-test", seen
+          r.put(pcsync.STATUS, old, "PC: status (not installed yet)", branch="pc-status")
+          r.put(pcsync.GITHUB_CLAIM, b"{}", "clear test claim", branch="pc-status")
+          assert not pcsync.pc_alive(json.loads(r.get(pcsync.STATUS, "pc-status")))
+          print("PC LINK OK: status, claim and git read all work")
+          PY
