@@ -12,7 +12,7 @@ local:
 timezone: Europe/Paris
 # Your audience: 43 % USA, 10 % UK (follower demographics). 12:00 Paris = 6 am New York.
 # 16:00 = 10 am NY / late afternoon Europe; 22:00 = 4 pm NY, 1 pm LA, evening Europe.
-post_times: ["16:00", "19:00", "22:00"]   # 3 clips per day (10 am / 1 pm / 4 pm New York)
+post_times: ["12:00", "16:00", "21:00"]   # 3 clips per day; cron-job.org triggers GitHub at 11:40, 15:40, 20:40
 
 # Your PC never posts by itself: GitHub (triggered by cron-job.org) is the only automatic poster.
 # The PC tools stay available for manual use (clipboard_poster, post_now).
