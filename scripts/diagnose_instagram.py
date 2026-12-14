@@ -53,6 +53,26 @@ def wait_status(cid, v, seconds=180):
     return last
 
 
+def chunked_upload(v, chunk_mb):
+    """Same upload, sent in pieces (offset header), as Meta allows to resume an upload."""
+    r = post(f"{UID}/media", v, media_type="REELS", upload_type="resumable",
+             caption="diagnostic - never published", share_to_feed="false")
+    if "id" not in r.json():
+        return False, f"container creation refused: {show(r)}"
+    cid = r.json()["id"]
+    data = open(VIDEO, "rb").read()
+    step, off, last = int(chunk_mb * 1024 * 1024), 0, None
+    while off < len(data):
+        u = requests.post(f"{RUP}/{v}/{cid}", data=data[off:off + step], timeout=300, headers={
+            "Authorization": f"OAuth {TOKEN}", "offset": str(off), "file_size": str(len(data))})
+        last = u
+        if u.status_code != 200:
+            return False, f"container {cid}; piece at offset {off} refused: {show(u)}"
+        off += step
+    st = wait_status(cid, v)
+    return st.get("status_code") == "FINISHED", f"container {cid}; {len(data)} bytes in pieces of {chunk_mb} MB {show(last)}; status: {json.dumps(st)}"
+
+
 def reel_upload(v, scheme, story=False):
     fields = {"media_type": "STORIES" if story else "REELS", "upload_type": "resumable"}
     if not story:
@@ -101,6 +121,11 @@ def main():
             res(f"4. Reel upload {v} {scheme}", ok, det)
             if "container creation refused" in det and "version" in det.lower():
                 break
+
+    # 4b. the same upload sent in pieces
+    for mb in (4, 1):
+        ok, det = chunked_upload("v23.0", mb)
+        res(f"4b. Reel upload in {mb} MB pieces", ok, det)
 
     # 5. Reel by URL (Meta downloads the file itself)
     url = os.environ.get("TEST_VIDEO_URL", "")
