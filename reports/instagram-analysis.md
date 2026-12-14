@@ -1,8 +1,8 @@
 # Analyse Instagram @astraquantinutum40k
 
-Généré le 14/12/2026 11:17 · 665 posts analysés
+Généré le 14/12/2026 12:46 · 665 posts analysés
 
-- Abonnés : 74372 · abonnements : 0 · posts au total : 648
+- Abonnés : 74380 · abonnements : 0 · posts au total : 648
 - Bio : Warhammer 40k simulator on steroid. / I'm a simple hooman i like your content i repost. / Dm for removal
 
 - Rythme : 5.9 posts/semaine (du 10/10/2024 au 13/12/2026)
@@ -15,22 +15,22 @@ Généré le 14/12/2026 11:17 · 665 posts analysés
 
 ## Likes moyens par jour (heure de Paris)
 
-- dimanche : 12439 (125 posts)
+- dimanche : 12441 (125 posts)
 - mardi : 11851 (80 posts)
 - samedi : 11371 (88 posts)
 - mercredi : 9311 (105 posts)
-- vendredi : 7857 (80 posts)
-- lundi : 7619 (77 posts)
+- vendredi : 7859 (80 posts)
+- lundi : 7620 (77 posts)
 - jeudi : 6907 (110 posts)
 
 ## Likes moyens par heure de publication
 
-- 04h : 26029 (8 posts)
+- 04h : 26028 (8 posts)
 - 13h : 17592 (19 posts)
 - 08h : 15973 (23 posts)
 - 16h : 15805 (17 posts)
 - 15h : 14129 (29 posts)
-- 22h : 13192 (38 posts)
+- 22h : 13201 (38 posts)
 - 05h : 12691 (19 posts)
 - 10h : 12488 (38 posts)
 - 14h : 11351 (50 posts)
@@ -38,10 +38,10 @@ Généré le 14/12/2026 11:17 · 665 posts analysés
 - 09h : 10758 (39 posts)
 - 00h : 10014 (28 posts)
 - 11h : 9984 (42 posts)
-- 17h : 9880 (24 posts)
+- 17h : 9881 (24 posts)
 - 18h : 8707 (31 posts)
 - 23h : 7055 (17 posts)
-- 12h : 6649 (72 posts)
+- 12h : 6651 (72 posts)
 - 06h : 5421 (26 posts)
 - 03h : 4707 (18 posts)
 - 01h : 4694 (18 posts)
@@ -80,19 +80,20 @@ Généré le 14/12/2026 11:17 · 665 posts analysés
 
 ## Hashtags avec le plus de likes (utilisés 3 fois ou plus)
 
-- #blacktemplars40k : 44668 likes en moyenne (4 posts)
+- #blacktemplars40k : 44667 likes en moyenne (4 posts)
 - #horusheresy : 27950 likes en moyenne (3 posts)
 - #capcutholiday : 25194 likes en moyenne (8 posts)
+- #capcut : 25194 likes en moyenne (8 posts)
 - #ultramarines : 24347 likes en moyenne (6 posts)
 - #greyknights40k : 20542 likes en moyenne (3 posts)
 - #warhammer : 18920 likes en moyenne (5 posts)
 - #warhammermemes : 15444 likes en moyenne (311 posts)
 - #spacemarine2 : 13192 likes en moyenne (12 posts)
-- #astraquantinutum40k : 10133 likes en moyenne (618 posts)
+- #astraquantinutum40k : 10134 likes en moyenne (618 posts)
 - #spacemarines : 10037 likes en moyenne (636 posts)
 - #warhammer40000 : 9902 likes en moyenne (646 posts)
-- #warhammer40k : 9775 likes en moyenne (656 posts)
-- #warhammercommunity : 9775 likes en moyenne (656 posts)
+- #warhammer40k : 9776 likes en moyenne (656 posts)
+- #warhammercommunity : 9776 likes en moyenne (656 posts)
 - #dreadnought : 8741 likes en moyenne (6 posts)
 
 ## Comptes mentionnés / crédités
@@ -120,7 +121,7 @@ Généré le 14/12/2026 11:17 · 665 posts analysés
 | | likes moyens | vs moyenne | posts |
 |---|---|---|---|
 | meme | 15172 | +56 % | 321 |
-| edit | 6508 | -33 % | 167 |
+| edit | 6510 | -33 % | 167 |
 | autre / citation | 3310 | -66 % | 126 |
 | lore | 1905 | -80 % | 22 |
 | animation | 1393 | -86 % | 29 |
@@ -141,9 +142,9 @@ Généré le 14/12/2026 11:17 · 665 posts analysés
 | tyranid | 12081 | +24 % | 7 |
 | blood angel | 11875 | +22 % | 3 |
 | eldar | 11597 | +19 % | 6 |
-| world eater | 10252 | +6 % | 6 |
+| world eater | 10266 | +6 % | 6 |
 | général | 9510 | -2 % | 439 |
-| horus | 8965 | -8 % | 20 |
+| horus | 8966 | -8 % | 20 |
 | black templar | 8393 | -14 % | 10 |
 | iron warrior | 6916 | -29 % | 8 |
 | guardsman | 6015 | -38 % | 14 |
@@ -151,9 +152,9 @@ Généré le 14/12/2026 11:17 · 665 posts analysés
 | tzeentch | 4379 | -55 % | 3 |
 | titus | 4377 | -55 % | 11 |
 | guilliman | 4199 | -57 % | 13 |
-| fulgrim | 4141 | -57 % | 5 |
+| fulgrim | 4142 | -57 % | 5 |
 | iron hand | 4050 | -58 % | 3 |
-| angron | 3998 | -59 % | 4 |
+| angron | 3999 | -59 % | 4 |
 | custodes | 2960 | -70 % | 13 |
 | sanguinius | 2838 | -71 % | 14 |
 
@@ -163,8 +164,8 @@ Généré le 14/12/2026 11:17 · 665 posts analysés
 
 | | likes moyens | vs moyenne | posts |
 |---|---|---|---|
-| kieranbartonvo | 46750 | +382 % | 3 |
-| lordbepismaximus | 31097 | +220 % | 7 |
+| kieranbartonvo | 46750 | +381 % | 3 |
+| lordbepismaximus | 31098 | +220 % | 7 |
 | curtis c coomber | 31090 | +220 % | 4 |
 | emwattnot | 30505 | +214 % | 6 |
 | chrono the harlequin | 22404 | +131 % | 4 |
@@ -195,8 +196,8 @@ Généré le 14/12/2026 11:17 · 665 posts analysés
 
 | | likes moyens | vs moyenne | posts |
 |---|---|---|---|
-| longue (5+ mots) | 9913 | +2 % | 632 |
-| courte (≤ 4 mots) | 5786 | -40 % | 33 |
+| longue (5+ mots) | 9914 | +2 % | 632 |
+| courte (≤ 4 mots) | 5796 | -40 % | 33 |
 
 ## Évolution mois par mois
 
@@ -211,7 +212,7 @@ Généré le 14/12/2026 11:17 · 665 posts analysés
 | 2025-04 | 24 | 4597 |
 | 2025-05 | 2 | 3397 |
 | 2025-08 | 5 | 18743 |
-| 2025-09 | 2 | 21828 |
+| 2025-09 | 2 | 21830 |
 | 2025-11 | 4 | 3855 |
 | 2026-02 | 1 | 337 |
 | 2026-03 | 2 | 546 |
@@ -219,97 +220,97 @@ Généré le 14/12/2026 11:17 · 665 posts analysés
 | 2026-07 | 6 | 466 |
 | 2026-09 | 3 | 2869 |
 | 2026-10 | 53 | 2959 |
-| 2026-11 | 46 | 4667 |
-| 2026-12 | 6 | 4737 |
+| 2026-11 | 46 | 4670 |
+| 2026-12 | 6 | 4792 |
 
 ## Vues (posts analysés : 665 sur 665)
 
-- Vues totales sur ces posts : **79 737 907**
-- Vues moyennes par post : **119 906**
-- Portée moyenne : 38 952
+- Vues totales sur ces posts : **79 743 042**
+- Vues moyennes par post : **119 914**
+- Portée moyenne : 38 959
 - Enregistrements moyens : 0 · partages moyens : 336
 
 ### 15 derniers posts
 
 | date | vues | likes | partages | enreg. | légende |
 |---|---|---|---|---|---|
-| 13/12 22h | 16 485 | 2 399 | 366 | 0 | Red Thirsty on Main |
-| 13/12 22h | 1 896 | 80 | 18 | 0 | Moth Mortarion Tries Showing Off To Snake Fulgrim |
-| 12/12 12h | 11 670 | 768 | 263 | 0 | Parry This  Guardsman |
-| 12/12 12h | 5 374 | 395 | 30 | 0 | Kill My Sons/Your Brothers |
-| 11/12 22h | 193 524 | 21 140 | 3197 | 0 | World Eaters vs Iron Warriors / Iron Hands |
-| 11/12 22h | 33 633 | 3 642 | 861 | 0 | Astartes II Final Trailer / Warhammer+ |
-| 24/11 12h | 32 278 | 2 542 | 295 | 0 | Ollanius Pius  |
-| 24/11 12h | 15 404 | 791 | 56 | 0 | How protective is the Black Carapace？  |
-| 23/11 12h | 419 726 | 59 005 | 15538 | 0 | Space racism  |
-| 23/11 12h | 14 420 | 1 153 | 213 | 0 | SANGUINIUS VS ANGRON - Eternity Gate Animatic (Part two) |
-| 22/11 12h | 9 024 | 798 | 107 | 0 | All credits to astrell1  |
-| 22/11 12h | 16 477 | 921 | 119 | 0 | Guilliman is the reason the Imperium is currently fighting b |
-| 21/11 12h | 17 129 | 1 490 | 186 | 0 | All credits to aegonsdream |
-| 21/11 12h | 7 845 | 508 | 47 | 0 | Monarchia. |
-| 20/11 12h | 30 023 | 2 422 | 445 | 0 | Konrad rebukes his brother Sanguinius words by reminding him |
+| 13/12 22h | 17 849 | 2 585 | 366 | 0 | Red Thirsty on Main |
+| 13/12 22h | 2 027 | 83 | 18 | 0 | Moth Mortarion Tries Showing Off To Snake Fulgrim |
+| 12/12 12h | 11 746 | 775 | 267 | 0 | Parry This  Guardsman |
+| 12/12 12h | 5 409 | 396 | 30 | 0 | Kill My Sons/Your Brothers |
+| 11/12 22h | 194 351 | 21 221 | 3197 | 0 | World Eaters vs Iron Warriors / Iron Hands |
+| 11/12 22h | 34 213 | 3 692 | 879 | 0 | Astartes II Final Trailer / Warhammer+ |
+| 24/11 12h | 32 320 | 2 546 | 295 | 0 | Ollanius Pius  |
+| 24/11 12h | 15 415 | 791 | 56 | 0 | How protective is the Black Carapace？  |
+| 23/11 12h | 420 277 | 59 052 | 15538 | 0 | Space racism  |
+| 23/11 12h | 14 436 | 1 153 | 213 | 0 | SANGUINIUS VS ANGRON - Eternity Gate Animatic (Part two) |
+| 22/11 12h | 9 029 | 799 | 107 | 0 | All credits to astrell1  |
+| 22/11 12h | 16 485 | 922 | 120 | 0 | Guilliman is the reason the Imperium is currently fighting b |
+| 21/11 12h | 17 149 | 1 492 | 186 | 0 | All credits to aegonsdream |
+| 21/11 12h | 7 848 | 508 | 47 | 0 | Monarchia. |
+| 20/11 12h | 30 046 | 2 424 | 445 | 0 | Konrad rebukes his brother Sanguinius words by reminding him |
 
 ### Top 15 en vues
 
 | date | vues | likes | légende |
 |---|---|---|---|
-| 03/11/24 | 4 019 972 | 185 087 | #warhammercommunity #warhammer40k #warhammer40000 #spacemarines #warha |
+| 03/11/24 | 4 019 984 | 185 087 | #warhammercommunity #warhammer40k #warhammer40000 #spacemarines #warha |
 | 16/11/24 | 2 207 944 | 109 495 | Just A Tiny Little Bit #warhammercommunity #warhammer40k #warhammer400 |
-| 15/10/24 | 2 189 557 | 117 712 | This Is Why We Need to Follow the Sacred Rites of Ladder Safety #warha |
-| 16/11/24 | 2 166 880 | 199 664 | the virgin Cyberpsycho vs the CHAD Techpriest #warhammercommunity #war |
-| 18/02/25 | 1 897 031 | 158 469 | 40k Titan Sound Animated / Warhammer 40000 Animation All credits to Th |
-| 27/10/24 | 1 878 727 | 147 430 | Danke Brother #warhammercommunity #warhammer40k #warhammer40000 #space |
+| 15/10/24 | 2 189 557 | 117 711 | This Is Why We Need to Follow the Sacred Rites of Ladder Safety #warha |
+| 16/11/24 | 2 166 887 | 199 664 | the virgin Cyberpsycho vs the CHAD Techpriest #warhammercommunity #war |
+| 18/02/25 | 1 897 049 | 158 469 | 40k Titan Sound Animated / Warhammer 40000 Animation All credits to Th |
+| 27/10/24 | 1 878 727 | 147 429 | Danke Brother #warhammercommunity #warhammer40k #warhammer40000 #space |
 | 20/10/24 | 1 309 544 | 114 355 | Removing your helmet for someone outside your chapter is a big show of |
 | 14/01/25 | 1 219 106 | 134 130 | Massive Mommy Milkies / an Astartes 40k Parody #warhammercommunity #wa |
 | 31/10/24 | 1 005 976 | 72 651 | Living the good life#warhammercommunity #warhammer40k #warhammer40000  |
-| 14/01/25 | 989 062 | 83 186 | Tech-priest sales pitch / Space Marine II animation #warhammercommunit |
+| 14/01/25 | 989 065 | 83 186 | Tech-priest sales pitch / Space Marine II animation #warhammercommunit |
 | 01/01/25 | 941 311 | 84 091 | what if... #warhammercommunity #warhammer40k #warhammer40000 #spacemar |
 | 11/12/24 | 920 449 | 126 688 | Imperial Guard Vs Orkish Power of Belief / Warhammer parody #warhammer |
-| 22/11/24 | 881 781 | 82 085 | All flee in the face of true heresy #warhammercommunity #warhammer40k  |
+| 22/11/24 | 881 781 | 82 084 | All flee in the face of true heresy #warhammercommunity #warhammer40k  |
 | 13/11/24 | 831 937 | 47 352 | Chainsword vs Warhound titan? #warhammercommunity #warhammer40k #warha |
-| 26/01/25 | 828 694 | 52 738 | "I can change almost anything...but I can't change human nature." All  |
+| 26/01/25 | 828 695 | 52 738 | "I can change almost anything...but I can't change human nature." All  |
 
 ### Vues moyennes par style
 
 | | vues moyennes | posts |
 |---|---|---|
-| meme | 188 223 | 321 |
-| edit | 76 097 | 167 |
-| autre / citation | 42 465 | 126 |
-| lore | 28 229 | 22 |
-| animation | 22 010 | 29 |
+| meme | 188 224 | 321 |
+| edit | 76 120 | 167 |
+| autre / citation | 42 472 | 126 |
+| lore | 28 230 | 22 |
+| animation | 22 011 | 29 |
 
 ### Vues moyennes par sujet
 
 | | vues moyennes | posts |
 |---|---|---|
-| techpriest | 651 801 | 4 |
+| techpriest | 651 802 | 4 |
 | adeptus | 626 242 | 4 |
-| ultramarine | 303 004 | 11 |
+| ultramarine | 303 005 | 11 |
 | mechanicus | 258 996 | 6 |
-| vulkan | 205 965 | 3 |
+| vulkan | 205 967 | 3 |
 | blood angel | 156 846 | 3 |
 | imperial guard | 156 574 | 6 |
 | tyranid | 148 768 | 7 |
 | ork | 133 348 | 17 |
-| général | 120 171 | 439 |
+| général | 120 180 | 439 |
 | eldar | 118 323 | 6 |
-| world eater | 115 112 | 6 |
+| world eater | 115 250 | 6 |
 | tzeentch | 111 019 | 3 |
 | black templar | 104 711 | 10 |
 | iron warrior | 99 079 | 8 |
-| horus | 98 610 | 20 |
-| guardsman | 72 049 | 14 |
+| horus | 98 613 | 20 |
+| guardsman | 72 055 | 14 |
 | necron | 51 416 | 8 |
-| guilliman | 48 166 | 13 |
-| fulgrim | 45 998 | 5 |
+| guilliman | 48 167 | 13 |
+| fulgrim | 46 030 | 5 |
 
 ## Compte : 30 derniers jours
 
-- views : **1 718 974**
-- reach : **568 621**
-- accounts_engaged : **137 866**
-- total_interactions : **274 085**
+- views : **1 728 766**
+- reach : **568 907**
+- accounts_engaged : **138 544**
+- total_interactions : **275 325**
 
 ## Ton public (abonnés)
 
@@ -363,22 +364,22 @@ Généré le 14/12/2026 11:17 · 665 posts analysés
 | 16/11/24 13h | 199664 | 364 | the virgin Cyberpsycho vs the CHAD Techpriest #warhammercommunity #warhammer40k #warhammer | https://www.instagram.com/reel/DCbstggN4W_/ |
 | 03/11/24 10h | 185087 | 752 | #warhammercommunity #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #warha | https://www.instagram.com/reel/DB54BjntoCo/ |
 | 18/02/25 22h | 158469 | 1237 | 40k Titan Sound Animated / Warhammer 40000 Animation All credits to TheDiamondMan3 #warham | https://www.instagram.com/reel/DGOrJdTtLaD/ |
-| 27/10/24 14h | 147430 | 248 | Danke Brother #warhammercommunity #warhammer40k #warhammer40000 #spacemarines #warhammerco | https://www.instagram.com/reel/DBoSjyPNPnq/ |
+| 27/10/24 14h | 147429 | 248 | Danke Brother #warhammercommunity #warhammer40k #warhammer40000 #spacemarines #warhammerco | https://www.instagram.com/reel/DBoSjyPNPnq/ |
 | 14/01/25 08h | 134130 | 329 | Massive Mommy Milkies / an Astartes 40k Parody #warhammercommunity #warhammer40k #warhamme | https://www.instagram.com/reel/DEzB28bNo6i/ |
 | 11/12/24 05h | 126688 | 244 | Imperial Guard Vs Orkish Power of Belief / Warhammer parody #warhammercommunity #warhammer | https://www.instagram.com/reel/DDbMCCMtZFO/ |
-| 15/10/24 04h | 117712 | 205 | This Is Why We Need to Follow the Sacred Rites of Ladder Safety #warhammer40k#spacemarine2 | https://www.instagram.com/reel/DBIMypxICAW/ |
+| 15/10/24 04h | 117711 | 205 | This Is Why We Need to Follow the Sacred Rites of Ladder Safety #warhammer40k#spacemarine2 | https://www.instagram.com/reel/DBIMypxICAW/ |
 | 20/10/24 00h | 114355 | 451 | Removing your helmet for someone outside your chapter is a big show of respect. Pretty muc | https://www.instagram.com/reel/DBUmqelN4yd/ |
 | 16/11/24 14h | 109495 | 188 | Just A Tiny Little Bit #warhammercommunity #warhammer40k #warhammer40000 #spacemarines #wa | https://www.instagram.com/reel/DCbubKHN0K2/ |
 | 26/10/24 17h | 87673 | 350 | Victory or death! #warhammercommunity #warhammer40k #warhammer40000 #spacemarines #warhamm | https://www.instagram.com/reel/DBl4CybtM1S/ |
 | 01/01/25 16h | 84091 | 324 | what if... #warhammercommunity #warhammer40k #warhammer40000 #spacemarines #warhammercommu | https://www.instagram.com/reel/DESZUAnNRU0/ |
 | 14/01/25 08h | 83186 | 202 | Tech-priest sales pitch / Space Marine II animation #warhammercommunity #warhammer40k #war | https://www.instagram.com/reel/DEzBGbJt4KW/ |
-| 22/11/24 15h | 82085 | 133 | All flee in the face of true heresy #warhammercommunity #warhammer40k #warhammer40000 #spa | https://www.instagram.com/reel/DCrXbVntRdb/ |
+| 22/11/24 15h | 82084 | 133 | All flee in the face of true heresy #warhammercommunity #warhammer40k #warhammer40000 #spa | https://www.instagram.com/reel/DCrXbVntRdb/ |
 | 19/01/25 11h | 74064 | 106 | Just as the Founding Triarchs Intended... #warhammercommunity #warhammer40k #warhammer4000 | https://www.instagram.com/reel/DFASr2LNorG/ |
 | 31/10/24 20h | 72651 | 165 | Living the good life#warhammercommunity #warhammer40k #warhammer40000 #spacemarines #warha | https://www.instagram.com/reel/DBzO2NLtjjZ/ |
 
 ## 30 dernières légendes (texte complet)
 
-### 13/12/2026 22:43 · 2399 likes
+### 13/12/2026 22:43 · 2585 likes
 
 ```
 Red Thirsty on Main
@@ -386,7 +387,7 @@ All credits to dogehammerfortykay
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 13/12/2026 22:41 · 80 likes
+### 13/12/2026 22:41 · 83 likes
 
 ```
 Moth Mortarion Tries Showing Off To Snake Fulgrim
@@ -394,7 +395,7 @@ All credits to idioticsynergy
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 12/12/2026 12:02 · 768 likes
+### 12/12/2026 12:02 · 775 likes
 
 ```
 Parry This, Guardsman
@@ -402,7 +403,7 @@ All credits to lordbepismaximus
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 12/12/2026 12:00 · 395 likes
+### 12/12/2026 12:00 · 396 likes
 
 ```
 Kill My Sons/Your Brothers
@@ -410,14 +411,14 @@ All credits to MeisMorphs
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 11/12/2026 22:46 · 21140 likes
+### 11/12/2026 22:46 · 21221 likes
 
 ```
 World Eaters vs Iron Warriors / Iron Hands
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 11/12/2026 22:41 · 3642 likes
+### 11/12/2026 22:41 · 3692 likes
 
 ```
 Astartes II Final Trailer | Warhammer+
@@ -426,7 +427,7 @@ and Warhammer
  #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 24/11/2026 12:01 · 2542 likes
+### 24/11/2026 12:01 · 2546 likes
 
 ```
 Ollanius Pius 
@@ -442,7 +443,7 @@ All credits to @hood_guard
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 23/11/2026 12:01 · 59005 likes
+### 23/11/2026 12:01 · 59052 likes
 
 ```
 Space racism 
@@ -465,7 +466,7 @@ All credits to astrell1
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 22/11/2026 12:00 · 921 likes
+### 22/11/2026 12:00 · 922 likes
 
 ```
 Guilliman is the reason the Imperium is currently fighting back instead of slowly dying. He’s the lead author of the Ultima Founding, the Indomitus Crusade, and the Imperium Nihilus campaigns. 
@@ -473,7 +474,7 @@ All credits to waaghedits
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 21/11/2026 12:02 · 1490 likes
+### 21/11/2026 12:02 · 1492 likes
 
 ```
 All credits to aegonsdream
@@ -488,7 +489,7 @@ All credit to primarch.on.top
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 20/11/2026 12:01 · 2422 likes
+### 20/11/2026 12:01 · 2424 likes
 
 ```
 Konrad rebukes his brother Sanguinius words by reminding him of what they were bred to be
@@ -496,7 +497,7 @@ All credits to the_barberik2.0
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 20/11/2026 12:00 · 9091 likes
+### 20/11/2026 12:00 · 9103 likes
 
 ```
 The 8th Legion Way
@@ -504,7 +505,7 @@ All credits to primarch.on.top
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 19/11/2026 12:01 · 1269 likes
+### 19/11/2026 12:01 · 1271 likes
 
 ```
 IMPERATOR DOMINATUS 
@@ -512,7 +513,7 @@ All credits to adwordx
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 19/11/2026 12:00 · 2011 likes
+### 19/11/2026 12:00 · 2012 likes
 
 ```
 oh Angron, you never tasted freedom, not even once 
@@ -560,7 +561,7 @@ All credits to AstartesAnonymous
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 16/11/2026 12:00 · 4168 likes
+### 16/11/2026 12:00 · 4171 likes
 
 ```
 Horus Heresy 
@@ -568,14 +569,14 @@ All credits to primarchs.on.top
 #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 15/11/2026 12:01 · 9052 likes
+### 15/11/2026 12:01 · 9060 likes
 
 ```
 Warhammer 40K Nightlord
 All credits to averageduckenjoyer #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
-### 15/11/2026 12:00 · 3627 likes
+### 15/11/2026 12:00 · 3628 likes
 
 ```
 Weakness is a choice 

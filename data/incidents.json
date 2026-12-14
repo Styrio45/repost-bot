@@ -19,10 +19,10 @@
  "meta-outage": {
   "diagnosis": "Instagram (Meta) refuse les vidéos à cause d'une panne de son côté, pas à cause du clip",
   "resolution": "même clip réessayé toutes les 20 min pendant ~2 h, clip gardé dans la réserve",
-  "count": 8,
+  "count": 9,
   "first": "2026-12-14T10:13:50+00:00",
   "outcomes": {
-   "unresolved": 8
+   "unresolved": 9
   },
   "examples": [
    {
@@ -46,11 +46,11 @@
     "error": "{'instagram': \"Instagram API error 400: {'error': {'message': 'Fatal', 'code': -1, 'type': 'OAuthException', 'error_subcode': 2207085, 'is_transient': False, 'error_user_msg': 'Une erreur de serveur interne est survenue. Veuillez réessayer plus tard.', 'error_user_title': 'Erreur interne générique',"
    },
    {
-    "at": "2026-12-14T10:13:50+00:00",
+    "at": "2026-12-14T15:11:24+00:00",
     "where": "instagram",
-    "error": "{'instagram': \"Instagram API error 400: {'error': {'message': 'Fatal', 'code': -1, 'type': 'OAuthException', 'error_subcode': 2207085, 'is_transient': False, 'error_user_msg': 'Une erreur de serveur interne est survenue. Veuillez réessayer plus tard.', 'error_user_title': 'Erreur interne générique',"
+    "error": "{'instagram': 'Instagram upload failed after 4 attempts: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}'}"
    }
   ],
-  "last": "2026-12-14T10:13:50+00:00"
+  "last": "2026-12-14T15:11:24+00:00"
  }
 }

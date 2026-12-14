@@ -1,38 +1,38 @@
-# Réserve de clips (14/12 10:19 UTC)
+# Réserve de clips (14/12 15:07 UTC)
 
-- **153 prêts** à poster, 109 pour plus tard, 286 écartés, 0 postés
+- **170 prêts** à poster, 130 pour plus tard, 588 écartés, 0 postés
 
 ## Les 20 prochains (meilleur score d'abord)
 
-- The Sound of the Machine Spirit | Warhammer 40k meme dub — DreadAnon (youtube, 97101 vues)
-- Inner Machinations Of A Tech Priests Mind | Warhammer 40K Meme — Chrono The Harlequin (youtube, 16301 vues)
-- Space Marine hatred vs Necron hatred | Warhammer 40k meme dub — DreadAnon (youtube, 110151 vues)
-- The Adeptus Excellus | Warhammer 40k meme dub — DreadAnon (youtube, 506533 vues)
-- Normhammer 40k: Alpharius is deeply closeted | Warhammer 40k meme dub — DreadAnon (youtube, 155108 vues)
-- Imperial Guard Logistics | A 40k Webcomic Dub — 56 Scratch (youtube, 98153 vues)
-- Warhammer 40K World Eaters edit | Song: Monster - Skillet | #edit #wa. — averageduckenjoyer (tiktok, 76300 vues)
+- The Sound of the Machine Spirit | Warhammer 40k meme dub — DreadAnon (youtube, 97173 vues)
+- Fulgrim in Denial | Warhammer 40k meme dub — DreadAnon (youtube, 276351 vues)
+- Tech Marine Completes Tech Priest Training | Warhammer 40K Meme — Chrono The Harlequin (youtube, 49897 vues)
+- Tau and Krieger Have A Pickup Game | Warhammer 40K Meme — Chrono The Harlequin (youtube, 11743 vues)
+- The Tau Midwits | Warhammer 40k meme dub — DreadAnon (youtube, 78801 vues)
+- The Tau: Commies or Weebs? | Warhammer 40k meme dub — DreadAnon (youtube, 102419 vues)
+- The Inquisitor Isn't Home #warhammer40k #Warhammer40kmeme #warhammer4. — curtisccoomber (tiktok, 314 vues)
+- Imperial Guard Logistics | A 40k Webcomic Dub — 56 Scratch (youtube, 98157 vues)
 - Corvus Corax Has... Changed... | Warhammer 40K Meme Dub — Curtis C Coomber (youtube, 204057 vues)
-- When The Imperial Guard Tries New Battle Tactics — Edwin Von Carstein (youtube, 1533656 vues)
-- Tech Priest and Mekboy Have A Debate | Warhammer 40K Meme Dub — Chrono The Harlequin (youtube, 4593 vues)
-- Dante's Just Showing Off Now... #warhammer40k #warhammer40kmeme #warh. — curtisccoomber (tiktok, 258 vues)
-- TAINTED DEGENERACY featuring Baldermort | a Blood Angels 40k Parody — Barry Walts (youtube, 604596 vues)
+- How to Tell the Assassin Temples Apart #warhammer40k #meme #assassins — curtisccoomber (tiktok, 236 vues)
+- Mechanicus Keep OUT!  #warhammer40k #voiceacting #voiceover #comicdub. — oruzekuvo (tiktok, 859 vues)
+- Iron Warriors and Kriegers...Truly Kindred Spirits | Warhammer 40K Mem — Chrono The Harlequin (youtube, 148464 vues)
 - Everyone Loves Kreiger | Warhammer 40K Meme — Chrono The Harlequin (youtube, 216765 vues)
-- #warhammer #warhammer40k #warhammer40kmeme #peak #40k — aegonsdream (tiktok, 28000 vues)
-- "Based on What?" Warhammer 40K Meme Dub #warhammer40k #meme — curtisccoomber (tiktok, 171 vues)
-- World Eaters vs the Brotherhood, from YouTube video Origins of Evil: . — imm0rtalistenebris (tiktok, 955 vues)
-- who the fuck is that? @Lorgar&CurzeApologist || #wahammer40k #edit #w. — primarchs.on.top (tiktok, 18900 vues)
-- Imperial Fists VS Iron Warriors — Wotyedrawin (youtube, 15575 vues)
-- Guilliman's New Groove | Warhammer 40k Meme Dub — Chrono The Harlequin (youtube, 46266 vues)
-- Warhammer 40k: Messing With A Salamander| LazerGroove comic dub — Bread-N-Butter (youtube, 227555 vues)
+- A Necron's Lesson About Honour #warhammer40k #warhammer #warhammercom. — deadliftsforthedarkgods (tiktok, 2611 vues)
+- wanted to hop on the meme || #wahammer40k #edit #nightlords #warhamme. — primarchs.on.top (tiktok, 37000 vues)
+- •| Part III – Lust |• // Song : TREAT ME LIKE A SLUT HARDTEKK SLOWED . — hell5cream (tiktok, 1566 vues)
+- The GOOD Aspects Of CHAOS? #warhammer40k #warhammer #warhammercommuni. — deadliftsforthedarkgods (tiktok, 8776 vues)
+- Dante Just Can't Catch a Break | Warhammer 40K Meme Dub — Curtis C Coomber (youtube, 70169 vues)
+- WARHAMMER 40K MEMES #86  — The Shapeshifter 117 (youtube, 3564 vues)
+- You are a Pervert Marine | a Blood Angels 40k Parody — Barry Walts (youtube, 725950 vues)
 
 ## Pourquoi pas encore postés
 
-- 254 × hors Warhammer / pas dans ton style
-- 80 × trop de clips du même créateur (diversité)
-- 29 × créateur déjà posté récemment
-- 12 × pas en anglais
-- 8 × déjà sur ton compte
-- 6 × durée hors limites
-- 3 × créateur exclu (LichkeanVO...)
+- 525 × hors Warhammer / pas dans ton style
+- 107 × trop de clips du même créateur (diversité)
+- 33 × pas en anglais
+- 23 × créateur déjà posté récemment
+- 15 × déjà sur ton compte
+- 8 × durée hors limites
+- 4 × créateur exclu (LichkeanVO...)
 - 2 × pas assez dans ton style
 - 1 × déjà sur ton compte (même image)
