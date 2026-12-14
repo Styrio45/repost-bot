@@ -1,0 +1,34 @@
+name: Check Instagram (latest posts and stories)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: List the latest Reels and Stories on the account
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          from datetime import datetime, timezone, timedelta
+          tok, uid = os.environ["IG_ACCESS_TOKEN"].strip(), os.environ["IG_USER_ID"].strip()
+          host = "https://graph.instagram.com" if tok.startswith("IG") else "https://graph.facebook.com"
+          def get(path, **p):
+              p["access_token"] = tok
+              with urllib.request.urlopen(f"{host}/v23.0/{path}?{urllib.parse.urlencode(p)}", timeout=30) as r:
+                  return json.load(r)
+          paris = timezone(timedelta(hours=1))
+          print("== LATEST POSTS")
+          for m in get(f"{uid}/media", fields="id,timestamp,media_product_type,caption,permalink", limit=6)["data"]:
+              t = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(paris)
+              print(f"POST {t:%d/%m %H:%M} | {m.get('media_product_type')} | {(m.get('caption') or '').splitlines()[0][:70]} | {m.get('permalink')}")
+          print("== STORIES ONLINE NOW")
+          for s in get(f"{uid}/stories", fields="id,timestamp,media_type").get("data", []):
+              t = datetime.strptime(s["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(paris)
+              print(f"STORY {t:%d/%m %H:%M} | {s.get('media_type')} | {s['id']}")
+          PY
