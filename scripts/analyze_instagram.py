@@ -198,9 +198,22 @@ def write_app_stats(prof, posts):
             for k in ("views", "reach", "shares", "saved"):
                 if p.get(k) is None and o.get(k) is not None:
                     p[k] = o[k]
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from bot import variety
+        import yaml
+        cfg = yaml.safe_load(Path("config.yaml").read_text(encoding="utf-8"))
+    except Exception:
+        variety, cfg = None, {}
     rows = []
     for p in posts:
-        rows.append({"t": p["dt"].isoformat(timespec="minutes"), "type": p.get("media_product_type") or p.get("media_type"),
+        cap = p.get("caption") or ""
+        m = re.search(r"(?:all credits? to|credits? ?:|credit to|cr[ée]dit ?:?)\s*@?([\w.]+)", cap, re.I) or re.search(r"@([\w.]{3,30})", cap)
+        first = cap.split("\n")[0]
+        rows.append({"credit": (m.group(1).strip(".").lower() if m else None),
+                     "style": variety.style(cap) if variety else None,
+                     "topic": (variety.topic(cfg, cap) if variety else None),
+                     "t": p["dt"].isoformat(timespec="minutes"), "type": p.get("media_product_type") or p.get("media_type"),
                      "likes": p.get("likes", 0), "comments": p.get("comments", 0), "views": p.get("views"),
                      "reach": p.get("reach"), "shares": p.get("shares"), "saved": p.get("saved"),
                      "title": (p.get("caption") or "").split("\n")[0][:90], "link": p.get("permalink", "")})
