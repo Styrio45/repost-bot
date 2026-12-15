@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T15:00:00+00:00",
+ "updated": "2026-12-15T15:07:07+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -42,10 +42,11 @@
    "detail": "Instagram (Meta) refuse les vidéos à cause d'une panne de son côté, pas à cause du clip"
   },
   "2026-12-15T16:00:00+01:00": {
-   "state": "working",
-   "updated": "2026-12-15T15:00:00+00:00",
+   "state": "retrying",
+   "updated": "2026-12-15T15:07:07+00:00",
    "title": "Zoomer Primaris",
-   "creator": "curtisccoomber"
+   "creator": "curtisccoomber",
+   "detail": "Meta refuse la publication (erreur 2207085) - nouvel essai 1/5 dans 20 min"
   },
   "2026-12-15T22:00:00+01:00": {
    "state": "pending",
