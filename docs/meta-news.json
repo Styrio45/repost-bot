@@ -1,12 +1,30 @@
 {
- "generated": "2026-12-14T10:15+00:00",
+ "generated": "2026-12-15T10:08+00:00",
  "bot": {
   "state": "blocked",
-  "text": "Meta a refusé 8 publication(s) du bot (dernière fois : 2026-12-14 10:13 UTC). même clip réessayé toutes les 20 min pendant ~2 h, clip gardé dans la réserve.",
+  "text": "Meta a refusé 13 publication(s) du bot (dernière fois : 2026-12-14 23:36 UTC). même clip réessayé toutes les 20 min pendant ~2 h, clip gardé dans la réserve.",
   "first": "2026-12-14T10:13:50+00:00",
-  "last": "2026-12-14T10:13:50+00:00"
+  "last": "2026-12-14T23:36:06+00:00"
  },
  "items": [
+  {
+   "date": "2026-12-15",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Étape 7c : « Instagram a refusé de publier, rien n'est parti », avec la réponse complète de Meta et l'état du brouillon",
+   "url": "https://github.com/jaydenresendes64-create/PIBBOY/pull/64",
+   "summary": "## Pourquoi Au nouvel essai du 15 décembre, Instagram a préparé la vidéo (brouillon FINISHED), puis a répondu à la publication `-1/2207085 « Fatal »`. Ce code n'est pas dans la table d'erreurs de Meta. Rien n'est parti : la page compte toujours 4 posts. La carte disait « incertain », ce qui était trompeur. ## Ce que fait la PR - **Un refus d'Instagram est dit comme tel** : « Not posted: Instagram",
+   "important": true,
+   "closed": true
+  },
+  {
+   "date": "2026-12-15",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "News Bell: Instagram Reels from News Bell's own site (GitHub Pages)",
+   "url": "https://github.com/silent4-u/Manish8u/pull/17",
+   "summary": "## What 15 Dec showed PR #16 worked for Facebook. The 12:00 full news video, 422 s and 15 stories, posted as a Facebook video, and the digest Reels posted on Facebook too. Instagram refused every Reel fetched from the Facebook video's address, including on the second try with a new container: ``` Instagram reel processing failed: Error: Media upload has failed with error code 2207076; trying onc",
+   "important": false,
+   "closed": false
+  },
   {
    "date": "2026-12-14",
    "source": "Même problème chez un autre développeur (GitHub)",
@@ -24,6 +42,15 @@
    "summary": "_Requested by **Brice** · [project thread](https://claude.ai/code/project/chan_012DbfJ6NrPem7oc5C3AzAQk?thread=cmsg_012DbfJ6NrPem7oc5C3AzAQk53fshPgF8TMKWB3EPcRuCt)_ Consigne pour Gemini (Antigravity) : filmer la vidéo de démo de la revue d'app Meta. Ajoute `docs/META_REVIEW_DEMO.md` et une entrée dans `docs/HANDOFF.md`. La fin",
    "important": true,
    "closed": false
+  },
+  {
+   "date": "2026-12-14",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Story moves to Part 2; lighter export for long Reels",
+   "url": "https://github.com/svishnu0494-pixel/instagram-reels/pull/64",
+   "summary": "- The 8 PM story slot didn't run on 14 Dec, because GitHub's scheduler started no runs after 07:05 UTC. Part 1 was posted by hand at about 10 PM IST (IG media 18436222384148958). This sets `next_part` to 2, so tomorrow's 8 PM posts Part 2. - A rebuild of Part 1 (87 s, 720p, 2.5 Mbps, high profile, 44.1 kHz) was refused 3 times by Instagram with `ProcessingFailedError`. The same video re-encoded at",
+   "important": false,
+   "closed": true
   },
   {
    "date": "2026-12-14",
@@ -58,24 +85,6 @@
    "title": "게시: 인스타 업로드 실패 시 새 컨테이너로 재시도",
    "url": "https://github.com/a87330815/richup-insurance-reels/pull/18",
    "summary": "_Requested by **지점장** · [project thread](https://claude.ai/code/project/chan_016ZydtLA2wyZ3xJFddLD8TU?thread=cmsg_016ZydtLA2wyZ3xJFddLD8TU9Ys75WtvYKNyBpMgoxsPtR)_ ## 무엇이 문제였나 12/14 13:31~15:44 KST 인스타 게시가 4번 연속 `rupload.facebook.com` HTTP 400 `ProcessingFailedError` 로 실패했습니다. - 업로드 첫 시도는 원래도 자주 실패합니다. 12/9·12/13 성공 건도 첫 요청은 400이었",
-   "important": false,
-   "closed": true
-  },
-  {
-   "date": "2026-12-14",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "News Bell: long videos to Facebook in pieces; retry Meta errors; Instagram's reasons",
-   "url": "https://github.com/silent4-u/Manish8u/pull/16",
-   "summary": "## What the first day of the new schedule showed (14 Dec) **The 12:00 full news video was made but not posted.** It had 14 stories and ran 437 s: ``` video: bulletin-vertical.mp4, 437 s, 1080x1920 facebook: FAILED Facebook video: HTTP 413 instagram: FAILED Instagram upload: HTTP 400 ... ProcessingFailedError ``` Instagram fell back to its direct upload because the Facebook video didn't exist.",
-   "important": false,
-   "closed": false
-  },
-  {
-   "date": "2026-12-14",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Instagram: 動画の取り込みを公開URL方式にする(投稿失敗の修正)",
-   "url": "https://github.com/mametarou0510mame-coder/shikujirishi-channel/pull/3",
-   "summary": "_Requested by **naoki** · [project thread](https://claude.ai/code/project/chan_018aCbf3W94zR2WuE78fbmgs?thread=cmsg_018aCbf3W94zR2WuE78fbmgsBrNJKvWU9VWiw3ajmnwW6H)_ ## 内容 - 統合ログイン(EAA)のトークンで、動画の直接アップロード(rupload)が `400 ProcessingFailedError` で失敗した([run](https://github.com/mametarou0510mame-coder/shikujirishi-channel/a",
    "important": false,
    "closed": true
   },
@@ -132,15 +141,6 @@
    "summary": "The first reel through the API, `reel-updates-open` (approved by Mark), did not go out on 12 Dec. **Facts** - `POST /17841466631602586/media_publish` → `HTTP 400 OAuthException -1/2207085: Fatal` (Meta does not document 2207085; other projects report it as \"Generic internal error\" for reels). - 19:05 and 19:21: container `17932210287221054` with `collaborators=[\"markwesterweel\"]`, `status_code=FI",
    "important": true,
    "closed": false
-  },
-  {
-   "date": "2026-12-12",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Instagram: the Sunday recap before the updates reel (reel publish failed on 12 Dec)",
-   "url": "https://github.com/MWest2020/bazibo/pull/363",
-   "summary": "The approved reel `reel-updates-open` could not be published tonight: `media_publish` answered `HTTP 400 OAuthException -1/2207085: Fatal` on a FINISHED container, with the Collab (19:05, 19:21) and, after #362's fallback, without it (19:56). Nothing went online (checked the account's recent media after each try). `recap-2026-12-13` expires on 13 Dec, the reel does not, so the recap goes in front",
-   "important": true,
-   "closed": true
   }
  ],
  "notes": []
