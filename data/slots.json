@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T15:04:30+00:00",
+ "updated": "2026-12-16T15:28:47+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -57,10 +57,10 @@
   },
   "2026-12-16T16:00:00+01:00": {
    "state": "retrying",
-   "updated": "2026-12-16T15:04:30+00:00",
+   "updated": "2026-12-16T15:28:47+00:00",
    "title": "Zoomer Primaris",
    "creator": "curtisccoomber",
-   "detail": "Meta refuse la publication (erreur 2207085) - nouvel essai 1/5 dans 20 min"
+   "detail": "Meta refuse la publication (erreur 2207085) - nouvel essai 2/5 dans 20 min"
   },
   "2026-12-16T22:00:00+01:00": {
    "state": "pending",
