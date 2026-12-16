@@ -1,36 +1,37 @@
-# Réserve de clips (16/12 17:09 UTC)
+# Réserve de clips (16/12 22:59 UTC)
 
-- **185 prêts** à poster, 115 pour plus tard, 1000 écartés, 0 postés
+- **119 prêts** à poster, 181 pour plus tard, 1000 écartés, 0 postés
 
 ## Les 20 prochains (meilleur score d'abord)
 
-- The Adeptus Excellus | Warhammer 40k meme dub — DreadAnon (youtube, 507628 vues)
-- Tech Priest and Mekboy Have A Debate | Warhammer 40K Meme Dub — Chrono The Harlequin (youtube, 4593 vues)
-- The Emperor Explains His Aesthetic Choices | Warhammer 40K Meme — Chrono The Harlequin (youtube, 74885 vues)
-- The Sound of the Machine Spirit | Warhammer 40k meme dub — DreadAnon (youtube, 97767 vues)
-- Techpriests debate theology | Warhammer 40k meme dub — DreadAnon (youtube, 45884 vues)
-- Why Kastelan Robots are peak #warhammer40k #dawnofwar4 #40kmemes — dreadanon (tiktok, 41000 vues)
-- Dante's Just Showing Off Now... #warhammer40k #warhammer40kmeme #warh. — curtisccoomber (tiktok, 258 vues)
-- Zoomer Primaris #warhammer40k #warhammer40kmeme #warhammer40khumor — curtisccoomber (tiktok, 200 vues)
-- Imperial Guard Logistics | A 40k Webcomic Dub — 56 Scratch (youtube, 98185 vues)
-- Tau and Krieger Have A Pickup Game | Warhammer 40K Meme — Chrono The Harlequin (youtube, 11743 vues)
-- A Necron's Lesson About Honour #warhammer40k #warhammer #warhammercom. — deadliftsforthedarkgods (tiktok, 2684 vues)
-- The Inquisitor Isn't Home #warhammer40k #Warhammer40kmeme #warhammer4. — curtisccoomber (tiktok, 314 vues)
-- Cawl's Plan To TIME TRAVEL #warhammer40k #warhammer #warhammercommuni. — deadliftsforthedarkgods (tiktok, 8221 vues)
-- T'au 1v1's Space Marine In CLOSE COMBAT #warhammer40k #warhammer #war. — deadliftsforthedarkgods (tiktok, 6815 vues)
-- Fighting Tyranids SUCKS #warhammer40k #warhammer #warhammercommunity . — deadliftsforthedarkgods (tiktok, 2091 vues)
-- "Based on What?" Warhammer 40K Meme Dub #warhammer40k #meme — curtisccoomber (tiktok, 171 vues)
-- The Little Tech Priest - NOOT NOOT meme | Warhammer 40k Memeposting — InquisitorDAKKA (youtube, 557 vues)
-- Dark Age of Technology AI roasting the Tech Priest of The Mechanicus ( — Powfe (youtube, 1975 vues)
-- I saw how slow the Necrons walk in Dawn of War 4 and got real confide. — fanaticalvarez (tiktok, 17500 vues)
-- Fulgrim vs Rylanor fight in 40k Ultra HD | Warhammer 40k - Adeptus Mem — InquisitorDAKKA (youtube, 4357 vues)
+- Space racism at its finest . black templars edit . warhammer edit . s. — doodxyy (tiktok, 154800 vues)
+- When Chaos Space Marines Meet Black Templars In Battle — Edwin Von Carstein (youtube, 5048982 vues)
+- How Black Templars Deal With Chaos — Edwin Von Carstein (youtube, 313888 vues)
+- Fulgrim edit #warhammer40k#40k#fulgrim#emperorschildren#fyp — yamass_015 (tiktok, 9075 vues)
+- Warhammer 40K World Eaters edit | Song: Monster - Skillet | #edit #wa. — averageduckenjoyer (tiktok, 76700 vues)
+- my chaos termies so far, lots of fun with the iron warriors one. not . — xaratangasrevenge (tiktok, 596 vues)
+- #necrons #warhammer #dawnofwar #edit — kinofanboy (tiktok, 16600 vues)
+- Do Genestealers Exist Among the Tau?​​​​​​​​​​​​​​​​ #warhammer #tyra. — cultofthetraitor (tiktok, 6608 vues)
+- Devastation of Baal: Dante meets Gulliman. #warhammer40k #40k #blooda. — scaraboccult (tiktok, 52000 vues)
+- The Emperor hits that gas station fent and flipping dies #warhammer40. — dreadanon (tiktok, 107400 vues)
+- I am getting better at this style, thank God. The artworks in the vid. — kenji.wr (tiktok, 1422 vues)
+- how the forces of Hell were talking about Jesus #trenchcrusadelore #c. — dreadanon (tiktok, 8682 vues)
+- World Eaters || Song Name: Debauchery - Bodycount’s In The House || @. — tsorby27 (tiktok, 59800 vues)
+- Disposal Unit - Warhammer 40k // Edit — Alex MOVIE (youtube, 39339 vues)
+- #warhammer #tyranids #40k #edit — kinofanboy (tiktok, 20600 vues)
+- #warhammer #40k #spacemarines #darkangels #ultramarines #bloodangels . — kinofanboy (tiktok, 33800 vues)
+- What Necron Bodies Are Made Of #warhammer #necrons40k  — cultofthetraitor (tiktok, 9393 vues)
+- Grey Knights Risked Everything for One Book ✧ ✧ ✧ #PaulAlmighty #Warh. — paul_the_geek (tiktok, 5128 vues)
+- Marneus Calgar, the Pride of the Ultramarines ✧ ✧ ✧ @Pᴀᴜʟ Aʟᴍɪɢʜᴛʏ  A. — paul_the_geek (tiktok, 3042 vues)
+- And he goes roar  . dark angels edit . warhammer 40k edit . #warhamme. — doodxyy (tiktok, 129200 vues)
 
 ## Pourquoi pas encore postés
 
-- 855 × hors Warhammer / pas dans ton style
-- 120 × pas en anglais
-- 94 × trop de clips du même créateur (diversité)
-- 21 × créateur déjà posté récemment
-- 13 × déjà sur ton compte
-- 10 × durée hors limites
-- 2 × créateur exclu (LichkeanVO...)
+- 914 × hors Warhammer / pas dans ton style
+- 136 × style déjà pris aujourd'hui / trop souvent
+- 51 × pas en anglais
+- 25 × créateur déjà posté récemment
+- 20 × trop de clips du même créateur (diversité)
+- 16 × déjà sur ton compte
+- 14 × durée hors limites
+- 5 × créateur exclu (LichkeanVO...)

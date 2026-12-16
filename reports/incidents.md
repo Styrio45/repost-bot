@@ -2,5 +2,5 @@
 
 | Problème | Fois | Dernière fois | Ce que fait le bot | Résultat |
 |---|---|---|---|---|
-| Instagram (Meta) refuse les vidéos à cause d'une panne de son côté, pas à cause du clip | 20 | 2026-12-16T17:14 | même clip réessayé toutes les 20 min pendant ~2 h, clip gardé dans la réserve | unresolved 20 |
+| Instagram (Meta) refuse les vidéos à cause d'une panne de son côté, pas à cause du clip | 21 | 2026-12-16T23:03 | même clip réessayé toutes les 20 min pendant ~2 h, clip gardé dans la réserve | unresolved 21 |
 | 🆕 problème inconnu | 1 | 2026-12-14T00:13 | noté ; tu es prévenu pour qu'on ajoute la solution | handled 1 |
