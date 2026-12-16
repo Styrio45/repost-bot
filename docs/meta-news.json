@@ -1,12 +1,57 @@
 {
- "generated": "2026-12-16T05:59+00:00",
+ "generated": "2026-12-16T17:21+00:00",
  "bot": {
   "state": "blocked",
-  "text": "Meta a refusé 18 publication(s) du bot (dernière fois : 2026-12-15 23:07 UTC). même clip réessayé toutes les 20 min pendant ~2 h, clip gardé dans la réserve.",
+  "text": "Meta a refusé 20 publication(s) du bot (dernière fois : 2026-12-16 17:14 UTC). même clip réessayé toutes les 20 min pendant ~2 h, clip gardé dans la réserve.",
   "first": "2026-12-14T10:13:50+00:00",
-  "last": "2026-12-15T23:07:12+00:00"
+  "last": "2026-12-16T17:14:33+00:00"
  },
  "items": [
+  {
+   "date": "2026-12-16",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Instagram-da şəxsi video üçün emalı növbədən əvvəl başlat və vaxt həddini düzəlt",
+   "url": "https://github.com/8ulduz/8ulduz/pull/1032",
+   "summary": "İkinci canlı ölçüdə Instagram uzun fayl üçün ProcessingFailedError qaytardı. V2 emalı bütün videolarda 60 saniyə ilə məhdudlaşdırırdı. Şəxsi videoda platforma müştərisinin müddətə uyğun gözləməsini bərpa et. Təzə xəbərin 4 dəqiqə həddini saxla. Təsdiqlənmiş şifrəli şəxsi növbədə 15 dəqiqəlik fasilə zamanı mövcud müvəqqəti R2 ünvanı ilə yalnız dərcsiz Instagram konteyneri hazırla. Müvəqqəti məluma",
+   "important": false,
+   "closed": true
+  },
+  {
+   "date": "2026-12-16",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Reel Instagram: dopo un caricamento in errore si aspetta al massimo 60 s",
+   "url": "https://github.com/areacriticaprontosoccorso/Newsletter-NIV/pull/76",
+   "summary": "## Cosa cambia Dopo un caricamento del Reel che risponde con errore (`ProcessingFailedError`), se il contenitore risulta «In Progress» si aspetta al massimo 60 s (`ATTESA_RECUPERO_S`) invece di 300 s; se non finisce si ricomincia come prima (nuovo contenitore, poi strada da GitHub, poi da Facebook). Nessun cambio per i caricamenti senza errore o per la strada da GitHub. ## Perche' La modifica del",
+   "important": false,
+   "closed": true
+  },
+  {
+   "date": "2026-12-16",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Reel Instagram: dopo un caricamento in errore si aspetta al massimo 60 s",
+   "url": "https://github.com/areacriticaprontosoccorso/newsletter-pocus/pull/65",
+   "summary": "## Cosa cambia Dopo un caricamento del Reel che risponde con errore (`ProcessingFailedError`), se il contenitore risulta «In Progress» si aspetta al massimo 60 s (`ATTESA_RECUPERO_S`) invece di 300 s; se non finisce si ricomincia come prima (nuovo contenitore, poi strada da GitHub, poi da Facebook). Nessun cambio per i caricamenti senza errore o per la strada da GitHub. ## Perche' La modifica del",
+   "important": false,
+   "closed": true
+  },
+  {
+   "date": "2026-12-16",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Reel Instagram: dopo un caricamento in errore si aspetta al massimo 60 s",
+   "url": "https://github.com/areacriticaprontosoccorso/newsletter-ps/pull/72",
+   "summary": "## Cosa cambia Dopo un caricamento del Reel che risponde con errore (`ProcessingFailedError`), se il contenitore risulta «In Progress» si aspetta al massimo 60 s (`ATTESA_RECUPERO_S`) invece di 300 s; se non finisce si ricomincia come prima (nuovo contenitore, poi strada da GitHub, poi da Facebook). Nessun cambio per i caricamenti senza errore o per la strada da GitHub. ## Perche' La modifica del",
+   "important": false,
+   "closed": true
+  },
+  {
+   "date": "2026-12-16",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "인스타 업로드 400 뒤에도 처리 완료된 컨테이너면 게시",
+   "url": "https://github.com/a87330815/richup-insurance-reels/pull/19",
+   "summary": "_Requested by **지점장** · [project thread](https://claude.ai/code/project/chan_016ZydtLA2wyZ3xJFddLD8TU?thread=cmsg_016ZydtLA2wyZ3xJFddLD8TUVz2yZaXjwRy3iY4uumMcke)_ ## 무엇이 바뀌나 rupload 가 HTTP 400(ProcessingFailedError)을 돌려줘도 Meta 서버는 파일을 받아 처리를 이어가는 경우가 있습니다. 이제 400 뒤 컨테이너가 처리 중이면 최대 3분 기다리고, 처리 완료(FINISHED)면 그 컨테이너로 게시합니다. 실패면 기존처럼",
+   "important": false,
+   "closed": false
+  },
   {
    "date": "2026-12-15",
    "source": "Même problème chez un autre développeur (GitHub)",
@@ -14,16 +59,7 @@
    "url": "https://github.com/realharish2010-gif/Rxt/issues/151",
    "summary": "**Content calendar** failed for the **evening** slot on Tue 15 Dec 20:24 India time. Step that broke: **Publish (only when AUTO_PUBLISH is true)** Instagram refused the post. Check the error below: an expired token, missing permission, or Instagram processing the media. Error: ``` main.py publish: Instagram upload error: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":",
    "important": false,
-   "closed": false
-  },
-  {
-   "date": "2026-12-15",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "News Bell: Instagram Reels from News Bell's own site (GitHub Pages)",
-   "url": "https://github.com/silent4-u/Manish8u/pull/17",
-   "summary": "## What 15 Dec showed PR #16 worked for Facebook. The 12:00 full news video, 422 s and 15 stories, posted as a Facebook video, and the digest Reels posted on Facebook too. Instagram refused every Reel fetched from the Facebook video's address, including on the second try with a new container: ``` Instagram reel processing failed: Error: Media upload has failed with error code 2207076; trying onc",
-   "important": false,
-   "closed": false
+   "closed": true
   },
   {
    "date": "2026-12-14",
@@ -42,42 +78,6 @@
    "summary": "_Requested by **Brice** · [project thread](https://claude.ai/code/project/chan_012DbfJ6NrPem7oc5C3AzAQk?thread=cmsg_012DbfJ6NrPem7oc5C3AzAQk53fshPgF8TMKWB3EPcRuCt)_ Consigne pour Gemini (Antigravity) : filmer la vidéo de démo de la revue d'app Meta. Ajoute `docs/META_REVIEW_DEMO.md` et une entrée dans `docs/HANDOFF.md`. La fin",
    "important": true,
    "closed": false
-  },
-  {
-   "date": "2026-12-14",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Story moves to Part 2; lighter export for long Reels",
-   "url": "https://github.com/svishnu0494-pixel/instagram-reels/pull/64",
-   "summary": "- The 8 PM story slot didn't run on 14 Dec, because GitHub's scheduler started no runs after 07:05 UTC. Part 1 was posted by hand at about 10 PM IST (IG media 18436222384148958). This sets `next_part` to 2, so tomorrow's 8 PM posts Part 2. - A rebuild of Part 1 (87 s, 720p, 2.5 Mbps, high profile, 44.1 kHz) was refused 3 times by Instagram with `ProcessingFailedError`. The same video re-encoded at",
-   "important": false,
-   "closed": true
-  },
-  {
-   "date": "2026-12-14",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Reel Instagram: si aspetta se il video è arrivato; niente avviso se parte la riserva",
-   "url": "https://github.com/areacriticaprontosoccorso/Newsletter-NIV/pull/72",
-   "summary": "## Cosa cambia - **Reel Instagram:** se il caricamento diretto risponde «ProcessingFailedError» ma il contenitore risulta in elaborazione (o già pronto), il video è arrivato: si aspetta la fine dell'elaborazione invece di buttare il contenitore e ricaricare. Se poi il contenitore viene rifiutato o l'attesa scade, si riprova con uno nuovo, come prima. Nessun rischio di doppioni: la pubblicazione av",
-   "important": false,
-   "closed": true
-  },
-  {
-   "date": "2026-12-14",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Reel Instagram: si aspetta se il video è arrivato; niente avviso se parte la riserva",
-   "url": "https://github.com/areacriticaprontosoccorso/newsletter-pocus/pull/61",
-   "summary": "## Cosa cambia - **Reel Instagram:** se il caricamento diretto risponde «ProcessingFailedError» ma il contenitore risulta in elaborazione (o già pronto), il video è arrivato: si aspetta la fine dell'elaborazione invece di buttare il contenitore e ricaricare. Se poi il contenitore viene rifiutato o l'attesa scade, si riprova con uno nuovo, come prima. Nessun rischio di doppioni: la pubblicazione av",
-   "important": false,
-   "closed": true
-  },
-  {
-   "date": "2026-12-14",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Reel Instagram: si aspetta se il video è arrivato; niente avviso se parte la riserva",
-   "url": "https://github.com/areacriticaprontosoccorso/newsletter-ps/pull/68",
-   "summary": "## Cosa cambia - **Reel Instagram:** se il caricamento diretto risponde «ProcessingFailedError» ma il contenitore risulta in elaborazione (o già pronto), il video è arrivato: si aspetta la fine dell'elaborazione invece di buttare il contenitore e ricaricare. Se poi il contenitore viene rifiutato o l'attesa scade, si riprova con uno nuovo, come prima. Nessun rischio di doppioni: la pubblicazione av",
-   "important": false,
-   "closed": true
   },
   {
    "date": "2026-12-13",
