@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T23:07:13+00:00",
+ "updated": "2026-12-16T14:44:11+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -54,6 +54,16 @@
    "title": "Mechanicus Keep OUT! comic is by Ruoyuart (all platforms) and can be found on ruohammer.com",
    "creator": "oruzekuvo",
    "detail": "Instagram (Meta) refuse les vidéos à cause d'une panne de son côté, pas à cause du clip"
+  },
+  "2026-12-16T16:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-16T14:44:11+00:00",
+   "title": "Zoomer Primaris",
+   "creator": "curtisccoomber"
+  },
+  "2026-12-16T22:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-16T14:44:11+00:00"
   }
  }
 }
