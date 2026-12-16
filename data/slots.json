@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T22:10:54+00:00",
+ "updated": "2026-12-16T22:33:34+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -64,10 +64,10 @@
   },
   "2026-12-16T22:00:00+01:00": {
    "state": "retrying",
-   "updated": "2026-12-16T22:10:54+00:00",
+   "updated": "2026-12-16T22:33:34+00:00",
    "title": "my chaos termies so far, lots of fun with the iron warriors one. not so much the world eaters one :p",
    "creator": "xaratangasrevenge",
-   "detail": "Meta refuse la publication (erreur 2207085) - nouvel essai 4/5 dans 20 min"
+   "detail": "Meta refuse la publication (erreur 2207085) - nouvel essai 5/5 dans 20 min"
   }
  }
 }
