@@ -19,22 +19,12 @@
  "meta-outage": {
   "diagnosis": "Instagram (Meta) refuse les vidéos à cause d'une panne de son côté, pas à cause du clip",
   "resolution": "même clip réessayé toutes les 20 min pendant ~2 h, clip gardé dans la réserve",
-  "count": 18,
+  "count": 20,
   "first": "2026-12-14T10:13:50+00:00",
   "outcomes": {
-   "unresolved": 18
+   "unresolved": 20
   },
   "examples": [
-   {
-    "at": "2026-12-15T17:26:48+00:00",
-    "where": "instagram",
-    "error": "{'instagram': 'Instagram refused every way of posting (ProcessingFailedError / 2207085); last: new container, caption without hashtags (v27.0): {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":2207085,\"is_transient\":false,\"error_user_msg\":\"Une erreur de serveur interne e"
-   },
-   {
-    "at": "2026-12-15T17:26:48+00:00",
-    "where": "instagram",
-    "error": "{'instagram': 'Instagram refused every way of posting (ProcessingFailedError / 2207085); last: public URL (Meta downloads the video itself): {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":2207085,\"is_transient\":false,\"error_user_msg\":\"Une erreur de serveur interne est "
-   },
    {
     "at": "2026-12-15T17:26:48+00:00",
     "where": "instagram",
@@ -49,8 +39,18 @@
     "at": "2026-12-15T23:07:12+00:00",
     "where": "instagram",
     "error": "{'instagram': 'Instagram refused every way of posting (ProcessingFailedError / 2207085); last: public URL (Meta downloads the video itself): {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":2207085,\"is_transient\":false,\"error_user_msg\":\"Une erreur de serveur interne est "
+   },
+   {
+    "at": "2026-12-16T17:14:33+00:00",
+    "where": "instagram",
+    "error": "{'instagram': 'Instagram refused every way of posting (ProcessingFailedError / 2207085); last: new container, caption without hashtags (v27.0): {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":2207085,\"is_transient\":false,\"error_user_msg\":\"Une erreur de serveur interne e"
+   },
+   {
+    "at": "2026-12-16T17:14:33+00:00",
+    "where": "instagram",
+    "error": "{'instagram': 'Instagram refused every way of posting (ProcessingFailedError / 2207085); last: public URL (Meta downloads the video itself): {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":2207085,\"is_transient\":false,\"error_user_msg\":\"Une erreur de serveur interne est "
    }
   ],
-  "last": "2026-12-15T23:07:12+00:00"
+  "last": "2026-12-16T17:14:33+00:00"
  }
 }

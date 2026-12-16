@@ -1,36 +1,36 @@
-# Réserve de clips (15/12 23:03 UTC)
+# Réserve de clips (16/12 17:09 UTC)
 
-- **192 prêts** à poster, 108 pour plus tard, 1000 écartés, 0 postés
+- **185 prêts** à poster, 115 pour plus tard, 1000 écartés, 0 postés
 
 ## Les 20 prochains (meilleur score d'abord)
 
-- Eldar Harlequins...The Models of Mental Health | Warhammer 40K Comic D — Chrono The Harlequin (youtube, 13235 vues)
-- Techpriests debate theology | Warhammer 40k meme dub — DreadAnon (youtube, 45878 vues)
-- Your Sword is Ugly, Fulgrim (Warhammer 40k comic dub) — BeastAlchemistVA (youtube, 18061 vues)
-- Dante's Just Showing Off Now... #warhammer40k #warhammer40kmeme #warh. — curtisccoomber (tiktok, 258 vues)
-- Normhammer 40k: Alpharius is deeply closeted | Warhammer 40k meme dub — DreadAnon (youtube, 155550 vues)
-- The Implication | Warhammer 40k comic dub — DreadAnon (youtube, 570083 vues)
-- Perturabo’s discipline vs Rogal Dorn’s discipline | Warhammer 40k meme — DreadAnon (youtube, 47459 vues)
-- Imperial Guard Logistics | A 40k Webcomic Dub — 56 Scratch (youtube, 98177 vues)
-- A Necron's Lesson About Honour #warhammer40k #warhammer #warhammercom. — deadliftsforthedarkgods (tiktok, 2671 vues)
-- How to Tell the Assassin Temples Apart #warhammer40k #meme #assassins — curtisccoomber (tiktok, 236 vues)
-- What Happens When The Necrons WIN? #warhammer40k #warhammer #warhamme. — deadliftsforthedarkgods (tiktok, 6784 vues)
-- ran out of memes @Comrade Beck 💔 || #wahammer40k #edit #meme #nightlo. — primarchs.on.top (tiktok, 10200 vues)
-- The Eldar Try Imperial Weaponry | Warhammer 40K Meme Dub — Curtis C Coomber (youtube, 86817 vues)
-- Guilliman Is Confronted About Yvraine | Warhammer 40K Meme — Chrono The Harlequin (youtube, 106798 vues)
-- Fighting Tyranids SUCKS #warhammer40k #warhammer #warhammercommunity . — deadliftsforthedarkgods (tiktok, 2079 vues)
-- Eldar edit || #edit #warhammer #warhammer40k #eldar  Intro: Inquisito. — kenji.wr (tiktok, 5087 vues)
+- The Adeptus Excellus | Warhammer 40k meme dub — DreadAnon (youtube, 507628 vues)
 - Tech Priest and Mekboy Have A Debate | Warhammer 40K Meme Dub — Chrono The Harlequin (youtube, 4593 vues)
-- Extended loop #wh40k  — couldbekharn (tiktok, 602 vues)
-- Edit for my moot @𝐕𝐢𝐨𝐥𝐢𝐭𝐳 𝟒𝟎𝐤 #warhammer #warhammer40k #40kmemes #40k. — femboy_licker (tiktok, 111300 vues)
-- I’m excited to see y’all’s arguments on this😂 #warhammer40k #starwars. — aegonsdream (tiktok, 125400 vues)
+- The Emperor Explains His Aesthetic Choices | Warhammer 40K Meme — Chrono The Harlequin (youtube, 74885 vues)
+- The Sound of the Machine Spirit | Warhammer 40k meme dub — DreadAnon (youtube, 97767 vues)
+- Techpriests debate theology | Warhammer 40k meme dub — DreadAnon (youtube, 45884 vues)
+- Why Kastelan Robots are peak #warhammer40k #dawnofwar4 #40kmemes — dreadanon (tiktok, 41000 vues)
+- Dante's Just Showing Off Now... #warhammer40k #warhammer40kmeme #warh. — curtisccoomber (tiktok, 258 vues)
+- Zoomer Primaris #warhammer40k #warhammer40kmeme #warhammer40khumor — curtisccoomber (tiktok, 200 vues)
+- Imperial Guard Logistics | A 40k Webcomic Dub — 56 Scratch (youtube, 98185 vues)
+- Tau and Krieger Have A Pickup Game | Warhammer 40K Meme — Chrono The Harlequin (youtube, 11743 vues)
+- A Necron's Lesson About Honour #warhammer40k #warhammer #warhammercom. — deadliftsforthedarkgods (tiktok, 2684 vues)
+- The Inquisitor Isn't Home #warhammer40k #Warhammer40kmeme #warhammer4. — curtisccoomber (tiktok, 314 vues)
+- Cawl's Plan To TIME TRAVEL #warhammer40k #warhammer #warhammercommuni. — deadliftsforthedarkgods (tiktok, 8221 vues)
+- T'au 1v1's Space Marine In CLOSE COMBAT #warhammer40k #warhammer #war. — deadliftsforthedarkgods (tiktok, 6815 vues)
+- Fighting Tyranids SUCKS #warhammer40k #warhammer #warhammercommunity . — deadliftsforthedarkgods (tiktok, 2091 vues)
+- "Based on What?" Warhammer 40K Meme Dub #warhammer40k #meme — curtisccoomber (tiktok, 171 vues)
+- The Little Tech Priest - NOOT NOOT meme | Warhammer 40k Memeposting — InquisitorDAKKA (youtube, 557 vues)
+- Dark Age of Technology AI roasting the Tech Priest of The Mechanicus ( — Powfe (youtube, 1975 vues)
+- I saw how slow the Necrons walk in Dawn of War 4 and got real confide. — fanaticalvarez (tiktok, 17500 vues)
+- Fulgrim vs Rylanor fight in 40k Ultra HD | Warhammer 40k - Adeptus Mem — InquisitorDAKKA (youtube, 4357 vues)
 
 ## Pourquoi pas encore postés
 
-- 849 × hors Warhammer / pas dans ton style
-- 125 × pas en anglais
-- 88 × trop de clips du même créateur (diversité)
-- 20 × créateur déjà posté récemment
-- 11 × durée hors limites
-- 11 × déjà sur ton compte
-- 4 × créateur exclu (LichkeanVO...)
+- 855 × hors Warhammer / pas dans ton style
+- 120 × pas en anglais
+- 94 × trop de clips du même créateur (diversité)
+- 21 × créateur déjà posté récemment
+- 13 × déjà sur ton compte
+- 10 × durée hors limites
+- 2 × créateur exclu (LichkeanVO...)
