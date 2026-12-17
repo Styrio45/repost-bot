@@ -1,12 +1,57 @@
 {
- "generated": "2026-12-17T06:07+00:00",
+ "generated": "2026-12-17T13:18+00:00",
  "bot": {
-  "state": "blocked",
+  "state": "watch",
   "text": "Meta a refusé 21 publication(s) du bot (dernière fois : 2026-12-16 23:03 UTC). même clip réessayé toutes les 20 min pendant ~2 h, clip gardé dans la réserve.",
   "first": "2026-12-14T10:13:50+00:00",
   "last": "2026-12-16T23:03:18+00:00"
  },
  "items": [
+  {
+   "date": "2026-12-17",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Robô Instagram: reels na especificação da Meta e nova tentativa ao publicar",
+   "url": "https://github.com/lesankar/Site-lesankar/pull/8",
+   "summary": "Antes: todo reel que o robô tenta publicar volta com o erro 2207085 (\"Fatal\", erro interno genérico) da Meta, na hora de publicar o container já pronto. Aconteceu com o reel-53 (13/12) e o reel-57 (16/12), três tentativas cada. Posts e stories saem normalmente. Os vídeos dos reels 52 a 56 têm áudio a 96 kHz, fora da especificação da Meta (máximo 48 kHz, 128 kbps). Depois: os reels 53 a 56 ficam d",
+   "important": true,
+   "closed": true
+  },
+  {
+   "date": "2026-12-17",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Posten mislukt om 14:12",
+   "url": "https://github.com/oliteaitl-max/clip-automaat/issues/9",
+   "summary": "**Mislukt:** - instagram: Instagram upload: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+   "important": false,
+   "closed": false
+  },
+  {
+   "date": "2026-12-17",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Indienen vóór 16:11: 1 nieuwe clip(s)",
+   "url": "https://github.com/oliteaitl-max/clip-automaat/issues/8",
+   "summary": "**Indienen vóór 16:11** op cliparmy.nl (Campagnes > campagne openen > Submit Video). - Intents Festival 2026 – youtube: https://youtube.com/shorts/hI1BXrVboLw **Mislukt:** - instagram: Instagram upload: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+   "important": false,
+   "closed": false
+  },
+  {
+   "date": "2026-12-17",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Add Clipper Army system design (17 Dec)",
+   "url": "https://github.com/Selva461/Clipper-army/pull/6",
+   "summary": "_Requested by **Avles** · [project thread](https://claude.ai/code/project/chan_017LtSJViRMVHzkbb2sbhhxf?thread=cmsg_017LtSJViRMVHzkbb2sbhhxfEYBnrdmTAoidfizBfuLu9J)_ Adds `docs/research/system-design-2026-12-17.md`: the full Clipper Army system design. - Requirements and back-of-envelope sizing (YouTube 100 uploads/day per API proj",
+   "important": false,
+   "closed": false
+  },
+  {
+   "date": "2026-12-17",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Indienen vóór 11:38: 1 nieuwe clip(s)",
+   "url": "https://github.com/oliteaitl-max/clip-automaat/issues/7",
+   "summary": "**Indienen vóór 11:38** op cliparmy.nl (Campagnes > campagne openen > Submit Video). - Intents Festival 2026 – youtube: https://youtube.com/shorts/UXzK8Ak5fYw **Mislukt:** - instagram: Instagram upload: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+   "important": false,
+   "closed": false
+  },
   {
    "date": "2026-12-16",
    "source": "Même problème chez un autre développeur (GitHub)",
@@ -22,42 +67,6 @@
    "title": "Reel Instagram: dopo un caricamento in errore si aspetta al massimo 60 s",
    "url": "https://github.com/areacriticaprontosoccorso/Newsletter-NIV/pull/76",
    "summary": "## Cosa cambia Dopo un caricamento del Reel che risponde con errore (`ProcessingFailedError`), se il contenitore risulta «In Progress» si aspetta al massimo 60 s (`ATTESA_RECUPERO_S`) invece di 300 s; se non finisce si ricomincia come prima (nuovo contenitore, poi strada da GitHub, poi da Facebook). Nessun cambio per i caricamenti senza errore o per la strada da GitHub. ## Perche' La modifica del",
-   "important": false,
-   "closed": true
-  },
-  {
-   "date": "2026-12-16",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Reel Instagram: dopo un caricamento in errore si aspetta al massimo 60 s",
-   "url": "https://github.com/areacriticaprontosoccorso/newsletter-pocus/pull/65",
-   "summary": "## Cosa cambia Dopo un caricamento del Reel che risponde con errore (`ProcessingFailedError`), se il contenitore risulta «In Progress» si aspetta al massimo 60 s (`ATTESA_RECUPERO_S`) invece di 300 s; se non finisce si ricomincia come prima (nuovo contenitore, poi strada da GitHub, poi da Facebook). Nessun cambio per i caricamenti senza errore o per la strada da GitHub. ## Perche' La modifica del",
-   "important": false,
-   "closed": true
-  },
-  {
-   "date": "2026-12-16",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Reel Instagram: dopo un caricamento in errore si aspetta al massimo 60 s",
-   "url": "https://github.com/areacriticaprontosoccorso/newsletter-ps/pull/72",
-   "summary": "## Cosa cambia Dopo un caricamento del Reel che risponde con errore (`ProcessingFailedError`), se il contenitore risulta «In Progress» si aspetta al massimo 60 s (`ATTESA_RECUPERO_S`) invece di 300 s; se non finisce si ricomincia come prima (nuovo contenitore, poi strada da GitHub, poi da Facebook). Nessun cambio per i caricamenti senza errore o per la strada da GitHub. ## Perche' La modifica del",
-   "important": false,
-   "closed": true
-  },
-  {
-   "date": "2026-12-16",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "인스타 업로드 400 뒤에도 처리 완료된 컨테이너면 게시",
-   "url": "https://github.com/a87330815/richup-insurance-reels/pull/19",
-   "summary": "_Requested by **지점장** · [project thread](https://claude.ai/code/project/chan_016ZydtLA2wyZ3xJFddLD8TU?thread=cmsg_016ZydtLA2wyZ3xJFddLD8TUVz2yZaXjwRy3iY4uumMcke)_ ## 무엇이 바뀌나 rupload 가 HTTP 400(ProcessingFailedError)을 돌려줘도 Meta 서버는 파일을 받아 처리를 이어가는 경우가 있습니다. 이제 400 뒤 컨테이너가 처리 중이면 최대 3분 기다리고, 처리 완료(FINISHED)면 그 컨테이너로 게시합니다. 실패면 기존처럼",
-   "important": false,
-   "closed": false
-  },
-  {
-   "date": "2026-12-15",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Bot alert: Content calendar failed",
-   "url": "https://github.com/realharish2010-gif/Rxt/issues/151",
-   "summary": "**Content calendar** failed for the **evening** slot on Tue 15 Dec 20:24 India time. Step that broke: **Publish (only when AUTO_PUBLISH is true)** Instagram refused the post. Check the error below: an expired token, missing permission, or Instagram processing the media. Error: ``` main.py publish: Instagram upload error: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":",
    "important": false,
    "closed": true
   },
@@ -132,15 +141,6 @@
    "summary": "The first reel through the API, `reel-updates-open` (approved by Mark), did not go out on 12 Dec. **Facts** - `POST /17841466631602586/media_publish` → `HTTP 400 OAuthException -1/2207085: Fatal` (Meta does not document 2207085; other projects report it as \"Generic internal error\" for reels). - 19:05 and 19:21: container `17932210287221054` with `collaborators=[\"markwesterweel\"]`, `status_code=FI",
    "important": true,
    "closed": false
-  },
-  {
-   "date": "2026-12-12",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Instagram: the Sunday recap before the updates reel (reel publish failed on 12 Dec)",
-   "url": "https://github.com/MWest2020/bazibo/pull/363",
-   "summary": "The approved reel `reel-updates-open` could not be published tonight: `media_publish` answered `HTTP 400 OAuthException -1/2207085: Fatal` on a FINISHED container, with the Collab (19:05, 19:21) and, after #362's fallback, without it (19:56). Nothing went online (checked the account's recent media after each try). `recap-2026-12-13` expires on 13 Dec, the reel does not, so the recap goes in front",
-   "important": true,
-   "closed": true
   }
  ],
  "notes": []
