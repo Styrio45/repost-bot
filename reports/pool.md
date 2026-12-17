@@ -1,37 +1,37 @@
-# Réserve de clips (16/12 22:59 UTC)
+# Réserve de clips (17/12 17:01 UTC)
 
-- **119 prêts** à poster, 181 pour plus tard, 1000 écartés, 0 postés
+- **173 prêts** à poster, 127 pour plus tard, 1000 écartés, 0 postés
 
 ## Les 20 prochains (meilleur score d'abord)
 
-- Space racism at its finest . black templars edit . warhammer edit . s. — doodxyy (tiktok, 154800 vues)
-- When Chaos Space Marines Meet Black Templars In Battle — Edwin Von Carstein (youtube, 5048982 vues)
-- How Black Templars Deal With Chaos — Edwin Von Carstein (youtube, 313888 vues)
-- Fulgrim edit #warhammer40k#40k#fulgrim#emperorschildren#fyp — yamass_015 (tiktok, 9075 vues)
-- Warhammer 40K World Eaters edit | Song: Monster - Skillet | #edit #wa. — averageduckenjoyer (tiktok, 76700 vues)
-- my chaos termies so far, lots of fun with the iron warriors one. not . — xaratangasrevenge (tiktok, 596 vues)
-- #necrons #warhammer #dawnofwar #edit — kinofanboy (tiktok, 16600 vues)
-- Do Genestealers Exist Among the Tau?​​​​​​​​​​​​​​​​ #warhammer #tyra. — cultofthetraitor (tiktok, 6608 vues)
-- Devastation of Baal: Dante meets Gulliman. #warhammer40k #40k #blooda. — scaraboccult (tiktok, 52000 vues)
-- The Emperor hits that gas station fent and flipping dies #warhammer40. — dreadanon (tiktok, 107400 vues)
-- I am getting better at this style, thank God. The artworks in the vid. — kenji.wr (tiktok, 1422 vues)
-- how the forces of Hell were talking about Jesus #trenchcrusadelore #c. — dreadanon (tiktok, 8682 vues)
-- World Eaters || Song Name: Debauchery - Bodycount’s In The House || @. — tsorby27 (tiktok, 59800 vues)
-- Disposal Unit - Warhammer 40k // Edit — Alex MOVIE (youtube, 39339 vues)
-- #warhammer #tyranids #40k #edit — kinofanboy (tiktok, 20600 vues)
-- #warhammer #40k #spacemarines #darkangels #ultramarines #bloodangels . — kinofanboy (tiktok, 33800 vues)
-- What Necron Bodies Are Made Of #warhammer #necrons40k  — cultofthetraitor (tiktok, 9393 vues)
-- Grey Knights Risked Everything for One Book ✧ ✧ ✧ #PaulAlmighty #Warh. — paul_the_geek (tiktok, 5128 vues)
-- Marneus Calgar, the Pride of the Ultramarines ✧ ✧ ✧ @Pᴀᴜʟ Aʟᴍɪɢʜᴛʏ  A. — paul_the_geek (tiktok, 3042 vues)
-- And he goes roar  . dark angels edit . warhammer 40k edit . #warhamme. — doodxyy (tiktok, 129200 vues)
+- The Eldar Try Imperial Weaponry | Warhammer 40K Meme Dub — Curtis C Coomber (youtube, 86931 vues)
+- Fulgrim in Denial | Warhammer 40k meme dub — DreadAnon (youtube, 277343 vues)
+- The Adeptus Excellus | Warhammer 40k meme dub — DreadAnon (youtube, 507928 vues)
+- Space Marine hatred vs Necron hatred | Warhammer 40k meme dub — DreadAnon (youtube, 110864 vues)
+- Dante's Just Showing Off Now... #warhammer40k #warhammer40kmeme #warh. — curtisccoomber (tiktok, 258 vues)
+- Techpriest inhales 50 gallons of Promethium fuel and goes ballin — Skeletroller (youtube, 201 vues)
+- Inner Machinations Of A Tech Priests Mind | Warhammer 40K Meme — Chrono The Harlequin (youtube, 16301 vues)
+- Eldar Harlequins...The Models of Mental Health | Warhammer 40K Comic D — Chrono The Harlequin (youtube, 13291 vues)
+- Fulgrim vs Rylanor fight in 40k Ultra HD | Warhammer 40k - Adeptus Mem — InquisitorDAKKA (youtube, 4359 vues)
+- the Celestial Lions make a friend :) #spacemarines #warmmer40k #histo. — dreadanon (tiktok, 99800 vues)
+- Zoomer Primaris #warhammer40k #warhammer40kmeme #warhammer40khumor — curtisccoomber (tiktok, 200 vues)
+- Dark Age of Technology AI roasting the Tech Priest of The Mechanicus ( — Powfe (youtube, 1978 vues)
+- Iron Warriors and Kriegers...Truly Kindred Spirits | Warhammer 40K Mem — Chrono The Harlequin (youtube, 148483 vues)
+- Fighting Tyranids SUCKS #warhammer40k #warhammer #warhammercommunity . — deadliftsforthedarkgods (tiktok, 2106 vues)
+- Tech Priest and Mekboy Have A Debate | Warhammer 40K Meme Dub — Chrono The Harlequin (youtube, 4593 vues)
+- PIZZA featuring Baldermort | a Blood Angels 40k Parody — Barry Walts (youtube, 891295 vues)
+- How to Tell the Assassin Temples Apart #warhammer40k #meme #assassins — curtisccoomber (tiktok, 236 vues)
+- The World Eaters #40k #warhammercommunity #worldeaters #warhammer #sp. — kharn.13.7 (tiktok, 2001 vues)
+- I need a hero 🗣🔥 (special 400 followers)  . ultramarines edit (nightl. — doodxyy (tiktok, 72500 vues)
+- "Come on Jaghatai this ancient terran hymn is a banger!" #warhammer40. — the_barberik2.0 (tiktok, 295 vues)
 
 ## Pourquoi pas encore postés
 
-- 914 × hors Warhammer / pas dans ton style
-- 136 × style déjà pris aujourd'hui / trop souvent
-- 51 × pas en anglais
-- 25 × créateur déjà posté récemment
-- 20 × trop de clips du même créateur (diversité)
-- 16 × déjà sur ton compte
+- 940 × hors Warhammer / pas dans ton style
+- 90 × trop de clips du même créateur (diversité)
+- 30 × pas en anglais
+- 24 × créateur déjà posté récemment
 - 14 × durée hors limites
-- 5 × créateur exclu (LichkeanVO...)
+- 13 × sujet déjà traité récemment
+- 12 × déjà sur ton compte
+- 4 × créateur exclu (LichkeanVO...)

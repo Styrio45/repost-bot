@@ -10520,6 +10520,66 @@
         "instagram": "18125263067468739"
       },
       "errors": {}
+    },
+    {
+      "key": "instagram:18125423042591019",
+      "url": "https://www.instagram.com/reel/DhBe8WnNPtC/",
+      "title": "Terminus Decree In Practice | Warhammer 40000 animation",
+      "uploader": "TheDiamondMan3",
+      "label": "imported",
+      "fit_score": null,
+      "hashes": [
+        "961bb072d3ac58b3",
+        "c10e7e1bf100cf37",
+        "f140619e9c4ff217",
+        "f28955706a6a697a",
+        "0000000000000000"
+      ],
+      "posted_at": "2026-12-16T20:51:24+00:00",
+      "results": {
+        "instagram": "18125423042591019"
+      },
+      "errors": {}
+    },
+    {
+      "key": "instagram:17968655307032860",
+      "url": "https://www.instagram.com/reel/DhCzEUvP6oV/",
+      "title": "What Happened to Sanguinius’s Body After the Battle with Horus？",
+      "uploader": "cultofthetraitor",
+      "label": "imported",
+      "fit_score": null,
+      "hashes": [
+        "daea39100d3de8c7",
+        "f63c091f80c87cfc",
+        "9ca2649b89267eb6",
+        "ce8c314f4eb0276d",
+        "c03f123b3c95caf1"
+      ],
+      "posted_at": "2026-12-17T08:56:21+00:00",
+      "results": {
+        "instagram": "17968655307032860"
+      },
+      "errors": {}
+    },
+    {
+      "key": "instagram:18151353544575189",
+      "url": "https://www.instagram.com/reel/DhCzf9vBMYQ/",
+      "title": "Astartes 2 Deathwatch Terminator Squad Marines",
+      "uploader": "MarcusVance",
+      "label": "imported",
+      "fit_score": null,
+      "hashes": [
+        "efe601f1c2a11c9e",
+        "efe601f0c0a91f1e",
+        "f7e940f4e0221d1f",
+        "efe601f142f01c5e",
+        "efe701f0e20d1e8c"
+      ],
+      "posted_at": "2026-12-17T09:00:40+00:00",
+      "results": {
+        "instagram": "18151353544575189"
+      },
+      "errors": {}
     }
   ],
   "rejected": {
@@ -10659,7 +10719,8 @@
     "2026-12-13",
     "2026-12-14",
     "2026-12-15",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-17"
   ],
   "checkpoints_done": [],
   "post_slots": [
@@ -10674,6 +10735,7 @@
     "2026-12-15T16:00:00+01:00",
     "2026-12-15T22:00:00+01:00",
     "2026-12-16T16:00:00+01:00",
-    "2026-12-16T22:00:00+01:00"
+    "2026-12-16T22:00:00+01:00",
+    "2026-12-17T16:00:00+01:00"
   ]
 }
