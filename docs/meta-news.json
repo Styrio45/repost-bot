@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-17T13:18+00:00",
+ "generated": "2026-12-17T22:11+00:00",
  "bot": {
-  "state": "watch",
-  "text": "Meta a refusé 21 publication(s) du bot (dernière fois : 2026-12-16 23:03 UTC). même clip réessayé toutes les 20 min pendant ~2 h, clip gardé dans la réserve.",
+  "state": "blocked",
+  "text": "Meta a refusé 22 publication(s) du bot (dernière fois : 2026-12-17 17:04 UTC). même clip réessayé toutes les 20 min pendant ~2 h, clip gardé dans la réserve.",
   "first": "2026-12-14T10:13:50+00:00",
-  "last": "2026-12-16T23:03:18+00:00"
+  "last": "2026-12-17T17:04:22+00:00"
  },
  "items": [
   {
@@ -14,6 +14,33 @@
    "url": "https://github.com/lesankar/Site-lesankar/pull/8",
    "summary": "Antes: todo reel que o robô tenta publicar volta com o erro 2207085 (\"Fatal\", erro interno genérico) da Meta, na hora de publicar o container já pronto. Aconteceu com o reel-53 (13/12) e o reel-57 (16/12), três tentativas cada. Posts e stories saem normalmente. Os vídeos dos reels 52 a 56 têm áudio a 96 kHz, fora da especificação da Meta (máximo 48 kHz, 128 kbps). Depois: os reels 53 a 56 ficam d",
    "important": true,
+   "closed": true
+  },
+  {
+   "date": "2026-12-17",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Blup: Instagram cu rezervă prin video_url (adresă publică temporară)",
+   "url": "https://github.com/nocoderesult/No.code.Vvs/pull/13",
+   "summary": "## De ce Încărcarea directă pe Instagram (`rupload.facebook.com/ig-api-upload`) e refuzată cu `ProcessingFailedError` „unknown error”, chiar și cu fișierul făcut după specificația Reels (#12). Containerul rămâne în IN_PROGRESS. Facebook și YouTube merg. ## Ce face - Încărcarea directă trimite acum doar parametrii documentați pentru resumable (fără `share_to_feed`). Folosește adresa `uri` întoar",
+   "important": false,
+   "closed": true
+  },
+  {
+   "date": "2026-12-17",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Blup: copie pentru Instagram după specificația Reels (fără edit lists, AAC 48 kHz)",
+   "url": "https://github.com/nocoderesult/No.code.Vvs/pull/12",
+   "summary": "## De ce Și cu versiunea corectă în adresă (#10), Instagram a respins încărcarea cu `ProcessingFailedError` 500. Fișierul randat are edit lists (`elst`), din cauza B-frames și a întârzierii encoderului AAC. Specificația Reels a API-ului le interzice: fără edit lists, moov la început, AAC de maximum 48 kHz. ## Ce face - `meta.ig_ready`: copia pentru Instagram e H.264 High fără B-frames, cu GOP î",
+   "important": false,
+   "closed": true
+  },
+  {
+   "date": "2026-12-17",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Blup: versiunea Graph API nu mai poate fi goală + starea postărilor în verificare",
+   "url": "https://github.com/nocoderesult/No.code.Vvs/pull/10",
+   "summary": "## De ce Prima postare reală a eșuat pe Instagram (EN și RO) cu `ProcessingFailedError` 500. Cauza: GitHub transmite `GRAPH_VERSION` ca șir gol când variabila repo-ului nu e setată, iar `os.environ.get(\"GRAPH_VERSION\", \"v23.0\")` păstra șirul gol. Adresa de încărcare ieșea `rupload.facebook.com/ig-api-upload// `, adică fără versiune. ## Ce face - `meta.py`: `os.environ.get(\"GRAPH_VERSION\") or",
+   "important": false,
    "closed": true
   },
   {
@@ -37,38 +64,11 @@
   {
    "date": "2026-12-17",
    "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Add Clipper Army system design (17 Dec)",
-   "url": "https://github.com/Selva461/Clipper-army/pull/6",
-   "summary": "_Requested by **Avles** · [project thread](https://claude.ai/code/project/chan_017LtSJViRMVHzkbb2sbhhxf?thread=cmsg_017LtSJViRMVHzkbb2sbhhxfEYBnrdmTAoidfizBfuLu9J)_ Adds `docs/research/system-design-2026-12-17.md`: the full Clipper Army system design. - Requirements and back-of-envelope sizing (YouTube 100 uploads/day per API proj",
-   "important": false,
-   "closed": false
-  },
-  {
-   "date": "2026-12-17",
-   "source": "Même problème chez un autre développeur (GitHub)",
    "title": "Indienen vóór 11:38: 1 nieuwe clip(s)",
    "url": "https://github.com/oliteaitl-max/clip-automaat/issues/7",
    "summary": "**Indienen vóór 11:38** op cliparmy.nl (Campagnes > campagne openen > Submit Video). - Intents Festival 2026 – youtube: https://youtube.com/shorts/UXzK8Ak5fYw **Mislukt:** - instagram: Instagram upload: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
    "important": false,
    "closed": false
-  },
-  {
-   "date": "2026-12-16",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Instagram-da şəxsi video üçün emalı növbədən əvvəl başlat və vaxt həddini düzəlt",
-   "url": "https://github.com/8ulduz/8ulduz/pull/1032",
-   "summary": "İkinci canlı ölçüdə Instagram uzun fayl üçün ProcessingFailedError qaytardı. V2 emalı bütün videolarda 60 saniyə ilə məhdudlaşdırırdı. Şəxsi videoda platforma müştərisinin müddətə uyğun gözləməsini bərpa et. Təzə xəbərin 4 dəqiqə həddini saxla. Təsdiqlənmiş şifrəli şəxsi növbədə 15 dəqiqəlik fasilə zamanı mövcud müvəqqəti R2 ünvanı ilə yalnız dərcsiz Instagram konteyneri hazırla. Müvəqqəti məluma",
-   "important": false,
-   "closed": true
-  },
-  {
-   "date": "2026-12-16",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Reel Instagram: dopo un caricamento in errore si aspetta al massimo 60 s",
-   "url": "https://github.com/areacriticaprontosoccorso/Newsletter-NIV/pull/76",
-   "summary": "## Cosa cambia Dopo un caricamento del Reel che risponde con errore (`ProcessingFailedError`), se il contenitore risulta «In Progress» si aspetta al massimo 60 s (`ATTESA_RECUPERO_S`) invece di 300 s; se non finisce si ricomincia come prima (nuovo contenitore, poi strada da GitHub, poi da Facebook). Nessun cambio per i caricamenti senza errore o per la strada da GitHub. ## Perche' La modifica del",
-   "important": false,
-   "closed": true
   },
   {
    "date": "2026-12-14",
