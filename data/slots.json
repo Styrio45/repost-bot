@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T23:03:19+00:00",
+ "updated": "2026-12-17T14:44:24+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -68,6 +68,16 @@
    "title": "my chaos termies so far, lots of fun with the iron warriors one. not so much the world eaters one :p",
    "creator": "xaratangasrevenge",
    "detail": "Instagram (Meta) refuse les vidéos à cause d'une panne de son côté, pas à cause du clip"
+  },
+  "2026-12-17T16:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-17T14:44:24+00:00",
+   "title": "Mechanicus Keep OUT! comic is by Ruoyuart (all platforms) and can be found on ruohammer.com",
+   "creator": "oruzekuvo"
+  },
+  "2026-12-17T22:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-17T14:44:24+00:00"
   }
  }
 }
