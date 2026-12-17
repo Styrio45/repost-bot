@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:04:23+00:00",
+ "updated": "2026-12-17T20:44:17+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -78,7 +78,9 @@
   },
   "2026-12-17T22:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-17T14:44:24+00:00"
+   "updated": "2026-12-17T20:44:17+00:00",
+   "title": "Warhammer 40K World Eaters edit",
+   "creator": "averageduckenjoyer"
   }
  }
 }
