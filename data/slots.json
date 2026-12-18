@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T16:31:55+00:00",
+ "updated": "2026-12-18T16:58:10+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -85,10 +85,10 @@
   },
   "2026-12-18T16:00:00+01:00": {
    "state": "retrying",
-   "updated": "2026-12-18T16:31:55+00:00",
+   "updated": "2026-12-18T16:58:10+00:00",
    "title": "How to Tell the Assassin Temples Apart",
    "creator": "curtisccoomber",
-   "detail": "Meta refuse la publication (erreur 2207085) - nouvel essai 4/5 dans 20 min"
+   "detail": "Meta refuse la publication (erreur 2207085) - nouvel essai 5/5 dans 20 min"
   },
   "2026-12-18T22:00:00+01:00": {
    "state": "pending",
