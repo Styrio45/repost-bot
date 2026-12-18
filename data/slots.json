@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T16:58:10+00:00",
+ "updated": "2026-12-18T20:43:06+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -92,7 +92,9 @@
   },
   "2026-12-18T22:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-18T14:43:54+00:00"
+   "updated": "2026-12-18T20:43:06+00:00",
+   "title": "How to Tell the Assassin Temples Apart",
+   "creator": "curtisccoomber"
   }
  }
 }
