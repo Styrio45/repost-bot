@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T05:31+00:00",
+ "generated": "2026-12-18T12:55+00:00",
  "bot": {
   "state": "watch",
   "text": "Meta a refusé 22 publication(s) du bot (dernière fois : 2026-12-17 17:04 UTC). même clip réessayé toutes les 20 min pendant ~2 h, clip gardé dans la réserve.",
@@ -7,6 +7,33 @@
   "last": "2026-12-17T17:04:22+00:00"
  },
  "items": [
+  {
+   "date": "2026-12-18",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Instagram Reels preflight lets over-limit video through when media probe is missing",
+   "url": "https://github.com/genfeedai/genfeed.ai/issues/13602",
+   "summary": "Related to #13536. Production evidence from Dec 18. An Instagram Reel marked valid reached delivery despite a media_probe_unavailable warning. Independent ffprobe of the attached H.264 media showed 43.74 Mbps video and 255 kbps AAC. Meta lists a 25 Mbps maximum video bitrate and 128 kbps audio in https://www.postman.com/meta/instagram/documentation/6yqw8pt/instagram-api . The prepared publish and",
+   "important": true,
+   "closed": false
+  },
+  {
+   "date": "2026-12-18",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Normalize Instagram Reel MP4 before resumable upload",
+   "url": "https://github.com/govindaala/got-project/pull/127",
+   "summary": "## Diagnosis The latest test-only upload (run #5) passed token, Page task, Page-to-Instagram linking, identity, and resumable-container creation. It failed only during binary upload with HTTP 400 `ProcessingFailedError` after 33.9 seconds. Inspection of the exact source MP4 showed: - H.264 High, 1080x1920, 30fps, but pixel format `yuvj420p` (full-range) - AAC mono at 24 kHz - `moov` atom already",
+   "important": false,
+   "closed": true
+  },
+  {
+   "date": "2026-12-18",
+   "source": "Même problème chez un autre développeur (GitHub)",
+   "title": "Indienen vóór 13:10: 1 nieuwe clip(s)",
+   "url": "https://github.com/oliteaitl-max/clip-automaat/issues/14",
+   "summary": "Nieuwe clip(s) gepost. Indienen vóór 13:10 op cliparmy.nl (Campagnes > campagne openen > Submit Video). - SBMG in Ziggo Dome – youtube: https://youtube.com/shorts/dHTOoLn99zw **Mislukt:** - instagram: Instagram upload: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+   "important": false,
+   "closed": false
+  },
   {
    "date": "2026-12-17",
    "source": "Même problème chez un autre développeur (GitHub)",
@@ -49,24 +76,6 @@
    "title": "Posten mislukt om 14:12",
    "url": "https://github.com/oliteaitl-max/clip-automaat/issues/9",
    "summary": "**Mislukt:** - instagram: Instagram upload: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
-   "important": false,
-   "closed": false
-  },
-  {
-   "date": "2026-12-17",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Indienen vóór 16:11: 1 nieuwe clip(s)",
-   "url": "https://github.com/oliteaitl-max/clip-automaat/issues/8",
-   "summary": "**Indienen vóór 16:11** op cliparmy.nl (Campagnes > campagne openen > Submit Video). - Intents Festival 2026 – youtube: https://youtube.com/shorts/hI1BXrVboLw **Mislukt:** - instagram: Instagram upload: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
-   "important": false,
-   "closed": false
-  },
-  {
-   "date": "2026-12-17",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Indienen vóór 11:38: 1 nieuwe clip(s)",
-   "url": "https://github.com/oliteaitl-max/clip-automaat/issues/7",
-   "summary": "**Indienen vóór 11:38** op cliparmy.nl (Campagnes > campagne openen > Submit Video). - Intents Festival 2026 – youtube: https://youtube.com/shorts/UXzK8Ak5fYw **Mislukt:** - instagram: Instagram upload: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
    "important": false,
    "closed": false
   },
@@ -132,15 +141,6 @@
    "summary": "Mark, 12 Dec 2026: \"gaat die bouw in open reel nog live? dat moet ook op commando kunnen indien het niet automatisch lukt\". Issue #364: `media_publish` answered `-1/2207085 Fatal` to three FINISHED containers of the approved `reel-updates-open` (with and without the Collab). **What #364 showed (read-only checks tonight)** - Token: `instagram_basic`, `instagram_content_publish` granted; quota 0/10",
    "important": true,
    "closed": true
-  },
-  {
-   "date": "2026-12-12",
-   "source": "Même problème chez un autre développeur (GitHub)",
-   "title": "Reels: media_publish answers -1/2207085 \"Fatal\" on a FINISHED reel container (reel-updates-open, 12 Dec)",
-   "url": "https://github.com/MWest2020/bazibo/issues/364",
-   "summary": "The first reel through the API, `reel-updates-open` (approved by Mark), did not go out on 12 Dec. **Facts** - `POST /17841466631602586/media_publish` → `HTTP 400 OAuthException -1/2207085: Fatal` (Meta does not document 2207085; other projects report it as \"Generic internal error\" for reels). - 19:05 and 19:21: container `17932210287221054` with `collaborators=[\"markwesterweel\"]`, `status_code=FI",
-   "important": true,
-   "closed": false
   }
  ],
  "notes": []
