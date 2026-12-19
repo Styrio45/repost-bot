@@ -14,6 +14,10 @@ on:
         description: "Optional: one YouTube/TikTok link to process instead of searching (with upload-test or now)"
         required: false
         default: ""
+      count:
+        description: "With now: how many clips to send, one minute apart (max 5)"
+        required: false
+        default: "1"
 
 permissions:
   contents: write
@@ -81,13 +85,14 @@ jobs:
           YTDLP_COOKIES_FILE: cookies.txt
           MODE: ${{ github.event.inputs.mode || 'scheduled' }}
           LINK: ${{ github.event.inputs.url }}
+          COUNT: ${{ github.event.inputs.count }}
         run: |
           if [ -n "$LINK" ]; then
             if [ "$MODE" = "now" ]; then python -m bot.main --now --url "$LINK"; else python -m bot.main --upload-test --url "$LINK"; fi
             exit 0
           fi
           case "$MODE" in
-            now)     python -m bot.main --now ;;
+            now)     python -m bot.main --now --count "${COUNT:-1}" ;;
             dry-run) python -m bot.main --dry-run ;;
             upload-test) python -m bot.main --upload-test ;;
             tiktok-test) python -m bot.main --tiktok-test ;;

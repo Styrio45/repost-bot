@@ -516,6 +516,7 @@ def tiktok_test() -> None:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--now", action="store_true", help="post immediately, ignore the 12:00 schedule")
+    ap.add_argument("--count", type=int, default=1, help="with --now: how many clips, one minute apart")
     ap.add_argument("--dry-run", action="store_true", help="pick clips but do not post")
     ap.add_argument("--upload-test", action="store_true",
                     help="pick clips and upload them to Instagram WITHOUT publishing (invisible test)")
@@ -604,7 +605,8 @@ def main():
     if cfg["caption"].get("hashtags") == "auto":
         cfg["caption"]["hashtags"] = []
     # --now = catch up one missed slot right away (one clip); dry runs preview the whole day
-    slots = [run_slot] if run_slot else ([now] if args.now and not args.dry_run else campaign.slot_times(cfg, today))
+    slots = [run_slot] if run_slot else ([now + timedelta(minutes=k) for k in range(max(1, min(args.count, 5)))]
+                                         if args.now and not args.dry_run else campaign.slot_times(cfg, today))
     queued = []
     from .posters import instagram as _ig
     for q in manual.ready_queue(hist):
