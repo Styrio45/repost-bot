@@ -142,6 +142,37 @@ def _upload(path: str, h: dict, init_url: str, extra: dict, caption: str = "") -
                 "Content-Range": f"bytes {start}-{end}/{size}"})
             if r.status_code not in (200, 201, 206):
                 raise RuntimeError(f"TikTok upload chunk {i} failed: {r.status_code} {r.text[:300]}")
+    if "inbox" in init_url:
+        # Check that TikTok really delivered it to the inbox (a publish_id alone proves nothing)
+        st = {}
+        for _ in range(40):
+            time.sleep(5)
+            st = _check(requests.post(f"{API}/post/publish/status/fetch/", headers=h, timeout=30,
+                                      json={"publish_id": publish_id}))
+            if st.get("status") in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE", "FAILED"):
+                break
+        print(f"[tiktok] TikTok status for {publish_id}: {st}")
+        if st.get("status") == "FAILED":
+            raise RuntimeError(f"TikTok refused the draft: {st.get('fail_reason') or st}")
+        if st.get("status") not in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE"):
+            print("[tiktok] WARNING: TikTok has not confirmed the delivery yet")
     if caption:
         print(f"[tiktok] sent to your TikTok drafts/inbox. Caption to paste:\n{caption}")
     return publish_id
+
+
+def account(h: dict | None = None) -> dict:
+    """Which TikTok account the saved authorization belongs to."""
+    h = h or {"Authorization": f"Bearer {_access_token()}"}
+    r = requests.get(f"{API}/user/info/", headers=h, timeout=30,
+                     params={"fields": "open_id,display_name,username,avatar_url"})
+    try:
+        return r.json()
+    except Exception:
+        return {"http": r.status_code, "text": r.text[:300]}
+
+
+def status(publish_id: str, h: dict | None = None) -> dict:
+    h = h or {"Authorization": f"Bearer {_access_token()}"}
+    return requests.post(f"{API}/post/publish/status/fetch/", headers=h, timeout=30,
+                         json={"publish_id": publish_id}).json()

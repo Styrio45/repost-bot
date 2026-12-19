@@ -77,6 +77,7 @@ jobs:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_IDS: "v_inbox_file~v2.7721140564179159062 v_inbox_file~v2.7721140523901372438 v_inbox_file~v2.7721140930304198678"
           YTDLP_COOKIES_FILE: cookies.txt
           MODE: ${{ github.event.inputs.mode || 'scheduled' }}
           LINK: ${{ github.event.inputs.url }}

@@ -5,6 +5,7 @@
     python -m bot.main --dry-run  # pick clips and show decisions, post nothing
 """
 import argparse
+import json
 import os
 import shutil
 import sys
@@ -480,24 +481,20 @@ def single_url(cfg, hist, url: str, publish: bool) -> None:
 
 
 def tiktok_test() -> None:
-    """Pick one clip and send it to your TikTok drafts (inbox). Nothing is published."""
+    """Which TikTok account is connected, and what happened to the last drafts sent. Uploads nothing."""
     from .posters import tiktok
     cfg = load_config()
     hist = load_history()
-    clips = pick_clips(cfg, hist, 1, extra=manual.as_history_entries())
-    lines = [f"# TikTok draft test {datetime.now(ZoneInfo(cfg['timezone'])):%d/%m/%Y %H:%M}", ""]
-    if not clips:
-        lines.append("No clip found to test with.")
-    else:
-        c = clips[0]
-        path = media.make_vertical(c["path"])
-        cap = build_caption(cfg, c)[1]
-        try:
-            pid = tiktok.post(path, cap, dict(cfg["targets"]["tiktok"], mode="draft"))
-            lines += [f"- Clip: {c['title']} ({c['url']})", f"- **TikTok: OK, sent to your drafts (publish_id {pid})**",
-                      "", "Caption to paste:", "```", cap, "```"]
-        except Exception as e:
-            lines.append(f"- **TikTok: FAILED - {str(e)[:500]}**")
+    h = {"Authorization": f"Bearer {tiktok._access_token()}"}
+    lines = [f"# TikTok check {datetime.now(ZoneInfo(cfg['timezone'])):%d/%m/%Y %H:%M}", ""]
+    acc = tiktok.account(h)
+    lines += ["## Connected account", "```", json.dumps(acc, ensure_ascii=False)[:800], "```", ""]
+    sent = [(p.get("posted_at", ""), p.get("title", "")[:60], p["results"]["tiktok"])
+            for p in hist["posted"] if (p.get("results") or {}).get("tiktok")][-8:]
+    sent += [("", "(test run 19/12)", x) for x in os.environ.get("TIKTOK_IDS", "").split() if x]
+    lines.append("## Last drafts sent")
+    for at, title, pid in sent:
+        lines.append(f"- {at} {title} -> {json.dumps(tiktok.status(pid, h), ensure_ascii=False)[:400]}")
     (ROOT / "reports").mkdir(exist_ok=True)
     (ROOT / "reports" / "last-tiktok-test.md").write_text("\n".join(lines) + "\n")
     log("\n".join(lines))
