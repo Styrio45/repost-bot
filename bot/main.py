@@ -718,7 +718,9 @@ def main():
                 time.sleep(20 * 60)
                 out = publish(cfg, clip)
                 continue
-            if tries >= 2:
+            if tries >= 2 or "spam_risk" in err or "pending" in err.lower():
+                if "spam_risk" in err or "pending" in err.lower():
+                    log("TikTok limit reached (too many drafts waiting in your inbox): publish or delete them")
                 break
             # Instagram refused this video: never lose the slot, take another clip right away
             tries += 1
