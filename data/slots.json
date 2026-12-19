@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:41:12+00:00",
+ "updated": "2026-12-19T23:42:43+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -125,10 +125,11 @@
    "detail": "problème inconnu"
   },
   "2026-12-19T23:40:03.286763+00:00": {
-   "state": "working",
-   "updated": "2026-12-19T23:41:12+00:00",
+   "state": "failed",
+   "updated": "2026-12-19T23:42:43+00:00",
    "title": "The World Eaters 👀👀👀 do yall get it i like used the song the one from...",
-   "creator": "kharn.13.7"
+   "creator": "kharn.13.7",
+   "detail": "problème inconnu"
   },
   "2026-12-20T13:00:00+01:00": {
    "state": "pending",
