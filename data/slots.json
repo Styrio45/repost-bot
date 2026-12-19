@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T22:09:20+00:00",
+ "updated": "2026-12-19T22:11:56+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -97,10 +97,11 @@
    "creator": "curtisccoomber"
   },
   "2026-12-19T22:07:49.571012+00:00": {
-   "state": "working",
-   "updated": "2026-12-19T22:09:20+00:00",
+   "state": "failed",
+   "updated": "2026-12-19T22:11:56+00:00",
    "title": "Zoomer Primaris",
-   "creator": "curtisccoomber"
+   "creator": "curtisccoomber",
+   "detail": "problème inconnu"
   }
  }
 }
