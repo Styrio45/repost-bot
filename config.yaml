@@ -17,6 +17,24 @@ post_times: ["13:00", "16:00", "22:00"]   # your best hours; cron-job.org trigge
 # Creators never reposted, whatever their clips (names or @handles, any case)
 blocked_creators: ["LichkeanVO", "lichkean"]
 
+# NEVER repost official content (Games Workshop / Warhammer+ / game publishers):
+# it is what got the Instagram account disabled on 18 Dec 2026. A clip is refused if its
+# creator is one of these accounts, or its title/description matches the patterns below
+# ("Games Workshop" alone is not a pattern: fan animations mention it in their disclaimer).
+official_block:
+  creators: ["warhammer", "warhammerofficial", "warhammer40000", "warhammer40k", "warhammerplus",
+             "warhammertv", "warhammercommunity", "gamesworkshop", "gamesworkshopofficial",
+             "blacklibrary", "forgeworld", "warhammeranimation", "warhammerageofsigmar",
+             "focusentertainment", "saberinteractive", "spacemarinegame", "warhammerspacemarine",
+             "fatshark", "darktide", "owlcatgames", "creativeassembly", "totalwar",
+             "frontierdevelopments", "relicentertainment", "relic", "dawnofwar", "boltgungame",
+             "secretlevel", "primevideo", "amazonprimevideo"]
+  patterns: ["warhammer\\s*\\+", "warhammer\\s*plus", "\\btrailers?\\b", "\\bteasers?\\b",
+             "\\bofficial\\b", "\\bcinematic trailer\\b", "\\bannouncement\\b", "\\breveal\\b",
+             "astartes\\s*(ii|2)\\b", "astartes\\s*(episode|ep\\.?|part)\\s*\\d", "syama", "secret level",
+             "angels of death", "hammer and bolter", "pariah nexus", "helsreach", "interrogator",
+             "the exodite", "broken blade", "warhammer\\s*tv", "henry cavill", "amazon"]
+
 # Your PC never posts by itself: GitHub (triggered by cron-job.org) is the only automatic poster.
 # The PC tools stay available for manual use (clipboard_poster, post_now).
 pc:
@@ -217,7 +235,7 @@ style:
 # Big release: repost it as soon as it is out.
 # mode: best = only its most action-packed part (one Reel); all = the whole video in parts
 event:
-  enabled: true
+  enabled: false                   # official Warhammer release = never reposted
   mode: best
   best_part_sec: 90
   name: "Astartes II"
@@ -267,7 +285,7 @@ dedupe:
 # Where it posts
 targets:
   instagram:
-    enabled: true
+    enabled: false                 # account disabled by Instagram on 18 Dec 2026 (copyright): TikTok only
     share_to_feed: true            # Reel also shows in your profile grid
     also_story: true               # every Reel is also posted as a Story (max 60 s)
     api_version: v23.0
@@ -289,7 +307,7 @@ caption:
   max_hashtags: 10
   # Claude copies the tone of your last 20 Instagram captions automatically.
   # You can also paste examples here instead.
-  learn_from_instagram: true
+  learn_from_instagram: false     # Instagram account disabled
   examples:
     - "Space racism"
     - "Ollanius Pius"

@@ -47,6 +47,7 @@ jobs:
           if [ -n "$YTDLP_COOKIES" ]; then printf '%s' "$YTDLP_COOKIES" > cookies.txt; echo "cookies: $(wc -l < cookies.txt) lines"; else echo "cookies: secret YTDLP_COOKIES is missing"; fi
 
       - name: Import your newest Instagram reels (so manual posts are never reposted)
+        if: false                      # Instagram account disabled (18 Dec 2026)
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -55,6 +56,7 @@ jobs:
         run: python scripts/import_instagram_history.py
 
       - name: Refresh your account profile (what you post, what performs)
+        if: false                      # Instagram account disabled (18 Dec 2026)
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}

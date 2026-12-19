@@ -190,6 +190,10 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
                     log("YouTube is blocking downloads from this server (bot check): skipping YouTube today")
             incidents.record("download", sources.LAST_ERROR or "download failed", "handled")
             continue  # maybe temporary; try again another day
+        if variety.official(cfg, clip):     # the full description can reveal official footage
+            hist["rejected"][c["key"]] = "official content"
+            log(f"skipped {c['key']}: official Warhammer / publisher content")
+            continue
         info = media.probe(clip["path"])
         if can_cut and info["duration"] > cfg["max_duration_sec"]:
             clip["path"] = media.best_segment(clip["path"], lv.get("clip_length_sec", 60))
@@ -612,7 +616,10 @@ def main():
             d = cfg["dedupe"]
             dup = dedupe.is_duplicate(pc["hashes"], hist["posted"], d["frame_distance"], d["matching_frames"])
             why = variety.check(cfg, pc, hist["posted"], [])
-            if dup or (why and why.startswith("same title")):   # never a recycled post, even planned
+            if variety.official(cfg, pc):                       # never official content, even planned
+                log("planned clip is official Warhammer / publisher content: never reposted; a searched clip takes the slot")
+                entry["skipped"] = "official content"
+            elif dup or (why and why.startswith("same title")):   # never a recycled post, even planned
                 log(f"planned clip already on the account ({dup['key'] if dup else why}): a searched clip takes the slot")
                 entry["skipped"] = "already posted"
             else:

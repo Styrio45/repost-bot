@@ -25,8 +25,23 @@ def creator(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", (name or "").lower())
 
 
+def official(cfg: dict, clip: dict) -> bool:
+    """Official Games Workshop / Warhammer+ / game-publisher content: never reposted (config: official_block)."""
+    ob = cfg.get("official_block") or {}
+    bad = {creator(b) for b in ob.get("creators") or []}
+    who = {creator(clip.get("uploader")), creator(clip.get("uploader_handle")),
+           creator(clip.get("credit")), creator(clip.get("channel"))} - {""}
+    url = (clip.get("url") or "").lower()
+    if bad & who or any(f"@{b}/" in url or url.endswith(f"@{b}") or f"/@{b}?" in url for b in bad):
+        return True
+    text = " ".join(str(clip.get(k) or "") for k in ("title", "caption", "description"))
+    return any(re.search(p, text, re.I) for p in ob.get("patterns") or [])
+
+
 def blocked(cfg: dict, clip: dict) -> bool:
-    """Creators you never want reposted (config: blocked_creators)."""
+    """Creators you never want reposted (config: blocked_creators) and official content (official_block)."""
+    if official(cfg, clip):
+        return True
     bad = {creator(b) for b in cfg.get("blocked_creators") or []}
     who = {creator(clip.get("uploader")), creator(clip.get("uploader_handle")), creator(clip.get("credit"))}
     url = (clip.get("url") or "").lower()
