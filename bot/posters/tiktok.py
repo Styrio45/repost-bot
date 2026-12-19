@@ -69,8 +69,24 @@ def post(path: str, caption: str, tcfg: dict) -> str:
     mode 'direct': posted directly (private until TikTok approves the app)."""
     token = _access_token()
     h = {"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8"}
-    if tcfg.get("mode", "draft") == "draft":
-        return _upload(path, h, f"{API}/post/publish/inbox/video/init/", {}, caption)
+    mode = tcfg.get("mode", "auto")
+    if mode == "auto":
+        # Direct post carries the full caption (title, @credit, hashtags). An app TikTok has not
+        # audited yet may only post privately: then you just switch the post to public.
+        try:
+            return post(path, caption, dict(tcfg, mode="direct"))
+        except Exception as e:
+            print(f"[tiktok] direct post not possible ({str(e)[:200]}); sending to your drafts instead")
+            mode = "draft"
+    if mode == "draft":
+        try:   # some TikTok versions pre-fill the caption of an inbox draft
+            return _upload(path, h, f"{API}/post/publish/inbox/video/init/",
+                           {"post_info": {"title": caption[:2200]}}, caption)
+        except RuntimeError as e:
+            if "upload chunk" in str(e):
+                raise
+            print(f"[tiktok] draft with caption refused ({str(e)[:160]}); draft without caption")
+            return _upload(path, h, f"{API}/post/publish/inbox/video/init/", {}, caption)
 
     info = _check(requests.post(f"{API}/post/publish/creator_info/query/", headers=h, timeout=30))
     privacy = tcfg.get("privacy", "PUBLIC_TO_EVERYONE")
@@ -93,6 +109,7 @@ def post(path: str, caption: str, tcfg: dict) -> str:
                         "chunk_size": chunk, "total_chunk_count": count},
     }))
     publish_id, upload_url = init["publish_id"], init["upload_url"]
+    print(f"[tiktok] direct post as {privacy} with caption:\n{caption}")
 
     with open(path, "rb") as f:
         for i in range(count):

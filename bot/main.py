@@ -240,7 +240,9 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
     return picked
 
 
-def build_caption(cfg, clip) -> tuple[str, str]:
+def build_caption(cfg, clip, platform: str = "") -> tuple[str, str]:
+    """title / credit / hashtags. On TikTok the credit is an @mention of the creator's TikTok
+    account (clickable, they get notified) when the clip comes from TikTok."""
     cap = clip.get("caption") or clip["title"]
     credit = ""
     if cfg["caption"].get("credit"):
@@ -250,8 +252,12 @@ def build_caption(cfg, clip) -> tuple[str, str]:
             username = handle.lstrip("@").replace(" ", "")
             if username.isdigit():                        # a numeric account id is not a credit
                 username = planned.credit_name(clip, clip.get("url", "")).replace(" ", "")
-            credit = cfg["caption"].get("credit_format", "🎥 @{username}").format(username=username)
-    tags = " ".join(cfg["caption"].get("hashtags", []))
+            fmt = cfg["caption"].get("credit_format", "🎥 @{username}")
+            if platform == "tiktok" and "tiktok.com" in (clip.get("url") or "") and username:
+                fmt = cfg["targets"].get("tiktok", {}).get("credit_format", "All credits to @{username}")
+            credit = fmt.format(username=username)
+    have = {w.lower() for w in cap.split() if w.startswith("#")}
+    tags = " ".join(t for t in cfg["caption"].get("hashtags", []) if t.lower() not in have)
     full = "\n".join(x for x in [cap, credit, tags] if x)
     return cap, full
 
@@ -309,7 +315,7 @@ def publish(cfg, clip) -> dict:
     ig_on = t.get("instagram", {}).get("enabled")
     if t["tiktok"]["enabled"] and not clip.get("skip_tiktok") and (results.get("instagram") or not ig_on):   # same clip as Instagram, never a refused one
         try:
-            results["tiktok"] = tiktok.post(path, full_cap, t["tiktok"])
+            results["tiktok"] = tiktok.post(path, build_caption(cfg, clip, "tiktok")[1], t["tiktok"])
             log(f"TikTok posted: publish_id={results['tiktok']}")
         except Exception as e:
             errors["tiktok"] = str(e)[:500]; log(f"TikTok FAILED: {e}")

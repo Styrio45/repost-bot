@@ -291,8 +291,11 @@ targets:
     api_version: v23.0
   tiktok:
     enabled: true                  # your TikTok pro account is connected (drafts mode)
-    mode: draft                    # draft = lands in your TikTok inbox, you tap Post
-                                   # direct = posted directly (private until TikTok approves the app)
+    mode: auto                     # auto = direct post WITH the full caption (title, @credit, hashtags);
+                                   #   falls back to a draft in your inbox if TikTok refuses
+                                   # draft = inbox only (TikTok does not let the caption be pre-filled)
+                                   # direct = direct post only (private until TikTok approves the app)
+    credit_format: "All credits to @{username}"   # @mention = clickable, the creator is notified
     privacy: PUBLIC_TO_EVERYONE    # unaudited TikTok apps must use SELF_ONLY
   youtube_shorts:
     enabled: false                 # not used; kept in case you want it later
