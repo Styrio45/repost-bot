@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T21:00:00+00:00",
+ "updated": "2026-12-19T22:09:18+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -94,6 +94,12 @@
    "state": "working",
    "updated": "2026-12-18T21:00:00+00:00",
    "title": "How to Tell the Assassin Temples Apart",
+   "creator": "curtisccoomber"
+  },
+  "2026-12-19T22:07:49.571012+00:00": {
+   "state": "pending",
+   "updated": "2026-12-19T22:09:18+00:00",
+   "title": "Zoomer Primaris",
    "creator": "curtisccoomber"
   }
  }
