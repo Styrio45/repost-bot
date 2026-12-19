@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T22:14:38+00:00",
+ "updated": "2026-12-19T22:14:44+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -104,10 +104,11 @@
    "detail": "problème inconnu"
   },
   "2026-12-19T22:14:16.733081+00:00": {
-   "state": "working",
-   "updated": "2026-12-19T22:14:38+00:00",
+   "state": "posted",
+   "updated": "2026-12-19T22:14:44+00:00",
    "title": "#warhammer40k #warhammer #40k #warhammer40kmemes #memes",
-   "creator": "aegonsdream"
+   "creator": "aegonsdream",
+   "detail": "dans tes brouillons TikTok : touche Publier"
   }
  }
 }
