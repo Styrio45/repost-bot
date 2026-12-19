@@ -7,6 +7,7 @@
 import argparse
 import json
 import os
+import re
 import shutil
 import sys
 import time
@@ -244,6 +245,11 @@ def build_caption(cfg, clip, platform: str = "") -> tuple[str, str]:
     """title / credit / hashtags. On TikTok the credit is an @mention of the creator's TikTok
     account (clickable, they get notified) when the clip comes from TikTok."""
     cap = clip.get("caption") or clip["title"]
+    if len(re.sub(r"[^\w]", "", re.sub(r"#\w+", "", cap or ""))) < 3:   # "•", emojis or hashtags only
+        desc = (clip.get("description") or "").strip().splitlines()
+        cap = next((l for l in desc if len(re.sub(r"[^\w]", "", re.sub(r"#\w+", "", l))) >= 3), "")
+        cap = cap[:150] or variety.topic(cfg, f"{clip.get('title', '')} {clip.get('description', '')}") or ""
+        cap = cap[:1].upper() + cap[1:]
     credit = ""
     if cfg["caption"].get("credit"):
         h = clip.get("uploader_handle") or ""
