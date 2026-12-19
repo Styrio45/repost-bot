@@ -10713,7 +10713,9 @@
     "tiktok:7175952523570760966": "duplicate of instagram:18114921862440164",
     "youtube:3_ACiPUjm9M": "duration 1369s",
     "youtube:TE75vWzseZ0": "duration 351s",
-    "tiktok:7040815987091918086": "Instagram refused the video: {'instagram': 'Instagram API error 400: {\\'error\\': {\\'message\\': \"Unsupported post request. Object with ID \\'17841469489743486\\' does not exist, cann"
+    "tiktok:7040815987091918086": "Instagram refused the video: {'instagram': 'Instagram API error 400: {\\'error\\': {\\'message\\': \"Unsupported post request. Object with ID \\'17841469489743486\\' does not exist, cann",
+    "tiktok:7040816602794691846": "Instagram refused the video: {}",
+    "tiktok:7699443643660127518": "Instagram refused the video: {}"
   },
   "post_days": [
     "2026-12-12",
@@ -10721,7 +10723,8 @@
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-19"
   ],
   "checkpoints_done": [],
   "post_slots": [

@@ -52,5 +52,22 @@
    }
   ],
   "last": "2026-12-17T17:04:22+00:00"
+ },
+ "new:{}": {
+  "diagnosis": "problème inconnu",
+  "resolution": "noté ; tu es prévenu pour qu'on ajoute la solution",
+  "count": 1,
+  "first": "2026-12-19T22:11:56+00:00",
+  "outcomes": {
+   "unresolved": 1
+  },
+  "examples": [
+   {
+    "at": "2026-12-19T22:11:56+00:00",
+    "where": "instagram",
+    "error": "{}"
+   }
+  ],
+  "last": "2026-12-19T22:11:56+00:00"
  }
 }
