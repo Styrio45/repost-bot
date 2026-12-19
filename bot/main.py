@@ -693,7 +693,9 @@ def main():
         out = publish(cfg, clip)
         tries = waits = 0
         seen_errors = []
-        while not out["results"].get("instagram") and not clip.get("container_id"):
+        # the slot is a success as soon as the MAIN target worked: Instagram if it is on, else TikTok
+        main_t = "instagram" if cfg["targets"].get("instagram", {}).get("enabled") else "tiktok"
+        while not out["results"].get(main_t) and not clip.get("container_id"):
             err = str(out["errors"])
             seen_errors.append(err)
             if ("2207085" in err or "ProcessingFailedError" in err) and waits < 5:
@@ -710,8 +712,8 @@ def main():
             # Instagram refused this video: never lose the slot, take another clip right away
             tries += 1
             if "2207085" not in err and "ProcessingFailedError" not in err:   # Meta's own server errors: the clip is fine, keep it
-                hist["rejected"][clip["key"]] = f"Instagram refused the video: {err[:150]}"
-            log(f"Instagram refused {clip['key']}; picking a replacement ({tries}/2)")
+                hist["rejected"][clip["key"]] = f"{main_t} refused the video: {err[:150]}"
+            log(f"{main_t} refused {clip['key']}; picking a replacement ({tries}/2)")
             done_today = [p for p in hist["posted"] if p.get("posted_at", "")[:10] == today.isoformat()]
             later = [c for c in clips if c is not clip]          # clips already planned for later slots
             repl = pick_clips(cfg, hist, 1, extra=manual.as_history_entries() + done_today + later + planned.history_entries(plan, entry),
@@ -722,18 +724,21 @@ def main():
             clip = repl[0]
             out = publish(cfg, clip)
         for err in dict.fromkeys(seen_errors):            # problem -> diagnosis -> resolution -> recorded
-            inc = incidents.record("instagram", err, "resolved" if out["results"].get("instagram") else "unresolved")
+            inc = incidents.record(main_t, err, "resolved" if out["results"].get(main_t) else "unresolved")
             log(f"problem: {inc['diagnosis']} -> {inc['resolution']}")
         for k in ("instagram_story", "tiktok"):
             if out["errors"].get(k):
                 incidents.record(k, out["errors"][k], "unresolved")
-        if not out["results"].get("instagram"):
+        if not out["results"].get(main_t):
             log(f"nothing could be posted for slot {i + 1}")
             failed_slots += 1
             last_error = seen_errors[-1] if seen_errors else str(out["errors"])
             status.update(sl, "failed", detail=incidents.diagnose(last_error)[1])
             continue
-        if not clip.get("container_id"):
+        if main_t == "tiktok":
+            status.update(sl, "posted", clip.get("caption") or clip.get("title", ""), clip.get("uploader", ""),
+                          detail="dans tes brouillons TikTok : touche Publier")
+        elif not clip.get("container_id"):
             status.update(sl, "confirming", clip.get("caption") or clip.get("title", ""), clip.get("uploader", ""),
                           detail="publié, vérification sur ton compte...")
             from .posters import instagram as _igc
