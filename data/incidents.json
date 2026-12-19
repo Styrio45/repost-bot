@@ -69,5 +69,59 @@
    }
   ],
   "last": "2026-12-19T22:11:56+00:00"
+ },
+ "new:{'tiktok': \"TikTok API error #: {'error': {'code': 'spam_risk_too_many_pending": {
+  "diagnosis": "problème inconnu",
+  "resolution": "noté ; tu es prévenu pour qu'on ajoute la solution",
+  "count": 3,
+  "first": "2026-12-19T23:40:08+00:00",
+  "outcomes": {
+   "unresolved": 3
+  },
+  "examples": [
+   {
+    "at": "2026-12-19T23:40:08+00:00",
+    "where": "tiktok",
+    "error": "{'tiktok': \"TikTok API error 400: {'error': {'code': 'spam_risk_too_many_pending_share', 'message': 'spam_risk_too_many_pending_share', 'log_id': '202612192340080941E1C2CBBF3C1E94EE'}}\"}"
+   },
+   {
+    "at": "2026-12-19T23:42:43+00:00",
+    "where": "tiktok",
+    "error": "{'tiktok': \"TikTok API error 400: {'error': {'code': 'spam_risk_too_many_pending_share', 'message': 'spam_risk_too_many_pending_share', 'log_id': '202612192342431394CD8234EBAF2C958E'}}\"}"
+   },
+   {
+    "at": "2026-12-19T23:44:27+00:00",
+    "where": "tiktok",
+    "error": "{'tiktok': \"TikTok API error 400: {'error': {'code': 'spam_risk_too_many_pending_share', 'message': 'spam_risk_too_many_pending_share', 'log_id': '20261219234427C54B345A9DDF1619D932'}}\"}"
+   }
+  ],
+  "last": "2026-12-19T23:44:27+00:00"
+ },
+ "new:TikTok API error #: {'error': {'code': 'spam_risk_too_many_pending_share', 'me": {
+  "diagnosis": "problème inconnu",
+  "resolution": "noté ; tu es prévenu pour qu'on ajoute la solution",
+  "count": 3,
+  "first": "2026-12-19T23:40:08+00:00",
+  "outcomes": {
+   "unresolved": 3
+  },
+  "examples": [
+   {
+    "at": "2026-12-19T23:40:08+00:00",
+    "where": "tiktok",
+    "error": "TikTok API error 400: {'error': {'code': 'spam_risk_too_many_pending_share', 'message': 'spam_risk_too_many_pending_share', 'log_id': '202612192340080941E1C2CBBF3C1E94EE'}}"
+   },
+   {
+    "at": "2026-12-19T23:42:43+00:00",
+    "where": "tiktok",
+    "error": "TikTok API error 400: {'error': {'code': 'spam_risk_too_many_pending_share', 'message': 'spam_risk_too_many_pending_share', 'log_id': '202612192342431394CD8234EBAF2C958E'}}"
+   },
+   {
+    "at": "2026-12-19T23:44:27+00:00",
+    "where": "tiktok",
+    "error": "TikTok API error 400: {'error': {'code': 'spam_risk_too_many_pending_share', 'message': 'spam_risk_too_many_pending_share', 'log_id': '20261219234427C54B345A9DDF1619D932'}}"
+   }
+  ],
+  "last": "2026-12-19T23:44:27+00:00"
  }
 }
