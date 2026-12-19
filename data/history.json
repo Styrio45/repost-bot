@@ -10600,6 +10600,26 @@
         "tiktok": "v_inbox_file~v2.7721141597844719638"
       },
       "errors": {}
+    },
+    {
+      "key": "tiktok:7714064817769827597",
+      "url": "https://www.tiktok.com/@hell5cream/video/7714064817769827597",
+      "title": "•",
+      "uploader": "hell5cream",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "cce63a9964cfa328",
+        "cce63b9964cda360",
+        "f03f20082f793ee3",
+        "cc62333799cce326",
+        "0000000000000000"
+      ],
+      "posted_at": "2026-12-20T00:32:24+01:00",
+      "results": {
+        "tiktok": "v_inbox_file~v2.7721161757695182870"
+      },
+      "errors": {}
     }
   ],
   "rejected": {
@@ -10745,7 +10765,8 @@
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-19"
+    "2026-12-19",
+    "2026-12-20"
   ],
   "checkpoints_done": [],
   "post_slots": [
