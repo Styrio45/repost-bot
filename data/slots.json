@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:31:15+00:00",
+ "updated": "2026-12-19T23:32:22+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -111,10 +111,11 @@
    "detail": "dans tes brouillons TikTok : touche Publier"
   },
   "2026-12-19T23:30:47.310969+00:00": {
-   "state": "working",
-   "updated": "2026-12-19T23:31:15+00:00",
+   "state": "posted",
+   "updated": "2026-12-19T23:32:22+00:00",
    "title": "•",
-   "creator": "hell5cream"
+   "creator": "hell5cream",
+   "detail": "dans tes brouillons TikTok : touche Publier"
   },
   "2026-12-20T13:00:00+01:00": {
    "state": "pending",
