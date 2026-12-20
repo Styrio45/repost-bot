@@ -1,29 +1,29 @@
-# Réserve de clips (19/12 23:39 UTC)
+# Réserve de clips (20/12 00:06 UTC)
 
-- **159 prêts** à poster, 136 pour plus tard, 1000 écartés, 0 postés
+- **158 prêts** à poster, 136 pour plus tard, 1000 écartés, 0 postés
 
 ## Les 20 prochains (meilleur score d'abord)
 
-- Fulgrim in Denial | Warhammer 40k meme dub — DreadAnon (youtube, 277703 vues)
-- the Celestial Lions make a friend :) #spacemarines #warmmer40k #histo. — dreadanon (tiktok, 101300 vues)
-- Eldar when the emperor's children pull up | Warhammer 40K Meme — Chrono The Harlequin (youtube, 12012 vues)
+- Eldar Harlequins...The Models of Mental Health | Warhammer 40K Comic D — Chrono The Harlequin (youtube, 13383 vues)
+- The Adeptus Excellus | Warhammer 40k meme dub — DreadAnon (youtube, 508630 vues)
+- Techpriests debate theology | Warhammer 40k meme dub — DreadAnon (youtube, 45900 vues)
+- The Eldar Try Imperial Weaponry | Warhammer 40K Meme Dub — Curtis C Coomber (youtube, 87122 vues)
 - Space Marine hatred vs Necron hatred | Warhammer 40k meme dub — DreadAnon (youtube, 111275 vues)
-- Perturabo’s discipline vs Rogal Dorn’s discipline | Warhammer 40k meme — DreadAnon (youtube, 47909 vues)
-- A group of tech priest calls you a bi- | Warhammer 40k - Adeptus Assho — InquisitorDAKKA (youtube, 223 vues)
-- Warhammer 40k lore vs gameplay — Spine_apples (youtube, 2624543 vues)
-- "Based on What?" Warhammer 40K Meme Dub #warhammer40k #meme — curtisccoomber (tiktok, 171 vues)
+- Tech Priest and Mekboy Have A Debate | Warhammer 40K Meme Dub — Chrono The Harlequin (youtube, 4595 vues)
 - Tech Marine Completes Tech Priest Training | Warhammer 40K Meme — Chrono The Harlequin (youtube, 49906 vues)
-- Everyone Loves Kreiger | Warhammer 40K Meme — Chrono The Harlequin (youtube, 216767 vues)
-- Tau and Krieger Have A Pickup Game | Warhammer 40K Meme — Chrono The Harlequin (youtube, 11744 vues)
-- World Eater VS Night Lord | Warhammer 40k Animation | Galactic Heresy — Space Lycan (youtube, 116210 vues)
-- who the fuck is that? @Lorgar&CurzeApologist || #wahammer40k #edit #w. — primarchs.on.top (tiktok, 19400 vues)
-- How Fulgrim reacted when Rylanor set off the virus bomb — Barry Walts (youtube, 89606 vues)
+- Dark Age of Technology AI roasting the Tech Priest of The Mechanicus ( — Powfe (youtube, 1984 vues)
+- Inner Machinations Of A Tech Priests Mind | Warhammer 40K Meme — Chrono The Harlequin (youtube, 16301 vues)
+- The Implication | Warhammer 40k comic dub — DreadAnon (youtube, 570932 vues)
+- A group of tech priest calls you a bi- | Warhammer 40k - Adeptus Assho — InquisitorDAKKA (youtube, 223 vues)
+- "Based on What?" Warhammer 40K Meme Dub #warhammer40k #meme — curtisccoomber (tiktok, 171 vues)
+- I saw how slow the Necrons walk in Dawn of War 4 and got real confide. — fanaticalvarez (tiktok, 18000 vues)
 - Dante Just Can't Catch a Break | Warhammer 40K Meme Dub — Curtis C Coomber (youtube, 70220 vues)
-- Howling Banshees Anthem - Eldars Warhammer 40k music + Fan Animation — R.E.A.L (youtube, 3445 vues)
-- "Are These Orks Smarter?" | Warhammer 40K Meme Dub — Curtis C Coomber (youtube, 1494095 vues)
-- Tyranids in a nutshell — Barry Walts (youtube, 192237 vues)
-- The Blood Angels and World Eaters #warhammercommunity #40k #spacemari. — kharn.13.7 (tiktok, 5482 vues)
-- #dreadnought #warhammer40k #warhammer40klore #40klore #warhammermeme  — lore_blade (tiktok, 7581 vues)
+- You are a Pervert Marine | a Blood Angels 40k Parody — Barry Walts (youtube, 726183 vues)
+- PIZZA featuring Baldermort | a Blood Angels 40k Parody — Barry Walts (youtube, 891573 vues)
+- The Last HAPPY Necron - Nemesor Zahndrekh EXPLAINED #warhammer40k #wa. — deadliftsforthedarkgods (tiktok, 6765 vues)
+- Life As An Alien In The Tau Empire #warhammer40k #warhammer #warhamme. — deadliftsforthedarkgods (tiktok, 7160 vues)
+- Terminus Decree be like: #warhammer #warhammer40k #edit #spacewolves . — adwordx (tiktok, 239400 vues)
+- The Arch Enemy #warhammer #warhammer40k #40kmemes #40kedit #40kfans #. — femboy_licker (tiktok, 169800 vues)
 
 ## Pourquoi pas encore postés
 
