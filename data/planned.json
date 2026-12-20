@@ -43,6 +43,7 @@
     "credit": "dogehammerfortykay",
     "kind": "meme",
     "tiktok": true,
-    "done": false
+    "done": true,
+    "result": "failed"
   }
 ]

@@ -73,10 +73,10 @@
  "new:{'tiktok': \"TikTok API error #: {'error': {'code': 'spam_risk_too_many_pending": {
   "diagnosis": "problème inconnu",
   "resolution": "noté ; tu es prévenu pour qu'on ajoute la solution",
-  "count": 4,
+  "count": 5,
   "first": "2026-12-19T23:40:08+00:00",
   "outcomes": {
-   "unresolved": 4
+   "unresolved": 5
   },
   "examples": [
    {
@@ -98,17 +98,22 @@
     "at": "2026-12-20T00:07:13+00:00",
     "where": "tiktok",
     "error": "{'tiktok': \"TikTok API error 400: {'error': {'code': 'spam_risk_too_many_pending_share', 'message': 'spam_risk_too_many_pending_share', 'log_id': '20261220000713AB35CF2AE9211C532D1A'}}\"}"
+   },
+   {
+    "at": "2026-12-20T15:01:25+00:00",
+    "where": "tiktok",
+    "error": "{'tiktok': \"TikTok API error 400: {'error': {'code': 'spam_risk_too_many_pending_share', 'message': 'spam_risk_too_many_pending_share', 'log_id': '20261220150125E1E6A431F7316EC7B422'}}\"}"
    }
   ],
-  "last": "2026-12-20T00:07:13+00:00"
+  "last": "2026-12-20T15:01:25+00:00"
  },
  "new:TikTok API error #: {'error': {'code': 'spam_risk_too_many_pending_share', 'me": {
   "diagnosis": "problème inconnu",
   "resolution": "noté ; tu es prévenu pour qu'on ajoute la solution",
-  "count": 4,
+  "count": 5,
   "first": "2026-12-19T23:40:08+00:00",
   "outcomes": {
-   "unresolved": 4
+   "unresolved": 5
   },
   "examples": [
    {
@@ -130,8 +135,13 @@
     "at": "2026-12-20T00:07:13+00:00",
     "where": "tiktok",
     "error": "TikTok API error 400: {'error': {'code': 'spam_risk_too_many_pending_share', 'message': 'spam_risk_too_many_pending_share', 'log_id': '20261220000713AB35CF2AE9211C532D1A'}}"
+   },
+   {
+    "at": "2026-12-20T15:01:25+00:00",
+    "where": "tiktok",
+    "error": "TikTok API error 400: {'error': {'code': 'spam_risk_too_many_pending_share', 'message': 'spam_risk_too_many_pending_share', 'log_id': '20261220150125E1E6A431F7316EC7B422'}}"
    }
   ],
-  "last": "2026-12-20T00:07:13+00:00"
+  "last": "2026-12-20T15:01:25+00:00"
  }
 }
