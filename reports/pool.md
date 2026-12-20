@@ -1,36 +1,36 @@
-# Réserve de clips (20/12 00:06 UTC)
+# Réserve de clips (20/12 20:42 UTC)
 
-- **158 prêts** à poster, 136 pour plus tard, 1000 écartés, 0 postés
+- **181 prêts** à poster, 119 pour plus tard, 1000 écartés, 0 postés
 
 ## Les 20 prochains (meilleur score d'abord)
 
-- Eldar Harlequins...The Models of Mental Health | Warhammer 40K Comic D — Chrono The Harlequin (youtube, 13383 vues)
-- The Adeptus Excellus | Warhammer 40k meme dub — DreadAnon (youtube, 508630 vues)
-- Techpriests debate theology | Warhammer 40k meme dub — DreadAnon (youtube, 45900 vues)
+- Fulgrim in Denial | Warhammer 40k meme dub — DreadAnon (youtube, 277860 vues)
+- Eldar when the emperor's children pull up | Warhammer 40K Meme — Chrono The Harlequin (youtube, 12012 vues)
 - The Eldar Try Imperial Weaponry | Warhammer 40K Meme Dub — Curtis C Coomber (youtube, 87122 vues)
-- Space Marine hatred vs Necron hatred | Warhammer 40k meme dub — DreadAnon (youtube, 111275 vues)
-- Tech Priest and Mekboy Have A Debate | Warhammer 40K Meme Dub — Chrono The Harlequin (youtube, 4595 vues)
-- Tech Marine Completes Tech Priest Training | Warhammer 40K Meme — Chrono The Harlequin (youtube, 49906 vues)
-- Dark Age of Technology AI roasting the Tech Priest of The Mechanicus ( — Powfe (youtube, 1984 vues)
-- Inner Machinations Of A Tech Priests Mind | Warhammer 40K Meme — Chrono The Harlequin (youtube, 16301 vues)
-- The Implication | Warhammer 40k comic dub — DreadAnon (youtube, 570932 vues)
-- A group of tech priest calls you a bi- | Warhammer 40k - Adeptus Assho — InquisitorDAKKA (youtube, 223 vues)
-- "Based on What?" Warhammer 40K Meme Dub #warhammer40k #meme — curtisccoomber (tiktok, 171 vues)
-- I saw how slow the Necrons walk in Dawn of War 4 and got real confide. — fanaticalvarez (tiktok, 18000 vues)
+- Inner Machinations Of A Tech Priests Mind | Warhammer 40K Meme — Chrono The Harlequin (youtube, 16302 vues)
 - Dante Just Can't Catch a Break | Warhammer 40K Meme Dub — Curtis C Coomber (youtube, 70220 vues)
-- You are a Pervert Marine | a Blood Angels 40k Parody — Barry Walts (youtube, 726183 vues)
-- PIZZA featuring Baldermort | a Blood Angels 40k Parody — Barry Walts (youtube, 891573 vues)
-- The Last HAPPY Necron - Nemesor Zahndrekh EXPLAINED #warhammer40k #wa. — deadliftsforthedarkgods (tiktok, 6765 vues)
-- Life As An Alien In The Tau Empire #warhammer40k #warhammer #warhamme. — deadliftsforthedarkgods (tiktok, 7160 vues)
-- Terminus Decree be like: #warhammer #warhammer40k #edit #spacewolves . — adwordx (tiktok, 239400 vues)
-- The Arch Enemy #warhammer #warhammer40k #40kmemes #40kedit #40kfans #. — femboy_licker (tiktok, 169800 vues)
+- The Implication | Warhammer 40k comic dub — DreadAnon (youtube, 571089 vues)
+- The Emperor Explains His Aesthetic Choices | Warhammer 40K Meme — Chrono The Harlequin (youtube, 74886 vues)
+- The Tau Midwits | Warhammer 40k meme dub — DreadAnon (youtube, 79338 vues)
+- Normhammer 40k: Alpharius is deeply closeted | Warhammer 40k meme dub — DreadAnon (youtube, 156834 vues)
+- Warhammer 40k lore vs gameplay — Spine_apples (youtube, 2624543 vues)
+- Tech Priest and Mekboy Have A Debate | Warhammer 40K Meme Dub — Chrono The Harlequin (youtube, 4596 vues)
+- Every Tech-Priest knows this music means death — Barry Walts (youtube, 151651 vues)
+- A group of tech priest calls you a bi- | Warhammer 40k - Adeptus Assho — InquisitorDAKKA (youtube, 223 vues)
+- Fulgrim VS Ferrus #warhammer40k #warhammer #warhammercommunity #warha. — deadliftsforthedarkgods (tiktok, 5860 vues)
+- I heard you whisper "Hydra Dominatus" | a Black Templar 40k Parody — Barry Walts (youtube, 996004 vues)
+- Walking down the street listening to peak | Adeptus Mechanicus Meme — REnder Scott (youtube, 668 vues)
+- #warhammercommunity #warhamer40000 #warhammer #warhammer40kmeme #warh. — ultramarine_emperor (tiktok, 6830 vues)
+- Cawl's Plan To TIME TRAVEL #warhammer40k #warhammer #warhammercommuni. — deadliftsforthedarkgods (tiktok, 8694 vues)
+- Mr Valcoran lol #warhammer40k #nightlords #warhammer #edit #viral @ᛉ . — redlitany (tiktok, 1827 vues)
+- What is broken can be reforged #riven #rivenedit #rivenlol #rivenleag. — grizzs.ga (tiktok, 8220 vues)
 
 ## Pourquoi pas encore postés
 
-- 849 × hors Warhammer / pas dans ton style
-- 97 × trop de clips du même créateur (diversité)
-- 97 × pas en anglais
-- 39 × créateur déjà posté récemment
-- 30 × créateur exclu (LichkeanVO...)
-- 15 × déjà sur ton compte
-- 9 × durée hors limites
+- 841 × hors Warhammer / pas dans ton style
+- 105 × pas en anglais
+- 90 × trop de clips du même créateur (diversité)
+- 37 × créateur exclu (LichkeanVO...)
+- 29 × créateur déjà posté récemment
+- 9 × déjà sur ton compte
+- 8 × durée hors limites
