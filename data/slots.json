@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T00:07:13+00:00",
+ "updated": "2026-12-20T14:41:22+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -151,7 +151,9 @@
   },
   "2026-12-20T16:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-19T23:31:13+00:00"
+   "updated": "2026-12-20T14:41:22+00:00",
+   "title": "Karl Franz Hates Saurus",
+   "creator": "dogehammerfortykay"
   },
   "2026-12-20T22:00:00+01:00": {
    "state": "pending",
