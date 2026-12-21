@@ -179,14 +179,32 @@ def _upload(path: str, h: dict, init_url: str, extra: dict, caption: str = "") -
 
 
 def account(h: dict | None = None) -> dict:
-    """Which TikTok account the saved authorization belongs to."""
+    """Which TikTok account the saved authorization belongs to. The result goes to a public
+    log, so any other account's name is shortened."""
     h = h or {"Authorization": f"Bearer {_access_token()}"}
-    r = requests.get(f"{API}/user/info/", headers=h, timeout=30,
-                     params={"fields": "open_id,display_name,username,avatar_url"})
+
+    def short(name):
+        name = name or ""
+        if not name or name.lower().startswith("astraquantinutum"):
+            return name
+        return f"{name[:4]}…{name[-2:]} ({len(name)} caractères)"
+
+    out = {}
     try:
-        return r.json()
-    except Exception:
-        return {"http": r.status_code, "text": r.text[:300]}
+        j = requests.get(f"{API}/user/info/", headers=h, timeout=30,
+                         params={"fields": "display_name"}).json()
+        out["display_name"] = short((j.get("data") or {}).get("user", {}).get("display_name"))
+        out["profile_error"] = (j.get("error") or {}).get("code")
+        j = requests.post(f"{API}/post/publish/creator_info/query/", timeout=30,
+                          headers=dict(h, **{"Content-Type": "application/json; charset=UTF-8"})).json()
+        data = j.get("data") or {}
+        out["username"] = short(data.get("creator_username"))
+        out["nickname"] = short(data.get("creator_nickname"))
+        out["privacy_options"] = data.get("privacy_level_options")
+        out["creator_error"] = (j.get("error") or {}).get("code")
+    except Exception as e:
+        out["error"] = str(e)[:200]
+    return out
 
 
 def status(publish_id: str, h: dict | None = None) -> dict:

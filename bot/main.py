@@ -262,10 +262,19 @@ def build_caption(cfg, clip, platform: str = "") -> tuple[str, str]:
             if platform == "tiktok" and "tiktok.com" in (clip.get("url") or "") and username:
                 fmt = cfg["targets"].get("tiktok", {}).get("credit_format", "All credits to @{username}")
             credit = fmt.format(username=username)
-    have = {w.lower() for w in cap.split() if w.startswith("#")}
-    tags = " ".join(t for t in cfg["caption"].get("hashtags", []) if t.lower() not in have)
-    full = "\n".join(x for x in [cap, credit, tags] if x)
-    return cap, full
+    # the creator's hashtags first, then yours, each once
+    text = f"{clip.get('title', '')} {clip.get('description', '')}"
+    own = list(cfg["caption"].get("hashtags", []))
+    if variety.style(f"{cap} {text}") == "meme":
+        own += cfg["caption"].get("meme_hashtags", [])
+    creator = clip.get("creator_tags") or sources.creator_tags(clip.get("title", ""), clip.get("description", ""))
+    have = {t.lower() for t in sources.hashtags(cap)}
+    tags = [t for t in sources.hashtags(" ".join(creator + own)) if t.lower() not in have]
+    while True:                               # TikTok captions: 2200 characters at most
+        full = "\n".join(x for x in [cap, credit, " ".join(tags)] if x)
+        if not tags or len(full.encode("utf-16-le")) // 2 <= 2200:
+            return cap, full
+        tags.pop(-len(own) - 1 if len(tags) > len(own) else -1)   # drop creator tags before yours
 
 
 

@@ -307,6 +307,7 @@ caption:
   credit_format: "All credits to {username}"   # your real format (from your Instagram)
   # Your exact hashtag line (from your Instagram analysis). "auto" = learn from last 20 posts.
   hashtags: ["#warhammer40k", "#warhammer40000", "#spacemarines", "#warhammercommunity", "#astraquantinutum40k"]
+  meme_hashtags: ["#warhammermemes"]   # added on memes, as on your Instagram
   max_hashtags: 10
   # Claude copies the tone of your last 20 Instagram captions automatically.
   # You can also paste examples here instead.

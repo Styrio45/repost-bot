@@ -199,6 +199,21 @@ def _list_one(platform: str, url: str, limit: int) -> list[dict]:
     return out
 
 
+def hashtags(*texts: str) -> list[str]:
+    """Every hashtag in the texts, in order, once each (case-insensitive)."""
+    out, seen = [], set()
+    for tag in re.findall(r"#\w+", " ".join(t or "" for t in texts)):
+        if tag.lower() not in seen:
+            seen.add(tag.lower())
+            out.append(tag)
+    return out
+
+
+def creator_tags(title: str, description: str) -> list[str]:
+    """The creator's own hashtags. A title cut with "..." may end on half a hashtag: dropped."""
+    return hashtags(re.sub(r"\S*(\.\.\.|…)\s*$", "", title or ""), description)
+
+
 def list_candidates(cfg: dict) -> list[dict]:
     """All sources are read in parallel (about 150 accounts/hashtags/searches)."""
     import time
@@ -243,6 +258,8 @@ def download(cand: dict, workdir: Path) -> dict | None:
     cand = dict(cand)
     cand["path"] = str(path)
     cand["title"] = info.get("title") or cand["title"]
+    # read before the description is shortened
+    cand["creator_tags"] = creator_tags(cand["title"], info.get("description") or cand["description"])
     cand["description"] = (info.get("description") or cand["description"])[:500]
     cand["uploader"] = info.get("uploader") or info.get("channel") or cand["uploader"]
     cand["uploader_handle"] = info.get("uploader_id") or cand["uploader_handle"]
