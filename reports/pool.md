@@ -1,36 +1,37 @@
-# Réserve de clips (21/12 20:43 UTC)
+# Réserve de clips (21/12 23:42 UTC)
 
-- **180 prêts** à poster, 120 pour plus tard, 1000 écartés, 0 postés
+- **112 prêts** à poster, 70 pour plus tard, 1000 écartés, 0 postés
 
 ## Les 20 prochains (meilleur score d'abord)
 
-- Fulgrim in Denial | Warhammer 40k meme dub — DreadAnon (youtube, 278102 vues)
-- The Adeptus Excellus | Warhammer 40k meme dub — DreadAnon (youtube, 509084 vues)
-- Inner Machinations Of A Tech Priests Mind | Warhammer 40K Meme — Chrono The Harlequin (youtube, 16302 vues)
-- A Necron Has Questions | Warhammer 40K Meme Dub — Curtis C Coomber (youtube, 39151 vues)
-- Eldar Harlequins...The Models of Mental Health | Warhammer 40K Comic D — Chrono The Harlequin (youtube, 13459 vues)
-- The Implication | Warhammer 40k comic dub — DreadAnon (youtube, 571243 vues)
-- Tau and Krieger Have A Pickup Game | Warhammer 40K Meme — Chrono The Harlequin (youtube, 11747 vues)
-- Walking down the street listening to peak | Adeptus Mechanicus Meme — REnder Scott (youtube, 669 vues)
-- Dante's Just Showing Off Now... #warhammer40k #warhammer40kmeme #warh. — curtisccoomber (tiktok, 258 vues)
-- Why Kastelan Robots are peak #warhammer40k #dawnofwar4 #40kmemes — dreadanon (tiktok, 41100 vues)
-- The Inquisitor Isn't Home #warhammer40k #Warhammer40kmeme #warhammer4. — curtisccoomber (tiktok, 314 vues)
-- Dark Age of Technology AI roasting the Tech Priest of The Mechanicus ( — Powfe (youtube, 1994 vues)
-- Techpriest inhales 50 gallons of Promethium fuel and goes ballin — Skeletroller (youtube, 201 vues)
-- Guilliman's New Groove | Warhammer 40k Meme Dub — Chrono The Harlequin (youtube, 46272 vues)
+- "Based on What?" Warhammer 40K Meme Dub #warhammer40k #meme — curtisccoomber (tiktok, 171 vues)
+- request @Will Clarke :) || #wahammer40k #fyp #edit #warhammercommunit. — primarchs.on.top (tiktok, 25000 vues)
+- Warhammer 40k Meme Dub: Snake Fulgrim Has No Thoughts About The Past . — idioticsynergy (tiktok, 1303 vues)
 - wanted to hop on the meme || #wahammer40k #edit #nightlords #warhamme. — primarchs.on.top (tiktok, 38900 vues)
+- Ethereals EXPLAINED #warhammer40k #warhammer #warhammercommunity #war. — deadliftsforthedarkgods (tiktok, 1536 vues)
+- The GOOD Aspects Of CHAOS? #warhammer40k #warhammer #warhammercommuni. — deadliftsforthedarkgods (tiktok, 9183 vues)
+- Why Do People Join CHAOS? #warhammer40k #warhammer #warhammercommunit. — deadliftsforthedarkgods (tiktok, 3610 vues)
+- Also I didn’t realise I haven’t uploaded in like 3 months lol  #warha. — thesmol_e (tiktok, 9775 vues)
+- first captains. || #wahammer40k #warhammercommunity #edit #fyp #warha. — primarchs.on.top (tiktok, 47100 vues)
+- The good guys of 40K (tyberos older than necron civilisation) #fyp #e. — boris40k (tiktok, 6483 vues)
+- #warhammer40k #spacemarines #warhammer #Astartes #codexastartes #fory. — redlitany (tiktok, 16700 vues)
 - who the fuck is that? @Lorgar&CurzeApologist || #wahammer40k #edit #w. — primarchs.on.top (tiktok, 19600 vues)
-- Warhammer 40K Armageddon / Blood Angels edit  (its been in my drafts . — barbarina333 (tiktok, 2480 vues)
-- Fulgrim VS Ferrus #warhammer40k #warhammer #warhammercommunity #warha. — deadliftsforthedarkgods (tiktok, 5884 vues)
-- I need a hero 🗣🔥 (special 400 followers)  . ultramarines edit (nightl. — doodxyy (tiktok, 73900 vues)
-- PIZZA featuring Baldermort | a Blood Angels 40k Parody — Barry Walts (youtube, 891791 vues)
+- An ORK Genestealer Cult?#warhammer40k #warhammer #warhammercommunity . — deadliftsforthedarkgods (tiktok, 3549 vues)
+- Warhammer 40k Meme Dub: The Emperor Of Mankind Orders Snake Fulgrim T. — idioticsynergy (tiktok, 4500 vues)
+- AbaddonThe Despoiler edit. Had a lot of fun making this and I gotta s. — waaghedits (tiktok, 61900 vues)
+- #warhammer40k #warhammermeme #warhammer40kspacemarine2  — lore_blade (tiktok, 2555 vues)
+- Mr Valcoran lol #warhammer40k #nightlords #warhammer #edit #viral @ᛉ . — redlitany (tiktok, 1827 vues)
+- The World Eaters #40k #warhammercommunity #worldeaters #warhammer #sp. — kharn.13.7 (tiktok, 2115 vues)
+- Is Makari the best written Warhammer character? (Prolly not, but he’s. — waaghedits (tiktok, 6879 vues)
+- Chadians are so tuff #fyp #warhammer40k #cadia #warhammer40000 #edit . — boris40k (tiktok, 8504 vues)
 
 ## Pourquoi pas encore postés
 
-- 866 × hors Warhammer / pas dans ton style
-- 107 × trop de clips du même créateur (diversité)
-- 95 × pas en anglais
-- 22 × créateur exclu (LichkeanVO...)
-- 13 × créateur déjà posté récemment
+- 921 × hors Warhammer / pas dans ton style
+- 54 × trop de clips du même créateur (diversité)
+- 40 × pas en anglais
+- 19 × contenu officiel
+- 16 × créateur déjà posté récemment
 - 9 × déjà sur ton compte
 - 8 × durée hors limites
+- 3 × créateur exclu (LichkeanVO...)

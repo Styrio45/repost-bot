@@ -1,40 +1,40 @@
-# Dry run 14/12/2026 01:14
+# Dry run 22/12/2026 00:42
 
-Rejected so far (all runs): 127
+Rejected so far (all runs): 173
 
-## Zoomer Primaris #warhammer40k #warhammer40kmeme #warhammer40khumor
+## The Inquisitor Isn't Home #warhammer40k #Warhammer40kmeme #warhammer4...
 
-- Source: https://www.tiktok.com/@curtisccoomber/video/7040816602794691846
+- Source: https://www.tiktok.com/@curtisccoomber/video/7040818480786050310
 - Creator: curtisccoomber
-- Score: 100 (keywords: warhammer, 40k)
+- Score: 100 (keywords: warhammer, 40k, inquisitor)
 
 ```
-Zoomer Primaris
+The Inquisitor Isn't Home
 All credits to curtisccoomber
-#warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
+#warhammer40k #Warhammer40kmeme #warhammer40khumor #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k #warhammermemes
 ```
 
-## request from @Aenys Blackfyre  || #wahammer40k #fyp #edit #warhammerc...
+## Konrad Curze edit || #warhammer40k #edit #konradcurze #nightlords #wa...
 
-- Source: https://www.tiktok.com/@primarchs.on.top/video/7710297510455135509
-- Creator: primarchs.on.top
-- Score: 100 (keywords: warhammer, 40k)
-
-```
-request from @Aenys Blackfyre
-All credits to primarchs.on.top
-#warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
-```
-
-## It would not be crazy to say that they could (in theory) build so muc...
-
-- Source: https://www.tiktok.com/@joshredux/video/7694509198343720222
-- Creator: joshredux
-- Score: 100 (keywords: warhammer, 40k)
+- Source: https://www.tiktok.com/@kenji.wr/video/7719329996514430228
+- Creator: kenji.wr
+- Score: 100 (keywords: warhammer, 40k, konrad, curze)
 
 ```
-It would not be crazy to say that they could (in theory) build so much muscle that it could be used as an additional
-All credits to joshredux
-#warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
+Konrad Curze edit
+All credits to kenji.wr
+#warhammer40k #edit #konradcurze #nightlords #warhammer #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
+```
+
+## Who Is Belisarius Cawl  Warhammer 40K  ✧ ✧ ✧ @Pᴀᴜʟ Aʟᴍɪɢʜᴛʏ  As state...
+
+- Source: https://www.tiktok.com/@paul_the_geek/video/7719523937650101518
+- Creator: paul_the_geek
+- Score: 100 (keywords: warhammer, 40k, mechanicus, adeptus)
+
+```
+Who Is Belisarius Cawl Warhammer 40K ✧ ✧ ✧ @Pᴀᴜʟ Aʟᴍɪɢʜᴛʏ As stated, Belisarius Cawl has lived for over ten thousand
+All credits to paul_the_geek
+#PaulAlmighty #BelisariusCawl #Mechanicum #warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k
 ```
 
