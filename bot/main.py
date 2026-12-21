@@ -245,6 +245,11 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
     return picked
 
 
+# publish errors caused by the video itself; anything else (login, limit, network, server)
+# would hit the next clip too
+CLIP_FAULT = re.compile(r"format_check|rate_check|duration_check|picture_size|file_format|2207026|2207052|2207003", re.I)
+
+
 def build_caption(cfg, clip, platform: str = "") -> tuple[str, str]:
     """title / credit / hashtags. On TikTok the credit is an @mention of the creator's TikTok
     account (clickable, they get notified) when the clip comes from TikTok."""
@@ -595,6 +600,8 @@ def main():
         remote = _origin_json("data/history.json")          # the PC may have posted meanwhile
         if remote:
             hist = pcsync.merge_history(remote, hist); save_history(hist)
+        if _iso(run_slot) in {_iso(datetime.fromisoformat(x)) for x in hist.get("post_slots", [])}:
+            log(f"slot {run_slot:%d/%m %H:%M} already posted by another run"); return
         remote_plan = _origin_json("data/planned.json")
         if remote_plan:
             plan = pcsync.merge_planned(remote_plan, plan)
@@ -731,14 +738,15 @@ def main():
                 time.sleep(20 * 60)
                 out = publish(cfg, clip)
                 continue
-            if tries >= 2 or "spam_risk" in err or "pending" in err.lower():
+            if tries >= 2 or not CLIP_FAULT.search(err):
                 if "spam_risk" in err or "pending" in err.lower():
                     log("TikTok limit reached (too many drafts waiting in your inbox): publish or delete them")
+                elif not CLIP_FAULT.search(err):
+                    log("the error does not come from the video (login, limit or network): clip kept")
                 break
-            # Instagram refused this video: never lose the slot, take another clip right away
+            # this video was refused: never lose the slot, take another clip right away
             tries += 1
-            if "2207085" not in err and "ProcessingFailedError" not in err:   # Meta's own server errors: the clip is fine, keep it
-                hist["rejected"][clip["key"]] = f"{main_t} refused the video: {err[:150]}"
+            hist["rejected"][clip["key"]] = f"{main_t} refused the video: {err[:150]}"
             log(f"{main_t} refused {clip['key']}; picking a replacement ({tries}/2)")
             done_today = [p for p in hist["posted"] if p.get("posted_at", "")[:10] == today.isoformat()]
             later = [c for c in clips if c is not clip]          # clips already planned for later slots
@@ -788,7 +796,7 @@ def main():
         last = hist["posted"][-1] if hist["posted"] and not failed_slots else {}
         _github_report(run_slot, "failed" if failed_slots else "posted", last.get("title", ""),
                        last.get("uploader", ""), incidents.diagnose(last_error)[1] if failed_slots else "")
-    if run_slot:
+    if run_slot and not failed_slots:          # a failed slot stays open for the next run
         hist["post_slots"].append(run_slot.isoformat())
     if today.isoformat() not in hist["post_days"]:
         hist["post_days"].append(today.isoformat())

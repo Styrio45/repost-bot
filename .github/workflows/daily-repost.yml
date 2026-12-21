@@ -32,6 +32,8 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main          # a run that waited in the queue must see the latest history
 
       - uses: actions/setup-python@v5
         with:

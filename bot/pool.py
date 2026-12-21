@@ -11,6 +11,7 @@ At posting time the bot takes the best clip of the reserve that fits the day.
     python -m bot.pool            # refresh now and write reports/pool.md
 """
 import json
+import os
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
@@ -90,6 +91,9 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
     hist = hist or load_history()
     p = load()
     items = p["items"]
+    if os.environ.get("GITHUB_ACTIONS") == "true":      # YouTube clips cannot be downloaded from GitHub
+        for k in [k for k, v in items.items() if v.get("platform") == "youtube" and v.get("status") in ("waiting", "later")]:
+            del items[k]
     if search:
         cands = sources.list_candidates(cfg)
         try:

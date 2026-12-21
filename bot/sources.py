@@ -1,4 +1,5 @@
 """List and download candidate clips from YouTube and TikTok with yt-dlp."""
+import io
 import os
 import re
 from pathlib import Path
@@ -9,13 +10,16 @@ from yt_dlp import YoutubeDL
 
 
 LAST_ERROR = ""
+EMPTY: set = set()   # TikTok creators read this time that gave no video
 
 
 def _base_opts() -> dict:
     opts = {"quiet": True, "no_warnings": True, "ignoreerrors": True}
     cookies = os.environ.get("YTDLP_COOKIES_FILE")
     if cookies and Path(cookies).exists():
-        opts["cookiefile"] = cookies
+        # each instance gets its own copy in memory: yt-dlp rewrites the file when it closes, and
+        # parallel reads of one shared file broke it (and printed pieces of it in the log)
+        opts["cookiefile"] = io.StringIO(Path(cookies).read_text(encoding="utf-8", errors="ignore"))
     return opts
 
 
@@ -118,7 +122,8 @@ def learn_creators(cfg: dict, candidates: list[dict]) -> int:
     for c in candidates:
         if c["platform"] != "tiktok":
             continue
-        ok = judge_free(cfg, c)["fit_score"] >= cfg["style"]["min_fit_score"] and not language.check(cfg, c)
+        ok = judge_free(cfg, c)["fit_score"] >= cfg["style"]["min_fit_score"] and not language.check(cfg, c) \
+            and not variety.blocked(cfg, c)
         h = _handle(c)
         if re.fullmatch(r"[a-z0-9._]{3,24}", h) and h not in known and not _blocked_handle(cfg, h):
             st = seen_now.setdefault(h, {"ok": 0, "views": 0, "topics": set()})
@@ -155,6 +160,13 @@ def learn_creators(cfg: dict, candidates: list[dict]) -> int:
                 row["dead"] = True                 # nothing for your account: stop reading it
         # more fitting clips and more views = better; log scale so one viral clip doesn't dominate
         row["score"] = round(row.get("clips", 0) * 5 + math.log10(max(row.get("views", 0), 1)) * 10, 1)
+    for h in EMPTY:
+        row = found.get(h)
+        if row and h not in seen_now:
+            row["tested"] = True
+            row["misses"] = row.get("misses", 0) + 1
+            if row["misses"] >= 2 and not row.get("clips"):
+                row["dead"] = True                     # never gave a video: free its place
     if found:
         DISCOVERED.parent.mkdir(exist_ok=True)
         keep = dict(sorted(found.items(), key=lambda kv: (bool(kv[1].get("dead")), -kv[1].get("score", 0)))
@@ -222,11 +234,17 @@ def list_candidates(cfg: dict) -> list[dict]:
     limit = src.get("per_source_limit", 15)
     extra = profile_creator_urls(cfg) + discovered_creator_urls(cfg)
     jobs = [("youtube", u) for u in src.get("youtube") or []]
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        jobs = []                 # YouTube refuses GitHub's servers: those clips could never be posted
     jobs += [("tiktok", u) for u in (src.get("tiktok") or []) + extra]
     t0 = time.time()
     with ThreadPoolExecutor(src.get("parallel_sources", 10)) as ex:
         results = list(ex.map(lambda j: _list_one(j[0], j[1], limit), jobs))
     out = [c for r in results for c in r]
+    global EMPTY
+    EMPTY = set()
+    if sum(bool(r) for r in results) > len(results) / 2:       # not when TikTok is down for everyone
+        EMPTY = {u.rstrip("/").split("@")[-1].lower() for (_, u), r in zip(jobs, results) if not r and "@" in u}
     print(f"[sources] {len(jobs)} sources read in {time.time() - t0:.0f}s, {len(out)} videos")
     return out
 
