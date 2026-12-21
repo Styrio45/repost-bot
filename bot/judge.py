@@ -83,7 +83,11 @@ def judge_free(cfg: dict, clip: dict) -> dict:
     style = cfg["style"]
     text = f"{clip.get('title','')} {clip.get('description','')}".lower()
     bad = [k for k in style.get("exclude_keywords", []) if k.lower() in text]
-    good = [k for k in style.get("keywords", []) if k.lower() in text]
+    # whole words only, and never inside an @mention ("lore" in "explore", "magnus" in "@magnus_red")
+    words = re.sub(r"@[\w.]+", " ", text)
+    good = [k for k in style.get("keywords", [])
+            if re.search(("(?<![a-z])" if k[0].isalpha() else "") + re.escape(k.lower())
+                         + r"(?:s|es|\d\w*)?(?![a-z])", words)]
     if bad:
         return {"label": "excluded", "fit_score": 0, "reason": f"contains {bad[0]!r}", "caption": ""}
     score = min(100, 60 + 20 * len(good)) if good else 0

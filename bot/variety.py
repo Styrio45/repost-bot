@@ -38,9 +38,20 @@ def official(cfg: dict, clip: dict) -> bool:
     return any(re.search(p, text, re.I) for p in ob.get("patterns") or [])
 
 
+def off_topic(cfg: dict, clip: dict) -> bool:
+    """Not Warhammer 40k, game footage, reactions, other people's work (config: off_topic).
+    Only for clips the bot searches itself, never for a clip you planned."""
+    ot = cfg.get("off_topic") or {}
+    bad = {creator(b) for b in ot.get("creators") or []}
+    who = {creator(clip.get("uploader")), creator(clip.get("uploader_handle"))} - {""}
+    text = " ".join(str(clip.get(k) or "") for k in ("title", "caption", "description"))
+    return bool(bad & who) or any(re.search(p, text, re.I) for p in ot.get("patterns") or [])
+
+
 def blocked(cfg: dict, clip: dict) -> bool:
-    """Creators you never want reposted (config: blocked_creators) and official content (official_block)."""
-    if official(cfg, clip):
+    """Creators you never want reposted (config: blocked_creators), official content
+    (official_block) and off-topic clips (off_topic)."""
+    if official(cfg, clip) or off_topic(cfg, clip):
         return True
     bad = {creator(b) for b in cfg.get("blocked_creators") or []}
     who = {creator(clip.get("uploader")), creator(clip.get("uploader_handle")), creator(clip.get("credit"))}

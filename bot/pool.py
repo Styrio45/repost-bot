@@ -54,6 +54,10 @@ def _slim(c: dict) -> dict:
 def evaluate(cfg, hist, item: dict, today_posts: list) -> tuple[str, str]:
     """(status, why) for one clip, from the cheap checks (no download)."""
     k = item["key"]
+    if variety.official(cfg, item):
+        return "rejected", "contenu officiel"
+    if variety.off_topic(cfg, item):
+        return "rejected", "hors Warhammer 40k"
     if variety.blocked(cfg, item):
         return "rejected", "créateur exclu (ta demande)"
     if any(p.get("key") == k for p in hist["posted"]):

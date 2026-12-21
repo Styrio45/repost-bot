@@ -196,6 +196,10 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
             hist["rejected"][c["key"]] = "official content"
             log(f"skipped {c['key']}: official Warhammer / publisher content")
             continue
+        if variety.off_topic(cfg, clip):
+            hist["rejected"][c["key"]] = "off topic (not Warhammer 40k)"
+            log(f"skipped {c['key']}: not Warhammer 40k")
+            continue
         info = media.probe(clip["path"])
         if can_cut and info["duration"] > cfg["max_duration_sec"]:
             clip["path"] = media.best_segment(clip["path"], lv.get("clip_length_sec", 60))

@@ -21,6 +21,20 @@ blocked_creators: ["LichkeanVO", "lichkean"]
 # it is what got the Instagram account disabled on 18 Dec 2026. A clip is refused if its
 # creator is one of these accounts, or its title/description matches the patterns below
 # ("Games Workshop" alone is not a pattern: fan animations mention it in their disclaimer).
+# Clips the bot searches itself are also refused when they are not Warhammer 40k (other games,
+# Fantasy / Age of Sigmar), show game footage, are reactions or somebody else's work.
+# A clip you plan yourself is not filtered by this.
+off_topic:
+  creators: ["accentandattitude", "grizzs.ga", "_san.oj"]
+  patterns:
+    - "#(halo\\w*|starwars\\w*|battlefront\\w*|doom\\b|doometernal|batman\\w*|dc\\b|dccomics|redhood\\w*|leagueoflegends\\w*|riotgames|arcane\\b|bleach\\w*|baki\\w*)"
+    - "#(minecraft\\w*|roblox\\w*|deeprockgalactic|helldivers\\w*|arma\\b|wuwa\\w*|wutheringwaves\\w*|warcraft\\b|worldofwarcraft|trenchcrusade\\w*)"
+    - "#(dexter\\w*|brianmoser\\w*|skiing|dune\\d*\\b|kpopdemon\\w*|asoiaf|aknightofthesevenkingdoms|theodyssey)"
+    - "#(warhammerfantasy|totalwar\\w*|warhammeraos|aos\\b|\\w*oldworld|flesheater\\w*|grandcathay|kislev|brettonia|vermintide\\w*|ogres\\b)|age\\s*of\\s*sigmar"
+    - "#(dawnofwar\\w*|dow\\d?\\b|\\w*gameplay|darktideedit)|boltgun edit|space\\s*marine\\s*2 edit"
+    - "video isn.?t mine|not my video|#reaction\\b"
+    - "#[а-яё]+|lindsay\\s*clancy"
+
 official_block:
   creators: ["warhammer", "warhammerofficial", "warhammer40000", "warhammer40k", "warhammerplus",
              "warhammertv", "warhammercommunity", "gamesworkshop", "gamesworkshopofficial",
