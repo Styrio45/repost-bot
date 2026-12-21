@@ -127,6 +127,8 @@ def clean_caption(clip: dict, limit: int = 120) -> str:
     title, desc = clip.get("title") or "", clip.get("description") or ""
     text = desc if (clip.get("platform") == "tiktok" or title.rstrip().endswith(("...", "…"))) and desc else title
     text = re.sub(r"#\S*", "", text)
+    text = re.sub(r"\(?\s*\b(full (version|video|vid|animation)|watch (it )?(here|on \w+))\s*:?\s*(https?://|www\.)\S+", "", text, flags=re.I)
+    text = re.sub(r"(https?://|www\.)\S+", "", text)          # no links in a caption
     chatter = re.compile(r"\b(repost|reposted|flopp|follow|like and|subscribe|link in bio|part \d|credit|"
                          r"sound|song|music|edit by|my edit|low effort|tiktok|fyp|bullsh)", re.I)
     parts = [p.strip(" -|·:,") for p in re.split(r"\s*\|\s*|\n+|\s+-\s+", text)]
