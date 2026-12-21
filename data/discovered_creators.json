@@ -1,30 +1,13 @@
 {
- "_san.oj": {
-  "clips": 299,
-  "views": 1600000,
-  "score": 1557.0,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": true,
-  "misses": 0,
-  "last_read": "2026-12-20",
-  "topics": [
-   "général",
-   "horus",
-   "konrad",
-   "night lord",
-   "titus"
-  ]
- },
  "dhitmt": {
-  "clips": 300,
-  "views": 96900,
-  "score": 1549.9,
+  "clips": 325,
+  "views": 97000,
+  "score": 1674.9,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "général",
    "horus",
@@ -34,14 +17,14 @@
   ]
  },
  "tsorby27": {
-  "clips": 300,
-  "views": 62000,
-  "score": 1547.9,
+  "clips": 325,
+  "views": 62400,
+  "score": 1673.0,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "blood angel",
    "curze",
@@ -53,28 +36,45 @@
    "world eater"
   ]
  },
- "thugwaffle72": {
-  "clips": 275,
-  "views": 194700,
-  "score": 1427.9,
+ "_san.oj": {
+  "clips": 322,
+  "views": 1600000,
+  "score": 1672.0,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
+  "topics": [
+   "général",
+   "horus",
+   "konrad",
+   "night lord",
+   "titus"
+  ]
+ },
+ "thugwaffle72": {
+  "clips": 300,
+  "views": 196200,
+  "score": 1552.9,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 0,
+  "last_read": "2026-12-21",
   "topics": [
    "général"
   ]
  },
  "femboy_licker": {
-  "clips": 264,
-  "views": 600000,
-  "score": 1377.8,
+  "clips": 288,
+  "views": 600300,
+  "score": 1497.8,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "eldar",
    "général",
@@ -83,41 +83,57 @@
   ]
  },
  "hell5cream": {
-  "clips": 264,
-  "views": 210800,
-  "score": 1373.2,
+  "clips": 286,
+  "views": 211700,
+  "score": 1483.3,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "général",
    "lion"
   ]
  },
  "ultramarine_emperor": {
-  "clips": 258,
+  "clips": 281,
   "views": 30300,
-  "score": 1334.8,
+  "score": 1449.8,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "général"
   ]
  },
- "abatilus": {
-  "clips": 252,
-  "views": 572400,
-  "score": 1317.6,
+ "carl_edits40k": {
+  "clips": 275,
+  "views": 207800,
+  "score": 1428.2,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
+  "topics": [
+   "alpharius",
+   "général",
+   "night lord",
+   "titus"
+  ]
+ },
+ "abatilus": {
+  "clips": 273,
+  "views": 574000,
+  "score": 1422.6,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 0,
+  "last_read": "2026-12-21",
   "topics": [
    "général",
    "sanguinius",
@@ -126,45 +142,29 @@
   ]
  },
  "couldbekharn": {
-  "clips": 252,
-  "views": 77800,
-  "score": 1308.9,
+  "clips": 273,
+  "views": 78000,
+  "score": 1413.9,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "général",
    "horus",
    "world eater"
   ]
  },
- "carl_edits40k": {
-  "clips": 250,
-  "views": 207700,
-  "score": 1303.2,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": true,
-  "misses": 0,
-  "last_read": "2026-12-20",
-  "topics": [
-   "alpharius",
-   "général",
-   "night lord",
-   "titus"
-  ]
- },
  "frdrc04": {
-  "clips": 240,
+  "clips": 264,
   "views": 2100000,
-  "score": 1263.2,
+  "score": 1383.2,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "angron",
    "blood angel",
@@ -175,28 +175,28 @@
   ]
  },
  "redlitany": {
-  "clips": 240,
-  "views": 74300,
-  "score": 1248.7,
+  "clips": 264,
+  "views": 74400,
+  "score": 1368.7,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "général",
    "ork"
   ]
  },
  "thesmol_e": {
-  "clips": 225,
+  "clips": 250,
   "views": 73100,
-  "score": 1173.6,
+  "score": 1298.6,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "guilliman",
    "général",
@@ -206,14 +206,14 @@
   ]
  },
  "kinofanboy": {
-  "clips": 223,
+  "clips": 248,
   "views": 65300,
-  "score": 1163.1,
+  "score": 1288.1,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "angron",
    "général",
@@ -226,14 +226,14 @@
   ]
  },
  "yamass_015": {
-  "clips": 200,
-  "views": 61900,
-  "score": 1047.9,
+  "clips": 225,
+  "views": 62100,
+  "score": 1172.9,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "fulgrim",
    "guilliman",
@@ -246,27 +246,27 @@
   ]
  },
  "grizzs.ga": {
-  "clips": 182,
-  "views": 19600,
-  "score": 952.9,
+  "clips": 196,
+  "views": 19700,
+  "score": 1022.9,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "général"
   ]
  },
  "kharn.13.7": {
-  "clips": 120,
+  "clips": 143,
   "views": 116300,
-  "score": 650.7,
+  "score": 765.7,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "angron",
    "black templar",
@@ -274,19 +274,19 @@
    "dorn",
    "général",
    "horus",
-   "sanguinius",
-   "vulkan"
+   "perturabo",
+   "sanguinius"
   ]
  },
  "harkyn82": {
-  "clips": 110,
-  "views": 576400,
-  "score": 607.6,
+  "clips": 120,
+  "views": 577600,
+  "score": 657.6,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "blood angel",
    "général",
@@ -295,27 +295,27 @@
   ]
  },
  "pilsberryhoeboy": {
-  "clips": 77,
-  "views": 321200,
-  "score": 440.1,
+  "clips": 84,
+  "views": 321500,
+  "score": 475.1,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "général"
   ]
  },
  "dartoys": {
-  "clips": 66,
-  "views": 68000,
-  "score": 378.3,
+  "clips": 72,
+  "views": 68200,
+  "score": 408.3,
   "first_seen": "2026-12-14",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
    "curze",
    "général"
@@ -446,6 +446,21 @@
    "russ"
   ]
  },
+ "manbbuind": {
+  "clips": 15,
+  "views": 442100,
+  "score": 131.5,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 0,
+  "last_read": "2026-12-21",
+  "topics": [
+   "général",
+   "khan",
+   "konrad"
+  ]
+ },
  "gritto07": {
   "clips": 16,
   "views": 35900,
@@ -489,19 +504,17 @@
    "général"
   ]
  },
- "manbbuind": {
+ "red": {
   "clips": 12,
-  "views": 438800,
-  "score": 116.4,
-  "first_seen": "2026-12-14",
+  "views": 516700,
+  "score": 117.1,
+  "first_seen": "2026-12-16",
   "via": "mention",
   "tested": true,
   "misses": 0,
-  "last_read": "2026-12-20",
+  "last_read": "2026-12-21",
   "topics": [
-   "général",
-   "khan",
-   "konrad"
+   "général"
   ]
  },
  "d.d.crazy": {
@@ -513,19 +526,6 @@
   "tested": true,
   "misses": 0,
   "last_read": "2026-12-20",
-  "topics": [
-   "général"
-  ]
- },
- "red": {
-  "clips": 9,
-  "views": 516700,
-  "score": 102.1,
-  "first_seen": "2026-12-16",
-  "via": "mention",
-  "tested": true,
-  "misses": 0,
-  "last_read": "2026-12-19",
   "topics": [
    "général"
   ]
@@ -846,6 +846,19 @@
    "général"
   ]
  },
+ "babagrill_546": {
+  "clips": 2,
+  "views": 575,
+  "score": 37.6,
+  "first_seen": "2026-12-15",
+  "via": "mention",
+  "tested": true,
+  "misses": 0,
+  "last_read": "2026-12-21",
+  "topics": [
+   "général"
+  ]
+ },
  "kkhonin": {
   "clips": 1,
   "views": 1422,
@@ -920,19 +933,6 @@
   "tested": true,
   "misses": 0,
   "last_read": "2026-12-19",
-  "topics": [
-   "général"
-  ]
- },
- "babagrill_546": {
-  "clips": 1,
-  "views": 552,
-  "score": 32.4,
-  "first_seen": "2026-12-15",
-  "via": "mention",
-  "tested": true,
-  "misses": 0,
-  "last_read": "2026-12-17",
   "topics": [
    "général"
   ]
@@ -1139,15 +1139,6 @@
   "tested": false,
   "misses": 0
  },
- "nikitka10171710": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
  "christian_warrior2014": {
   "clips": 0,
   "views": 0,
@@ -1338,15 +1329,6 @@
   "misses": 0
  },
  "ranveer.sc": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "kuljit_s": {
   "clips": 0,
   "views": 0,
   "score": 1,
@@ -1553,15 +1535,6 @@
   "tested": false,
   "misses": 0
  },
- "chummyfummy": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-15",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
  "berzerker": {
   "clips": 0,
   "views": 0,
@@ -1590,15 +1563,6 @@
   "misses": 0
  },
  "jimmobob": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-15",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "malevolent": {
   "clips": 0,
   "views": 0,
   "score": 1,
@@ -1868,15 +1832,6 @@
   "tested": false,
   "misses": 0
  },
- "lord": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-15",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
  "solar": {
   "clips": 0,
   "views": 0,
@@ -2013,15 +1968,6 @@
   "misses": 0
  },
  "piecho": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-16",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "yoshikage": {
   "clips": 0,
   "views": 0,
   "score": 1,
@@ -2264,15 +2210,6 @@
   "tested": false,
   "misses": 0
  },
- "spencer": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-17",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
  "olegrizzli": {
   "clips": 0,
   "views": 0,
@@ -2283,15 +2220,6 @@
   "misses": 0
  },
  "cruzoor": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-18",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "flxcr": {
   "clips": 0,
   "views": 0,
   "score": 1,
@@ -2436,15 +2364,6 @@
   "misses": 0
  },
  "cantbelieveitsbutter": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-18",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
- "akemura": {
   "clips": 0,
   "views": 0,
   "score": 1,
@@ -2615,15 +2534,6 @@
   "tested": false,
   "misses": 0
  },
- "sefu": {
-  "clips": 0,
-  "views": 0,
-  "score": 1,
-  "first_seen": "2026-12-19",
-  "via": "mention",
-  "tested": false,
-  "misses": 0
- },
  "slash": {
   "clips": 0,
   "views": 0,
@@ -2659,6 +2569,106 @@
   "via": "mention",
   "tested": false,
   "misses": 0
+ },
+ "nikitka10171710": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-21"
+ },
+ "kuljit_s": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-21"
+ },
+ "chummyfummy": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-15",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-21"
+ },
+ "malevolent": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-15",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-21"
+ },
+ "lord": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-15",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-21"
+ },
+ "yoshikage": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-16",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-21"
+ },
+ "spencer": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-17",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-21"
+ },
+ "flxcr": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-18",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-21"
+ },
+ "akemura": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-18",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-21"
+ },
+ "sefu": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-19",
+  "via": "mention",
+  "tested": true,
+  "misses": 1,
+  "last_read": "2026-12-21"
  },
  "ash.isnt.trash.at.edits": {
   "clips": 0,
@@ -2800,27 +2810,7 @@
   "misses": 1,
   "last_read": "2026-12-18"
  },
- "mr.courier6": {
-  "clips": 0,
-  "views": 0,
-  "score": 0.0,
-  "first_seen": "2026-12-15",
-  "via": "mention",
-  "tested": true,
-  "misses": 1,
-  "last_read": "2026-12-18"
- },
  "ahzek": {
-  "clips": 0,
-  "views": 0,
-  "score": 0.0,
-  "first_seen": "2026-12-15",
-  "via": "mention",
-  "tested": true,
-  "misses": 1,
-  "last_read": "2026-12-18"
- },
- "merkava": {
   "clips": 0,
   "views": 0,
   "score": 0.0,
@@ -2891,16 +2881,6 @@
   "last_read": "2026-12-17"
  },
  "soup": {
-  "clips": 0,
-  "views": 0,
-  "score": 0.0,
-  "first_seen": "2026-12-14",
-  "via": "mention",
-  "tested": true,
-  "misses": 1,
-  "last_read": "2026-12-17"
- },
- "taz68755": {
   "clips": 0,
   "views": 0,
   "score": 0.0,
@@ -3259,6 +3239,39 @@
   "tested": true,
   "misses": 1,
   "last_read": "2026-12-14"
+ },
+ "mr.courier6": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-15",
+  "via": "mention",
+  "tested": true,
+  "misses": 2,
+  "last_read": "2026-12-21",
+  "dead": true
+ },
+ "merkava": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-15",
+  "via": "mention",
+  "tested": true,
+  "misses": 2,
+  "last_read": "2026-12-21",
+  "dead": true
+ },
+ "taz68755": {
+  "clips": 0,
+  "views": 0,
+  "score": 0.0,
+  "first_seen": "2026-12-14",
+  "via": "mention",
+  "tested": true,
+  "misses": 2,
+  "last_read": "2026-12-21",
+  "dead": true
  },
  "asma89263": {
   "clips": 0,
