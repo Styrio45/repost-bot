@@ -10640,6 +10640,26 @@
         "tiktok": "v_inbox_file~v2.7721772445807544342"
       },
       "errors": {}
+    },
+    {
+      "key": "tiktok:7641696633452891394",
+      "url": "https://www.tiktok.com/@dreadanon/video/7641696633452891394",
+      "title": "Why Kastelan Robots are peak",
+      "uploader": "dreadanon",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "8ee1781e3f12f318",
+        "b31910a7acccbf8c",
+        "e41d9561da95656a",
+        "af2ad6c08001dfdf",
+        "934ca6a5c933f1cc"
+      ],
+      "posted_at": "2026-12-21T22:01:28+01:00",
+      "results": {
+        "tiktok": "v_inbox_file~v2.7721865180569077762"
+      },
+      "errors": {}
     }
   ],
   "rejected": {
@@ -10807,7 +10827,8 @@
     "2026-12-17T16:00:00+01:00",
     "2026-12-20T16:00:00+01:00",
     "2026-12-20T22:00:00+01:00",
-    "2026-12-21T16:00:00+01:00"
+    "2026-12-21T16:00:00+01:00",
+    "2026-12-21T22:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
