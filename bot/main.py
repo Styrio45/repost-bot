@@ -130,11 +130,12 @@ def preference_score(cfg, c, rng) -> float:
     return score + rng.uniform(0, pref.get("randomness", 35))
 
 
-def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None = None) -> list[dict]:
+def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None = None,
+               day: str | None = None) -> list[dict]:
     if n <= 0:
         return []
     previous = hist["posted"] + (extra or [])
-    today_s = datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat()
+    today_s = day or datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat()
     posted_today = [p for p in previous if str(p.get("posted_at", ""))[:10] == today_s]   # incl. planned/PC clips of today
     from .judge import is_trusted, judge, judge_free, judge_trusted
     use_ai = cfg["claude"].get("enabled", True)
@@ -247,6 +248,8 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
 
 # publish errors caused by the video itself; anything else (login, limit, network, server)
 # would hit the next clip too
+# hashtags that say nothing: they don't take one of the 5 places
+GENERIC_TAG = re.compile(r"#(fyp\w*|fy|foryou\w*|viral\w*|xyzbca|trend\w*|tiktok\w*|capcut\w*|edit|edits|video|meme|memes)", re.I)
 CLIP_FAULT = re.compile(r"format_check|rate_check|duration_check|picture_size|file_format|2207026|2207052|2207003", re.I)
 
 
@@ -279,6 +282,16 @@ def build_caption(cfg, clip, platform: str = "") -> tuple[str, str]:
     creator = clip.get("creator_tags") or sources.creator_tags(clip.get("title", ""), clip.get("description", ""))
     have = {t.lower() for t in sources.hashtags(cap)}
     tags = [t for t in sources.hashtags(" ".join(creator + own)) if t.lower() not in have]
+    ttk = cfg["targets"].get("tiktok", {})
+    limit = ttk.get("max_hashtags") if platform == "tiktok" else None
+    if limit and len(tags) + len(have) > limit:
+        # TikTok only makes 5 clickable: your two main ones, then the creator's, then your others
+        keep = [t for t in ttk.get("keep_hashtags", []) if t.lower() not in have]
+        kept = {t.lower() for t in keep} | have
+        theirs = [t for t in creator if t.lower() not in kept and not GENERIC_TAG.fullmatch(t)]
+        room = max(limit - len(have) - len(keep), 0)
+        chosen = sources.hashtags(" ".join(theirs[:room] + keep + own))
+        tags = [t for t in chosen if t.lower() not in have][: max(limit - len(have), 0)]
     while True:                               # TikTok captions: 2200 characters at most
         full = "\n".join(x for x in [cap, credit, " ".join(tags)] if x)
         if not tags or len(full.encode("utf-16-le")) // 2 <= 2200:
@@ -512,15 +525,24 @@ def single_url(cfg, hist, url: str, publish: bool) -> None:
 
 def tiktok_test() -> None:
     """Which TikTok account is connected, and what happened to the last drafts sent. Uploads nothing."""
-    from .posters import tiktok
+    from .posters import buffer, tiktok
     cfg = load_config()
     hist = load_history()
+    if buffer.enabled():                    # publishing goes through Buffer: check that instead
+        ch = buffer.tiktok_channel(cfg["targets"]["tiktok"].get("account", ""))
+        queued = buffer.posts(ch["organizationId"], ch["id"], ["scheduled", "sending"])
+        sent = buffer.posts(ch["organizationId"], ch["id"], ["sent", "error"], pages=1)[:8]
+        log(f"Buffer connected to TikTok @{buffer.short(ch.get('name'))}; {len(queued)} posts queued")
+        for x in sorted(queued, key=lambda x: x.get("dueAt") or "") + sent:
+            log(f"  {x['status']} {x.get('dueAt')} {x.get('externalLink') or ''} "
+                f"{(x.get('error') or {}).get('message') or ''}")
+        return
     h = {"Authorization": f"Bearer {tiktok._access_token()}"}
     lines = [f"# TikTok check {datetime.now(ZoneInfo(cfg['timezone'])):%d/%m/%Y %H:%M}", ""]
     acc = tiktok.account(h)
     lines += ["## Connected account", "```", json.dumps(acc, ensure_ascii=False)[:800], "```", ""]
     sent = [(p.get("posted_at", ""), p.get("title", "")[:60], p["results"]["tiktok"])
-            for p in hist["posted"] if (p.get("results") or {}).get("tiktok")][-8:]
+            for p in hist["posted"] if str((p.get("results") or {}).get("tiktok", "")).startswith("v_")][-8:]
     sent += [("", "(test run 19/12)", x) for x in os.environ.get("TIKTOK_IDS", "").split() if x]
     lines.append("## Last drafts sent")
     for at, title, pid in sent:
@@ -567,6 +589,14 @@ def main():
 
     if not args.dry_run and not cfg.get("live", False):
         log("NOT LIVE: set 'live: true' in config.yaml to allow real posts. Nothing posted.")
+        return
+    from .posters import buffer
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not buffer.enabled():
+        log("GitHub timer: only used once Buffer is connected (nothing to do)"); return
+    if buffer.enabled() and not args.dry_run and cfg["targets"].get("tiktok", {}).get("enabled") \
+            and not cfg["targets"].get("instagram", {}).get("enabled"):
+        from . import queueing
+        queueing.fill(cfg, hist, now_count=args.count if args.now else 0)
         return
     hist.setdefault("post_slots", [])
     run_slot = None

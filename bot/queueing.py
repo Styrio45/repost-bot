@@ -1,0 +1,148 @@
+"""Keeps Buffer's queue filled with the next TikTok posts (3 a day, at your times).
+
+Buffer publishes each one itself at the exact time, so a late or missed GitHub run changes
+nothing: the next run just tops the queue up again (about 3 days ahead).
+"""
+import os
+import shutil
+import sys
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+from . import campaign, dedupe, incidents, manual, media, planned, status, variety
+from .posters import buffer
+from .state import save_history
+
+
+def _when(text: str) -> datetime:
+    t = datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def free_slots(cfg: dict, hist: dict, queued: list[datetime], now: datetime, days: int = 4) -> list[datetime]:
+    """The next posting times that nothing is queued or posted for yet."""
+    taken = queued + [_when(x) for x in hist.get("post_slots", [])]
+    today = now.astimezone(ZoneInfo(cfg["timezone"])).date()
+    out = []
+    for d in range(days):
+        for slot in campaign.slot_times(cfg, today + timedelta(days=d)):
+            if slot > now + timedelta(minutes=10) and \
+                    not any(abs((slot - t).total_seconds()) < 45 * 60 for t in taken):
+                out.append(slot)
+    return out
+
+
+def check_sent(hist: dict, org_id: str, channel_id: str) -> None:
+    """What happened to the posts queued earlier: published (keep the link) or failed."""
+    open_ = [p for p in hist["posted"] if (p.get("buffer") or {}).get("status") == "scheduled"]
+    if not open_:
+        return
+    done = {x["id"]: x for x in buffer.posts(org_id, channel_id, ["sent", "error"])}
+    for p in open_:
+        x = done.get(p["buffer"]["id"])
+        if not x:
+            continue
+        slot = _when(p["posted_at"])
+        if x["status"] == "sent":
+            p["buffer"].update(status="sent", link=x.get("externalLink") or "")
+            status.update(slot, "posted", p.get("title", ""), p.get("uploader", ""),
+                          link=p["buffer"]["link"], detail="publié sur TikTok")
+            print(f"published: {p['key']} {p['buffer']['link']}")
+            continue
+        why = ((x.get("error") or {}).get("message") or "unknown error")[:200]
+        print(f"NOT published: {p['key']}: {why}")
+        incidents.record("tiktok", why, "unresolved")
+        status.update(slot, "failed", p.get("title", ""), p.get("uploader", ""), detail=why)
+        hist.setdefault("unpublished", []).append(p["buffer"]["id"])
+        hist["posted"].remove(p)                       # not on the account: it may be offered again...
+        if "video" in why.lower():                     # ...unless the video itself was the problem
+            hist["rejected"][p["key"]] = f"TikTok refused it: {why}"
+    save_history(hist)
+
+
+def fill(cfg: dict, hist: dict, now_count: int = 0) -> None:
+    """Top up the queue. now_count > 0: publish that many clips right away, one minute apart."""
+    from .main import WORK, build_caption, pick_clips
+    tk = cfg["targets"]["tiktok"]
+    ch = buffer.tiktok_channel(tk.get("account", ""))
+    org, cid = ch["organizationId"], ch["id"]
+    print(f"Buffer connected to TikTok @{buffer.short(ch.get('name'))}"
+          + (" (QUEUE PAUSED in Buffer!)" if ch.get("isQueuePaused") else ""))
+    hist.setdefault("post_slots", [])
+    check_sent(hist, org, cid)
+
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    queued = [_when(x["dueAt"]) for x in buffer.posts(org, cid, ["scheduled", "sending"]) if x.get("dueAt")]
+    if now_count:
+        slots = [now + timedelta(minutes=2 + k) for k in range(min(now_count, 5))]
+    else:
+        room = max(tk.get("queue_size", 9) - len(queued), 0)        # Buffer free: 10 at most
+        slots = free_slots(cfg, hist, queued, now)[:room]
+    plan = planned.load()
+    if not now_count:                                           # posts you planned at other times
+        for at in (_when(e["at"]) for e in plan if not e.get("done")):
+            if now + timedelta(minutes=10) < at < now + timedelta(days=4) and \
+                    not any(abs((at - t).total_seconds()) < 60 for t in slots + queued):
+                slots = sorted(slots + [at])
+    print(f"{len(queued)} posts already queued, {len(slots)} to add")
+
+    failures = 0
+    for slot in slots:
+        local = slot.astimezone(ZoneInfo(cfg["timezone"]))
+        day = local.date().isoformat()
+        entry = None if now_count else planned.due(plan, slot)
+        try:
+            clip = planned.prepare(entry, WORK) if entry else None
+        except Exception as e:
+            print(f"planned clip failed ({str(e)[:200]}): a searched clip takes the slot")
+            clip, entry = None, None
+        if clip:                    # even planned: never official, never LichkeanVO, never a repeat
+            d = cfg["dedupe"]
+            why = "official or blocked creator" if variety.blocked(dict(cfg, off_topic={}), clip) else \
+                "already posted" if dedupe.is_duplicate(clip["hashes"], hist["posted"], d["frame_distance"],
+                                                        d["matching_frames"]) else ""
+            if why:
+                print(f"planned clip skipped ({why}): a searched clip takes the slot")
+                entry.update(done=True, result="skipped", skipped=why)
+                planned.save(plan)
+                clip, entry = None, None
+        if not clip:
+            picked = pick_clips(cfg, hist, 1, day=day,
+                                extra=manual.as_history_entries() + planned.history_entries(plan, entry))
+            save_history(hist)
+            if not picked:
+                print("no clip available for this slot")
+                break
+            clip = picked[0]
+        caption = build_caption(cfg, clip, "tiktok")[1]
+        try:
+            video = media.make_vertical(clip["path"])
+            post_id = buffer.schedule(cid, buffer.upload(video, org), caption, slot)
+        except Exception as e:
+            why = str(e)[:300]
+            print(f"not queued {clip['key']}: {why}")
+            incidents.record("tiktok", why, "unresolved")
+            failures += 1
+            if failures >= 2 or "Buffer" in why and ("401" in why or "403" in why or "Unauthorized" in why):
+                break
+            continue
+        print(f"queued for {local:%d/%m %H:%M}: {clip['key']}\n{caption}")
+        hist["posted"].append({
+            "key": clip["key"], "url": clip["url"], "title": clip.get("caption") or clip["title"],
+            "uploader": clip["uploader"], "label": clip.get("label"), "fit_score": clip.get("fit_score"),
+            "hashes": clip["hashes"], "posted_at": local.isoformat(timespec="seconds"),
+            "results": {"tiktok": f"buffer:{post_id}"}, "errors": {},
+            "buffer": {"id": post_id, "status": "scheduled"},
+        })
+        if not now_count:
+            hist["post_slots"].append(slot.isoformat())
+        if entry:
+            entry["done"], entry["result"] = True, "queued"
+            planned.save(plan)
+        save_history(hist)
+        status.update(local, "pending", clip.get("caption") or clip["title"], clip.get("uploader", ""),
+                      detail="programmé : publication automatique par Buffer")
+    save_history(hist)
+    shutil.rmtree(WORK, ignore_errors=True)
+    if failures:
+        sys.exit(1)                                     # red run on GitHub so it is noticed

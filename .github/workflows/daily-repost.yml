@@ -1,8 +1,11 @@
 name: Daily repost
 
 on:
-  # Triggered by cron-job.org (12:40, 15:40 and 21:40 Paris) and by hand. No GitHub timer: it fires
-  # hours late, and a late run waiting in the queue would cancel a planned post waiting there.
+  schedule:                      # backup to cron-job.org: keeps the Buffer queue full (times in UTC)
+    - cron: "17 7 * * *"
+    - cron: "43 17 * * *"
+  # Triggered by cron-job.org (15:40 and 21:40 Paris) and by hand. The GitHub timer above is only
+  # used with Buffer: runs never wait then, so its delays don't matter.
   workflow_dispatch:
     inputs:
       mode:
@@ -85,6 +88,7 @@ jobs:
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           TIKTOK_IDS: "v_inbox_file~v2.7721140564179159062 v_inbox_file~v2.7721140523901372438 v_inbox_file~v2.7721140930304198678"
           YTDLP_COOKIES_FILE: cookies.txt
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           MODE: ${{ github.event.inputs.mode || 'scheduled' }}
           LINK: ${{ github.event.inputs.url }}
           COUNT: ${{ github.event.inputs.count }}

@@ -38,6 +38,13 @@ def merge_history(remote: dict, local: dict) -> dict:
     seen = {(p.get("key"), str(p.get("posted_at", ""))[:16]) for p in remote.get("posted", [])}
     out["posted"] = list(remote.get("posted", [])) + [
         p for p in local.get("posted", []) if (p.get("key"), str(p.get("posted_at", ""))[:16]) not in seen]
+    # Buffer: keep the "published" news learned by this run, and forget posts that never went out
+    sent = {p["buffer"]["id"]: p for p in local.get("posted", []) if (p.get("buffer") or {}).get("status") == "sent"}
+    gone = set(remote.get("unpublished", [])) | set(local.get("unpublished", []))
+    out["posted"] = [sent.get((p.get("buffer") or {}).get("id"), p) for p in out["posted"]
+                     if (p.get("buffer") or {}).get("id") not in gone or not p.get("buffer")]
+    if gone:
+        out["unpublished"] = sorted(gone)
     out["posted"].sort(key=lambda p: str(p.get("posted_at", "")))
     out["rejected"] = {**remote.get("rejected", {}), **local.get("rejected", {})}
     for k in ("post_days", "post_slots", "checkpoints_done"):
