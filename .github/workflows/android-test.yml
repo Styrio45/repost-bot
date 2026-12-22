@@ -1,0 +1,64 @@
+name: Test the Android app (android-test)
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["android/**", "android-test/**", ".github/workflows/android-test.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  emulator:
+    name: Android API ${{ matrix.api }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 28]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.9" }
+      - name: Build both apps, and start the emulator meanwhile
+        env:
+          IMAGE: system-images;android-${{ matrix.api }};google_apis;x86_64
+          ANDROID_AVD_HOME: ${{ runner.temp }}/avd            # the same place for both tools
+        run: |
+          mkdir -p out "$ANDROID_AVD_HOME"
+          (gradle -p android assembleDebug && gradle -p android-test assembleDebug) > out/build.txt 2>&1 & build=$!
+          sudo chmod 666 /dev/kvm                             # full speed
+          tools=$ANDROID_HOME/cmdline-tools/latest/bin
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"   # adb
+          yes | $tools/sdkmanager --install emulator platform-tools "$IMAGE" > out/sdk.txt 2>&1 || { tail -40 out/sdk.txt; exit 1; }
+          echo no | $tools/avdmanager create avd --name test --package "$IMAGE"
+          ini=$ANDROID_AVD_HOME/test.avd/config.ini          # a phone of 360 x 760 dp:
+          sed -i '/^hw.lcd\./d; /^hw.keyboard=/d' "$ini"
+          printf 'hw.lcd.width=720\nhw.lcd.height=1520\nhw.lcd.density=320\nhw.keyboard=yes\n' >> "$ini"
+          nohup $ANDROID_HOME/emulator/emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot \
+            -gpu swiftshader_indirect -camera-back none -camera-front none -memory 4096 -cores 4 > out/emulator.txt 2>&1 &
+          wait $build || { cat out/build.txt; exit 1; }
+          tail -5 out/build.txt
+      - name: Test
+        timeout-minutes: 16
+        run: python3 android-test/run.py out android/app/build/outputs/apk/debug/app-debug.apk android-test/build/outputs/apk/debug/FakeTikTok-debug.apk
+      - name: What the emulator said
+        if: failure()
+        run: ls -l /dev/kvm; df -h . | tail -1; tail -60 out/emulator.txt
+      - name: Screenshots, log and state of the phone
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-api-${{ matrix.api }}
+          path: out
+          retention-days: 14
+      - name: The screenshots as text (for a reader who only gets the log)
+        if: always()
+        run: for f in out/*.png; do echo "PNG $f"; base64 -w 4000 "$f"; done

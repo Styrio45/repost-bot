@@ -3,6 +3,7 @@ name: Build the Android app (APK)
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths: ["android/**"]
 
 permissions:
@@ -18,6 +19,22 @@ jobs:
         with: { distribution: temurin, java-version: "17" }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.9" }
+      - name: Signing key (the same for every version, so an update installs over the old app)
+        env:                     # the key file is in the repo, encrypted with a password only GitHub can compute
+          SEED: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+        run: |
+          [ -n "$SEED" ] || { echo "secret TIKTOK_CLIENT_SECRET is missing"; exit 1; }
+          pass=$(printf 'astra-apk:%s' "$SEED" | sha256sum | cut -c1-64)
+          echo "::add-mask::$pass"
+          if [ ! -f android/signing.p12 ]; then
+            keytool -genkeypair -keystore android/signing.p12 -storetype PKCS12 -storepass "$pass" -alias astra \
+              -keyalg RSA -keysize 3072 -validity 20000 -dname "CN=Astra posts"
+            git config user.name repost-bot; git config user.email repost-bot@users.noreply.github.com
+            git add android/signing.p12; git commit -qm "Signing key of the Android app (encrypted)"
+            git pull --rebase -q; git push -q
+          fi
+          keytool -list -keystore android/signing.p12 -storepass "$pass" > /dev/null || { echo "the signing key does not open: was TIKTOK_CLIENT_SECRET changed?"; exit 1; }
+          echo "KEY_PASS=$pass" >> "$GITHUB_ENV"
       - name: Build
         working-directory: android
         run: gradle --no-daemon assembleRelease
