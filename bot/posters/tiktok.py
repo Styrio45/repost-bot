@@ -5,6 +5,8 @@ import time
 
 import requests
 
+from .. import vault
+
 API = "https://open.tiktokapis.com/v2"
 MB = 1024 * 1024
 
@@ -12,34 +14,14 @@ MB = 1024 * 1024
 STATE = os.path.join(os.path.dirname(__file__), "..", "..", "data", "tiktok_state.enc")
 
 
-def _fernet():
-    """Encryption key derived from the TikTok client secret (a GitHub secret): the saved
-    token in the public repo is unreadable without it."""
-    import base64
-    import hashlib
-    from cryptography.fernet import Fernet
-    key = hashlib.sha256(("repost-bot:" + os.environ["TIKTOK_CLIENT_SECRET"].strip()).encode()).digest()
-    return Fernet(base64.urlsafe_b64encode(key))
-
-
-def _saved_refresh_token() -> str | None:
-    try:
-        with open(STATE, "rb") as f:
-            return _fernet().decrypt(f.read()).decode()
-    except Exception:
-        return None
-
-
-def _save_refresh_token(tok: str) -> None:
-    os.makedirs(os.path.dirname(STATE), exist_ok=True)
-    with open(STATE, "wb") as f:
-        f.write(_fernet().encrypt(tok.encode()))
+def _secret() -> str:
+    return os.environ.get("TIKTOK_CLIENT_SECRET", "").strip()
 
 
 def _access_token() -> str:
     """TikTok gives a new refresh token on each refresh; the newest one is kept (encrypted)
     in data/tiktok_state.enc, so the GitHub secret never has to be updated by hand."""
-    candidates = [t for t in (_saved_refresh_token(), os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()) if t]
+    candidates = [t for t in (vault.load(STATE, _secret()), os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()) if t]
     last = None
     for rt in dict.fromkeys(candidates):
         r = requests.post(f"{API}/oauth/token/", data={
@@ -49,7 +31,7 @@ def _access_token() -> str:
         j = r.json()
         if "access_token" in j:
             if j.get("refresh_token"):
-                _save_refresh_token(j["refresh_token"])
+                vault.save(STATE, _secret(), j["refresh_token"])
             return j["access_token"]
         last = j
     raise RuntimeError(f"TikTok token refresh failed: {last}. Run scripts/tiktok_auth.py again "

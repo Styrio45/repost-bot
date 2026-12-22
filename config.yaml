@@ -51,6 +51,15 @@ official_block:
              "the exodite", "broken blade", "warhammer\\s*tv", "henry cavill", "amazon",
              "audio\\s*(book|drama)", "\\bdramatic reading\\b"]      # their novels read aloud
 
+# Snapchat: one line per account. A new line is a new tab in the app, and one tap links it.
+# Published by our own tool (bot/snap.py), once Snap has opened its API to it.
+snapchat:
+  accounts:
+    - {id: anime, title: "Animé", icon: star}
+    - {id: foot, title: "Football", icon: ball}
+  ahead_hours: 24      # Snapchat gets each video this long before its time and publishes it itself
+  locale: en_US        # language and country of the descriptions
+
 # Your PC never posts by itself: GitHub (triggered by cron-job.org) is the only automatic poster.
 # The PC tools stay available for manual use (clipboard_poster, post_now).
 pc:

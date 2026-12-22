@@ -279,6 +279,11 @@ textarea.caption {
 .setup-steps li { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px; border-radius: 12px; background: var(--surface-2); }
 .setup-steps li > div:not(.setup-actions) { flex: 1 1 170px; min-width: 0; }
 .setup-steps p { font-size: 13px; color: var(--ink-2); }
+.setup-steps details { flex: 1 1 170px; min-width: 0; }
+.setup-steps summary { display: flex; align-items: center; min-height: 30px; font-size: 15px; }
+.setup-steps summary::after { content: ""; width: 7px; height: 7px; margin: -4px 4px 0 auto; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.setup-steps details[open] summary::after { margin-top: 3px; transform: rotate(225deg); }
+.setup-steps details .setup-actions { margin-top: 8px; }
 .setup-steps li.done { padding: 6px 10px; background: none; }
 .setup-steps li.done strong { color: var(--ink-2); font-weight: 600; }
 .setup-steps li.wrong { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 60%, transparent); }
@@ -612,3 +617,17 @@ td.n .chg { display: block; font-size: 11px; }
 @media (forced-colors: active) {
   .pill, .week-cell, .clip, .post { border-color: CanvasText; }
 }
+
+/* ---------- a page to read (snapchat.html) ---------- */
+.paper main { max-width: 680px; padding: calc(24px + env(safe-area-inset-top)) 16px 40px; }
+.paper header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.paper header img { flex: none; border-radius: 50%; }
+.paper h1 { font-size: 24px; line-height: 1.25; }
+.paper h2 { margin: 18px 0 6px; font-size: 16px; }
+.paper .card { padding: 6px 18px 18px; }
+.paper .card p, .paper li { color: var(--ink-2); }
+.paper .card p + p { margin-top: 8px; }
+.paper ul { padding-left: 18px; list-style: disc; }
+.paper li + li { margin-top: 4px; }
+.paper .btn { margin-top: 18px; width: 100%; }
+#link .card { padding-top: 18px; }

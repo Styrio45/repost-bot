@@ -1,6 +1,6 @@
 // Entry point: the two spaces (TikTok, Snapchat) and their tabs, clock, connection pill, data updates, the Android hooks and the service worker.
-import { $, fmtDayLong, fmtClock, ago, reducedMotion } from "./util.js";
-import { fillIcons } from "./icons.js";
+import { $, h, fmtDayLong, fmtClock, ago, plural, reducedMotion } from "./util.js";
+import { fillIcons, icon } from "./icons.js";
 import { data, subscribe, start, loadArchive, refreshFiles } from "./data.js";
 import { native } from "./native.js";
 import { clipList, prune } from "./clips.js";
@@ -13,7 +13,7 @@ import * as notify from "./notify.js";
 
 const SPACES = { tiktok: ["publier", "stats", "bot", "archive"], snap: ["anime", "foot"] };
 const TABS = Object.values(SPACES).flat(), spaceOf = tab => Object.keys(SPACES).find(s => SPACES[s].includes(tab));
-const last = {};                                // the tab you left in each space
+const last = {};                                // the tab you left in each space (a new Snapchat account adds its own)
 let current = null, deferredInstall = null;
 
 /* ---------- install button (Chrome on computer and Android) ---------- */
@@ -73,7 +73,7 @@ function reminders() {
 subscribe(kind => {
   if (kind === "tiktok") feedTikTok();
   if (kind === "insta") feedArchive();
-  if (kind === "snap") update();
+  if (kind === "snap") { addAccounts(); update(); }
   if (["queue", "bot", "live", "app", "tiktok"].includes(kind)) {
     if (kind === "queue") prune();
     if (!native.available) { notify.check(data); reminders(); }   // the app notifies by itself
@@ -130,6 +130,20 @@ function go(tab) {
 addEventListener("popstate", () => show(location.hash.slice(1) || "publier"));
 
 const tablist = $(".tabs");
+/** An account that snap.json has and this page does not know yet gets its tab and its panel. */
+function addAccounts() {
+  const all = data.snap?.accounts || [];
+  for (const { id, title, icon: ico } of all.filter(a => !TABS.includes(a.id))) {
+    SPACES.snap.push(id);
+    TABS.push(id);
+    tablist.append(h("button", { type: "button", role: "tab", id: "tab-" + id, "data-tab": id, "aria-controls": "panel-" + id,
+      "aria-selected": "false", tabindex: "-1", hidden: spaceOf(current) !== "snap" }, icon(ico), h("span", null, title)));
+    $("#main").append(h("section", { class: "panel", id: "panel-" + id, role: "tabpanel", "aria-labelledby": "tab-" + id, hidden: true }));
+  }
+  if (all.length) $("[data-space=snap] small").textContent = plural(all.length, "compte", "comptes");
+  const wanted = location.hash.slice(1);
+  if (wanted !== current && SPACES.snap.includes(wanted)) show(wanted);      // opened on an account it did not know yet
+}
 tablist.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
 tablist.addEventListener("keydown", e => {
   const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;

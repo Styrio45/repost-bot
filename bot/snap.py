@@ -1,0 +1,230 @@
+"""Snapchat: your accounts, published by our own tool (bot/posters/snapchat.py).
+
+    python -m bot.snap check      are the keys right, are the accounts still linked? (ticks your steps)
+    python -m bot.snap link       links the account whose code the page docs/snapchat.html just sent
+    python -m bot.snap publish    gives Snapchat the next videos, and looks at what became of the others
+
+The accounts are in config.yaml: a new one is one more line. docs/data/snap.json is what the app
+shows: the steps that are done, and each account with its videos ("items"). A video is "ready",
+then "given" once Snapchat has it (it goes out by itself at its time), then "live" or "refused".
+"""
+import json
+import os
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+from .posters import snapchat
+from .posters.snapchat import Refused, Stopped, Unsure
+from .state import ROOT, load_config
+from .storage import fetch
+
+FILE = ROOT / "docs" / "data" / "snap.json"
+WORK = ROOT / "work"
+APART = timedelta(minutes=45)           # between two videos of an account, when one is late
+SETTLED = timedelta(minutes=30)         # after its time, a video must be on the profile
+KEEP = timedelta(days=30)               # how long the app shows what was published
+
+
+def load(cfg: dict) -> dict:
+    d = json.loads(FILE.read_text(encoding="utf-8")) if FILE.exists() else {}
+    known = {a["id"]: a for a in d.get("accounts", [])}
+    d["accounts"] = [{"name": "", "seen": False, "linked": False, "items": [], **known.get(a["id"], {}), **a}
+                     for a in cfg["snapchat"]["accounts"]]
+    d.setdefault("setup", {})
+    return d
+
+
+def save(d: dict) -> None:
+    d["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    FILE.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def when(text: str) -> datetime:
+    return datetime.fromisoformat(text)
+
+
+def stopped(d: dict, e: Stopped, a: dict | None = None) -> None:
+    """Tells you, in the app, which step is to do again."""
+    print(f"::warning::Snapchat{' ' + a['id'] if a else ''}: {e}")
+    if e.step == "given" and not os.environ.get("SNAP_KEYS") and not d["setup"].get("given"):
+        return                                              # you have not come to this step yet: nothing is wrong
+    if e.step == "linked" and a:
+        a.update(linked=False, problem=str(e))
+    else:
+        d["setup"].update({e.step: False, "problem": e.step})
+        d["stopped"] = str(e)
+
+
+def describe_account(a: dict, me: dict) -> None:
+    a.update(name=me.get("snap_user_name") or a["name"], linked=True)
+    if str(me.get("subscriber_count") or "").isdigit():
+        a["followers"] = int(me["subscriber_count"])
+    a.pop("problem", None)
+
+
+def check(d: dict) -> None:
+    d["setup"].pop("problem", None)
+    d.pop("stopped", None)
+    d["client_id"] = snapchat.keys()[0]                     # public: it is in the link you tap to link an account
+    snapchat.test_keys()
+    d["setup"].update(pro=True, app=True, given=True)
+    for a in d["accounts"]:
+        if a["linked"]:
+            try:
+                describe_account(a, snapchat.Account(a["id"]).who())
+            except Stopped as e:
+                stopped(d, e, a)
+
+
+def link(d: dict, title: str, body: str) -> str:
+    """Turns the code of an account into its access. Returns what to tell you."""
+    a = next((a for a in d["accounts"] if re.search(rf":\s*{re.escape(a['id'])}\s*$", title)), None)
+    code = re.search(r"```\s*(\S+)\s*```", body)
+    if not a or not code:
+        raise Refused("lien", "il manque le compte ou le code : recommence avec le bouton « Relier » de l'application")
+    try:
+        j = snapchat.login(grant_type="authorization_code", code=code.group(1), redirect_uri=snapchat.PAGE)
+    except Refused as e:
+        print(f"code refused: {e}")
+        raise Refused("lien", "ce code ne marche plus (il ne dure que quelques minutes) : appuie de nouveau sur « Relier »")
+    acc = snapchat.Account(a["id"], access=j["access_token"])
+    me = acc.who()
+    name = str(me.get("snap_user_name") or "")
+    if a["name"] and name and a["name"].lower().lstrip("@") != name.lower():
+        raise Refused("lien", f"Snapchat est ouvert sur @{name}, et pas sur @{a['name'].lstrip('@')} : change de compte sur "
+                              "accounts.snapchat.com, puis appuie de nouveau sur « Relier »")
+    if any(known.get("profile") == acc.profile for ident, known in snapchat.tokens().items() if ident != a["id"]):
+        raise Refused("lien", f"@{name} est déjà relié : change de compte sur accounts.snapchat.com, puis recommence")
+    snapchat.remember(a["id"], token=j["refresh_token"], profile=acc.profile)
+    describe_account(a, me)
+    d["setup"].update(pro=True, app=True, given=True, asked=True, approved=True)
+    d["setup"].pop("problem", None)
+    d.pop("stopped", None)
+    return f"@{a['name']} est relié ✅ Le bot peut publier dessus."
+
+
+def _words(text) -> str:
+    """A description without its hashtags, which Snapchat keeps apart."""
+    return " ".join(re.sub(r"#\S+", " ", str(text or "")).lower().split())
+
+
+def follow(acc, a: dict, now: datetime) -> None:
+    """What became of the videos Snapchat has."""
+    due = [i for i in a["items"] if i["state"] == "given" and when(i["at"]) <= now]
+    here = acc.spotlights() if any(not i.get("spotlight") for i in due) else []
+    for i in due:
+        late = now - when(i["at"])
+        if not i.get("spotlight"):                          # we never got its number: is it there?
+            x = next((x for x in here if _words(x.get("title") or x.get("caption")) == _words(i["caption"])
+                      and when(x["created_at"]) > when(i["at"]) - SETTLED), None)
+            if not x:
+                if late > SETTLED:
+                    print(f"{a['id']}: {i['id']} never arrived, to give again")
+                    i["state"] = "ready"
+                continue
+            i["spotlight"] = x["id"]
+        try:
+            x = acc.spotlight(i["spotlight"])
+        except Refused as e:                                # you deleted it, for example
+            x = {"status": f"unknown ({e})"}
+            if late > SETTLED:
+                i.update(state="refused", why="introuvable sur le profil")
+        if x.get("status") == "LIVE":
+            i.update(state="live", link=f"https://www.snapchat.com/spotlight/{i['spotlight']}")
+            i.pop("why", None)
+        elif x.get("status") == "REJECTED":
+            i.update(state="refused", why="refusée par Snapchat")
+        elif x.get("status") == "SUBMITTED" and late > SETTLED:
+            i["why"] = "encore en vérification chez Snapchat"
+        print(f"{a['id']}: {i['id']} {x.get('status')}")
+    numbers = acc.numbers() if any(i["state"] == "live" for i in a["items"]) else {}
+    for i in a["items"]:
+        i.update(numbers.get(i.get("spotlight"), {}))
+    a["items"] = [i for i in a["items"] if i["state"] in ("ready", "given") or now - when(i["at"]) < KEEP]
+
+
+def moment(a: dict, i: dict, now: datetime) -> datetime:
+    """Its time, or once that has passed the next moment far enough from every other video."""
+    at = when(i["at"])
+    if at > now:
+        return at
+    at = now
+    for x in sorted(when(j["at"]) for j in a["items"] if j is not i):
+        if abs(x - at) < APART:
+            at = x + APART
+    return at
+
+
+def give(cfg: dict, d: dict, acc, a: dict, now: datetime) -> None:
+    """Snapchat gets each video a day ahead: a late or missed run changes nothing."""
+    until, tz = now + timedelta(hours=cfg["snapchat"]["ahead_hours"]), ZoneInfo(cfg["timezone"])
+    for i in sorted((i for i in a["items"] if i["state"] == "ready"), key=lambda i: when(i["at"])):
+        at = moment(a, i, now)
+        if at > until:
+            break
+        try:
+            media = acc.upload(fetch(i, WORK))
+            later = at if at > datetime.now(timezone.utc) + timedelta(minutes=2) else None
+            i["spotlight"] = acc.publish(media, i["caption"], later, cfg["snapchat"]["locale"])
+        except Unsure as e:                                 # perhaps taken: looked for after its time, never sent twice
+            print(f"{a['id']}: {i['id']}: {e}")
+            i["spotlight"] = ""
+        except Refused as e:
+            print(f"::warning::{a['id']}: {i['id']} refused: {e}")
+            i.update(state="refused", why=str(e)[:200])
+            save(d)
+            continue
+        i.update(state="given", at=at.astimezone(tz).isoformat(timespec="seconds"))
+        save(d)                                             # an interrupted run knows what Snapchat has
+        print(f"{a['id']}: goes out by itself {at.astimezone(tz):%d/%m %H:%M}: {i['id']}")
+
+
+def publish(cfg: dict, d: dict, now: datetime) -> None:
+    d["setup"].pop("problem", None)
+    d.pop("stopped", None)
+    for a in d["accounts"]:
+        if not a["linked"]:
+            continue
+        try:
+            acc = snapchat.Account(a["id"])
+            follow(acc, a, now)
+            give(cfg, d, acc, a, now)
+        except Stopped as e:
+            stopped(d, e, a)
+        except Exception as e:                              # the other accounts go on
+            print(f"::warning::Snapchat {a['id']}: {type(e).__name__}: {str(e)[:300]}")
+        save(d)
+
+
+def main(what: str) -> tuple[str, bool]:
+    """Returns what to tell you, and whether it went well."""
+    cfg = load_config()
+    d, said, ok = load(cfg), "", True
+    try:
+        if what == "check":
+            check(d)
+        elif what == "link":
+            said = link(d, os.environ.get("TITLE", ""), os.environ.get("BODY", ""))
+        else:
+            publish(cfg, d, datetime.now(timezone.utc))
+    except Stopped as e:
+        stopped(d, e)
+        said = f"Pas encore : {e}."
+    except Refused as e:
+        said = f"Pas encore : {str(e).split(': ', 1)[-1]}."
+    except Exception as e:
+        print(f"::error::Snapchat: {type(e).__name__}: {str(e)[:300]}")
+        said, ok = "Snapchat n'a pas répondu : réessaie dans quelques minutes.", False
+    save(d)
+    return said, ok
+
+
+if __name__ == "__main__":
+    said, ok = main(sys.argv[1] if len(sys.argv) > 1 else "check")
+    print(said)
+    if answer := os.environ.get("ANSWER"):                  # the workflow posts it under your issue
+        with open(answer, "w", encoding="utf-8") as f:
+            f.write(said)
+    sys.exit(0 if ok else 1)

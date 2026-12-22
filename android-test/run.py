@@ -1014,6 +1014,7 @@ def real_page() -> None:
             shot(f"real-page-{tab}-3d")
             drawn[tab] = int(server.js(f"{view}.parentNode.dataset.frames || 0"))
     check("real page: your finger opens each tab", opened == tabs, opened)
+    server.js("scrollTo(0, 0), ''")                         # the switch is at the top of the page
     there = []
     for target in ("[data-space=snap]", "#tab-foot", "[data-space=tiktok]"):
         touch_page(target)

@@ -12,12 +12,13 @@ export const SECRETS = "https://github.com/Styrio45/repost-bot/settings/secrets/
 
 export const outLink = (text, href, kind = "") => h("a", { class: `btn small ${kind}`, href, target: "_blank", rel: "noopener" }, text);
 const button = (text, run, kind = "") => h("button", { type: "button", class: `btn small ${kind}`, onclick: run }, text);
+export const copyButton = (text, what, said) => button(text, () => { copyText(what); toast(said); });
 
-/** The last step of every service: its key goes into a GitHub secret. known: the secret exists, with something wrong in it. */
-export const giveKey = (name, known, more) => ({
+/** Every service has a key, which goes into a GitHub secret. known: the secret exists, with something wrong in it. */
+export const giveKey = (name, known, more, what = "la clé toute seule, sans autre texte. ") => ({
   yours: true, title: "Donne la clé au bot",
-  text: h("span", null, "Name : ", h("code", null, name), ". Secret : la clé toute seule, sans autre texte. ", more),
-  actions: [button("Copier le nom", () => { copyText(name); toast("Nom copié"); }), outLink("Ouvrir", SECRETS + (known ? name : "new"))],
+  text: h("span", null, "Name : ", h("code", null, name), ". Secret : ", what, more),
+  actions: [copyButton("Copier le nom", name, "Nom copié"), outLink("Ouvrir", SECRETS + (known ? name : "new"))],
 });
 
 /** The last video that is already in Buffer's hands. */
@@ -53,8 +54,9 @@ function toggle(id) {
 }
 
 /** Fills the card `box` with the steps that list() gives (none: no card). Once all are done, "OK" hides it:
- *  `open` is the name under which this device remembers it. checked: when your own ticks are verified. */
-export function createSteps({ box, list, open, done, foot, checked }) {
+ *  `open` is the name under which this device remembers it. checked: when your own ticks are verified.
+ *  one: only the next step is open, the ones after it are a title that you can tap. */
+export function createSteps({ box, list, open, done, foot, checked, one }) {
   let sig = "", before = null;
   function render() {
     const mine = store.get(TICKS) || {};
@@ -68,17 +70,19 @@ export function createSteps({ box, list, open, done, foot, checked }) {
     sig = key;
     const ready = steps.filter(x => x.sure || x.mine), fresh = new Set(ready.filter(x => before && !before.has(x.id)).map(x => x.id));
     before = new Set(ready.map(x => x.id));
+    const next = steps.find(x => !x.sure && !x.mine);
     const row = (x, i) => {
       const ticked = x.sure || x.mine, mark = ticked ? icon("check") : x.problem ? icon("alert") : String(i + 1);
       const cls = `tick${ticked ? " on" : ""}${x.mine ? " mine" : ""}${fresh.has(x.id) ? " pop" : ""}`;
+      const text = ticked ? null : h("p", null, x.text), todo = ticked || !x.actions ? null : h("div", { class: "setup-actions" }, x.actions);
       return h("li", { class: ticked ? "done" : x.problem ? "wrong" : "" },
         x.yours && !x.sure
           ? h("button", { type: "button", class: cls, "aria-pressed": String(ticked), "aria-label": `${x.title} : ${ticked ? "décocher" : "cocher"}`, onclick: () => { toggle(x.id); render(); } }, mark)
           : h("span", { class: cls, role: "img", "aria-label": ticked ? "Fait" : "À faire" }, mark),
-        h("div", null, h("strong", null, x.title),
-          x.problem ? h("p", { class: "why" }, x.problem) : null,
-          x.mine ? h("p", null, "Coché par toi. " + checked) : ticked ? null : h("p", null, x.text)),
-        ticked || !x.actions ? null : h("div", { class: "setup-actions" }, x.actions));
+        one && !ticked && !x.problem && x !== next
+          ? h("details", null, h("summary", null, x.title), text, todo)
+          : [h("div", null, h("strong", null, x.title), x.problem ? h("p", { class: "why" }, x.problem) : null,
+              x.mine ? h("p", null, "Coché par toi. " + checked) : text), todo]);
     };
     box.replaceChildren(
       h("div", { class: "challenge-top" },

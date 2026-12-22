@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f1115">
+<title>Astra Publisher</title>
+<meta name="description" content="A private tool that publishes videos on the Snapchat Public Profiles of its owner.">
+<link rel="icon" href="app-icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="paper">
+<!-- What the tool is, for Snap's team. It is also the redirect URI of our OAuth app: Snapchat sends you
+     back here with the code of the account you link, and this page hands it to the bot. -->
+<main id="about">
+  <header>
+    <img src="app-icon-192.png" alt="" width="56" height="56">
+    <div><h1>Astra Publisher</h1><p>A private tool that publishes videos on the Snapchat Public Profiles of its owner.</p></div>
+  </header>
+  <article class="card">
+    <h2>What it does</h2>
+    <ul>
+      <li>It uploads short videos and schedules them as Spotlights, three a day at most on each profile.</li>
+      <li>It reads the status and the statistics of these Spotlights.</li>
+    </ul>
+    <h2>What it never does</h2>
+    <ul>
+      <li>No messages, no automatic views, likes or follows.</li>
+      <li>No scraping: it only uses Snapchat's official API, on its owner's own profiles.</li>
+    </ul>
+    <h2>Who uses it</h2>
+    <p>Its owner, and nobody else. It is not sold, shared or offered to other people.</p>
+    <h2 id="privacy">Privacy: accounts and data</h2>
+    <p>The owner links each profile on Snapchat's own login page, and can remove the tool at any time in Snapchat's settings.</p>
+    <p>The tool keeps the access token of each linked profile, encrypted, and the statistics of the owner's own videos. It collects nothing about other Snapchat users, does not track anybody and shares no data.</p>
+    <h2>Videos made by other creators</h2>
+    <p>Their creator is credited in the description. A creator who wants a video taken down can <a href="https://github.com/Styrio45/repost-bot/issues/new?title=Please%20remove%20a%20video" rel="noopener">ask here</a>, and it is removed.</p>
+    <p class="sub">Last updated: 22 December 2026</p>
+  </article>
+</main>
+
+<main id="link" lang="fr" hidden>
+  <article class="card">
+    <p class="eyebrow">Snapchat</p>
+    <h1></h1>
+    <p></p>
+  </article>
+</main>
+
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search), code = q.get("code"), error = q.get("error");
+    if (!code && !error) return;
+    var account = (q.get("state") || "").replace(/[^a-z0-9-]/g, ""), box = document.getElementById("link");
+    history.replaceState(null, "", location.pathname);          // the code works once, for a few minutes
+    document.documentElement.lang = "fr";
+    document.title = "Relier Snapchat";
+    document.getElementById("about").hidden = true;
+    box.hidden = false;
+    function say(title, text) {
+      box.querySelector("h1").textContent = title;
+      box.querySelector("h1 + p").textContent = text;
+    }
+    function button(text, href) {
+      var a = document.createElement("a");
+      a.className = "btn big primary"; a.href = href; a.textContent = text; a.rel = "noopener";
+      box.querySelector(".card").append(a);
+    }
+    if (code && account) {
+      say("Dernière touche", "Snapchat a dit oui. Appuie ici, puis sur le bouton vert « Create » dans GitHub. Le bot relie ton compte et te répond là-bas en une minute.");
+      button("Envoyer au bot", "https://github.com/Styrio45/repost-bot/issues/new?" + new URLSearchParams({
+        title: "Relier Snapchat : " + account, body: "Ne change rien : appuie sur « Create ».\n\n```\n" + code + "\n```\n" }));
+    } else if (error === "access_denied" || code) {
+      say("Rien n'est relié", "Retourne dans l'application et appuie de nouveau sur « Relier », puis accepte sur Snapchat.");
+      button("Ouvrir l'application", "status.html#" + (account || "anime"));
+    } else {
+      say("Pas encore ouvert", "Snapchat n'a pas encore donné son accord pour notre outil. Tu n'as rien à refaire : montre-moi cette page dans notre conversation. (" + error.replace(/[^\w .-]/g, "").slice(0, 60) + ")");
+    }
+  })();
+</script>
+</body>
+</html>

@@ -97,8 +97,11 @@ function normQueue(raw) {
 const normApp = raw => ({ version: num(raw.version), url: safeUrl(raw.url) || "" });
 
 const normSnap = raw => ({
-  setup: obj(raw.setup), stopped: str(raw.stopped),
-  accounts: list(raw.accounts).map(a => ({ id: str(a.id), name: str(a.name).replace(/^@/, ""), seen: a.seen === true, linked: a.linked === true })),
+  setup: obj(raw.setup), stopped: str(raw.stopped), clientId: str(raw.client_id),
+  accounts: list(raw.accounts).filter(a => /^[a-z][a-z0-9-]{0,19}$/.test(a.id)).map(a => ({
+    id: a.id, title: str(a.title) || a.id, icon: str(a.icon) || "camera", name: str(a.name).replace(/^@/, ""),
+    followers: num(a.followers), seen: a.seen === true, linked: a.linked === true, problem: str(a.problem),
+  })),
 });
 
 function normInsta(raw) {

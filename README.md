@@ -22,10 +22,20 @@ Le bot prépare tout à l'avance sur GitHub, Buffer publie. Aucun ordinateur à 
    avec la vidéo ; la légende est déjà copiée.
 5. **Vérification** : le téléphone, puis le bot, regardent ton profil public. Vu en ligne = confirmé.
 
+## Snapchat
+
+Notre propre outil, gratuit et sans intermédiaire : `bot/snap.py` donne les vidéos à Snapchat par son
+[API officielle](https://developers.snap.com/marketing-api/Public-Profile-API/GetStarted), et Snapchat les
+publie seul sur Spotlight à l'heure prévue. **À faire une fois** : déclarer l'outil dans un compte pro
+Snapchat, mettre ses deux clés dans le secret GitHub `SNAP_KEYS`, puis demander à Snapchat d'ouvrir
+l'accès (l'application montre ces étapes et prépare le message). Rien ne part avant leur accord.
+**Ajouter un compte** : une ligne dans `config.yaml` (`snapchat`), puis le bouton « Relier » de son onglet.
+La page `docs/snapchat.html` présente l'outil et reçoit le code quand tu relies un compte ; les accès sont
+gardés chiffrés dans `data/snap_state.enc`.
+
 ## Application Android
 
-En haut de la page, on choisit TikTok (Warhammer) ou Snapchat (comptes animé et football). Snapchat
-n'est pas encore relié : ses étapes sont dans `docs/data/snap.json`.
+En haut de la page, on choisit TikTok (Warhammer) ou Snapchat (comptes animé et football).
 
 [Télécharger AstraPosts.apk](https://github.com/Styrio45/repost-bot/releases/download/app/AstraPosts.apk).
 À partir de la version 3.1, elle s'installe ses nouvelles versions toute seule (Android 12 et plus ; avant,
@@ -41,6 +51,7 @@ Le code est dans `android/`, l'écran est la page `docs/status.html`. Pour publi
 | Horaires, règles, sources, hashtags | `config.yaml` |
 | File d'attente et vérification | `bot/phonequeue.py` |
 | Publication automatique | `bot/autopilot.py`, `bot/posters/buffer.py` |
+| Snapchat | `bot/snap.py`, `bot/posters/snapchat.py`, `docs/data/snap.json` |
 | Statistiques de l'application | `bot/appdata.py` |
 | Choix des clips | `bot/pool.py`, `bot/variety.py`, `bot/judge.py`, `bot/dedupe.py` |
 | Images de films refusées | `bot/footage.py`, seuil dans `config.yaml` (`footage`) |

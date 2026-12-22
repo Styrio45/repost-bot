@@ -8,18 +8,16 @@ a day: a run makes 3, plus one per clip.
 A clip in Buffer's hands has "auto": true and "buffer", its number there. A clip that Buffer does
 not take stays with the phone, which reminds you at its time.
 """
-import hashlib
 import os
 import re
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-import requests
-
 from . import incidents, status
 from . import phonequeue as pq
 from .posters import buffer
 from .state import save_history
+from .storage import fetch
 
 FULL = 10                               # waiting posts in Buffer's free plan
 APART = timedelta(minutes=45)           # between two posts, when one gets a new time
@@ -158,18 +156,6 @@ def bring_forward(cfg: dict, hist: dict, q: dict, now: datetime, count: int, mos
         times.append(at)
         print(f"to publish at {at:%d/%m %H:%M} UTC: {i['key']}")
     return times
-
-
-def fetch(i: dict, folder) -> str:
-    """The clip's video, from the bot's own storage (the same file as the phone's)."""
-    r = requests.get(i["video"], timeout=300)
-    r.raise_for_status()
-    if i.get("sha256") and hashlib.sha256(r.content).hexdigest() != i["sha256"]:
-        raise RuntimeError("the stored video is damaged")
-    folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f"{i['id']}.mp4"
-    path.write_bytes(r.content)
-    return str(path)
 
 
 def hand_over(cfg: dict, hist: dict, q: dict, now: datetime, link: dict) -> int:

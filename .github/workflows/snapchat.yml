@@ -1,0 +1,62 @@
+name: Snapchat
+
+on:
+  issues:                        # docs/snapchat.html sends the code of an account this way
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "check = are our keys right, are the accounts linked? · publish = give Snapchat the next videos"
+        type: choice
+        options: [check, publish]
+        default: check
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: snapchat
+  cancel-in-progress: false
+
+jobs:
+  snapchat:
+    # only you can link an account, whoever writes in this public repo
+    if: github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Relier Snapchat'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -q requests cryptography PyYAML tzdata
+
+      - name: Run
+        env:
+          SNAP_KEYS: ${{ secrets.SNAP_KEYS }}
+          WHAT: ${{ github.event.inputs.what || 'link' }}
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+          ANSWER: ${{ runner.temp }}/answer.txt
+        run: python -m bot.snap "$WHAT"
+
+      - name: Answer
+        if: always() && github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          ANSWER: ${{ runner.temp }}/answer.txt
+        run: |
+          [ -s "$ANSWER" ] || echo "Le bot n'a pas pu répondre : réessaie dans quelques minutes." > "$ANSWER"
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$ANSWER"
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"
+
+      - name: Save
+        if: always()
+        run: bash scripts/save_history.sh
