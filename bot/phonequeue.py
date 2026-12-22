@@ -43,10 +43,18 @@ def load() -> dict:
     return {"items": []}
 
 
-def save(cfg: dict, q: dict) -> None:
+def save(cfg: dict, hist: dict, q: dict) -> None:
     q["items"].sort(key=lambda i: i["ts"])
+    if q["items"]:
+        hist.setdefault("queue_start", q["items"][0]["at"][:10])
+    start = hist.get("queue_start")
+    done = sum(1 for p in hist["posted"] if str((p.get("results") or {}).get("tiktok", "")).isdigit()
+               and str(p.get("posted_at"))[:10] >= (start or "9"))
     out = {"updated": datetime.now(ZoneInfo(cfg["timezone"])).isoformat(timespec="seconds"),
-           "account": cfg["targets"]["tiktok"].get("account", ""), "times": cfg["post_times"], "items": q["items"]}
+           "account": cfg["targets"]["tiktok"].get("account", ""), "times": cfg["post_times"],
+           "goal": {"start": start, "days": cfg["targets"]["tiktok"].get("goal_days", 190),
+                    "per_day": len(cfg["post_times"]), "done": done},
+           "items": q["items"]}
     old = load()
     if {k: v for k, v in old.items() if k != "updated"} == {k: v for k, v in out.items() if k != "updated"}:
         return                                              # nothing new: no useless commit
@@ -284,7 +292,7 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
         if entry:
             entry["done"], entry["result"] = True, "queued"
             planned.save(plan)
-        save(cfg, q)                                        # an interrupted run keeps what is ready
+        save(cfg, hist, q)                                        # an interrupted run keeps what is ready
         save_history(hist)
         status.update(slot.astimezone(tz), "pending", item["title"], item["creator"],
                       detail="prêt : à publier depuis ton application")
@@ -302,7 +310,7 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
     confirm(cfg, hist, q, profile, now)
     move_missed(cfg, hist, q, now)
     q["items"] = [i for i in q["items"] if i["state"] != "published" or _when(i["published_at"]) > now - KEEP_DONE]
-    save(cfg, q)
+    save(cfg, hist, q)
     save_history(hist)
     failures = fill(cfg, hist, q, now, now_count) if prepare else 0
     try:
