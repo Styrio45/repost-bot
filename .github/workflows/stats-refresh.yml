@@ -4,7 +4,7 @@ name: Refresh app data (TikTok)
 # the ones that are not (bot/phonequeue.py) and refreshes the app's numbers (bot/appdata.py).
 on:
   schedule:
-    - cron: "7,37 * * * *"     # every 30 minutes; GitHub starts these "as soon as it can", often later
+    - cron: "13,43 * * * *"     # every 30 minutes; GitHub starts these "as soon as it can", often later
   workflow_dispatch:
 
 concurrency:

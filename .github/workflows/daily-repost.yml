@@ -2,10 +2,10 @@ name: Daily repost
 
 on:
   schedule:                      # (UTC) keeps a week of clips ready in the queue; delays don't matter
-    - cron: "17 7 * * *"
-    - cron: "20 12 * * *"
-    - cron: "20 15 * * *"
-    - cron: "20 21 * * *"
+    - cron: "27 7 * * *"
+    - cron: "26 12 * * *"
+    - cron: "26 15 * * *"
+    - cron: "26 21 * * *"
   # Also triggered by cron-job.org (15:40 and 21:40 Paris) and by hand.
   workflow_dispatch:
     inputs:
