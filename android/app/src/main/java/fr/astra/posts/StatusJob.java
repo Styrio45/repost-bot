@@ -16,7 +16,7 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Every 15 minutes, even with the app closed: refreshes the queue and your numbers, sets the
- *  alarms, downloads the next videos and tells you what was published. */
+ *  alarms, downloads the next videos, tells you what was published and updates the app. */
 public class StatusJob extends JobService {
     private static final int JOB_ID = 1;
     private static final AtomicBoolean DOWNLOADING = new AtomicBoolean();
@@ -50,7 +50,7 @@ public class StatusJob extends JobService {
             Queue.sync(c);
             Alarms.schedule(c);
             try {
-                if (Queue.items(c).isEmpty()) automatic(c);
+                automatic(c);
             } catch (Exception ignored) {               // no network or bad read: next time
             }
             Profile.refresh(c);
@@ -61,10 +61,13 @@ public class StatusJob extends JobService {
         } finally {
             DOWNLOADING.set(false);
         }
+        Updater.check(c);                               // last: an update ends this process
     }
 
-    /** Without a queue on the phone (automatic publishing): what the bot published or missed. */
+    /** Automatic publishing: what went wrong (and without a queue, what was published too). */
     private static void automatic(Context c) throws Exception {
+        boolean queue = !Queue.items(c).isEmpty();
+        if (queue && !Queue.automatic(c)) return;
         JSONObject slots = new JSONObject(Net.text(BuildConfig.SLOTS, null)).getJSONObject("slots");
         SharedPreferences prefs = c.getSharedPreferences("status", MODE_PRIVATE);
         Set<String> seen = new HashSet<>(prefs.getStringSet("seen", new HashSet<>()));
@@ -74,7 +77,7 @@ public class StatusJob extends JobService {
             String slot = it.next();
             JSONObject s = slots.getJSONObject(slot);
             String state = s.optString("state");
-            if (!state.equals("posted") && !state.equals("failed")) continue;
+            if (!state.equals("failed") && (queue || !state.equals("posted"))) continue;
             String key = slot + "|" + state;
             now.add(key);
             if (first || seen.contains(key)) continue;

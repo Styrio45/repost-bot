@@ -2,13 +2,13 @@ plugins { id 'com.android.application' }
 def keyPass = System.getenv('KEY_PASS')          // set by GitHub: same signature for every version
 android {
     namespace 'fr.astra.posts'
-    compileSdk 34
+    compileSdk 35
     defaultConfig {
         applicationId 'fr.astra.posts'
         minSdk 24
-        targetSdk 34
-        versionCode 3                            // also in docs/data/app.json
-        versionName '3.0'
+        targetSdk 35                             // an update installs by itself only with a recent target
+        versionCode((findProperty('code') ?: 4) as int)   // +1 for every update; -Pcode: the tests
+        versionName findProperty('label') ?: '3.1'
         buildConfigField 'String', 'HOME', '"https://styrio45.github.io/repost-bot/status.html"'
         buildConfigField 'String', 'DATA', '"https://raw.githubusercontent.com/Styrio45/repost-bot/main/docs/data/"'
         buildConfigField 'String', 'SLOTS', '"https://raw.githubusercontent.com/Styrio45/repost-bot/pc-status/data/slots.json"'

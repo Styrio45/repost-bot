@@ -98,6 +98,18 @@ public class PublishActivity extends Activity {
         front = false;
     }
 
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Updater.VISIBLE.incrementAndGet();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Updater.VISIBLE.decrementAndGet();
+    }
+
     private void prepare() {
         Context c = getApplicationContext();
         new Thread(() -> {

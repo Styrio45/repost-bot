@@ -9,6 +9,8 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -54,6 +56,19 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
         StatusJob.schedule(this);
         load();
+        update(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        update(i);
+    }
+
+    /** You touched the notification "Mise à jour prête". */
+    private void update(Intent i) {
+        Context c = getApplicationContext();
+        if (Updater.INSTALL.equals(i.getAction())) new Thread(() -> Updater.install(c)).start();
     }
 
     private void load() {
@@ -72,6 +87,11 @@ public class MainActivity extends Activity {
                 != PackageManager.PERMISSION_GRANTED)
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2);
         else settings();
+    }
+
+    void allowUpdates() {
+        if (Build.VERSION.SDK_INT >= 26) startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                Uri.parse("package:" + getPackageName())));
     }
 
     private void settings() {
@@ -102,6 +122,21 @@ public class MainActivity extends Activity {
     protected void onPause() {
         super.onPause();
         Queue.listener = null;
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Updater.VISIBLE.incrementAndGet();
+    }
+
+    /** You left: a good moment for an update, if one is waiting. */
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Updater.VISIBLE.decrementAndGet();
+        Context c = getApplicationContext();
+        new Handler(Looper.getMainLooper()).postDelayed(() -> new Thread(() -> Updater.alone(c)).start(), 3000);
     }
 
     @Override

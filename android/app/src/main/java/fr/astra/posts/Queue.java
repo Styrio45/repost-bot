@@ -31,6 +31,8 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * Local state of a clip: "" nothing yet, "handed" opened in TikTok, "done" you said it is
  * published, "seen" the phone saw one more video on your profile, "skipped" you don't want it.
+ * Clips of the list "auto" go out by themselves (the bot gave them to Buffer): nothing to do for
+ * them, the phone only looks at your profile and tells you when they are online.
  */
 final class Queue {
     static final String TAG = "Astra";
@@ -65,13 +67,21 @@ final class Queue {
         return feed(c).optString("account", "astraquantinutum40k");
     }
 
+    /** The bot publishes by itself (its queue is still shown here). */
+    static boolean automatic(Context c) {
+        return feed(c).optString("mode").equals("auto");
+    }
+
     /** Every clip of the queue, soonest first. */
     static List<JSONObject> items(Context c) {
         List<JSONObject> out = new ArrayList<>();
-        JSONArray a = feed(c).optJSONArray("items");
-        for (int i = 0; a != null && i < a.length(); i++) {
-            JSONObject it = a.optJSONObject(i);
-            if (it != null && it.optString("id").matches("[A-Za-z0-9_-]{1,64}")) out.add(it);
+        JSONObject feed = feed(c);
+        for (String list : new String[]{"items", "auto"}) {
+            JSONArray a = feed.optJSONArray(list);
+            for (int i = 0; a != null && i < a.length(); i++) {
+                JSONObject it = a.optJSONObject(i);
+                if (it != null && it.optString("id").matches("[A-Za-z0-9_-]{1,64}")) out.add(it);
+            }
         }
         Collections.sort(out, (x, y) -> Long.compare(at(x), at(y)));
         return out;
@@ -90,10 +100,15 @@ final class Queue {
         return it.optString("state").equals("published");
     }
 
+    /** Goes out by itself at its time. */
+    static boolean auto(JSONObject it) {
+        return it.optBoolean("auto") && !published(it);
+    }
+
     /** Still to be published by you. */
     static boolean open(Context c, JSONObject it) {
         String s = state(c, it.optString("id"));
-        return !published(it) && !s.equals("done") && !s.equals("seen") && !s.equals("skipped");
+        return !published(it) && !auto(it) && !s.equals("done") && !s.equals("seen") && !s.equals("skipped");
     }
 
     /** Reads the bot's queue. False without network or with an unusable answer: the old one stays. */
@@ -115,6 +130,10 @@ final class Queue {
                     if (first || before.contains(id) || s.equals("seen")) continue;
                     Notifier.published(c, it);
                     Profile.stale = true;
+                } else if (auto(it)) {
+                    if (s.equals("seen")) continue;
+                    Notifier.cancel(c, id);                 // no more reminder, whatever you did with it before
+                    if (!s.isEmpty()) set(c, id, "");
                 } else if (s.equals("handed") && at(it) > stamp(c, id) + 30 * MIN && at(it) > slots.getOrDefault(id, 0L)) {
                     set(c, id, "");                         // moved to a later slot: it never went out
                 }
@@ -197,13 +216,14 @@ final class Queue {
         }
     }
 
-    /** Videos of the next 3 days (only the next 12 hours on mobile data). */
+    /** Videos of the next 3 days (12 hours on mobile data, 24 when the bot publishes by itself). */
     static void downloadNext(Context c) {
         ConnectivityManager cm = (ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
-        long limit = System.currentTimeMillis() + (cm.isActiveNetworkMetered() ? 12 : 72) * HOUR;
+        long limit = System.currentTimeMillis() + (cm.isActiveNetworkMetered() ? 12 : automatic(c) ? 24 : 72) * HOUR;
         int n = 0;
-        for (JSONObject it : items(c)) {
-            if (!open(c, it) || at(it) > limit || n++ >= 9 || has(c, it)) continue;
+        for (JSONObject old : items(c)) {
+            JSONObject it = item(c, old.optString("id"));   // as it is now: a download can take minutes
+            if (it == null || !open(c, it) || at(it) > limit || n++ >= 9 || has(c, it)) continue;
             try {
                 video(c, it);
             } catch (IOException e) {

@@ -1,6 +1,6 @@
 """Plays GitHub and TikTok for the debug build of the app, which sees this computer as 10.0.2.2:8000.
 
-GitHub: the bot's queue.json, slots.json and the videos. TikTok: the public profile page. It also
+GitHub: the bot's queue.json, slots.json, app.json (updates of the app) and the videos. TikTok: the public profile page. It also
 serves the app's page: a small one, or the real one (docs/). Both run the JavaScript that the test sends.
 """
 import hashlib
@@ -57,6 +57,7 @@ class Server(ThreadingHTTPServer):
     def __init__(self, log: Path):
         super().__init__(("", 8000), Handler)
         self.items, self.slots, self.files, self.hits = [], {}, {}, []
+        self.app = {"version": 1, "url": ""}            # the newest version of the app
         self.damaged, self.slow = set(), {}             # videos sent wrong / bytes per second
         self.numbers = {"followerCount": 211, "heartCount": 2526, "videoCount": 8}
         self.profile = "ok"                             # "other": another page form, "down": an error
@@ -87,9 +88,10 @@ class Server(ThreadingHTTPServer):
 
     def queue(self) -> str:
         updated = datetime.fromtimestamp(time.time() + self.ahead, timezone.utc).isoformat()
-        return json.dumps({"updated": updated, "account": ACCOUNT,
-                           "times": ["13:00", "16:00", "22:00"], "items": self.items,
-                           "goal": {"start": None, "days": 190, "per_day": 3, "done": 0}}, ensure_ascii=False)
+        alone = [i for i in self.items if i.get("auto") and i["state"] != "published"]      # go out by themselves
+        return json.dumps({"updated": updated, "account": ACCOUNT, "mode": "auto" if alone else "phone",
+                           "times": ["13:00", "16:00", "22:00"], "items": [i for i in self.items if i not in alone],
+                           "auto": alone, "goal": {"start": None, "days": 190, "per_day": 3, "done": 0}}, ensure_ascii=False)
 
     def real_page(self) -> None:
         """From now on the app's page is the real one, with the bot's real data but this queue."""
@@ -161,6 +163,8 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(s.queue().encode(), "application/json")
         elif path == "/data/slots.json" and s.slots:
             self.reply(json.dumps({"slots": s.slots}).encode(), "application/json")
+        elif path == "/data/app.json":
+            self.reply(json.dumps(s.app).encode(), "application/json")
         elif path in s.files:                               # GitHub sends you to its storage, so do we
             self.send_response(302)
             self.send_header("Location", path.replace("/videos/", "/storage/") + "?signature=1")

@@ -76,7 +76,8 @@ final class Profile {
         return Math.max(a == null ? -1 : a.optLong(name, -1), b == null ? -1 : b.optLong(name, -1));
     }
 
-    /** TikTok has just been opened with this clip: remember how many videos there were before. */
+    /** TikTok has just been opened with this clip, or it goes out by itself in 3 minutes: remember how
+     *  many videos there were before. */
     static void before(Context c, String id) {
         Alarms.check(c, id, 0);
         Queue.prefs(c).edit().putInt("b:" + id, read(c)).commit();
@@ -85,7 +86,8 @@ final class Profile {
     static void check(Context c, String id) {
         SharedPreferences p = Queue.prefs(c);
         JSONObject it = Queue.item(c, id);
-        if (it == null || !Queue.state(c, id).equals("handed")) return;
+        boolean auto = it != null && Queue.auto(it);
+        if (it == null || !auto && !Queue.state(c, id).equals("handed")) return;
         int before = p.getInt("b:" + id, -1), now = before < 0 ? -1 : read(c), step = p.getInt("k:" + id, 0);
         if (before >= 0 && now > before) {
             for (JSONObject o : Queue.items(c)) {           // one new video confirms one clip only
@@ -97,7 +99,7 @@ final class Profile {
             Notifier.published(c, it);
             return;
         }
-        if (step == 2) Notifier.ask(c, it);                 // 20 minutes later: ask you
+        if (step == 2 && !auto) Notifier.ask(c, it);        // 20 minutes later: ask you
         if (step + 1 < Alarms.CHECKS.length) Alarms.check(c, id, step + 1);
     }
 }

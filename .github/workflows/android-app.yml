@@ -1,5 +1,7 @@
 name: Build the Android app (APK)
 
+# Every push that changes android/ (with a higher versionCode in android/app/build.gradle) publishes
+# the app. The phones read docs/data/app.json every 15 minutes and install the new version themselves.
 on:
   workflow_dispatch:
   push:
@@ -38,6 +40,16 @@ jobs:
       - name: Build
         working-directory: android
         run: gradle --no-daemon assembleRelease
+      - name: Check the number (phones only install a higher one)
+        run: |
+          python3 - "$GITHUB_EVENT_NAME" >> "$GITHUB_ENV" <<'EOF'
+          import json, sys
+          new = json.load(open("android/app/build/outputs/apk/release/output-metadata.json"))["elements"][0]["versionCode"]
+          old = json.load(open("docs/data/app.json"))["version"]
+          if new < old or new == old and sys.argv[1] == "push":
+              sys.exit(f"versionCode is {new} and phones already have {old}: raise it in android/app/build.gradle")
+          print(f"VERSION={new}")
+          EOF
       - name: Publish the download (release "app")
         env:
           GH_TOKEN: ${{ github.token }}
@@ -45,3 +57,14 @@ jobs:
           cp android/app/build/outputs/apk/release/app-release.apk AstraPosts.apk
           gh release view app >/dev/null 2>&1 || gh release create app --title "Application Android Astra posts" --notes "Télécharge AstraPosts.apk sur ton téléphone Android et ouvre-le pour l'installer."
           gh release upload app AstraPosts.apk --clobber
+      - name: Tell the phones (docs/data/app.json)
+        run: |
+          git config user.name repost-bot; git config user.email repost-bot@users.noreply.github.com
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git checkout -q -f -B main origin/main
+            echo "{\"version\": $VERSION, \"url\": \"https://github.com/$GITHUB_REPOSITORY/releases/download/app/AstraPosts.apk\"}" > docs/data/app.json
+            git diff --quiet && exit 0
+            git commit -qam "Android app: version $VERSION is online" && git push -q origin main && exit 0
+            sleep $((i * 5))
+          done
+          echo "docs/data/app.json was not saved"; exit 1

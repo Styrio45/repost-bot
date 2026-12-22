@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Tests the Android app on an emulator: server.py plays GitHub and TikTok, adb plays your finger.
 
-    python3 android-test/run.py OUT APP.apk FAKE_TIKTOK.apk
+    python3 android-test/run.py OUT APP.apk FAKE_TIKTOK.apk NEWER_APP.apk OLD_RELEASE.apk
 
+NEWER_APP is the same app with a higher number; OLD_RELEASE the real one (signed, real GitHub) with a
+lower number.
 One PASS, FAIL or SKIP line per check (SKIP: this virtual phone cannot do it, with the reason); the
 exit code is 1 when one failed. OUT receives the screenshots, the phone's log and its state (dumpsys).
 Long delays are skipped by moving the phone's clock.
@@ -24,11 +26,12 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from server import ACCOUNT, Server
+from server import ACCOUNT, URL, Server
 
 APP = "fr.astra.posts"
-OUT, APK, FAKE = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+OUT, (APK, FAKE, NEWER, OLD) = Path(sys.argv[1]), sys.argv[2:6]
 HOUR = 3600
+NEWER_CODE = 1000                                           # the number of NEWER_APP
 BROWSER = 86                                                # the oldest Chrome that can run docs/js
 SEEN = 0.05                                                 # a 3D view that is drawn lights 15 to 45 % of its middle
 ONLY = os.environ.get("ONLY", "").split()                   # some tests only (first_start prepares the phone)
@@ -390,7 +393,7 @@ def first_start() -> None:
     shot("page-in-the-app")
     items = data.get("items", {})
     check("page: AstraNative.info() is valid JSON with every clip",
-          items.keys() == {c["id"] for c in server.items} and data["version"] >= 3 and data["notifications"]
+          items.keys() == {c["id"] for c in server.items} and data["version"] >= 4 and data["notifications"]
           and data["tiktok"] and abs(data["synced"] / 1000 - now()) < 300, {k: v for k, v in data.items() if k != "items"})
     same = [c for c in ready_soon if hashlib.sha256(adb("exec-out", f"cat /data/data/{APP}/files/videos/{c['id']}.mp4"))
             .hexdigest() == c["sha256"]]
@@ -728,6 +731,190 @@ def page_without_network() -> None:
         check("the page loads when you come back to the app", False, e)
 
 
+def goes_out_alone() -> None:
+    """Automatic publishing: the bot gave these clips to Buffer. No reminder, nothing to do: the phone
+    only says when they are online."""
+    t = now()
+    server.items.clear()
+    online, stuck, taken = (server.clip(cid, t + minutes * 60, text, creator) for cid, minutes, text, creator in (
+        ("tAlone_20", 40, "Goes out alone", "cadia"), ("tAlone_21", 300, "Refused by TikTok", "armageddon"),
+        ("tAlone_22", 900, "Was waiting for you", "terra")))
+    open_app()
+    server.js("AstraNative.sync()")
+    wait(lambda: {online["ts"], stuck["ts"]} <= set(alarms("DUE")), 30)
+    server.js("AstraNative.test()")
+    check("before: a reminder is showing for this clip", wait(lambda: showing(online), 10))
+    for clip in (online, stuck):
+        clip["auto"] = True
+    server.js("AstraNative.sync()")
+    check("goes out alone: the alarm is 3 minutes before, to count your videos",
+          wait(lambda: {online["ts"] - 180, stuck["ts"] - 180} <= set(alarms("DUE")), 20)
+          and online["ts"] not in alarms("DUE"), sorted(x - t for x in alarms("DUE")))
+    check("goes out alone: a reminder that was showing goes away", wait(lambda: not showing(online), 10), showing(online))
+    check("goes out alone: the clip you publish yourself keeps its alarm", taken["ts"] in alarms("DUE"))
+    server.js(f"AstraNative.publish('{online['id']}')")
+    time.sleep(2)
+    check("goes out alone: the app does not publish it a second time", state(online) == "", state(online))
+    server.js("AstraNative.sync()")                         # (a download that was running has ended)
+    check("goes out alone: its video leaves the phone", wait(lambda: online["id"] + ".mp4" not in videos(), 10), videos())
+    server.numbers.update(videoCount=20)
+    close_app()
+    mark = log.mark()
+    clock(online["ts"] - 185)
+    check("goes out alone: the phone counts your videos just before",
+          wait(lambda: pref("b:" + online["id"]) == "20", 40), pref("b:" + online["id"]))
+    check("goes out alone: no reminder", not posted(online, mark))
+    server.numbers.update(videoCount=21)
+    clock(online["ts"] - 5)
+    on_time("goes out alone: the phone says that it is online", online, online["ts"], mark, "✅ Publié sur TikTok")
+    shot("published-alone")
+    online.update(state="published", link=f"https://www.tiktok.com/@{ACCOUNT}/video/30",
+                  published_at=datetime.fromtimestamp(now(), ZONE).isoformat())
+    server.slots = {"old": {"state": "failed", "title": "Old failure", "detail": "", "link": ""}}
+    for _ in range(2):
+        mono = time.monotonic()
+        run_job()
+        wait(lambda: server.asked("/data/slots.json", mono), 20)
+        time.sleep(3)
+    check("goes out alone: said once only", len(posted(online, mark)) == 1, len(posted(online, mark)))
+    mark = log.mark()
+    for minutes in (-3, 0, 5, 17, 42):                      # TikTok refused this one: your count never moves
+        mono = time.monotonic()
+        clock(stuck["ts"] + minutes * 60 - 3)
+        wait(lambda: server.asked("/profile", mono), 30)
+        time.sleep(2)
+    check("not online: the phone looked 4 times", pref("k:" + stuck["id"]) == "3" and not alarms("CHECK"),
+          pref("k:" + stuck["id"]))
+    check("not online: the phone does not claim it, and asks nothing", not posted(stuck, mark), showing(stuck))
+    server.slots["new"] = {"state": "failed", "title": "Refused by TikTok", "detail": "video too long", "link": ""}
+    run_job()
+    check("not online: the bot's reason is announced", wait(lambda: any(
+        n["title"] == "❌ Publication échouée" and "video too long" in n["text"] for n in notifications().values()), 30),
+        notifications())
+    check("not online: old failures are not announced", not any("Old failure" in n["text"] for n in notifications().values()))
+    server.slots = {}
+    mark = log.mark()
+    taken["auto"] = True                                    # given to Buffer at the last minute: the phone does not know yet
+    clock(taken["ts"] - 5)
+    rang = wait(lambda: posted(taken, mark), 40)
+    check("last minute: the reminder leaves by itself", wait(lambda: not showing(taken), 20) and rang, (len(rang or []), showing(taken)))
+
+
+def version() -> int:
+    return int((re.search(r"versionCode=(\d+)", sh(f"dumpsys package {APP}")) or [0, 0])[1])
+
+
+def updates_itself() -> None:
+    """A new version: Android 12 and later install it without you; older ones need your tap."""
+    t = now()
+    server.items.clear()
+    first, second = (server.clip(cid, t + hours * HOUR, text, creator) for cid, hours, text, creator in (
+        ("tUpdate_30", 2, "Before the update", "calth"), ("tUpdate_31", 5, "After the update", "isstvan")))
+    open_app()
+    server.js("AstraNative.sync()")
+    wait(lambda: {first["ts"], second["ts"]} == set(alarms("DUE")), 30)
+    server.js(f"AstraNative.caption('{second['id']}', 'Ma légende')")
+    old, code = version(), NEWER_CODE
+    server.files["/videos/app/AstraPosts.apk"] = Path(NEWER).read_bytes()       # a new version is on "GitHub"
+    server.app = {"version": code, "url": URL + "/videos/app/AstraPosts.apk"}
+    allowed = info()["updates"]
+    if SDK >= 26:
+        check("update: Android wants your permission first", allowed is False, allowed)
+    server.js("AstraNative.sync()")
+    ready = wait(lambda: any(n["title"] == "Mise à jour prête" for n in notifications().values()), 40)
+    check("update: not allowed yet, a notification says that it is ready", ready, notifications())
+    check("update: the page knows it", info()["update"] == code, info()["update"])
+    check("update: not installed without permission", version() == old, version())
+    if SDK >= 31:
+        server.js("AstraNative.allowUpdates()")
+        switch = wait(lambda: next((v for v in screen() if v["text"] == "Allow from this source"
+                                    or re.search("switch_widget|checkbox", v["id"])), None), 20)
+        shot("allow-updates")
+        check("update: the button opens Android's switch", switch, [v["text"] for v in screen() if v["text"]][:6])
+        move(first, now() + 10 * 60)                        # a clip to publish in 10 minutes: not now
+        if switch:
+            touch(switch)
+        time.sleep(2)
+        shot("updates-allowed")
+        open_app()
+        check("update: allowed", wait(lambda: info()["updates"], 10))
+        server.js("AstraNative.sync()")
+        time.sleep(6)
+        check("update: not while the app is open", version() == old, version())
+        sh("input keyevent KEYCODE_HOME")
+        time.sleep(3)
+        run_job()
+        time.sleep(8)
+        check("update: not just before a clip you publish", version() == old, version())
+        move(first, now() + 2 * HOUR)
+        mark = log.mark()
+        run_job()
+        check("update: installed without you, the app closed", wait(lambda: version() == code, 60, 1), version())
+        asked = [x for x in log.since(mark) if "ConfirmInstall" in x or "PackageInstallerActivity" in x]
+        check("update: Android asked nothing", not asked, asked[:2] or "")
+    else:
+        animations(False)
+        sh("cmd statusbar expand-notifications")
+        note_ = wait(lambda: next((v for v in screen() if v["text"] == "Mise à jour prête"), None), 15)
+        shot("update-ready")
+        if note_:
+            touch(note_)
+        texts = []
+        for _ in range(12):                                 # Android's own questions
+            time.sleep(2)
+            views = screen()
+            texts.append([v["text"] for v in views if v["text"]][:6])
+            if version() == code:
+                break
+            go = next((v for v in views if v["text"].casefold() in ("settings", "install", "update")), None)
+            switch = next((v for v in views if re.search("switch", v["id"], re.I)), None)
+            if go:
+                touch(go)
+            elif switch:
+                touch(switch)
+                time.sleep(1)
+                sh("input keyevent KEYCODE_BACK")
+        shot("update-by-hand")
+        check("update: installed after your tap", wait(lambda: version() == code, 30, 1), texts)
+    done = wait(lambda: any(n["title"] == "Application mise à jour ✓" and "9.9" in n["text"]
+                            for n in notifications().values()), 30)
+    check("update: a notification says that it is done", done, notifications())
+    check("update: the alarms are back", wait(lambda: {first["ts"], second["ts"]} == set(alarms("DUE")), 30),
+          f"{len(alarms('DUE'))} of 2")
+    check("update: the 15-minute job is still there", f"{APP}/.StatusJob" in sh("dumpsys jobscheduler"))
+    open_app()
+    check("update: the new version runs, your captions are kept", info()["version"] == code
+          and info()["items"][second["id"]].get("caption") == "Ma légende", info()["version"])
+    check("update: nothing more to install", info()["update"] == 0 and not sh(
+        f"ls /data/data/{APP}/files | grep update"), sh(f"ls /data/data/{APP}/files"))
+    shot("updated")
+
+
+def real_update() -> None:
+    """The real thing: an older number of the real app (same signature) updates itself from GitHub."""
+    if not Path(OLD).exists():
+        return note("SKIP", "the real update", "no signed build here")
+    with urllib.request.urlopen("https://raw.githubusercontent.com/Styrio45/repost-bot/main/docs/data/app.json") as f:
+        newest = json.load(f)["version"]
+    adb("uninstall", APP)
+    sh("date -u " + time.strftime("%m%d%H%M%Y.%S", time.gmtime()))              # back to the real time
+    check("real update: an old version is installed", b"Success" in adb("install", OLD) and version() < newest, version())
+    with urllib.request.urlopen("https://raw.githubusercontent.com/Styrio45/repost-bot/main/docs/data/queue.json") as f:
+        for x in json.load(f)["items"]:                     # the app waits around the time of a clip
+            if x["state"] == "ready" and -HOUR < x["ts"] - now() < 1000:
+                clock(x["ts"] + HOUR + 60)
+    if SDK < 31:
+        return note("SKIP", "real update without you", "Android 11 and older ask you to confirm")
+    if SDK >= 33:
+        sh(f"pm grant {APP} android.permission.POST_NOTIFICATIONS")
+    sh(f"appops set {APP} REQUEST_INSTALL_PACKAGES allow")
+    open_app()
+    wait(lambda: pref("u:ready"), 60, 1)
+    sh("input keyevent KEYCODE_HOME")                       # you leave the app: nothing else to do
+    check("real update: the version on GitHub installs itself", wait(lambda: version() == newest, 60, 1),
+          f"{version()} of {newest}")
+
+
 def without_queue() -> None:
     """Automatic publishing (no queue.json): what the bot posted or missed."""
     server.items.clear()
@@ -872,11 +1059,12 @@ def real_download() -> None:
     Only TikTok stays fake: nothing is published."""
     try:
         with urllib.request.urlopen("https://raw.githubusercontent.com/Styrio45/repost-bot/main/docs/data/queue.json") as f:
-            coming = [x for x in json.load(f)["items"] if x["state"] == "ready" and x["ts"] > time.time() + 300]
-    except urllib.error.HTTPError:                          # automatic publishing: no queue for the phone
-        coming = []
-    if not coming:
-        return note("SKIP", "the real download", "no clip is waiting in the real queue")
+            queue = json.load(f)
+    except urllib.error.HTTPError:
+        queue = {"items": []}
+    coming = [x for x in queue["items"] if x["state"] == "ready" and x["ts"] > time.time() + 300]
+    if not coming or queue.get("auto"):                     # automatic publishing: nothing to do on the phone
+        return note("SKIP", "the real download", "no clip is waiting for the phone in the real queue")
     apk, clip = OUT / "AstraPosts.apk", coming[0]
     urllib.request.urlretrieve("https://github.com/Styrio45/repost-bot/releases/download/app/AstraPosts.apk", apk)
     animations(False)                                       # screen() reads a page that stands still
@@ -884,8 +1072,8 @@ def real_download() -> None:
     sh("date -u " + time.strftime("%m%d%H%M%Y.%S", time.gmtime()))              # back to the real time
     adb("install", "-r", FAKE)
     installed = b"Success" in adb("install", str(apk))
-    version = re.search(r"versionName=(\S+)", sh(f"dumpsys package {APP}"))
-    check("the APK of the release installs", installed, version and version[1])
+    name = re.search(r"versionName=(\S+)", sh(f"dumpsys package {APP}"))
+    check("the APK of the release installs", installed, name and name[1])
     if SDK >= 33:
         sh(f"pm grant {APP} android.permission.POST_NOTIFICATIONS")
     open_app()
@@ -954,7 +1142,8 @@ print(f"Android {sh('getprop ro.build.version.release')}, API {SDK}, {ZONE}", fl
 server, log, clips = Server(OUT / "server.txt"), Log(), {}
 for test in (first_start, reminder, from_the_page, restart, install_again, confirmed, ignored, offline, later,
              seen_by_the_bot, numbers_kept, phone_was_off, left_during_the_download, edited, repaired,
-             page_without_network, without_queue, real_page, real_download, no_crash):
+             page_without_network, goes_out_alone, updates_itself, without_queue, real_page, real_update,
+             real_download, no_crash):
     if ONLY and test.__name__ not in ONLY:
         continue
     started = time.monotonic()

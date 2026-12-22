@@ -25,20 +25,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [34, 28]
+        api: [36, 34, 28]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.9" }
-      - name: Build both apps, and start the emulator meanwhile
+      - name: Build the apps, and start the emulator meanwhile
         env:
+          SEED: ${{ secrets.TIKTOK_CLIENT_SECRET }}            # the real signature, as in android-app.yml
           IMAGE: system-images;android-${{ matrix.api }};google_apis;x86_64
           ANDROID_AVD_HOME: ${{ runner.temp }}/avd            # the same place for both tools
         run: |
           mkdir -p out "$ANDROID_AVD_HOME"
-          (gradle -p android assembleDebug && gradle -p android-test assembleDebug) > out/build.txt 2>&1 & build=$!
+          key=$([ -z "$SEED" ] || printf 'astra-apk:%s' "$SEED" | sha256sum | cut -c1-64)
+          [ -z "$key" ] || echo "::add-mask::$key"
+          (set -e
+           apk=android/app/build/outputs/apk
+           if [ -n "$key" ]; then
+             KEY_PASS=$key gradle -p android assembleRelease -Pcode=1 -Plabel=0.1; cp $apk/release/app-release.apk out/old.apk
+           fi
+           gradle -p android assembleDebug -Pcode=1000 -Plabel=9.9; cp $apk/debug/app-debug.apk out/newer.apk
+           gradle -p android assembleDebug
+           gradle -p android-test assembleDebug) > out/build.txt 2>&1 & build=$!
           sudo chmod 666 /dev/kvm                             # full speed
           tools=$ANDROID_HOME/cmdline-tools/latest/bin
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"   # adb
@@ -55,7 +65,9 @@ jobs:
         timeout-minutes: 16
         env:
           ONLY: ${{ github.event.inputs.only }}
-        run: python3 android-test/run.py out android/app/build/outputs/apk/debug/app-debug.apk android-test/build/outputs/apk/debug/FakeTikTok-debug.apk
+        run: >
+          python3 android-test/run.py out android/app/build/outputs/apk/debug/app-debug.apk
+          android-test/build/outputs/apk/debug/FakeTikTok-debug.apk out/newer.apk out/old.apk
       - name: What the emulator said
         if: failure()
         run: ls -l /dev/kvm; df -h . | tail -1; tail -60 out/emulator.txt

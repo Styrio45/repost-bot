@@ -18,6 +18,7 @@ final class Alarms {
             DONE = "fr.astra.posts.DONE", CHECK = "fr.astra.posts.CHECK";
     private static final long[] REMINDERS = {20, 40};       // minutes, while the clip is not published
     static final long[] CHECKS = {3, 5, 12, 25};            // minutes: looks for the video on the profile
+    private static final long BEFORE = 3 * Queue.MIN;       // a clip that goes out by itself: counts your videos first
 
     private Alarms() {
     }
@@ -40,26 +41,27 @@ final class Alarms {
         else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, when, broadcast(c, action, id));
     }
 
-    /** One alarm per clip still to publish. Called after every change, a restart or an update. */
+    /** One alarm per clip not published yet. Called after every change, a restart or an update. */
     static synchronized void schedule(Context c) {
         long now = System.currentTimeMillis();
         Set<String> set = new HashSet<>();
         JSONObject missed = null;
         for (JSONObject it : Queue.items(c)) {
             String id = it.optString("id");
-            if (!Queue.open(c, it)) continue;
+            boolean auto = Queue.auto(it) && !Queue.state(c, id).equals("seen");
+            if (!auto && !Queue.open(c, it)) continue;
             for (String action : new String[]{REMIND, CHECK}) {     // lost in a restart (not the one ringing now)
                 long when = Queue.prefs(c).getLong(action + id, 0);
                 if (when > now || when > 0 && when < now - Queue.MIN) set(c, action, id, Math.max(when, now));
             }
             if (Queue.state(c, id).equals("handed")) continue;
-            long at = Queue.at(it);
+            long at = Queue.at(it) - (auto ? BEFORE : 0);
             if (at > now) {
                 if (set.size() < 30) {
                     set(c, DUE, id, at);
                     set.add(id);
                 }
-            } else if (at > now - 6 * Queue.HOUR && Queue.prefs(c).getLong("n:" + id, 0) != at) {
+            } else if (!auto && at > now - 6 * Queue.HOUR && Queue.prefs(c).getLong("n:" + id, 0) != at) {
                 missed = it;                                // the phone was off: only the latest one
             }
         }

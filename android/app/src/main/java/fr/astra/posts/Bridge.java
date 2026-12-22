@@ -37,6 +37,7 @@ final class Bridge {
             out.put("version", BuildConfig.VERSION_CODE).put("notifications", Notifier.allowed(c))
                     .put("tiktok", PublishActivity.tiktok(c) != null)
                     .put("synced", Queue.prefs(c).getLong("synced", 0)).put("items", items)
+                    .put("updates", Updater.allowed(c)).put("update", Updater.needsYou(c) ? Updater.ready(c) : 0)
                     .put("profile", Profile.last(c));       // null: no such key
         } catch (JSONException ignored) {
         }
@@ -45,7 +46,8 @@ final class Bridge {
 
     @JavascriptInterface
     public void publish(String id) {
-        if (Queue.item(c, id) != null) a.startActivity(PublishActivity.intent(a, id));
+        JSONObject it = Queue.item(c, id);
+        if (it != null && !Queue.auto(it)) a.startActivity(PublishActivity.intent(a, id));
     }
 
     @JavascriptInterface
@@ -106,6 +108,17 @@ final class Bridge {
     @JavascriptInterface
     public void askNotifications() {
         a.runOnUiThread(a::askNotifications);
+    }
+
+    /** Opens Android's switch "install unknown apps" for this app: its updates then come by themselves. */
+    @JavascriptInterface
+    public void allowUpdates() {
+        a.runOnUiThread(a::allowUpdates);
+    }
+
+    @JavascriptInterface
+    public void update() {
+        new Thread(() -> Updater.install(c)).start();
     }
 
     /** Shows the reminder you will get, with a real clip of the queue when there is one. */

@@ -20,7 +20,7 @@ import java.util.TimeZone;
 
 /** Every notification of the app. One per clip: a newer one replaces the older one. */
 final class Notifier {
-    private static final String REMINDERS = "rappels", POSTS = "posts";
+    private static final String REMINDERS = "rappels", POSTS = "posts", UPDATES = "mises-a-jour";
 
     private Notifier() {
     }
@@ -32,6 +32,8 @@ final class Notifier {
                     REMINDERS, "C'est l'heure de publier", NotificationManager.IMPORTANCE_HIGH));
             nm.createNotificationChannel(new NotificationChannel(
                     POSTS, "Publications confirmées", NotificationManager.IMPORTANCE_HIGH));
+            nm.createNotificationChannel(new NotificationChannel(        // no sound: they can come at night
+                    UPDATES, "Mises à jour de l'application", NotificationManager.IMPORTANCE_LOW));
         }
         return nm;
     }
@@ -102,6 +104,27 @@ final class Notifier {
                 .setContentIntent(PendingIntent.getActivity(c, key, open,
                         PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE))
                 .build());
+    }
+
+    /** An update that Android does not install without you. */
+    static void update(Context c, String version) {
+        update(c, "Mise à jour prête", "Touche ici pour installer la version " + version + ".", Updater.INSTALL);
+    }
+
+    static void updated(Context c, String version) {
+        update(c, "Application mise à jour ✓", "La version " + version + " s'est installée. Rien à faire.", Intent.ACTION_MAIN);
+    }
+
+    private static void update(Context c, String title, String text, String action) {
+        manager(c).notify(2, builder(c, UPDATES, title, text)
+                .setContentIntent(PendingIntent.getActivity(c, 2, new Intent(c, MainActivity.class).setAction(action)
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE))
+                .build());
+    }
+
+    static void noUpdate(Context c) {
+        manager(c).cancel(2);
     }
 
     static void cancel(Context c, String id) {
