@@ -29,6 +29,8 @@ Notre propre outil, gratuit et sans intermédiaire : `bot/snap.py` donne les vid
 publie seul sur Spotlight à l'heure prévue. **À faire une fois** : déclarer l'outil dans un compte pro
 Snapchat, mettre ses deux clés dans le secret GitHub `SNAP_KEYS`, puis demander à Snapchat d'ouvrir
 l'accès (l'application montre ces étapes et prépare le message). Rien ne part avant leur accord.
+**Vidéos d'autres créateurs** : seulement après leur « oui » (bouton « Il a dit oui » de l'application), avec
+leur nom dans la description ; sans accord noté, le bot ne donne pas la vidéo à Snapchat.
 **Ajouter un compte** : une ligne dans `config.yaml` (`snapchat`), puis le bouton « Relier » de son onglet.
 La page `docs/snapchat.html` présente l'outil et reçoit le code quand tu relies un compte ; les accès sont
 gardés chiffrés dans `data/snap_state.enc`.

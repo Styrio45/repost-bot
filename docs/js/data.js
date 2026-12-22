@@ -96,11 +96,21 @@ function normQueue(raw) {
 
 const normApp = raw => ({ version: num(raw.version), url: safeUrl(raw.url) || "" });
 
+/** What the videos already on a Snapchat account say (read once, on a given day). */
+function normStudy(raw) {
+  const x = obj(raw), best = list(x.best).map(b => ({ views: num(b.views), title: str(b.title) })).filter(b => b.title);
+  const two = v => (Array.isArray(v) && v.length === 2 ? v : null);
+  return best.length ? { on: str(x.on), videos: num(x.videos), middle: num(x.middle), batch: num(x.batch), best, full: two(x.full), good: two(x.good), bad: two(x.bad) } : null;
+}
+
 const normSnap = raw => ({
   setup: obj(raw.setup), stopped: str(raw.stopped), clientId: str(raw.client_id),
   accounts: list(raw.accounts).filter(a => /^[a-z][a-z0-9-]{0,19}$/.test(a.id)).map(a => ({
     id: a.id, title: str(a.title) || a.id, icon: str(a.icon) || "camera", name: str(a.name).replace(/^@/, ""),
     followers: num(a.followers), linked: a.linked === true, problem: str(a.problem),
+    study: normStudy(a.study),
+    creators: list(a.creators).filter(c => /^[\w.]{2,24}$/.test(c.name) && c.state !== "no")
+      .map(c => ({ name: c.name, about: str(c.about), link: https(c.link) || `https://www.tiktok.com/@${c.name}`, yes: c.state === "yes" })),
   })),
 });
 

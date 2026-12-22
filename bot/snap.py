@@ -2,12 +2,14 @@
 
     python -m bot.snap check      are the keys right, are the accounts still linked? (ticks your steps)
     python -m bot.snap link       answers your issue: links the account whose code docs/snapchat.html
-                                  just sent, or checks the keys ("Vérifier" in the app)
+                                  just sent, checks the keys ("Vérifier" in the app), or notes that a
+                                  creator said yes ("Il a dit oui")
     python -m bot.snap publish    gives Snapchat the next videos, and looks at what became of the others
 
 The accounts are in config.yaml: a new one is one more line. docs/data/snap.json is what the app
 shows: the steps that are done, and each account with its videos ("items"). A video is "ready",
 then "given" once Snapchat has it (it goes out by itself at its time), then "live" or "refused".
+Its "creator" must have said yes ("" for a video of your own): Snapchat's terms ask for it.
 """
 import json
 import os
@@ -109,6 +111,25 @@ def link(d: dict, title: str, body: str) -> str:
     return f"@{a['name']} est relié ✅ Le bot peut publier dessus."
 
 
+def agree(d: dict, ident: str, name: str) -> str:
+    """A creator told you yes: their videos may go out on this account."""
+    a = next((a for a in d["accounts"] if a["id"] == ident), None)
+    if not a:
+        raise Refused("lien", "ce compte n'existe pas : recommence avec le bouton de l'application")
+    known = a.setdefault("creators", [])
+    c = next((c for c in known if c["name"].lower() == name.lower()), None)
+    if not c:
+        known.append(c := {"name": name, "link": f"https://www.tiktok.com/@{name}"})
+    c["state"] = "yes"
+    return f"C'est noté ✅ @{c['name']} est d'accord pour {a['title']}. Garde sa réponse dans tes messages TikTok."
+
+
+def allowed(a: dict, i: dict) -> bool:
+    """Is this video yours, or did its creator say yes?"""
+    who = i.get("creator", "?").lower()
+    return not who or any(c["name"].lower() == who and c.get("state") == "yes" for c in a.get("creators", []))
+
+
 def _words(text) -> str:
     """A description without its hashtags, which Snapchat keeps apart."""
     return " ".join(re.sub(r"#\S+", " ", str(text or "")).lower().split())
@@ -164,7 +185,7 @@ def moment(a: dict, i: dict, now: datetime) -> datetime:
 def give(cfg: dict, d: dict, acc, a: dict, now: datetime) -> None:
     """Snapchat gets each video a day ahead: a late or missed run changes nothing."""
     until, tz = now + timedelta(hours=cfg["snapchat"]["ahead_hours"]), ZoneInfo(cfg["timezone"])
-    for i in sorted((i for i in a["items"] if i["state"] == "ready"), key=lambda i: when(i["at"])):
+    for i in sorted((i for i in a["items"] if i["state"] == "ready" and allowed(a, i)), key=lambda i: when(i["at"])):
         at = moment(a, i, now)
         if at > until:
             break
@@ -213,6 +234,8 @@ def main(what: str) -> tuple[str, bool]:
         elif what == "link" and re.search(r":\s*clés\s*$", title):
             check(d)
             said = "Les deux clés sont bonnes ✅ Reviens dans l'application dans une minute : l'étape sera cochée."
+        elif what == "link" and (yes := re.search(r":\s*accord ([a-z][a-z0-9-]*) @?([\w.]{2,24})\s*$", title)):
+            said = agree(d, *yes.groups())
         elif what == "link":
             said = link(d, title, os.environ.get("BODY", ""))
         else:
@@ -234,5 +257,5 @@ if __name__ == "__main__":
     print(said)
     if answer := os.environ.get("ANSWER"):                  # the workflow posts it under your issue
         with open(answer, "w", encoding="utf-8") as f:
-            f.write(said)
+            f.write(re.sub(r"@[\w.]+", r"`\g<0>`", said))   # a bare @name would write to whoever has it on GitHub
     sys.exit(0 if ok else 1)

@@ -6,7 +6,87 @@
    "items": [],
    "id": "anime",
    "title": "Animé",
-   "icon": "star"
+   "icon": "star",
+   "study": {
+    "on": "2026-12-22",
+    "videos": 32,
+    "middle": 72,
+    "full": [
+     2,
+     30
+    ],
+    "batch": 10,
+    "best": [
+     {
+      "views": 476,
+      "title": "Dragon Ball : une transformation après l'autre"
+     },
+     {
+      "views": 434,
+      "title": "La chute de Sukuna"
+     },
+     {
+      "views": 405,
+      "title": "La mort de Freezer"
+     },
+     {
+      "views": 318,
+      "title": "Zoro, du manga à l'animé"
+     }
+    ],
+    "good": [
+     "Un héros que tout le monde connaît,",
+     "qui se transforme ou qui tombe : c'est le cas de tes 4 meilleures."
+    ],
+    "bad": [
+     "Les combats sans héros connu :",
+     "16 vidéos, 140 vues au mieux."
+    ]
+   },
+   "creators": [
+    {
+     "name": "ooomin",
+     "about": "Goku et Freezer en figurines, image par image",
+     "link": "https://www.tiktok.com/@ooomin/video/7383502723704032554",
+     "state": "new"
+    },
+    {
+     "name": "cdanimation22",
+     "about": "Piccolo et Gohan contre Freezer, en figurines",
+     "link": "https://www.tiktok.com/@cdanimation22/video/7219015887234420011",
+     "state": "new"
+    },
+    {
+     "name": "weird_stopmotions",
+     "about": "Goku et Vegeta en figurines, autour d'une glace",
+     "link": "https://www.tiktok.com/@weird_stopmotions/video/7424931501801803039",
+     "state": "new"
+    },
+    {
+     "name": "knov99",
+     "about": "Goku contre Jinwoo, animation de fan",
+     "link": "https://www.tiktok.com/@knov99/video/7479431196070677766",
+     "state": "new"
+    },
+    {
+     "name": "fyemaj",
+     "about": "Gojo contre Sukuna, animation de fan",
+     "link": "https://www.tiktok.com/@fyemaj/video/7568990226832493847",
+     "state": "new"
+    },
+    {
+     "name": "markanimation07",
+     "about": "Jujutsu Kaisen joue à 1, 2, 3 soleil",
+     "link": "https://www.tiktok.com/@markanimation07/video/7459032566193016072",
+     "state": "new"
+    },
+    {
+     "name": "penpen.animation",
+     "about": "Goku contre Vegeta, dessiné en flipbook",
+     "link": "https://www.tiktok.com/@penpen.animation/video/7305254536761855237",
+     "state": "new"
+    }
+   ]
   },
   {
    "name": "foot2rue2026",
@@ -15,7 +95,87 @@
    "id": "foot",
    "title": "Football",
    "icon": "ball",
-   "followers": 31700
+   "followers": 31700,
+   "study": {
+    "on": "2026-12-22",
+    "videos": 32,
+    "middle": 31,
+    "full": [
+     3,
+     22
+    ],
+    "batch": 10,
+    "best": [
+     {
+      "views": 523,
+      "title": "« How real ballers take revenge »"
+     },
+     {
+      "views": 489,
+      "title": "« Hold that ☘️ »"
+     },
+     {
+      "views": 330,
+      "title": "Højlund marque, puis copie Ronaldo"
+     },
+     {
+      "views": 302,
+      "title": "« Kindest footballer? »"
+     }
+    ],
+    "good": [
+     "Une petite histoire ou une question,",
+     "qui donne envie de voir la fin : c'est le cas de tes 4 meilleures."
+    ],
+    "bad": [
+     "Les compilations de buts et de gestes :",
+     "16 vidéos, 61 vues au mieux."
+    ]
+   },
+   "creators": [
+    {
+     "name": "street_panna",
+     "about": "Petits ponts et 1 contre 1 dans la rue",
+     "link": "https://www.tiktok.com/@street_panna/video/7459437475698691360",
+     "state": "new"
+    },
+    {
+     "name": "bentopham6",
+     "about": "Les vrais matchs du dimanche, drôles",
+     "link": "https://www.tiktok.com/@bentopham6/video/7540701117630516502",
+     "state": "new"
+    },
+    {
+     "name": "jdbfootball",
+     "about": "Le match vu par les yeux du joueur",
+     "link": "https://www.tiktok.com/@jdbfootball/video/7542077480048413974",
+     "state": "new"
+    },
+    {
+     "name": "stevebracknall",
+     "about": "L'entraîneur du dimanche, en comédie",
+     "link": "https://www.tiktok.com/@stevebracknall/video/7416778322748706081",
+     "state": "new"
+    },
+    {
+     "name": "andrerussogk",
+     "about": "Des sketchs sur les gardiens",
+     "link": "https://www.tiktok.com/@andrerussogk/video/7235908109485509889",
+     "state": "new"
+    },
+    {
+     "name": "tom_ismyname",
+     "about": "Défis de petits ponts",
+     "link": "https://www.tiktok.com/@tom_ismyname/video/7320994243386952968",
+     "state": "new"
+    },
+    {
+     "name": "shaunye_",
+     "about": "Les terrains de rue de Singapour",
+     "link": "https://www.tiktok.com/@shaunye_/video/7597029682655022356",
+     "state": "new"
+    }
+   ]
   }
  ],
  "setup": {},

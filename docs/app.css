@@ -271,6 +271,13 @@ textarea.caption {
 .rules strong { color: var(--ink); }
 .rule { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent); }
 .rule .ico { width: 15px; height: 15px; stroke-width: 2.5; }
+.snap-card { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.snap-card > .btn { align-self: flex-start; }
+.snap-card .card-head { margin-bottom: 0; }
+.snap-card .top-main p:first-child { white-space: normal; }
+.asks { display: flex; flex-direction: column; gap: 8px; }
+.asks li { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); }
+.asks li > div:first-child { flex: 1 1 170px; min-width: 0; overflow-wrap: anywhere; }
 /* three numbered steps (browser) */
 .clip-actions { display: flex; flex-direction: column; gap: 8px; }
 .setup { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); display: flex; flex-direction: column; gap: 10px; }
