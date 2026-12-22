@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-22T16:31:06+01:00",
+ "updated": "2026-12-22T22:05:47+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-22T22:00:00+01:00",
-   "title": "The World Eaters",
-   "creator": "kharn.13.7"
-  },
   {
    "at": "2026-12-23T13:00:00+01:00",
    "title": "The Weirdest Weirdboy",
@@ -106,9 +101,22 @@
    "at": "2026-12-29T16:00:00+01:00",
    "title": "Devastation of Baal: Dante meets Gulliman",
    "creator": "scaraboccult"
+  },
+  {
+   "at": "2026-12-29T22:00:00+01:00",
+   "title": "What Happens After a Necron Victory?",
+   "creator": "paul_the_geek"
   }
  ],
  "recent": [
+  {
+   "at": "2026-12-22T22:01:21+01:00",
+   "title": "The World Eaters",
+   "creator": "kharn.13.7",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722236485809736993",
+   "error": null
+  },
   {
    "at": "2026-12-22T16:17:45+01:00",
    "title": "Fulgrim edit",
@@ -127,9 +135,9 @@
   }
  ],
  "reserve": {
-  "ready": 101,
-  "later": 197,
-  "creators": 48
+  "ready": 96,
+  "later": 204,
+  "creators": 49
  },
  "times": [
   "13:00",
@@ -137,7 +145,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 2,
+  "posted_30d": 3,
   "failed_30d": 0
  }
 }

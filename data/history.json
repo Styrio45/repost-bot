@@ -10623,6 +10623,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722147919557659943",
       "buffer": "6b2a9365b3666b0b01a23025"
+    },
+    {
+      "key": "tiktok:7715254663678823711",
+      "url": "https://www.tiktok.com/@kharn.13.7/video/7715254663678823711",
+      "title": "The World Eaters",
+      "uploader": "kharn.13.7",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "cd2e7033cacdce30",
+        "c44e1db3791315ad",
+        "d4870fcb09e173d2",
+        "d9619fa55598051f",
+        "91d39c3c6c73c165"
+      ],
+      "posted_at": "2026-12-22T22:01:21+01:00",
+      "results": {
+        "tiktok": "7722236485809736993"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722236485809736993",
+      "buffer": "6b2a930bb3666b0b01a1ff5e"
     }
   ],
   "rejected": {
@@ -10869,7 +10891,8 @@
     "2026-12-21T16:00:00+01:00",
     "2026-12-21T22:00:00+01:00",
     "2026-12-22T13:00:00+01:00",
-    "2026-12-22T16:17:32+01:00"
+    "2026-12-22T16:17:32+01:00",
+    "2026-12-22T22:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T16:36:20+01:00",
+ "updated": "2026-12-22T22:05:44+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -11,7 +11,7 @@
   "start": "2026-12-22",
   "days": 190,
   "per_day": 3,
-  "done": 2
+  "done": 3
  },
  "items": [
   {
@@ -77,33 +77,36 @@
    "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
-   "id": "t7717581414266342687",
-   "at": "2026-12-25T22:00:00+01:00",
-   "ts": 1798232400,
-   "state": "ready",
-   "title": "Tyranids edit",
-   "creator": "kinofanboy",
-   "caption": "Tyranids edit\nAll credits to @kinofanboy\n#warhammer #tyranids #40k #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7717581414266342687.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7717581414266342687.jpg",
-   "bytes": 15114141,
-   "sha256": "918c29f6776ed7476ee55710cfb97368bed69a5a9d09bdb1f977e95681e00997",
-   "duration": 21.0,
-   "source": "https://www.tiktok.com/@kinofanboy/video/7717581414266342687",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7717581414266342687",
-   "tags": "#warhammer #tyranids #40k #edit",
+   "id": "t7715254663678823711",
+   "at": "2026-12-22T22:00:00+01:00",
+   "ts": 1797973200,
+   "state": "published",
+   "title": "The World Eaters",
+   "creator": "kharn.13.7",
+   "caption": "The World Eaters\nAll credits to @kharn.13.7\n#40k #warhammercommunity #worldeaters #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7715254663678823711.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7715254663678823711.jpg",
+   "bytes": 17370670,
+   "sha256": "eb5ff84731ab5276851b5f7d92b874ea8c4e5bd3b2b17365386147901dca8997",
+   "duration": 29.0,
+   "source": "https://www.tiktok.com/@kharn.13.7/video/7715254663678823711",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722236485809736993",
+   "published_at": "2026-12-22T22:01:21+01:00",
+   "key": "tiktok:7715254663678823711",
+   "tags": "The World Eaters #40k #warhammercommunity #worldeaters #warhammer #spacemarines ",
    "hashes": [
-    "c993363c3c69694d",
-    "c5c1143ff66e1859",
-    "e994962a2b4c1f75",
-    "806e2a5efef8d00e",
-    "9a946427996659db"
+    "cd2e7033cacdce30",
+    "c44e1db3791315ad",
+    "d4870fcb09e173d2",
+    "d9619fa55598051f",
+    "91d39c3c6c73c165"
    ],
    "label": "warhammer",
    "fit_score": 100,
-   "added": "2026-12-22T03:40:03+00:00"
+   "added": "2026-12-22T03:23:12+00:00",
+   "auto": true,
+   "buffer": "6b2a930bb3666b0b01a1ff5e",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
    "id": "t7639204116312476960",
@@ -423,41 +426,38 @@
    "label": "warhammer",
    "fit_score": 100,
    "added": "2026-12-22T15:31:02+00:00"
-  }
- ],
- "auto": [
+  },
   {
-   "id": "t7715254663678823711",
-   "at": "2026-12-22T22:00:00+01:00",
-   "ts": 1797973200,
+   "id": "t7713961848390896927",
+   "at": "2026-12-29T22:00:00+01:00",
+   "ts": 1798578000,
    "state": "ready",
-   "title": "The World Eaters",
-   "creator": "kharn.13.7",
-   "caption": "The World Eaters\nAll credits to @kharn.13.7\n#40k #warhammercommunity #worldeaters #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7715254663678823711.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7715254663678823711.jpg",
-   "bytes": 17370670,
-   "sha256": "eb5ff84731ab5276851b5f7d92b874ea8c4e5bd3b2b17365386147901dca8997",
-   "duration": 29.0,
-   "source": "https://www.tiktok.com/@kharn.13.7/video/7715254663678823711",
+   "title": "What Happens After a Necron Victory?",
+   "creator": "paul_the_geek",
+   "caption": "What Happens After a Necron Victory?\nAll credits to @paul_the_geek\n#PaulAlmighty #Necrons #Xenos #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7713961848390896927.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7713961848390896927.jpg",
+   "bytes": 26563326,
+   "sha256": "e86dad9c9aa76bb1ecedd6b1170bd0b4fd7b7ab4b372599338f2544010375dbd",
+   "duration": 69.8,
+   "source": "https://www.tiktok.com/@paul_the_geek/video/7713961848390896927",
    "link": null,
    "published_at": null,
-   "key": "tiktok:7715254663678823711",
-   "tags": "The World Eaters #40k #warhammercommunity #worldeaters #warhammer #spacemarines ",
+   "key": "tiktok:7713961848390896927",
+   "tags": "What Happens After a Necron Victory? ✧ ✧ ✧ #PaulAlmighty #Warhammer40k #Necrons #Xenos #warhammerlore ",
    "hashes": [
-    "cd2e7033cacdce30",
-    "c44e1db3791315ad",
-    "d4870fcb09e173d2",
-    "d9619fa55598051f",
-    "91d39c3c6c73c165"
+    "9472c00f1f7e2ed8",
+    "fd01be26527da8a1",
+    "b00e4fbdd9a44678",
+    "fffc70012da65a05",
+    "bf9111db9b194949"
    ],
    "label": "warhammer",
    "fit_score": 100,
-   "added": "2026-12-22T03:23:12+00:00",
-   "auto": true,
-   "buffer": "6b2a930bb3666b0b01a1ff5e",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
+   "added": "2026-12-22T21:05:44+00:00"
+  }
+ ],
+ "auto": [
   {
    "id": "t7630259765314309398",
    "at": "2026-12-23T13:00:00+01:00",
@@ -712,6 +712,38 @@
    "added": "2026-12-22T03:38:56+00:00",
    "auto": true,
    "buffer": "6b2a934373c50221fe6b5098",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7717581414266342687",
+   "at": "2026-12-25T22:00:00+01:00",
+   "ts": 1798232400,
+   "state": "ready",
+   "title": "Tyranids edit",
+   "creator": "kinofanboy",
+   "caption": "Tyranids edit\nAll credits to @kinofanboy\n#warhammer #tyranids #40k #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7717581414266342687.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7717581414266342687.jpg",
+   "bytes": 15114141,
+   "sha256": "918c29f6776ed7476ee55710cfb97368bed69a5a9d09bdb1f977e95681e00997",
+   "duration": 21.0,
+   "source": "https://www.tiktok.com/@kinofanboy/video/7717581414266342687",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7717581414266342687",
+   "tags": "#warhammer #tyranids #40k #edit",
+   "hashes": [
+    "c993363c3c69694d",
+    "c5c1143ff66e1859",
+    "e994962a2b4c1f75",
+    "806e2a5efef8d00e",
+    "9a946427996659db"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-22T03:40:03+00:00",
+   "auto": true,
+   "buffer": "6b2ae5afa30292cd831fe2f8",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   }
  ],
