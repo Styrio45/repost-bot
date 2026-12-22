@@ -69,6 +69,32 @@ def make_vertical(path: str) -> str:
     return out
 
 
+def for_tiktok(path: str) -> str:
+    """The original file when any phone can read it (vertical H.264 + AAC): no quality is lost.
+    Anything else is converted by make_vertical()."""
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
+                          "stream=codec_type,codec_name,pix_fmt,width,height", "-of", "json", path],
+                         capture_output=True, text=True, check=True).stdout
+    streams = json.loads(out)["streams"]
+    v = next(s for s in streams if s["codec_type"] == "video")
+    audio = [s["codec_name"] for s in streams if s["codec_type"] == "audio"]
+    if v["codec_name"] != "h264" or v.get("pix_fmt") != "yuv420p" or audio[:1] != ["aac"] or \
+            v["width"] < 720 or v["height"] < 1.7 * v["width"]:
+        return make_vertical(path)
+    new = str(Path(path).with_name(Path(path).stem + "_tt.mp4"))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-map", "0:v:0", "-map", "0:a:0",
+                    "-c", "copy", "-movflags", "+faststart", new], check=True)
+    return new
+
+
+def thumbnail(path: str) -> str | None:
+    """A small picture of the clip for the app's list, or None."""
+    out = str(Path(path).with_name(Path(path).stem + "_thumb.jpg"))
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{probe(path)['duration'] * 0.25:.2f}",
+                        "-i", path, "-frames:v", "1", "-vf", "scale=360:-2", "-q:v", "5", out], capture_output=True)
+    return out if r.returncode == 0 and Path(out).exists() else None
+
+
 def scene_changes(path: str) -> list[float]:
     """Timestamps (s) of scene cuts, detected on a small copy of the video."""
     r = subprocess.run(

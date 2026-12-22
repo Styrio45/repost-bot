@@ -310,9 +310,11 @@ targets:
                                    # draft = inbox only (TikTok does not let the caption be pre-filled)
                                    # direct = direct post only (private until TikTok approves the app)
     credit_format: "All credits to @{username}"   # @mention = clickable, the creator is notified
-    # With the BUFFER_API_KEY secret, Buffer publishes each post publicly by itself (no drafts)
+    # Your own queue (docs/data/queue.json): the Android app reminds you at each time and opens
+    # TikTok with the video and the caption. (With the optional secret BUFFER_API_KEY, Buffer
+    # publishes by itself instead.)
     account: astraquantinutum40k   # never post on another account
-    queue_size: 9                  # posts waiting in Buffer (its free plan allows 10)
+    queue_size: 21                 # clips ready in advance: 21 = a week
     max_hashtags: 5                # TikTok only makes 5 clickable
     keep_hashtags: ["#astraquantinutum40k", "#warhammer40k"]   # always; then the creator's
     privacy: PUBLIC_TO_EVERYONE    # unaudited TikTok apps must use SELF_ONLY

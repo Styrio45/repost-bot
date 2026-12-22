@@ -131,7 +131,7 @@ def preference_score(cfg, c, rng) -> float:
 
 
 def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None = None,
-               day: str | None = None) -> list[dict]:
+               day: str | None = None, cands: list | None = None) -> list[dict]:
     if n <= 0:
         return []
     previous = hist["posted"] + (extra or [])
@@ -144,7 +144,8 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
         client = anthropic.Anthropic()
     seen = seen_keys(hist) | (exclude or set())
     from . import pool
-    all_cands = pool.candidates(cfg, hist)      # the reserve (100-200 clips), refreshed every few hours
+    # the reserve (100-200 clips), refreshed every few hours
+    all_cands = pool.candidates(cfg, hist) if cands is None else cands
     log(f"reserve: {len(all_cands)} clips ready to post")
     cands = [c for c in all_cands if c["key"] not in seen and not variety.blocked(cfg, c)]
     # de-duplicate keys across sources, keep order (newest first per source)
@@ -164,7 +165,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
     for c in uniq:
         if len(picked) >= n or judged >= cfg["style"]["max_clips_judged_per_day"]:
             break
-        why = variety.check(cfg, c, previous, picked + posted_today)
+        why = variety.check(cfg, c, previous, picked + posted_today, day=day)
         if why:            # not rejected forever: the same clip may fit another day
             log(f"later {c['key']}: {why}")
             continue
@@ -218,7 +219,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
             log(f"SKIP duplicate {c['key']} == already posted {dup['key']} ({dup['posted_at'][:10] if 'posted_at' in dup else 'today'})")
             hist["rejected"][c["key"]] = f"duplicate of {dup['key']}"
             continue
-        why = variety.check(cfg, clip, previous, picked + posted_today)
+        why = variety.check(cfg, clip, previous, picked + posted_today, day=day)
         if why:
             log(f"later {c['key']}: {why}")
             continue
@@ -591,13 +592,17 @@ def main():
         log("NOT LIVE: set 'live: true' in config.yaml to allow real posts. Nothing posted.")
         return
     from .posters import buffer
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not buffer.enabled():
-        log("GitHub timer: only used once Buffer is connected (nothing to do)"); return
-    if buffer.enabled() and not args.dry_run and cfg["targets"].get("tiktok", {}).get("enabled") \
+    if not args.dry_run and not args.slot and cfg["targets"].get("tiktok", {}).get("enabled") \
             and not cfg["targets"].get("instagram", {}).get("enabled"):
-        from . import queueing
-        queueing.fill(cfg, hist, now_count=args.count if args.now else 0)
-        return
+        count = args.count if args.now else 0
+        if buffer.enabled():                    # Buffer's key is set: it publishes by itself
+            from . import queueing
+            queueing.fill(cfg, hist, now_count=count)
+            return
+        if os.environ.get("GITHUB_ACTIONS") == "true":      # your own queue, published from your phone
+            from . import phonequeue
+            phonequeue.run(cfg, hist, now_count=count)
+            return
     hist.setdefault("post_slots", [])
     run_slot = None
     plan = planned.load()
