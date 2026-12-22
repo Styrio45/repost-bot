@@ -95,7 +95,8 @@ export function createPublish() {
     const list = [], info = native.info, app = data.app;
     const banner = (key, tone, iconName, text, ...actions) => list.push({ key, node: h("div", { class: `banner tone-${tone}` }, icon(iconName), h("p", null, text), h("div", { class: "banner-actions" }, actions)) });
     if ((native.available || native.inWebView) && app?.version && app.url && (info?.version ?? 0) < app.version)
-      banner("update", "blue", "download", "Nouvelle version de l'application",
+      banner("update", "blue", "download", native.available ? "Nouvelle version de l'application"
+        : "Nouvelle application, avec les rappels à l'heure. Télécharge-la, désinstalle celle-ci, puis ouvre le fichier téléchargé.",
         h("a", { class: "btn small primary", href: app.url }, "Télécharger"));
     if (info && info.notifications === false)
       banner("notif", "orange", "bell", "Les notifications de l'application sont désactivées : tu ne seras pas prévenu aux créneaux.",
