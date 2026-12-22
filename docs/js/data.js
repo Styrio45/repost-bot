@@ -100,7 +100,7 @@ const normSnap = raw => ({
   setup: obj(raw.setup), stopped: str(raw.stopped), clientId: str(raw.client_id),
   accounts: list(raw.accounts).filter(a => /^[a-z][a-z0-9-]{0,19}$/.test(a.id)).map(a => ({
     id: a.id, title: str(a.title) || a.id, icon: str(a.icon) || "camera", name: str(a.name).replace(/^@/, ""),
-    followers: num(a.followers), seen: a.seen === true, linked: a.linked === true, problem: str(a.problem),
+    followers: num(a.followers), linked: a.linked === true, problem: str(a.problem),
   })),
 });
 

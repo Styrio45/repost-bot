@@ -48,8 +48,7 @@ function stepsOf(id) {
   const a = find(id), s = data.snap?.setup || {}, text = request(), open = s.approved || ticked("snap.approved");
   const keys = giveKey("SNAP_KEYS", s.problem === "given", "Ensuite, appuie sur « Vérifier ».", "le Client ID, et la Client Secret Key juste en dessous. ");
   return [
-    { id: `snap.${id}.seen`, yours: true, sure: a.seen, title: "Montre-moi ce compte",
-      text: "Dans notre conversation : écris son nom, puis envoie une vidéo de ton écran où tu fais défiler ton profil public, avec les vues." },
+    { id: `snap.${id}.name`, sure: a.name, title: "Donne-moi le nom de ce compte", text: "Écris-le dans notre conversation, comme sur ton profil public." },
     { id: "snap.pro", yours: true, sure: s.pro, title: "Ouvre un compte pro Snapchat",
       text: "Gratuit, sans aucune publicité à acheter. Plus simple sur ordinateur. Connecte-toi avec ton Snapchat animé.", actions: [outLink("Ouvrir", "https://ads.snapchat.com/")] },
     { id: "snap.app", yours: true, sure: s.app, title: "Déclare notre outil",
@@ -83,7 +82,7 @@ function page(id) {
       h("header", { class: "card-head" }, h("div", null, h("p", { class: "eyebrow" }, "Pour garder ton compte"), h("h2", null, "Ce que Snapchat accepte"))),
       h("ul", { class: "rules" },
         rule("green", "check", "Publier tout seul,", "avec un outil qu'ils ont validé, sur ton profil public."),
-        rule("orange", "alert", "Reprendre la vidéo d'un créateur,", "avec son crédit et un vrai commentaire en plus. Sans rien ajouter, Snapchat ne la recommande pas."),
+        rule("orange", "alert", "Reprendre la vidéo d'un créateur,", "avec son crédit et un vrai commentaire en plus. Sans rien ajouter, Snapchat ne la montre qu'à tes abonnés."),
         rule("red", "cross", "Les images officielles", "de matchs ou d'animés, et les robots qui copient Snapchat : le compte peut être fermé."))));
   const steps = createSteps({
     box, list: () => stepsOf(id), open: "astra.snapOpen." + id, one: true, done: "Tout est fait : ce compte est prêt", checked: "Je vérifie quand tu m'écris.",

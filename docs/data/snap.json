@@ -1,8 +1,7 @@
 {
  "accounts": [
   {
-   "name": "",
-   "seen": false,
+   "name": "animeeditmaster",
    "linked": false,
    "items": [],
    "id": "anime",
@@ -10,13 +9,13 @@
    "icon": "star"
   },
   {
-   "name": "",
-   "seen": false,
+   "name": "foot2rue2026",
    "linked": false,
    "items": [],
    "id": "foot",
    "title": "Football",
-   "icon": "ball"
+   "icon": "ball",
+   "followers": 31700
   }
  ],
  "setup": {},

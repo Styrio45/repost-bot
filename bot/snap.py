@@ -31,7 +31,7 @@ KEEP = timedelta(days=30)               # how long the app shows what was publis
 def load(cfg: dict) -> dict:
     d = json.loads(FILE.read_text(encoding="utf-8")) if FILE.exists() else {}
     known = {a["id"]: a for a in d.get("accounts", [])}
-    d["accounts"] = [{"name": "", "seen": False, "linked": False, "items": [], **known.get(a["id"], {}), **a}
+    d["accounts"] = [{"name": "", "linked": False, "items": [], **known.get(a["id"], {}), **a}
                      for a in cfg["snapchat"]["accounts"]]
     d.setdefault("setup", {})
     return d
