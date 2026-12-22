@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-22T15:42:47+01:00",
+ "updated": "2026-12-22T16:20:26+01:00",
  "mode": "phone",
  "queue": [
-  {
-   "at": "2026-12-22T16:00:00+01:00",
-   "title": "Fulgrim edit",
-   "creator": "primarchs.on.top"
-  },
   {
    "at": "2026-12-22T22:00:00+01:00",
    "title": "The World Eaters",
@@ -110,6 +105,14 @@
  ],
  "recent": [
   {
+   "at": "2026-12-22T16:17:45+01:00",
+   "title": "Fulgrim edit",
+   "creator": "primarchs.on.top",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722147919557659943",
+   "error": null
+  },
+  {
    "at": "2026-12-22T14:06:12+01:00",
    "title": "Imperial?, this?, imperial??",
    "creator": "aegonsdream",
@@ -129,7 +132,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 1,
+  "posted_30d": 2,
   "failed_30d": 0
  }
 }

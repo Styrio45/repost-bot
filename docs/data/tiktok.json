@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T16:12:23+01:00",
+ "updated": "2026-12-22T16:20:26+01:00",
  "account": {
   "username": "astraquantinutum40k",
   "followers": 211,
@@ -12,16 +12,30 @@
    "d": "2026-12-22",
    "followers": 211,
    "likes": 2527,
-   "views": 44301,
-   "videos": 9
+   "views": 44305,
+   "videos": 10
   }
  ],
  "videos": [
   {
+   "id": "7722147919557659943",
+   "t": "2026-12-22T16:17:45+01:00",
+   "title": "Fulgrim edit All credits to @primarchs.on.top #wahammer40k #warhammercommunity #fulgrimwarhammer #astraquantinutum40k #warhammer40k",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "duration": 33,
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722147919557659943",
+   "creator": "primarchs.on.top",
+   "bot": true
+  },
+  {
    "id": "7722113953396018471",
    "t": "2026-12-22T14:06:12+01:00",
    "title": "#Imperial?, this?, imperial?? All credits to @aegonsdream #warhammer #40k #necrons #astraquantinutum40k",
-   "views": 18,
+   "views": 22,
    "likes": 1,
    "comments": 0,
    "shares": 1,
@@ -107,7 +121,7 @@
    "title": "The World Eaters are one of the Traitor Legions of Chaos Space Marines who now inhabit the Warp rift known as the Eye of Terror in the Imperium of Ma…",
    "views": 15900,
    "likes": 791,
-   "comments": 7,
+   "comments": 6,
    "shares": 17,
    "saves": 101,
    "duration": 60,
