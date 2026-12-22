@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-22T03:41:53+00:00",
+ "updated": "2026-12-22T03:42:33+00:00",
  "slots": {
-  "2026-12-14T09:00:00+01:00": {
-   "state": "failed",
-   "title": "clip du matin (créateur World Eaters)",
-   "detail": "Meta a refusé la publication (erreur 2207085) - abandonné",
-   "updated": "2026-12-14T10:05:00+00:00"
-  },
   "2026-12-14T10:18:55.671839+00:00": {
    "state": "failed",
    "updated": "2026-12-14T10:22:40+00:00",
@@ -273,6 +267,13 @@
    "updated": "2026-12-22T03:41:53+00:00",
    "title": "Saint Celestine edit",
    "creator": "frdrc04",
+   "detail": "prêt : à publier depuis ton application"
+  },
+  "2026-12-26T22:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-22T03:42:33+00:00",
+   "title": "The Adeptus Titanicus",
+   "creator": "k4srkin",
    "detail": "prêt : à publier depuis ton application"
   }
  }
