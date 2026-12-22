@@ -35,6 +35,7 @@ jobs:
           (gradle -p android assembleDebug && gradle -p android-test assembleDebug) > out/build.txt 2>&1 & build=$!
           sudo chmod 666 /dev/kvm                             # full speed
           tools=$ANDROID_HOME/cmdline-tools/latest/bin
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"   # adb
           yes | $tools/sdkmanager --install emulator platform-tools "$IMAGE" > out/sdk.txt 2>&1 || { tail -40 out/sdk.txt; exit 1; }
           echo no | $tools/avdmanager create avd --name test --package "$IMAGE"
           ini=$(ls ~/.android/avd/test.avd/config.ini ~/.config/.android/avd/test.avd/config.ini 2>/dev/null | head -1)
