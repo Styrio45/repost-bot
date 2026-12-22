@@ -29,7 +29,7 @@ APP = "fr.astra.posts"
 OUT, APK, FAKE = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
 HOUR = 3600
 BROWSER = 86                                                # the oldest Chrome that can run docs/js
-SEEN = 0.05                                                 # the logo makes 15 % of the 3D's middle bright
+SEEN = 0.05                                                 # a 3D view that is drawn lights 15 to 45 % of its middle
 ONLY = os.environ.get("ONLY", "").split()                   # some tests only (first_start prepares the phone)
 results: list[tuple[str, str, str]] = []
 
@@ -755,13 +755,13 @@ def touch_page(part: str) -> None:
     touch({"x": x, "y": y})
 
 
-def bright(part: str, around: int = 70) -> float:
-    """How much of the middle of this part of the page is bright, seen on the screen (0 to 1)."""
+def lit(part: str, around: int = 70) -> float:
+    """How much of the middle of this part of the page is not dark, seen on the screen (0 to 1)."""
     (x, y), raw = place(part), adb("exec-out", "screencap")
     width, height = struct.unpack("<II", raw[:8])
     start = len(raw) - width * height * 4                   # the length of the header depends on the Android version
     points = [start + 4 * (width * j + i) for j in range(y - around, y + around) for i in range(x - around, x + around)]
-    return round(sum(min(raw[p:p + 3]) > 170 for p in points) / len(points), 3)
+    return round(sum(max(raw[p:p + 3]) > 100 for p in points) / len(points), 3)
 
 
 def real_page() -> None:
@@ -805,7 +805,7 @@ def real_page() -> None:
         time.sleep(3)
         opened.append(server.js("document.documentElement.dataset.tab"))
         shot("real-page-" + tab)
-        view = f"document.querySelector('#panel-{tab} canvas.gl')"
+        view = f"document.querySelector('#panel-{tab} .gl')"
         if server.js(f"{view} ? ({view}.scrollIntoView({{block: 'center'}}), 'yes') : ''"):
             time.sleep(3)                                   # the 3D draws only while you see it
             shot(f"real-page-{tab}-3d")
@@ -816,13 +816,16 @@ def real_page() -> None:
         note("SKIP", "real page: the 3D is drawn", "no WebGL 2 in this virtual phone: the page shows its flat drawing")
     else:
         check("real page: the 3D is drawn", drawn and all(drawn.values()), f"images: {drawn}")
-    touch_page("#tab-publier")
-    time.sleep(1)
-    server.js("document.querySelector('#orbit').scrollIntoView({block: 'center'}), ''")
-    time.sleep(1)
-    logo = 0 if flat else bright("#orbit")
+    again = {}
+    for tab in ("stats", "archive", "publier"):
+        touch_page("#tab-" + tab)
+        time.sleep(1)
+        server.js(f"document.querySelector('#panel-{tab} .gl, #orbit').scrollIntoView({{block: 'center'}}), ''")
+        time.sleep(3)
+        shot(f"real-page-{tab}-again")
+        again[tab] = 0 if flat else lit(f"#panel-{tab} .gl")
     if not flat:
-        check("real page: the logo is seen in the middle of the 3D", logo > SEEN, f"bright: {logo}")
+        check("real page: every 3D is whole when you come back to its tab", min(again.values()) > SEEN, f"lit: {again}")
     start = log.mark()
     touch_page("#dock .publish")
     received('real page: "Publier sur TikTok"', clip, start)
@@ -837,8 +840,8 @@ def real_page() -> None:
     if not flat:
         images.append(int(server.js("document.querySelector('#orbit').dataset.frames")))
         check("real page: back from TikTok, the 3D still moves", images[1] > images[0], f"images: {images}")
-        check("real page: back from TikTok, the logo is still seen in the middle of the 3D",
-              wait(lambda: bright("#orbit") > SEEN, 5), f"bright: {logo} before, {bright('#orbit')} after")
+        check("real page: back from TikTok, the 3D is still whole", wait(lambda: lit("#orbit") > SEEN, 5),
+              f"lit: {again['publier']} before, {lit('#orbit')} after")
 
     def errors(since: int) -> list[str]:
         return [x for x in log.since(since) if "CONSOLE" in x and re.search(r"Uncaught|pageerror|\b[A-Z]\w*Error\b", x)]
@@ -865,8 +868,6 @@ def real_download() -> None:
     check("the APK of the release installs", installed, version and version[1])
     if SDK >= 33:
         sh(f"pm grant {APP} android.permission.POST_NOTIFICATIONS")
-    if SDK < 29:
-        sh(f"pm grant {APP} android.permission.WRITE_EXTERNAL_STORAGE")
     open_app()
     times = {x["ts"] for x in coming}
     check("real queue: one alarm per clip, at its time", wait(lambda: times <= set(alarms("DUE")), 60, 2),

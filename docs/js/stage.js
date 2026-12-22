@@ -5,24 +5,35 @@ import { reducedMotion } from "./util.js";
 let library;
 export const loadThree = () => (library ||= import("../vendor/three-0.188.0.min.js"));
 
+// One WebGL context for the whole app: its canvas moves to the 3D view you are looking at.
+// With one per view, Android mixed them up: a view came back cut to the size of another one.
+let gpu = null;                              // {canvas, context, renderer, view}
+
 export function webglAvailable() {
-  try {
-    const gl = document.createElement("canvas").getContext("webgl2");
-    gl?.getExtension("WEBGL_lose_context")?.loseContext();
-    return !!gl;
-  } catch { return false; }
+  if (!gpu) {
+    gpu = { canvas: document.createElement("canvas") };
+    try { gpu.context = gpu.canvas.getContext("webgl2", { antialias: true, powerPreference: "low-power" }); } catch { /* none */ }
+  }
+  return !!gpu.context;
+}
+
+function sharedRenderer(T) {
+  if (!gpu.renderer) {
+    gpu.renderer = new T.WebGLRenderer({ canvas: gpu.canvas, context: gpu.context, antialias: true, alpha: true });
+    const coarse = matchMedia("(pointer: coarse)").matches;
+    gpu.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2));
+  }
+  return gpu.renderer;
 }
 
 /** onFrame(seconds, dt) returns true while something still needs to move.
  *  continuous() keeps the loop running (ambient animation); it is ignored with reduced motion. */
 export function createStage(T, host, { onFrame, onResize, onTap, onHover, drag, continuous = () => false }) {
-  const canvas = document.createElement("canvas");
-  canvas.className = "gl";
-  canvas.setAttribute("aria-hidden", "true");
-  host.prepend(canvas);
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
-  const coarse = matchMedia("(pointer: coarse)").matches;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2));
+  const renderer = sharedRenderer(T), { canvas } = gpu;
+  const surface = document.createElement("div");           // your finger is followed here
+  surface.className = "gl";
+  surface.setAttribute("aria-hidden", "true");
+  host.prepend(surface);
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(32, 1, 0.1, 500);
 
@@ -33,9 +44,15 @@ export function createStage(T, host, { onFrame, onResize, onTap, onHover, drag, 
   const wake = () => { if (running() && !raf) raf = requestAnimationFrame(loop); };
   const invalidate = () => { dirty = true; wake(); };
 
+  function fill() {                          // the canvas is here, at the size of this view
+    renderer.setSize(width, height, false);
+    renderer.setScissor(0, 0, width, height);
+  }
+
   function loop(t) {
     raf = 0;
     if (!running()) return;
+    if (gpu.view !== host) { gpu.view = host; surface.append(canvas); fill(); dirty = true; }
     if (!dirty && !busy && t - last < 30) { raf = requestAnimationFrame(loop); return; }
     const dt = last ? Math.min(0.1, (t - last) / 1000) : 1 / 60;
     last = t;
@@ -50,8 +67,7 @@ export function createStage(T, host, { onFrame, onResize, onTap, onHover, drag, 
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h || (w === width && h === height)) return wake();
     width = w; height = h;
-    renderer.setSize(w, h, false);
-    renderer.setScissor(0, 0, w, h);         // Android clips to this box after a stay in the background
+    if (gpu.view === host) fill();
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     onResize?.(w, h);
@@ -66,37 +82,37 @@ export function createStage(T, host, { onFrame, onResize, onTap, onHover, drag, 
   // pointer: horizontal drag turns the model, vertical touch swipes keep scrolling the page
   let press = null;
   const ndc = e => {
-    const r = canvas.getBoundingClientRect();
+    const r = surface.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * 2 - 1, y: -((e.clientY - r.top) / r.height) * 2 + 1 };
   };
-  canvas.addEventListener("pointerdown", e => {
+  surface.addEventListener("pointerdown", e => {
     if (e.button > 0) return;
     press = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: false };
-    try { canvas.setPointerCapture(e.pointerId); } catch { /* synthetic events */ }
+    try { surface.setPointerCapture(e.pointerId); } catch { /* synthetic events */ }
     drag?.start?.();
   });
-  canvas.addEventListener("pointermove", e => {
+  surface.addEventListener("pointermove", e => {
     if (!press) { if (e.pointerType === "mouse") onHover?.(ndc(e)); return; }
     const dx = e.clientX - press.lx, dy = e.clientY - press.ly;
     press.lx = e.clientX; press.ly = e.clientY;
     if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 6) press.moved = true;
-    if (press.moved) { drag?.move?.(dx, e.pointerType === "mouse" ? dy : 0); canvas.classList.add("dragging"); invalidate(); }
+    if (press.moved) { drag?.move?.(dx, e.pointerType === "mouse" ? dy : 0); surface.classList.add("dragging"); invalidate(); }
   });
   const release = e => {
     if (!press) return;
     if (!press.moved && e.type === "pointerup") onTap?.(ndc(e));
     press = null;
-    canvas.classList.remove("dragging");
+    surface.classList.remove("dragging");
     drag?.end?.();
     invalidate();
   };
-  canvas.addEventListener("pointerup", release);
-  canvas.addEventListener("pointercancel", release);
-  canvas.addEventListener("pointerleave", () => { if (!press) onHover?.(null); });
+  surface.addEventListener("pointerup", release);
+  surface.addEventListener("pointercancel", release);
+  surface.addEventListener("pointerleave", () => { if (!press) onHover?.(null); });
 
   const vector = new T.Vector3();
   return {
-    canvas, renderer, scene, camera, invalidate, ndc,
+    surface, scene, camera, invalidate,
     get width() { return width; },
     get height() { return height; },
     project(point) {
@@ -104,7 +120,6 @@ export function createStage(T, host, { onFrame, onResize, onTap, onHover, drag, 
       return { x: (vector.x + 1) / 2 * width, y: (1 - vector.y) / 2 * height, z: vector.z };
     },
     setActive(value) { active = value; if (value) { resize(); invalidate(); } },
-    resize,
   };
 }
 

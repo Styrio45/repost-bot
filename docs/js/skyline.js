@@ -51,7 +51,7 @@ function gl(T, host, onSelect) {
       const i = p ? pick(p) : -1;
       if (i === hovered) return;
       hovered = i;
-      stage.canvas.style.cursor = i >= 0 ? "pointer" : "";
+      stage.surface.style.cursor = i >= 0 ? "pointer" : "";
       paint();
       stage.invalidate();
     },
@@ -204,7 +204,7 @@ function gl(T, host, onSelect) {
   function onFrame(t, dt) {
     let moving = false;
     if (model && mesh && progress < 1) { progress = Math.min(1, progress + dt / 0.9); build(); moving = true; }
-    if (Math.abs(view.vel) > 0.03 && !reducedMotion() && !stage.canvas.classList.contains("dragging")) {
+    if (Math.abs(view.vel) > 0.03 && !reducedMotion() && !stage.surface.classList.contains("dragging")) {
       view.az += view.vel * dt;
       view.vel *= Math.pow(0.03, dt);
       fit();
