@@ -1,13 +1,15 @@
-name: Refresh app statistics (light)
+name: Refresh app data (TikTok)
 
+# docs/data/tiktok.json and docs/data/bot.json for the management app (bot/appdata.py).
 on:
   schedule:
-    - cron: "*/20 * * * *"     # GitHub runs these "as soon as it can": usually every 20-60 min
+    - cron: "7,37 * * * *"     # every 30 minutes; GitHub starts these "as soon as it can", often later
   workflow_dispatch:
 
 concurrency:
-  group: stats
-  cancel-in-progress: true
+  group: daily-repost            # the same as daily-repost.yml: only one job writes at a time
+  cancel-in-progress: false
+  queue: max                     # wait in line: without this, a queued refresh cancels a waiting post run
 
 permissions:
   contents: write
@@ -18,21 +20,29 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main              # always the latest history, and only main is ever pushed
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q requests pyyaml
-      - name: Re-read the last 45 days of posts + followers
+      - run: pip install -q "yt-dlp>=2025.1.1" "requests>=2.31" "PyYAML>=6.0"
+      - name: Read your TikTok account, the post history and the reserve
         env:
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          LIGHT: "1"
-        run: python scripts/analyze_instagram.py
-      - name: Save
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python -m bot.appdata
+      - name: Save docs/data
+        if: ${{ !cancelled() }}                   # keeps what was read even if one file had a problem
         run: |
+          ls docs/data/*.json >/dev/null 2>&1 || exit 0
           git config user.name "repost-bot"
           git config user.email "repost-bot@users.noreply.github.com"
-          git add docs/stats.json
+          git add docs/data/*.json
           git diff --cached --quiet && exit 0
-          git commit -q -m "App statistics refresh"
-          for i in 1 2 3 4; do git pull --rebase -q -X theirs origin main && git push -q origin HEAD:main && break; sleep $((i*5)); done
+          git commit -q -m "App data refresh"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -q -X theirs origin main && git push -q origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "::error::docs/data NOT saved: push failed 5 times"
+          exit 1
