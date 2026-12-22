@@ -51,6 +51,7 @@ export function createStage(T, host, { onFrame, onResize, onTap, onHover, drag, 
     if (!w || !h || (w === width && h === height)) return wake();
     width = w; height = h;
     renderer.setSize(w, h, false);
+    renderer.setScissor(0, 0, w, h);         // Android clips to this box after a stay in the background
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     onResize?.(w, h);

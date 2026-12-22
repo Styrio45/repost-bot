@@ -2,6 +2,11 @@ name: Test the Android app (android-test)
 
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Some tests only, for example: first_start real_page no_crash (empty = all)"
+        required: false
+        default: ""
   push:
     paths: ["android/**", "android-test/**", ".github/workflows/android-test.yml"]
 
@@ -48,6 +53,8 @@ jobs:
           tail -5 out/build.txt
       - name: Test
         timeout-minutes: 16
+        env:
+          ONLY: ${{ github.event.inputs.only }}
         run: python3 android-test/run.py out android/app/build/outputs/apk/debug/app-debug.apk android-test/build/outputs/apk/debug/FakeTikTok-debug.apk
       - name: What the emulator said
         if: failure()

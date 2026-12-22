@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
 import time
@@ -27,6 +28,8 @@ APP = "fr.astra.posts"
 OUT, APK, FAKE = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
 HOUR = 3600
 BROWSER = 86                                                # the oldest Chrome that can run docs/js
+SEEN = 0.05                                                 # the logo makes 15 % of the 3D's middle bright
+ONLY = os.environ.get("ONLY", "").split()                   # some tests only (first_start prepares the phone)
 results: list[tuple[str, str, str]] = []
 
 
@@ -728,8 +731,8 @@ def seen_in_page(part: str) -> str:
     return server.js(f"(document.querySelector({json.dumps(part)}) || {{}}).textContent || ''")
 
 
-def touch_page(part: str) -> None:
-    """Your finger on the middle of this part of the page."""
+def place(part: str) -> tuple[int, int]:
+    """Where the middle of this part of the page is on the screen."""
     x, y = json.loads(server.js(f"""(function (r, k) {{ return JSON.stringify([(r.left + r.right) / 2 * k,
         (r.top + r.bottom) / 2 * k]); }})(document.querySelector({json.dumps(part)}).getBoundingClientRect(),
         devicePixelRatio)"""))
@@ -739,8 +742,23 @@ def touch_page(part: str) -> None:
             depth = len(view[1])
             top[depth] = top.get(depth - 2, 0) + int(view[3])
             if view[2] == "android.webkit.WebView":
-                return touch({"x": round(x), "y": round(y) + top[depth]})
+                return round(x), round(y) + top[depth]
     raise ValueError("the page is not on the screen")
+
+
+def touch_page(part: str) -> None:
+    """Your finger on the middle of this part of the page."""
+    x, y = place(part)
+    touch({"x": x, "y": y})
+
+
+def bright(part: str, around: int = 70) -> float:
+    """How much of the middle of this part of the page is bright, seen on the screen (0 to 1)."""
+    (x, y), raw = place(part), adb("exec-out", "screencap")
+    width, height = struct.unpack("<II", raw[:8])
+    start = len(raw) - width * height * 4                   # the length of the header depends on the Android version
+    points = [start + 4 * (width * j + i) for j in range(y - around, y + around) for i in range(x - around, x + around)]
+    return round(sum(min(raw[p:p + 3]) > 170 for p in points) / len(points), 3)
 
 
 def real_page() -> None:
@@ -799,6 +817,9 @@ def real_page() -> None:
     time.sleep(1)
     server.js("document.querySelector('#orbit').scrollIntoView({block: 'center'}), ''")
     time.sleep(1)
+    logo = 0 if flat else bright("#orbit")
+    if not flat:
+        check("real page: the logo is seen in the middle of the 3D", logo > SEEN, f"bright: {logo}")
     start = log.mark()
     touch_page("#dock .publish")
     received('real page: "Publier sur TikTok"', clip, start)
@@ -807,11 +828,14 @@ def real_page() -> None:
           wait(lambda: "C'est publié ?" in seen_in_page("#dock"), 15), seen_in_page("#dock"))
     shot("real-page-back-from-tiktok")
     images = [flat or int(server.js("document.querySelector('#orbit').dataset.frames"))]
+    server.js("document.querySelector('#orbit').scrollIntoView({block: 'center'}), ''")
     time.sleep(4)
     shot("real-page-back-from-tiktok-later")
     if not flat:
         images.append(int(server.js("document.querySelector('#orbit').dataset.frames")))
         check("real page: back from TikTok, the 3D still moves", images[1] > images[0], f"images: {images}")
+        check("real page: back from TikTok, the logo is still seen in the middle of the 3D",
+              wait(lambda: bright("#orbit") > SEEN, 5), f"bright: {logo} before, {bright('#orbit')} after")
 
     def errors(since: int) -> list[str]:
         return [x for x in log.since(since) if "CONSOLE" in x and re.search(r"Uncaught|pageerror|\b[A-Z]\w*Error\b", x)]
@@ -854,6 +878,8 @@ server, log, clips = Server(OUT / "server.txt"), Log(), {}
 for test in (first_start, reminder, from_the_page, restart, install_again, confirmed, ignored, offline, later,
              seen_by_the_bot, numbers_kept, phone_was_off, left_during_the_download, edited, repaired,
              page_without_network, without_queue, real_page, no_crash):
+    if ONLY and test.__name__ not in ONLY:
+        continue
     started = time.monotonic()
     print(f"\n--- {test.__name__}", flush=True)
     try:
