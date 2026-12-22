@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T14:11:31+01:00",
+ "updated": "2026-12-22T15:42:43+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -623,6 +623,35 @@
    "label": "warhammer",
    "fit_score": 100,
    "added": "2026-12-22T05:19:05+00:00"
+  },
+  {
+   "id": "t7539146862155140374",
+   "at": "2026-12-29T13:00:00+01:00",
+   "ts": 1798545600,
+   "state": "ready",
+   "title": "Chad Emprah does what Chad Emprah wants",
+   "creator": "royalke.40k",
+   "caption": "Chad Emprah does what Chad Emprah wants\nAll credits to @royalke.40k\n#warhammer #warhammer40000 #godemperorofmankind #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7539146862155140374.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7539146862155140374.jpg",
+   "bytes": 19049684,
+   "sha256": "1bdd9a9eb300c81894fa167654c3ac93e5aa405a9d43fe6166c52e2fef3b0afe",
+   "duration": 25.0,
+   "source": "https://www.tiktok.com/@royalke.40k/video/7539146862155140374",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7539146862155140374",
+   "tags": "Chad Emprah does what Chad Emprah wants | #warhammer#warhammer40k#warhammer40000#godemperorofmankind#emperorofmankind @✠𝕭𝖔𝖗𝖎𝖘✠  @Carl_ @𝕬𝖑𝖊𝖏𝖆𝖓𝖉𝖗𝖔 ♰ @checkers @Clan vizsla’s top guy🇮🇹🇻🇦 @𝔊𝔞𝔩𝔞𝔠𝔱𝔦𝔠 𝔈𝔪𝔭𝔦𝔯",
+   "hashes": [
+    "e0a30fd67107676a",
+    "849679671ef05c59",
+    "c3d15ece086970f3",
+    "c0d71e194bccad74",
+    "c99c3e26b06363b6"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-22T14:42:43+00:00"
   }
  ],
  "auto": [],
