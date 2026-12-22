@@ -1,37 +1,25 @@
 package fr.astra.posts;
 
-import android.app.Notification;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
 import android.app.job.JobInfo;
 import android.app.job.JobParameters;
 import android.app.job.JobScheduler;
 import android.app.job.JobService;
 import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
-import android.net.Uri;
-import android.os.Build;
 
 import org.json.JSONObject;
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Every 15 minutes, even with the app closed: reads the bot's live status and notifies
- *  each post that was published or that failed. */
+/** Every 15 minutes, even with the app closed: refreshes the queue, sets the alarms, downloads the
+ *  next videos and tells you what was published. */
 public class StatusJob extends JobService {
-    private static final String FEED =
-            "https://raw.githubusercontent.com/Styrio45/repost-bot/pc-status/data/slots.json";
-    private static final String CHANNEL = "posts";
     private static final int JOB_ID = 1;
+    private static final AtomicBoolean DOWNLOADING = new AtomicBoolean();
 
     static void schedule(Context c) {
         JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
@@ -46,10 +34,7 @@ public class StatusJob extends JobService {
     @Override
     public boolean onStartJob(final JobParameters params) {
         new Thread(() -> {
-            try {
-                check(getApplicationContext());
-            } catch (Exception ignored) {               // no network or bad read: next time
-            }
+            refresh(getApplicationContext());
             jobFinished(params, false);
         }).start();
         return true;
@@ -60,18 +45,26 @@ public class StatusJob extends JobService {
         return true;
     }
 
-    static void check(Context c) throws Exception {
-        HttpURLConnection h = (HttpURLConnection) new URL(FEED).openConnection();
-        h.setConnectTimeout(15000);
-        h.setReadTimeout(15000);
-        h.setUseCaches(false);
-        if (h.getResponseCode() != 200) return;
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        try (InputStream in = h.getInputStream()) {
-            byte[] buf = new byte[8192];
-            for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+    static void refresh(Context c) {
+        synchronized (StatusJob.class) {
+            Queue.sync(c);
+            Alarms.schedule(c);
+            try {
+                if (Queue.items(c).isEmpty()) automatic(c);
+            } catch (Exception ignored) {               // no network or bad read: next time
+            }
         }
-        JSONObject slots = new JSONObject(out.toString("UTF-8")).getJSONObject("slots");
+        if (!DOWNLOADING.compareAndSet(false, true)) return;
+        try {
+            Queue.downloadNext(c);
+        } finally {
+            DOWNLOADING.set(false);
+        }
+    }
+
+    /** Without a queue on the phone (automatic publishing): what the bot published or missed. */
+    private static void automatic(Context c) throws Exception {
+        JSONObject slots = new JSONObject(Net.text(BuildConfig.SLOTS, null)).getJSONObject("slots");
         SharedPreferences prefs = c.getSharedPreferences("status", MODE_PRIVATE);
         Set<String> seen = new HashSet<>(prefs.getStringSet("seen", new HashSet<>()));
         boolean first = !prefs.contains("seen");        // first run: no flood of old posts
@@ -83,36 +76,13 @@ public class StatusJob extends JobService {
             if (!state.equals("posted") && !state.equals("failed")) continue;
             String key = slot + "|" + state;
             now.add(key);
-            if (!first && !seen.contains(key)) notify(c, key, state, s);
+            if (first || seen.contains(key)) continue;
+            boolean failed = state.equals("failed");
+            String detail = s.optString("detail");
+            Notifier.show(c, key.hashCode(), failed ? "❌ Publication échouée" : "✅ Publié sur TikTok",
+                    s.optString("title", "Post") + (failed && !detail.isEmpty() ? " — " + detail : ""),
+                    s.optString("link"));
         }
         prefs.edit().putStringSet("seen", now).apply();
-    }
-
-    private static void notify(Context c, String key, String state, JSONObject s) {
-        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (Build.VERSION.SDK_INT >= 26) {
-            nm.createNotificationChannel(new NotificationChannel(
-                    CHANNEL, "Publications", NotificationManager.IMPORTANCE_HIGH));
-        }
-        String detail = s.optString("detail");
-        boolean failed = state.equals("failed");
-        String head = failed ? "❌ Publication échouée"
-                : detail.contains("brouillon") ? "📥 Brouillon envoyé sur TikTok" : "✅ Publié sur TikTok";
-        String text = s.optString("title", "Post") + (failed && !detail.isEmpty() ? " — " + detail : "");
-        String link = s.optString("link");
-        Intent open = link.startsWith("https://")
-                ? new Intent(Intent.ACTION_VIEW, Uri.parse(link))
-                : new Intent(c, MainActivity.class);
-        PendingIntent tap = PendingIntent.getActivity(c, key.hashCode(), open,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        Notification.Builder b = Build.VERSION.SDK_INT >= 26
-                ? new Notification.Builder(c, CHANNEL) : new Notification.Builder(c);
-        nm.notify(key.hashCode(), b.setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle(head)
-                .setContentText(text)
-                .setStyle(new Notification.BigTextStyle().bigText(text))
-                .setContentIntent(tap)
-                .setAutoCancel(true)
-                .build());
     }
 }

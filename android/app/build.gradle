@@ -1,4 +1,5 @@
 plugins { id 'com.android.application' }
+def keyPass = System.getenv('KEY_PASS')          // set by GitHub: same signature for every version
 android {
     namespace 'fr.astra.posts'
     compileSdk 34
@@ -6,9 +7,35 @@ android {
         applicationId 'fr.astra.posts'
         minSdk 24
         targetSdk 34
-        versionCode 2
-        versionName '2.0'
+        versionCode 3                            // also in docs/data/app.json
+        versionName '3.0'
+        buildConfigField 'String', 'HOME', '"https://styrio45.github.io/repost-bot/status.html"'
+        buildConfigField 'String', 'DATA', '"https://raw.githubusercontent.com/Styrio45/repost-bot/main/docs/data/"'
+        buildConfigField 'String', 'SLOTS', '"https://raw.githubusercontent.com/Styrio45/repost-bot/pc-status/data/slots.json"'
+        buildConfigField 'String', 'VIDEOS', '"https://github.com/Styrio45/repost-bot/releases/download/"'
+        buildConfigField 'String', 'PROFILE', '"https://www.tiktok.com/@"'
     }
-    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.debug } }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        if (keyPass) {
+            release {
+                storeFile file('../signing.p12')
+                storePassword keyPass
+                keyAlias 'astra'
+                keyPassword keyPass
+            }
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig keyPass ? signingConfigs.release : signingConfigs.debug }
+        debug {                                  // emulator tests: a local server plays GitHub and TikTok
+            buildConfigField 'String', 'HOME', '"http://10.0.2.2:8000/status.html"'
+            buildConfigField 'String', 'DATA', '"http://10.0.2.2:8000/data/"'
+            buildConfigField 'String', 'SLOTS', '"http://10.0.2.2:8000/data/slots.json"'
+            buildConfigField 'String', 'VIDEOS', '"http://10.0.2.2:8000/videos/"'
+            buildConfigField 'String', 'PROFILE', '"http://10.0.2.2:8000/profile/@"'
+        }
+    }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
 }
