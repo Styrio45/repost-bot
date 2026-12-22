@@ -43,8 +43,7 @@ jobs:
           sed -i '/^hw.lcd\./d; /^hw.keyboard=/d' "$ini"
           printf 'hw.lcd.width=720\nhw.lcd.height=1520\nhw.lcd.density=320\nhw.keyboard=yes\n' >> "$ini"
           nohup $ANDROID_HOME/emulator/emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot \
-            -gpu swiftshader_indirect -camera-back none -camera-front none -timezone Europe/Paris \
-            -memory 4096 -cores 4 > out/emulator.txt 2>&1 &
+            -gpu swiftshader_indirect -camera-back none -camera-front none -memory 4096 -cores 4 > out/emulator.txt 2>&1 &
           wait $build || { cat out/build.txt; exit 1; }
           tail -5 out/build.txt
       - name: Test

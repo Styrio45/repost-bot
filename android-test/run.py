@@ -67,6 +67,7 @@ def clock(t: float) -> None:
 
 
 def shot(name: str) -> None:
+    time.sleep(1)                                           # the screen of an emulator is slow to change
     n = len(list(OUT.glob("*.png"))) + 1
     (OUT / f"{n:02d}-{name}.png").write_bytes(adb("exec-out", "screencap -p"))
 
@@ -81,6 +82,7 @@ def start_phone(old_start: str = "") -> None:
     for scale in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
         sh(f"settings put global {scale} 0")
     for command in ("settings put global auto_time 0", "settings put global auto_time_zone 0",
+                    "cmd alarm set-timezone Europe/Paris",
                     "settings put global hide_error_dialogs 1", "settings put global verifier_verify_adb_installs 0",
                     "settings put system screen_off_timeout 1800000", "svc power stayon true",
                     "locksettings set-disabled true", "input keyevent KEYCODE_WAKEUP", "wm dismiss-keyguard"):
@@ -391,7 +393,6 @@ def reminder() -> None:
     on_time("app closed: the reminder comes at the exact time", clip, clip["ts"], mark, title(clip))
     shot("reminder")
     sh("cmd statusbar expand-notifications")
-    time.sleep(1)
     shot("reminder-open")
     sh("cmd statusbar collapse")
     check("the reminder has its buttons", showing(clip).get("buttons") == ["Publier", "Dans 15 min"])
@@ -470,7 +471,6 @@ def confirmed() -> None:
     clock(times[0] - 4)
     on_time("one more video on the profile: the phone says it", clip, times[0], mark, "✅ Publié sur TikTok")
     sh("cmd statusbar expand-notifications")
-    time.sleep(1)
     shot("published")
     check("the clip is noted as seen online", state(clip) == "seen", state(clip))
     open_app()
@@ -518,7 +518,7 @@ def offline() -> None:
     check("the network is off", network(False))
     sh("dumpsys battery unplug")
     sh("input keyevent KEYCODE_SLEEP")
-    idle = sh("dumpsys deviceidle force-idle")
+    idle = sh("dumpsys deviceidle enable > /dev/null; dumpsys deviceidle force-idle")
     mark, t = log.mark(), time.monotonic()
     clock(clip["ts"] - 12)
     on_time("no network, deep sleep, app closed: the reminder is on time", clip, clip["ts"], mark, title(clip))
@@ -669,8 +669,11 @@ def repaired() -> None:
     clip = clips["damaged"]
     server.damaged.clear()
     move(clip, now() + 5 * HOUR)
-    server.js("AstraNative.sync()")
-    check("a video damaged before is downloaded again", wait(lambda: clip["id"] + ".mp4" in videos(), 30))
+
+    def again():
+        server.js("AstraNative.sync()")                     # does nothing while another download runs
+        return wait(lambda: clip["id"] + ".mp4" in videos(), 5)
+    check("a video damaged before is downloaded again", wait(again, 40))
     server.js(f"AstraNative.later('{clip['id']}', 30)")
     check("page: later(id, 30) sets a reminder in 30 minutes",
           any(abs(x - now() - 1800) < 20 for x in alarms("REMIND")), [f"{x - now():.0f} s" for x in alarms("REMIND")])
