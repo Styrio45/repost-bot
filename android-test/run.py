@@ -209,6 +209,12 @@ def metered() -> bool:
     return "NOT_METERED" not in line
 
 
+def wifi(on: bool) -> bool:
+    """Wi-Fi, or mobile data only."""
+    sh(f"svc wifi {'enable' if on else 'disable'}")
+    return bool(wait(lambda: metered() != on and " 0% packet loss" in sh("ping -c 1 -W 1 10.0.2.2"), 60, 1))
+
+
 def run_job() -> None:
     """The 15-minute job, now."""
     sh(f"cmd jobscheduler run -f {APP} 1")
@@ -354,6 +360,7 @@ def first_start() -> None:
 
     check("the app installs", b"Success" in adb("install", "-r", APK))
     check("the fake TikTok installs", b"Success" in adb("install", "-r", FAKE))
+    check("first start: the phone is on mobile data", wifi(False))
     open_app()
     if SDK >= 33:
         shot("first-start")
@@ -368,10 +375,18 @@ def first_start() -> None:
             data = {"error": repr(e)}
         return wanted <= {k for k, v in data.get("items", {}).items() if v["file"] == "yes"}
 
-    limit = 12 if metered() else 72                         # hours: less on mobile data
-    ready_soon = [c for c in waiting if c["ts"] < t + limit * HOUR and c is not clips["damaged"]]
+    def asked() -> dict:
+        return {c["id"]: server.asked(path(c)) for c in waiting}
+
+    wanted = {c["id"] for c in waiting if c["ts"] < t + 12 * HOUR and c is not clips["damaged"]}
+    check("first start, mobile data: the videos of the next 12 hours are downloaded", wait(ready, 90), asked())
+    time.sleep(3)
+    check("first start, mobile data: not the others", not asked()[clips["edited"]["id"]], asked())
+    check("first start: Wi-Fi is on", wifi(True))
+    server.js("AstraNative.sync()")
+    ready_soon = [c for c in waiting if c["ts"] < t + 72 * HOUR and c is not clips["damaged"]]
     wanted = {c["id"] for c in ready_soon}
-    check(f"first start: the videos of the next {limit} hours are downloaded", wait(ready, 90), sorted(wanted))
+    check("first start, Wi-Fi: the videos of the next 72 hours are downloaded", wait(ready, 90), asked())
     shot("page-in-the-app")
     items = data.get("items", {})
     check("page: AstraNative.info() is valid JSON with every clip",
@@ -380,7 +395,7 @@ def first_start() -> None:
     same = [c for c in ready_soon if hashlib.sha256(adb("exec-out", f"cat /data/data/{APP}/files/videos/{c['id']}.mp4"))
             .hexdigest() == c["sha256"]]
     check("first start: the files are identical to the bot's, byte for byte", same == ready_soon, f"{len(same)} files")
-    check("first start: each video was downloaded once only", all(server.asked(path(c)) == 1 for c in ready_soon))
+    check("first start: each video was downloaded once only", all(server.asked(path(c)) == 1 for c in ready_soon), asked())
     damaged = clips["damaged"]["id"]
     check("first start: a damaged download is refused", server.asked(path(clips["damaged"]))
           and items.get(damaged, {}).get("file") == "no" and damaged + ".mp4" not in videos())
