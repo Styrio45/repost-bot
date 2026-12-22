@@ -1,0 +1,10 @@
+name: Buffer probe
+on: { push: { branches: [app3] } }
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python probe.py
