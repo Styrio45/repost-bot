@@ -1,13 +1,6 @@
 {
- "updated": "2026-12-22T21:03:44+00:00",
+ "updated": "2026-12-22T21:05:45+00:00",
  "slots": {
-  "2026-12-17T16:00:00+01:00": {
-   "state": "failed",
-   "updated": "2026-12-17T17:04:23+00:00",
-   "title": "Mechanicus Keep OUT! comic is by Ruoyuart (all platforms) and can be found on ruohammer.com",
-   "creator": "oruzekuvo",
-   "detail": "Instagram (Meta) refuse les vidéos à cause d'une panne de son côté, pas à cause du clip"
-  },
   "2026-12-17T22:00:00+01:00": {
    "state": "retrying",
    "updated": "2026-12-17T22:35:23+00:00",
@@ -278,6 +271,13 @@
    "updated": "2026-12-22T15:31:03+00:00",
    "title": "Devastation of Baal: Dante meets Gulliman",
    "creator": "scaraboccult",
+   "detail": "prêt : partira tout seul"
+  },
+  "2026-12-29T22:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-22T21:05:45+00:00",
+   "title": "What Happens After a Necron Victory?",
+   "creator": "paul_the_geek",
    "detail": "prêt : partira tout seul"
   }
  }
