@@ -36,7 +36,7 @@ function list() {
     { id: "given", yours: true, sure: s.given, title: "Donne la clé au bot",
       text: h("span", null, "Name : ", h("code", null, "BUFFER_API_KEY"), ". Secret : la clé copiée. ",
         until ? h("b", null, `À faire avant le ${fmtKeyMedium(paris(until).key)}, ${fmtTime(until)} : jusque-là, tout est déjà programmé.`) : null),
-      actions: [button("Copier le nom", () => { copyText("BUFFER_API_KEY"); toast("Nom copié"); }), outLink("Ouvrir", SECRETS + (s.problem === "key" ? "BUFFER_API_KEY" : "new"))] });
+      actions: [button("Copier le nom", () => { copyText("BUFFER_API_KEY"); toast("Nom copié"); }), outLink("Ouvrir", SECRETS + (s.problem === "key" || s.problem === "given" ? "BUFFER_API_KEY" : "new"))] });
   const mine = store.get(TICKS) || {};
   return out.map(x => {
     const problem = s.problem === x.id ? upperFirst(q.stopped) || "À refaire." : "";

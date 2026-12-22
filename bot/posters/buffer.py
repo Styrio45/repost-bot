@@ -34,7 +34,11 @@ def enabled() -> bool:
 
 
 def _auth() -> dict:
-    return {"Authorization": f"Bearer {os.environ['BUFFER_API_KEY'].strip()}"}
+    """The key is the long word of the secret: other text pasted with it does not matter."""
+    words = re.findall(r"[\w-]{30,}", os.environ["BUFFER_API_KEY"], re.ASCII)
+    if not words:
+        raise Stopped("il n'y a pas de clé dans BUFFER_API_KEY : colle seulement la clé de Buffer", "given")
+    return {"Authorization": f"Bearer {max(words, key=len)}"}
 
 
 def _send(method, url: str, **options):
