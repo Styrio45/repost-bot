@@ -16,7 +16,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import campaign, dedupe, incidents, language, manual, media, planned, sources, status, variety
+from . import campaign, dedupe, footage, incidents, language, manual, media, planned, sources, status, variety
 from .state import ROOT, load_config, load_history, save_history, seen_keys
 
 WORK = ROOT / "work"
@@ -142,6 +142,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
     previous = hist["posted"] + (extra or [])
     today_s = day or datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat()
     posted_today = [p for p in previous if str(p.get("posted_at", ""))[:10] == today_s]   # incl. planned/PC clips of today
+    footage.ready()         # fails when the pictures cannot be checked: nothing is queued unseen
     from .judge import is_trusted, judge, judge_free, judge_trusted
     use_ai = cfg["claude"].get("enabled", True)
     if use_ai:
@@ -235,6 +236,11 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
         why = variety.check(cfg, clip, previous, picked + posted_today, day=day)
         if why:
             log(f"later {c['key']}: {why}")
+            continue
+        why = footage.check(cfg, clip["path"])          # the pictures: never an official video
+        if why:
+            log(f"SKIP {c['key']}: {why}")
+            hist["rejected"][c["key"]] = why
             continue
         why = language.check(cfg, clip, clip["path"])   # text + spoken language
         if why:

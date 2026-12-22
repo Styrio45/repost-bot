@@ -293,6 +293,11 @@ variety:
   style_max_in_window: 3       # ...one style (meme, edit, lore, animation) at most 3 times
                                # and the 2 clips of a day are never the same style
 
+# The bot looks at the pictures: a clip made of film, animation or game footage is refused, even
+# when its title does not say so (bot/footage.py)
+footage:
+  max_share: 0.30                  # 0 = refuses everything, 1 = accepts everything
+
 # Duplicate detection (perceptual hash of 5 frames per clip)
 dedupe:
   frame_distance: 10               # lower = stricter "same frame" match
