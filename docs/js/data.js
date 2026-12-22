@@ -1,0 +1,243 @@
+// Loads the bot's data files and the live post statuses, and normalises them
+// (every field may be missing or null).
+import { num, store, safeUrl } from "./util.js";
+import { native } from "./native.js";
+
+const LIVE_URL = "https://api.github.com/repos/Styrio45/repost-bot/contents/data/slots.json?ref=pc-status";
+export const LIVE_GAP = 90_000;           // GitHub allows 60 anonymous reads per hour
+const FILES_EVERY = 5 * 60_000;
+
+/** undefined = not loaded yet, null = not available */
+export const data = {
+  tiktok: undefined, bot: undefined, insta: undefined, queue: undefined, app: undefined,
+  live: null, liveAt: 0, liveError: null, liveNextAt: 0,
+};
+
+const listeners = new Set();
+export const subscribe = fn => { listeners.add(fn); return () => listeners.delete(fn); };
+function emit(kind) {
+  for (const fn of listeners) {
+    try { fn(kind); } catch (e) { console.error(e); }
+  }
+}
+
+/* ---------- normalisers ---------- */
+const str = v => (typeof v === "string" ? v : "");
+const date = v => { const d = v ? new Date(v) : null; return d && !isNaN(d) ? d : null; };
+const list = v => (Array.isArray(v) ? v.filter(x => x && typeof x === "object") : []);
+const obj = v => (v && typeof v === "object" ? v : {});
+
+function normTikTok(raw) {
+  const a = obj(raw.account);
+  return {
+    updated: date(raw.updated),
+    account: {
+      username: str(a.username).replace(/^@/, ""), followers: num(a.followers), following: num(a.following),
+      likes: num(a.likes), videos: num(a.videos),
+    },
+    history: list(raw.history)
+      .filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r.d))
+      .map(r => ({ d: r.d, followers: num(r.followers), likes: num(r.likes), views: num(r.views), videos: num(r.videos) }))
+      .sort((a, b) => a.d.localeCompare(b.d)),
+    videos: list(raw.videos)
+      .map(v => ({
+        id: str(String(v.id ?? "")), at: date(v.t), title: str(v.title), link: str(v.link), creator: str(v.creator),
+        views: num(v.views), likes: num(v.likes), comments: num(v.comments), shares: num(v.shares),
+        saves: num(v.saves), duration: num(v.duration), bot: v.bot === true,
+      }))
+      .filter(v => v.at)
+      .sort((a, b) => b.at - a.at),
+  };
+}
+
+function normBot(raw) {
+  const r = obj(raw.reserve), t = obj(raw.totals);
+  return {
+    updated: date(raw.updated),
+    mode: raw.mode === "buffer" ? "buffer" : "phone",
+    queue: list(raw.queue).map(q => ({ at: date(q.at), title: str(q.title), creator: str(q.creator) }))
+      .filter(q => q.at).sort((a, b) => a.at - b.at),
+    recent: list(raw.recent).map(q => ({
+      at: date(q.at), title: str(q.title), creator: str(q.creator), link: str(q.link), error: str(q.error),
+      state: ["published", "scheduled", "failed"].includes(q.state) ? q.state : "scheduled",
+    })).filter(q => q.at).sort((a, b) => b.at - a.at),
+    reserve: { ready: num(r.ready), later: num(r.later), creators: num(r.creators) },
+    times: (Array.isArray(raw.times) ? raw.times : []).filter(x => /^\d{1,2}:\d{2}$/.test(x)),
+    totals: { posted: num(t.posted_30d), failed: num(t.failed_30d) },
+  };
+}
+
+const https = v => (/^https?:\/\//i.test(str(v)) ? v : "");
+
+function normGoal(g) {
+  const days = num(g?.days), perDay = num(g?.per_day);
+  if (!days || !perDay) return null;
+  return { start: /^\d{4}-\d{2}-\d{2}$/.test(g.start) ? g.start : null, days, perDay, done: num(g.done) ?? 0 };
+}
+
+function normQueue(raw) {
+  return {
+    updated: date(raw.updated),
+    goal: normGoal(raw.goal),
+    account: str(raw.account).replace(/^@/, ""),
+    times: (Array.isArray(raw.times) ? raw.times : []).filter(x => /^\d{1,2}:\d{2}$/.test(x)),
+    items: list(raw.items)
+      .map(x => ({
+        id: str(x.id), at: date(x.at), title: str(x.title), creator: str(x.creator), caption: str(x.caption),
+        video: https(x.video), thumb: https(x.thumb), bytes: num(x.bytes), duration: num(x.duration),
+        source: https(x.source), link: https(x.link), publishedAt: date(x.published_at),
+        state: ["ready", "published", "missed"].includes(x.state) ? x.state : "ready",
+      }))
+      .filter(x => x.at && /^[A-Za-z0-9_-]+$/.test(x.id))
+      .sort((a, b) => a.at - b.at),
+  };
+}
+
+const normApp = raw => ({ version: num(raw.version), url: safeUrl(raw.url) || "" });
+
+function normInsta(raw) {
+  const p = obj(raw.profile);
+  return {
+    generated: date(raw.generated),
+    profile: { username: str(p.username), followers: num(p.followers_count), posts: num(p.media_count) },
+    posts: list(raw.posts)
+      .map(x => ({
+        at: date(x.t), title: str(x.title), link: str(x.link), creator: str(x.credit), style: str(x.style), topic: str(x.topic),
+        views: num(x.views), likes: num(x.likes), comments: num(x.comments), shares: num(x.shares), saves: num(x.saved),
+        duration: null, bot: false,
+      }))
+      .filter(x => x.at)
+      .sort((a, b) => b.at - a.at),
+  };
+}
+
+function normLive(raw) {
+  const slots = obj(raw.slots);
+  return {
+    updated: date(raw.updated),
+    slots: Object.entries(slots)
+      .map(([key, v]) => ({
+        key, at: date(key), state: str(obj(v).state), title: str(obj(v).title), creator: str(obj(v).creator),
+        detail: str(obj(v).detail), link: str(obj(v).link), updated: date(obj(v).updated),
+      }))
+      .filter(e => e.at)
+      .sort((a, b) => a.at - b.at),
+  };
+}
+
+/** The freshest account numbers: the phone's own reading or tiktok.json's, whichever is newer. */
+export function accountReading() {
+  const d = data.tiktok, p = native.available ? native.info?.profile : null;
+  const bot = d ? { followers: d.account.followers, likes: d.account.likes, videos: d.account.videos, at: d.updated, by: "bot" } : null;
+  const t = num(p?.t);
+  if (!t) return bot;
+  const phone = { followers: num(p.followers), likes: num(p.likes), videos: num(p.videos), at: new Date(t), by: "phone" };
+  if (!bot) return phone;
+  const [fresh, old] = !bot.at || phone.at >= bot.at ? [phone, bot] : [bot, phone];
+  return {
+    followers: fresh.followers ?? old.followers, likes: fresh.likes ?? old.likes, videos: fresh.videos ?? old.videos,
+    at: fresh.at, by: fresh.by,
+  };
+}
+
+/* ---------- data files (same site) ---------- */
+const signatures = {};
+async function loadFile(name, url, norm) {
+  try {
+    const r = await fetch(url, { cache: "no-cache" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const text = await r.text();
+    if (signatures[name] === text && data[name]) return;
+    signatures[name] = text;
+    data[name] = norm(JSON.parse(text));
+    emit(name);
+  } catch (e) {
+    if (data[name] === undefined) { data[name] = null; emit(name); }
+    if (!(e instanceof Error && e.message === "HTTP 404")) console.warn(`${url}: ${e.message}`);
+  }
+}
+let filesAt = 0;
+export function refreshFiles() {
+  filesAt = Date.now();
+  const files = [loadFile("queue", "data/queue.json", normQueue), loadFile("bot", "data/bot.json", normBot),
+    loadFile("tiktok", "data/tiktok.json", normTikTok)];
+  // only the Android app cares about its own updates (avoids a 404 in browsers)
+  if (native.available || native.inWebView) files.push(loadFile("app", "data/app.json", normApp));
+  return Promise.all(files);
+}
+let instaLoading;
+export function loadArchive() {
+  instaLoading ||= loadFile("insta", "stats.json", normInsta).then(() => { if (!data.insta) instaLoading = null; });
+  return instaLoading;
+}
+
+/* ---------- live statuses (GitHub API, throttled across reloads and tabs) ---------- */
+const CACHE = "astra.live", TRIED = "astra.liveTry";
+let timer = 0;
+
+function readCache() {
+  const c = store.get(CACHE);
+  if (c?.data && c.at > data.liveAt) {
+    data.live = normLive(c.data); data.liveAt = c.at; data.liveError = null;
+    emit("live");
+  }
+}
+const nextAllowed = () => Math.min((store.get(TRIED) || 0) + LIVE_GAP, Date.now() + 3600_000);
+
+function schedule() {
+  clearTimeout(timer);
+  if (document.hidden) return;
+  const wait = Math.max(0, nextAllowed() - Date.now());
+  data.liveNextAt = Date.now() + wait;
+  timer = setTimeout(pollLive, wait);
+}
+
+async function pollLive() {
+  if (document.hidden) return;
+  if (Date.now() < nextAllowed()) return schedule();
+  store.set(TRIED, Date.now());
+  try {
+    const r = await fetch(LIVE_URL, { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
+    if (r.status === 403 || r.status === 429) {
+      const reset = Number(r.headers.get("x-ratelimit-reset")) * 1000;
+      if (reset > Date.now()) store.set(TRIED, reset - LIVE_GAP);
+      throw Object.assign(new Error("limit"), { limit: true });
+    }
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const raw = await r.json();
+    data.live = normLive(raw); data.liveAt = Date.now(); data.liveError = null;
+    store.set(CACHE, { at: data.liveAt, data: raw });
+    emit("live");
+  } catch (e) {
+    data.liveError = e.limit ? "limite de GitHub atteinte, nouvel essai plus tard"
+      : navigator.onLine === false ? "hors ligne" : "statut illisible pour le moment";
+    emit("liveError");
+  }
+  schedule();
+}
+
+/** Manual refresh: returns the number of seconds to wait if it is too soon. */
+export function refreshNow() {
+  const wait = Math.ceil((nextAllowed() - Date.now()) / 1000);
+  refreshFiles();
+  if (wait > 0) return wait;
+  pollLive();
+  return 0;
+}
+
+export function start() {
+  readCache();
+  refreshFiles();
+  schedule();
+  setInterval(() => { if (!document.hidden) refreshFiles(); }, FILES_EVERY);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { clearTimeout(timer); return; }
+    readCache();
+    if (Date.now() - filesAt > 60_000) refreshFiles();
+    schedule();
+  });
+  addEventListener("focus", () => { if (Date.now() - filesAt > 60_000) refreshFiles(); });
+  addEventListener("online", () => { refreshFiles(); schedule(); emit("conn"); });
+  addEventListener("offline", () => emit("conn"));
+  addEventListener("storage", e => { if (e.key === CACHE) readCache(); });   // another tab polled
+}

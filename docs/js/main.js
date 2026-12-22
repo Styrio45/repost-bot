@@ -1,0 +1,192 @@
+// Entry point: tabs, clock, connection pill, data updates, the Android hooks and the service worker.
+import { $, fmtDayLong, fmtClock, ago, reducedMotion } from "./util.js";
+import { fillIcons } from "./icons.js";
+import { data, subscribe, start, loadArchive, refreshFiles } from "./data.js";
+import { native } from "./native.js";
+import { clipList, phoneMode, prune } from "./clips.js";
+import { createPublish } from "./publish.js";
+import { createStats } from "./stats.js";
+import { createBot } from "./bot.js";
+import { refreshClip } from "./sheet.js";
+import * as notify from "./notify.js";
+
+const TABS = ["publier", "stats", "bot", "archive"];
+let current = null, deferredInstall = null;
+
+/* ---------- install button (Chrome on computer and Android) ---------- */
+const install = {
+  get available() { return !!deferredInstall; },
+  async prompt() {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    update();
+  },
+};
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; update(); });
+addEventListener("appinstalled", () => { deferredInstall = null; update(); });
+
+fillIcons();
+const publish = createPublish();
+const bot = createBot({ install });
+let tiktok = null, archive = null;
+
+/* ---------- statistics views (built on first visit) ---------- */
+function feedTikTok() {
+  const d = data.tiktok;
+  if (!tiktok || d === undefined) return;
+  tiktok.update(d && {
+    posts: d.videos, history: d.history, account: d.account, username: d.account.username,
+    followers: d.account.followers ?? [...d.history].reverse().find(r => r.followers != null)?.followers ?? null,
+    asOf: d.updated || new Date(), ref: new Date(),
+  });
+}
+function feedArchive() {
+  const d = data.insta;
+  if (!archive || d === undefined) return;
+  archive.update(d && {
+    posts: d.posts, history: null, followers: d.profile.followers, username: d.profile.username,
+    asOf: d.generated || new Date(), ref: d.generated || new Date(),
+  });
+}
+
+/* ---------- rendering ---------- */
+let queued = 0;
+function update() {
+  if (queued) return;
+  queued = setTimeout(() => {
+    queued = 0;
+    if (current === "publier") publish.render();
+    if (current === "bot") bot.render();
+    refreshClip();
+  }, 0);
+}
+function reminders() {
+  notify.remind(phoneMode() ? clipList() : []);
+}
+
+subscribe(kind => {
+  if (kind === "tiktok") feedTikTok();
+  if (kind === "insta") feedArchive();
+  if (["queue", "bot", "live", "app", "tiktok"].includes(kind)) {
+    if (kind === "queue") prune();
+    if (!native.available) { notify.check(data); reminders(); }   // the app notifies by itself
+    update();
+  }
+  if (kind === "conn" || kind === "liveError") { connection(); update(); }
+});
+addEventListener("astra:clips", update);
+
+/* ---------- tabs ---------- */
+function show(tab) {
+  if (!TABS.includes(tab)) tab = "publier";
+  if (tab === current) return;
+  current = tab;
+  document.documentElement.dataset.tab = tab;
+  for (const t of TABS) {
+    const panel = $("#panel-" + t), button = $("#tab-" + t);
+    panel.hidden = t !== tab;
+    button.setAttribute("aria-selected", String(t === tab));
+    button.tabIndex = t === tab ? 0 : -1;
+  }
+  const panel = $("#panel-" + tab);
+  panel.classList.remove("enter");
+  void panel.offsetWidth;                       // restart the entrance animation
+  panel.classList.add("enter");
+  scrollTo(0, 0);
+  publish.setActive(tab === "publier");
+  if (tab === "stats") {
+    if (!tiktok) { tiktok = createStats($("#stats-root"), { kind: "tiktok" }); tiktok.waiting(); }
+    tiktok.setActive(true);
+    feedTikTok();
+  } else tiktok?.setActive(false);
+  if (tab === "archive") {
+    if (!archive) { archive = createStats($("#archive-root"), { kind: "insta" }); archive.waiting(); }
+    archive.setActive(true);
+    feedArchive();
+    loadArchive();
+  } else archive?.setActive(false);
+  if (tab === "bot") bot.render();
+}
+
+function go(tab) {
+  if (tab === current) return scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+  // one history entry away from the first screen: Android's back button returns there
+  if (current === "publier") history.pushState({ tab }, "", "#" + tab);
+  else if (tab === "publier" && history.state?.tab) return history.back();
+  else history.replaceState(history.state?.tab ? { tab } : null, "", "#" + tab);
+  show(tab);
+}
+addEventListener("popstate", () => show(location.hash.slice(1) || "publier"));
+
+const tablist = $(".tabs");
+tablist.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
+tablist.addEventListener("keydown", e => {
+  const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+  if (!step) return;
+  e.preventDefault();
+  const next = TABS[(TABS.indexOf(current) + step + TABS.length) % TABS.length];
+  go(next);
+  $("#tab-" + next).focus();
+});
+$(".brand").addEventListener("click", e => { e.preventDefault(); go("publier"); });
+
+/* ---------- clock and connection ---------- */
+function connection(now = new Date()) {
+  const pill = $("#conn"), label = pill.querySelector("span");
+  const stamps = [data.queue?.updated, data.bot?.updated, data.tiktok?.updated, data.liveAt ? new Date(data.liveAt) : null].filter(Boolean);
+  let state, text;
+  if (navigator.onLine === false) [state, text] = ["offline", "Hors ligne"];
+  else if (data.liveAt && now - data.liveAt < 3 * 60_000) [state, text] = ["live", "En ligne"];
+  else if (stamps.length) [state, text] = ["stale", `Données ${ago(new Date(Math.max(...stamps)), now)}`];
+  else if (data.queue === undefined || data.bot === undefined) [state, text] = ["loading", "Connexion…"];
+  else [state, text] = ["error", "Pas de données"];
+  pill.dataset.state = state;
+  if (label.textContent !== text) label.textContent = text;
+}
+function tick() {
+  if (document.hidden) return;
+  const now = new Date();
+  $("#clock").textContent = `${fmtDayLong(now)} · ${fmtClock(now)}`;
+  connection(now);
+  if (current === "publier") publish.tick(now);
+  if (current === "bot") bot.tick();
+  if (current === "stats") tiktok?.tick();
+}
+
+/* ---------- Android app ---------- */
+let filesAt = 0;
+const markApp = () => document.documentElement.classList.toggle("in-app", native.has("publish"));
+function appChanged() {
+  if (!native.refresh()) return;
+  markApp();
+  update();
+  tiktok?.refreshAccount();
+}
+window.onAstra = () => {
+  appChanged();
+  if (Date.now() - filesAt > 30_000) { filesAt = Date.now(); refreshFiles(); }
+};
+setInterval(() => { if (!document.hidden && native.available) appChanged(); }, 3000);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return;
+  appChanged();
+  tick();
+  update();
+});
+
+/* slot times pass: statuses change and browser reminders ring (the app has its own) */
+setInterval(() => {
+  if (!native.available) reminders();
+  if (!document.hidden) update();
+}, 15_000);
+
+/* ---------- start ---------- */
+markApp();
+show(location.hash.slice(1) || "publier");
+start();
+setInterval(tick, 1000);
+tick();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(e => console.warn("Hors connexion indisponible :", e.message));
+document.documentElement.classList.add("booted");

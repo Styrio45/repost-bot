@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>Astra Quantinutum 40k · Gestion</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f1115">
@@ -12,514 +13,116 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Astra posts">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>
-  :root { color-scheme:dark;
-    --bg:#0f1115; --card:#181b22; --text:#efefef; --muted:#9c9c9c;
-    --orange:#f59e0b; --green:#22c55e; --red:#ef4444; --grey:#4b5563;
-    --series-1:#338ced; --series-2:#e76624; --grid:#303030; --axis:#474747;
-    --up:#53c556; --down:#dc3c3d; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  header { padding:calc(14px + env(safe-area-inset-top)) 16px 6px; max-width:760px; margin:auto; }
-  .top { display:flex; align-items:center; gap:12px; }
-  .logo { width:44px; height:44px; border-radius:50%; flex:0 0 44px; }
-  h1 { font-size:18px; margin:0; }
-  .clock { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
-  nav { position:sticky; top:0; z-index:5; background:var(--bg); display:flex; gap:6px; padding:8px 12px; max-width:760px; margin:auto; }
-  nav button { flex:1; background:var(--card); color:var(--muted); border:0; border-radius:10px; padding:10px; font:600 14px system-ui; }
-  nav button[aria-selected="true"] { color:var(--text); background:#262b36; }
-  main { max-width:760px; margin:auto; padding:0 12px 48px; }
-  section[hidden] { display:none; }
-  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:20px 4px 8px; }
-  .sub { color:var(--muted); font-size:13px; margin:4px; }
-  .err { color:var(--red); font-size:13px; }
-  a { color:#93c5fd; }
-  /* live posts */
-  .card { display:flex; gap:12px; align-items:flex-start; background:var(--card); border-radius:12px; padding:12px 14px; margin:8px 0; border-left:5px solid var(--grey); }
-  .dot { width:14px; height:14px; border-radius:50%; flex:0 0 14px; margin-top:4px; background:var(--grey); }
-  .time { font-weight:700; font-size:17px; min-width:52px; font-variant-numeric:tabular-nums; }
-  .body { flex:1; min-width:0; }
-  .title { font-weight:600; overflow-wrap:anywhere; }
-  .creator, .detail { color:var(--muted); font-size:13px; }
-  .state { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
-  .pending, .working { border-left-color:var(--orange); } .pending .dot, .working .dot { background:var(--orange); } .pending .state, .working .state { color:var(--orange); }
-  .confirming, .posted { border-left-color:var(--green); } .confirming .dot, .posted .dot { background:var(--green); } .confirming .state, .posted .state { color:var(--green); }
-  .retrying, .failed { border-left-color:var(--red); } .retrying .dot, .failed .dot { background:var(--red); } .retrying .state, .failed .state { color:var(--red); }
-  .working .dot, .confirming .dot, .retrying .dot, .working .state, .confirming .state, .retrying .state, .blink { animation:blink 1s ease-in-out infinite; }
-  @keyframes blink { 50% { opacity:.15; } }
-  @media (prefers-reduced-motion: reduce) { * { animation:none !important; } }
-  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--muted); margin:6px 4px; }
-  .legend span { display:inline-flex; align-items:center; gap:6px; }
-  .legend i { width:10px; height:10px; border-radius:50%; display:inline-block; }
-  /* stats */
-  .tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
-  .tile { background:var(--card); border-radius:12px; padding:12px; }
-  .tile .k { color:var(--muted); font-size:12px; }
-  .tile .v { font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; }
-  .tile .s { color:var(--muted); font-size:12px; }
-  .delta { font-weight:700; font-size:13px; }
-  .delta.up { color:var(--up); } .delta.down { color:var(--down); } .delta.flat { color:var(--muted); }
-  .controls { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; }
-  .sticky2 { position:sticky; top:56px; z-index:4; background:var(--bg); padding:6px 0; }
-  .seg { display:flex; background:var(--card); border-radius:10px; padding:3px; overflow-x:auto; }
-  .seg button { background:none; border:0; color:var(--muted); padding:7px 10px; border-radius:8px; font:600 13px system-ui; white-space:nowrap; }
-  .seg button[aria-pressed="true"] { background:#262b36; color:var(--text); }
-  select { background:var(--card); color:var(--text); border:0; border-radius:10px; padding:9px 10px; font:600 13px system-ui; }
-  .chart { background:var(--card); border-radius:12px; padding:10px 8px 6px; position:relative; }
-  .chart svg { display:block; width:100%; height:auto; touch-action:pan-y; }
-  .chart .cap { color:var(--muted); font-size:12px; margin:0 6px 6px; display:flex; gap:14px; flex-wrap:wrap; }
-  .chart .cap i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
-  .tip { position:absolute; pointer-events:none; background:#262b36; border:1px solid rgba(255,255,255,.1); border-radius:8px; padding:6px 9px; font-size:12px; white-space:nowrap; transform:translateX(-50%); display:none; z-index:2; }
-  .tip b { font-variant-numeric:tabular-nums; }
-  table { width:100%; border-collapse:collapse; font-size:13px; }
-  th, td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--grid); }
-  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .tablewrap { background:var(--card); border-radius:12px; padding:4px 8px; overflow-x:auto; }
-  .arr { font-weight:700; white-space:nowrap; } .arr.up { color:var(--up); } .arr.down { color:var(--down); } .arr.flat { color:var(--muted); }
-  .linkbtn { background:none; border:0; color:#93c5fd; font:13px system-ui; padding:6px 4px; }
-</style>
+<link rel="stylesheet" href="app.css">
+<link rel="modulepreload" href="js/util.js">
+<link rel="modulepreload" href="js/data.js">
+<link rel="modulepreload" href="js/clips.js">
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
-<header>
-  <div class="top">
-    <img class="logo" src="app-icon-192.png" alt="">
-    <div><h1>Astra Quantinutum 40k</h1><div class="clock" id="clock">—</div></div>
-  </div>
+<header class="top">
+  <a class="brand" href="#publier">
+    <span class="medal"><img src="app-icon-192.png" alt="" width="40" height="40"></span>
+    <span class="brand-text">
+      <strong>Astra Quantinutum <em>40k</em></strong>
+      <span id="clock">Chargement…</span>
+    </span>
+  </a>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="tab-publier" data-tab="publier" aria-controls="panel-publier" aria-selected="true"><svg data-icon="send"></svg><span>Publier</span></button>
+    <button type="button" role="tab" id="tab-stats" data-tab="stats" aria-controls="panel-stats" aria-selected="false" tabindex="-1"><svg data-icon="chart"></svg><span>Stats</span></button>
+    <button type="button" role="tab" id="tab-bot" data-tab="bot" aria-controls="panel-bot" aria-selected="false" tabindex="-1"><svg data-icon="robot"></svg><span>Bot</span></button>
+    <button type="button" role="tab" id="tab-archive" data-tab="archive" aria-controls="panel-archive" aria-selected="false" tabindex="-1"><svg data-icon="archive"></svg><span>Archive</span></button>
+  </nav>
+  <div class="conn" id="conn" role="status" data-state="loading"><i></i><span>Connexion…</span></div>
 </header>
-<nav role="tablist">
-  <button role="tab" id="tab-live" aria-selected="true">Posts en direct</button>
-  <button role="tab" id="tab-stats" aria-selected="false">Statistiques</button>
-  <button role="tab" id="tab-meta" aria-selected="false">Meta</button>
-</nav>
-<main>
-  <section id="live">
-    <div class="sub" id="livesub">Chargement…</div>
-    <div class="legend">
-      <span><i style="background:var(--orange)"></i>en attente</span>
-      <span><i class="blink" style="background:var(--orange)"></i>en cours</span>
-      <span><i class="blink" style="background:var(--green)"></i>vérification sur le compte</span>
-      <span><i style="background:var(--green)"></i>publié et confirmé</span>
-      <span><i class="blink" style="background:var(--red)"></i>problème, le bot réessaie</span>
-      <span><i style="background:var(--red)"></i>échec</span>
+
+<main id="main">
+  <noscript><p class="empty">Active JavaScript pour voir le tableau de bord.</p></noscript>
+
+  <!-- ===== File de publication ===== -->
+  <section class="panel" id="panel-publier" role="tabpanel" aria-labelledby="tab-publier">
+    <h1 class="sr-only">Publier : la file des vidéos</h1>
+    <div id="banners" class="banners"></div>
+    <article class="card pulse" id="challenge" hidden aria-label="Défi 3 posts par jour"></article>
+    <div class="publish-grid">
+      <article class="card hero" id="hero" aria-labelledby="hero-title"></article>
+      <div class="dock" id="dock"></div>
+      <article class="card stage-card">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">Orbite du jour</p>
+            <h2 id="today-label">—</h2>
+            <p class="sub" id="today-count"></p>
+          </div>
+          <button type="button" class="btn ghost" id="refresh"><svg data-icon="refresh"></svg><span>Actualiser</span></button>
+        </header>
+        <a id="account-strip" class="account-strip" href="#stats" hidden></a>
+        <div id="orbit" class="orbit"></div>
+        <div id="orbit-detail" class="orbit-detail" hidden></div>
+      </article>
     </div>
-    <div id="list"></div>
+
+    <article class="card week-card" id="week-card">
+      <header class="card-head"><div><p class="eyebrow">Calendrier</p><h2>Les 7 prochains jours</h2></div></header>
+      <div id="week" class="week"></div>
+    </article>
+
+    <div id="agenda" class="agenda"></div>
+
+    <details class="card legend-box"><summary><span>Que veulent dire les couleurs ?</span></summary><ul id="legend-publier" class="legend"></ul></details>
   </section>
 
-  <section id="stats" hidden>
-    <div class="sub" id="statsub">Chargement des statistiques…</div>
-    <div class="controls sticky2">
-      <select id="period" aria-label="Période"></select>
-      <div class="seg" id="metric"></div>
-    </div>
-    <h2 id="h-kpi">Sur la période</h2>
-    <div class="tiles" id="kpis"></div>
-    <h2 id="h-evo">Évolution</h2>
-    <div class="chart" id="c-evo"></div>
-    <h2 id="h-vs">Comparatif avec la période précédente</h2>
-    <div class="chart" id="c-vs"></div>
-    <h2>Analyses poussées</h2>
-    <div class="sub">Moyenne par post sur la période choisie : ce qui marche le mieux chez toi.</div>
-    <h2 id="h-hour">Par heure de publication (Paris)</h2>
-    <div class="chart" id="c-hour"></div>
-    <h2 id="h-wd">Par jour de la semaine</h2>
-    <div class="chart" id="c-wd"></div>
-    <h2 id="h-style">Par style de contenu</h2>
-    <div class="tablewrap" id="t-style"></div>
-    <h2 id="h-topic">Par sujet</h2>
-    <div class="tablewrap" id="t-topic"></div>
-    <h2 id="h-credit">Par créateur crédité</h2>
-    <div class="tablewrap" id="t-credit"></div>
-    <h2 id="h-viral">Viralité : combien de posts par palier</h2>
-    <div class="chart" id="c-viral"></div>
-    <h2>Engagement</h2>
-    <div class="tiles" id="eng"></div>
-    <h2 id="h-top">Top 10 de la période</h2>
-    <div class="tablewrap" id="top"></div>
-    <h2 id="h-bestm">Meilleur post de chaque mois</h2>
-    <div class="tablewrap" id="bestm"></div>
-    <h2>Depuis le début du compte</h2>
-    <div class="tiles" id="alltime"></div>
-    <h2>Année par année</h2>
-    <div class="chart" id="c-years"></div>
+  <!-- ===== Statistiques TikTok ===== -->
+  <section class="panel" id="panel-stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
+    <h1 class="sr-only">Statistiques TikTok</h1>
+    <div id="stats-root"></div>
   </section>
-  <section id="meta" hidden>
-    <div class="sub" id="metasub">Chargement…</div>
-    <h2>Ton bot face à Meta</h2>
-    <div id="metabot"></div>
-    <h2>Nouveautés et signalements (API Instagram, publication, automatisation)</h2>
-    <div id="metalist"></div>
-    <div class="sub" id="metanotes"></div>
+
+  <!-- ===== Bot ===== -->
+  <section class="panel" id="panel-bot" role="tabpanel" aria-labelledby="tab-bot" hidden>
+    <h1 class="sr-only">Le bot</h1>
+    <article class="card mode-card" id="mode-card"></article>
+    <div id="bot-tiles" class="tiles"></div>
+    <div class="two">
+      <article class="card">
+        <header class="card-head"><div><p class="eyebrow">Statut en direct</p><h2>Le bot aujourd'hui</h2></div></header>
+        <ul id="live-list" class="list"></ul>
+        <p class="sub" id="live-status">Lecture du statut…</p>
+      </article>
+      <article class="card">
+        <header class="card-head"><div><p class="eyebrow">Historique du bot</p><h2>Dernières publications</h2></div></header>
+        <ul id="recent" class="list"></ul>
+      </article>
+    </div>
+    <article class="card device-card">
+      <header class="card-head"><div><p class="eyebrow">Sur cet appareil</p><h2>Alertes et application</h2></div></header>
+      <div id="device" class="device"></div>
+    </article>
+    <details class="card past-card">
+      <summary><span>Jours précédents</span></summary>
+      <div id="past-list"></div>
+    </details>
+    <details class="card legend-box"><summary><span>Que veulent dire les couleurs ?</span></summary><ul id="legend-bot" class="legend"></ul></details>
+  </section>
+
+  <!-- ===== Archive Instagram ===== -->
+  <section class="panel" id="panel-archive" role="tabpanel" aria-labelledby="tab-archive" hidden>
+    <h1 class="sr-only">Archive Instagram</h1>
+    <div id="archive-root"></div>
   </section>
 </main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <script>
-const TZ = "Europe/Paris";
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
-const nf = new Intl.NumberFormat("fr-FR");
-const cf = new Intl.NumberFormat("fr-FR", { notation:"compact", maximumFractionDigits:1 });
-const fmtDay = d => d.toLocaleDateString("fr-FR", { timeZone:TZ, weekday:"long", day:"numeric", month:"long" });
-const fmtTime = d => d.toLocaleTimeString("fr-FR", { timeZone:TZ, hour:"2-digit", minute:"2-digit" });
-const MONTHS = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
-const parts = d => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit" }).formatToParts(d).map(x => [x.type, x.value])); return { y:+p.year, m:+p.month, d:+p.day }; };
-
-/* ---------- live Paris clock ---------- */
-function tick() {
-  const n = new Date();
-  document.getElementById("clock").textContent = fmtDay(n) + " · " +
-    n.toLocaleTimeString("fr-FR", { timeZone:TZ, hour:"2-digit", minute:"2-digit", second:"2-digit" }) + " (Paris)";
-}
-tick(); setInterval(tick, 1000);
-
-/* ---------- tabs ---------- */
-function show(which) {
-  for (const t of ["live", "stats", "meta"]) {
-    document.getElementById(t).hidden = t !== which;
-    document.getElementById("tab-" + t).setAttribute("aria-selected", t === which);
-  }
-  if (which === "stats") loadStats();
-  if (which === "meta") loadMeta();
-}
-document.getElementById("tab-meta").onclick = () => show("meta");
-async function loadMeta() {
-  try {
-    const r = await fetch("meta-news.json", { cache:"no-store" });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    const d = await r.json(), g = new Date(d.generated);
-    document.getElementById("metasub").textContent = `Mis à jour ${fmtDay(g)} à ${fmtTime(g)} · toutes les 6 h`;
-    const b = d.bot || { state:"ok", text:"Pas encore de données." };
-    const cls = { blocked:"retrying", watch:"pending", ok:"posted" }[b.state] || "pending";
-    const head = { blocked:"Meta bloque la publication en ce moment", watch:"À surveiller", ok:"Publication OK" }[b.state] || "";
-    document.getElementById("metabot").innerHTML = `<div class="card ${cls}"><div class="dot"></div><div class="body"><div class="state">${esc(head)}</div><div class="detail">${esc(b.text)}</div></div></div>`;
-    document.getElementById("metalist").innerHTML = (d.items || []).map(i => `
-      <div class="card ${i.important ? "pending" : ""}"><div class="body">
-        <div class="creator">${esc(i.date.split("-").reverse().join("/"))} · ${esc(i.source)}${i.important ? " · <b style='color:var(--orange)'>important</b>" : ""}</div>
-        <div class="title"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></div>
-        ${i.summary ? `<div class="detail">${esc(i.summary.slice(0, 220))}${i.summary.length > 220 ? "…" : ""}</div>` : ""}
-      </div></div>`).join("") || '<div class="sub">Rien de nouveau.</div>';
-    document.getElementById("metanotes").textContent = (d.notes || []).join(" · ");
-  } catch (e) { document.getElementById("metasub").innerHTML = '<span class="err">Infos Meta pas encore disponibles (' + esc(e.message) + ')</span>'; }
-}
-document.getElementById("tab-live").onclick = () => show("live");
-document.getElementById("tab-stats").onclick = () => show("stats");
-
-/* ---------- live posts ---------- */
-const API = "https://api.github.com/repos/Styrio45/repost-bot/contents/data/slots.json?ref=pc-status";
-const LABEL = { pending:"En attente", working:"En cours", confirming:"Vérification sur le compte", posted:"Publié ✓", retrying:"Problème · nouvel essai", failed:"Échec" };
-async function loadLive() {
-  try {
-    const r = await fetch(API, { headers:{ Accept:"application/vnd.github.raw+json" }, cache:"no-store" });
-    if (!r.ok) throw new Error(r.status === 403 ? "trop de rafraîchissements, réessai dans une minute" : "HTTP " + r.status);
-    renderLive(await r.json());
-  } catch (e) { document.getElementById("livesub").innerHTML = '<span class="err">Statut illisible (' + esc(e.message) + ')</span>'; }
-}
-function renderLive(data) {
-  const slots = Object.entries(data.slots || {}).map(([k, v]) => ({ at:new Date(k), ...v })).sort((a, b) => b.at - a.at);
-  const days = {};
-  for (const s of slots) (days[fmtDay(s.at)] ||= []).push(s);
-  document.getElementById("list").innerHTML = slots.length ? Object.entries(days).slice(0, 4).map(([day, items]) =>
-    `<h2>${esc(day)}</h2>` + items.sort((a, b) => a.at - b.at).map(s => `
-      <div class="card ${esc(s.state)}"><div class="dot"></div><div class="time">${fmtTime(s.at)}</div>
-        <div class="body"><div class="state">${esc(LABEL[s.state] || s.state)}</div>
-          <div class="title">${esc(s.title) || "<span class='creator'>clip choisi par le bot au moment du post</span>"}</div>
-          ${s.creator ? `<div class="creator">Crédit : ${esc(s.creator)}</div>` : ""}
-          ${s.detail ? `<div class="detail">${esc(s.detail)}</div>` : ""}
-          ${s.link ? `<div class="detail"><a href="${esc(s.link)}" target="_blank" rel="noopener">Voir sur Instagram</a></div>` : ""}
-        </div></div>`).join("")).join("") : '<div class="sub">Aucun post pour l’instant.</div>';
-  const upd = data.updated ? new Date(data.updated) : null;
-  document.getElementById("livesub").textContent = "Mis à jour par le bot " + (upd ? fmtDay(upd) + " à " + fmtTime(upd) : "—") + " · rafraîchi toutes les 90 s";
-}
-
-/* ---------- statistics ---------- */
-const METRICS = [["views","Vues"],["likes","Likes"],["shares","Partages"],["comments","Commentaires"],["saved","Enregistrements"]];
-const DAYS = ["lundi","mardi","mercredi","jeudi","vendredi","samedi","dimanche"];
-const STYLE_FR = { meme:"Memes / parodies", edit:"Edits / cinématiques", lore:"Lore", animation:"Animations", other:"Autres" };
-let S = null, metric = "views", period = "30";
-
-const hp = new Intl.DateTimeFormat("en-GB", { timeZone:TZ, hour:"2-digit", hourCycle:"h23", weekday:"short" });
-const WD = { Mon:0, Tue:1, Wed:2, Thu:3, Fri:4, Sat:5, Sun:6 };
-async function loadStats(force) {
-  if (S && !force) return render();
-  try {
-    const r = await fetch("stats.json", { cache:"no-store" });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    S = await r.json();
-    S.posts.forEach(p => { p.at = new Date(p.t); Object.assign(p, parts(p.at));
-      const q = Object.fromEntries(hp.formatToParts(p.at).map(x => [x.type, x.value])); p.hour = +q.hour; p.wd = WD[q.weekday]; });
-    for (let i = METRICS.length - 1; i >= 0; i--) if (!S.posts.some(p => +p[METRICS[i][0]] > 0)) METRICS.splice(i, 1);
-    const years = [...new Set(S.posts.map(p => p.y))].sort((a, b) => b - a);
-    const opts = [["7","7 derniers jours"],["30","30 derniers jours"],["90","90 derniers jours"],["365","12 derniers mois"],
-                  ...years.map(y => ["y" + y, "Année " + y]), ["all","Depuis le début"]];
-    document.getElementById("period").innerHTML = opts.map(([v, l]) => `<option value="${v}"${v === period ? " selected" : ""}>${l}</option>`).join("");
-    document.getElementById("period").onchange = e => { period = e.target.value; render(); };
-    document.getElementById("metric").innerHTML = METRICS.map(([k, l]) => `<button data-k="${k}">${l}</button>`).join("");
-    document.getElementById("metric").onclick = e => { const k = e.target.dataset.k; if (k) { metric = k; render(); } };
-    render();
-  } catch (e) {
-    document.getElementById("statsub").innerHTML = '<span class="err">Statistiques indisponibles (' + esc(e.message) + ').</span>';
-  }
-}
-
-const val = (p, k) => (p[k] == null ? null : +p[k]);
-const sum = (ps, k) => ps.reduce((a, p) => a + (val(p, k) || 0), 0);
-const has = (ps, k) => ps.filter(p => val(p, k) != null);
-const avgOf = (ps, k) => { const h = has(ps, k); return h.length ? sum(h, k) / h.length : 0; };
-const clean = t => (String(t || "").replace(/#\S+/g, "").replace(/all credits to.*$/i, "").replace(/\s+/g, " ").trim().slice(0, 70)) || "(sans titre)";
-const link = p => p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(clean(p.title))}</a>` : esc(clean(p.title));
-const DAY = 864e5;
-
-function arrow(cur, prev) {         // ▲ green growth, ▼ red decline (arrow + sign: never colour alone)
-  if (!prev) return `<span class="arr flat">—</span>`;
-  const d = (cur - prev) / prev * 100, c = Math.abs(d) < 1 ? "flat" : d > 0 ? "up" : "down";
-  return `<span class="arr ${c}">${c === "up" ? "▲ +" : c === "down" ? "▼ " : "■ "}${nf.format(Math.round(d))} %</span>`;
-}
-function times(v, a) { const x = v / (a || 1), up = x >= 1;
-  return `<span class="arr ${up ? "up" : "down"}">${up ? "▲" : "▼"} ×${x.toLocaleString("fr-FR", { maximumFractionDigits:1 })}</span>`; }
-
-// the selected period and the previous one of the same length
-function ranges() {
-  const now = Date.now(), first = Math.min(...S.posts.map(p => +p.at));
-  if (period === "all") return { from:first, to:now, pfrom:null, pto:null, label:"depuis le début" };
-  if (period[0] === "y") {
-    const y = +period.slice(1), from = Date.parse(`${y}-01-01T00:00:00+01:00`), end = Date.parse(`${y + 1}-01-01T00:00:00+01:00`);
-    const to = Math.min(end, now), span = to - from;
-    return { from, to, pfrom:Date.parse(`${y - 1}-01-01T00:00:00+01:00`), pto:Date.parse(`${y - 1}-01-01T00:00:00+01:00`) + span,
-             label:`en ${y}${end > now ? " (à ce jour)" : ""}`, plabel:`${y - 1} à la même date` };
-  }
-  const n = +period * DAY;
-  return { from:now - n, to:now, pfrom:now - 2 * n, pto:now - n, label:`sur les ${period} derniers jours`, plabel:`les ${period} jours d'avant` };
-}
-
-function render() {
-  if (!S) return;
-  document.querySelectorAll("#metric button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === metric));
-  const P = S.posts, label = METRICS.find(m => m[0] === metric)[1], lab = label.toLowerCase();
-  const R = ranges(), inR = (p, a, b) => +p.at >= a && +p.at < b + 1;
-  const cur = P.filter(p => inR(p, R.from, R.to)), prev = R.pfrom ? P.filter(p => inR(p, R.pfrom, R.pto)) : [];
-  const g = new Date(S.generated), allAvg = avgOf(P, metric);
-  let perAvg = 0;
-  document.getElementById("statsub").textContent = `@${S.profile.username} · ${P.length} posts au total · chiffres du ${fmtDay(g)} à ${fmtTime(g)} · ${cur.length} posts ${R.label}`;
-
-  // KPIs of the period, each compared with the previous period
-  const tile = (k, v, s) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s || ""}</div></div>`;
-  const cmp = (c, p) => R.pfrom ? `${arrow(c, p)} <span class="s">vs ${R.plabel}</span>` : "";
-  const rate = (ps, a, b) => { const v = sum(has(ps, b), b); return v ? sum(has(ps, b), a) / v * 100 : 0; };
-  document.getElementById("h-kpi").textContent = `Sur la période (${R.label})`;
-  document.getElementById("kpis").innerHTML =
-    tile("Posts", nf.format(cur.length), cmp(cur.length, prev.length)) +
-    METRICS.map(([k, l]) => tile(l, cf.format(sum(cur, k)), cmp(sum(cur, k), sum(prev, k)))).join("") +
-    tile(`Moyenne ${lab} / post`, nf.format(Math.round(avgOf(cur, metric))), cmp(avgOf(cur, metric), avgOf(prev, metric))) +
-    tile("Abonnés (aujourd'hui)", nf.format(S.profile.followers_count || 0), "Instagram ne donne pas l'historique");
-
-  // evolution over the period: day / week / month depending on the length
-  const span = R.to - R.from, unit = span <= 32 * DAY ? "day" : span <= 125 * DAY ? "week" : "month";
-  const bucket = (t, base) => unit === "month" ? (() => { const q = parts(new Date(t)); return q.y * 12 + q.m; })()
-                                               : Math.floor((t - base) / (unit === "day" ? DAY : 7 * DAY));
-  const series = (ps, a, b) => {
-    const n = unit === "month" ? bucket(b, a) - bucket(a, a) + 1 : bucket(b, a) + 1, out = Array.from({ length:n }, () => ({ v:0, n:0 }));
-    const b0 = bucket(a, a);
-    for (const p of ps) { const k = bucket(+p.at, a) - b0; if (k >= 0 && k < n) { out[k].v += val(p, metric) || 0; out[k].n++; } }
-    return out;
-  };
-  const cs = series(cur, R.from, R.to);
-  const xl = k => { const t = R.from + (unit === "day" ? k * DAY : unit === "week" ? k * 7 * DAY : 0);
-    if (unit === "month") { const q = parts(new Date(R.from)), m = (q.m - 1 + k) % 12, y = q.y + Math.floor((q.m - 1 + k) / 12); return `${MONTHS[m]} ${String(y).slice(2)}`; }
-    const d = new Date(t); return d.toLocaleDateString("fr-FR", { timeZone:TZ, day:"numeric", month:"short" }); };
-  const evo = cs.map((c, k) => ({ x:xl(k), v:c.v, n:c.n, prev:k ? cs[k - 1].v : null }));
-  document.getElementById("h-evo").innerHTML = `Évolution ${R.label} · ${unit === "day" ? "jour par jour" : unit === "week" ? "semaine par semaine" : "mois par mois"}`;
-  if (evo.length > 1) curve("c-evo", evo, label); else document.getElementById("c-evo").innerHTML = '<div class="sub">Pas assez de données.</div>';
-
-  // period vs previous period (cumulative, aligned on the same day of the period)
-  const vsEl = document.getElementById("c-vs");
-  if (R.pfrom) {
-    const ps = series(prev, R.pfrom, R.pto), cum = arr => { let a = 0; return arr.map(c => (a += c.v)); };
-    const n = Math.max(cs.length, ps.length);
-    lines2("c-vs", [{ name:"Période choisie", color:"var(--series-1)", vals:cum(cs) }, { name:"Période précédente", color:"var(--series-2)", vals:cum(ps).slice(0, n) }],
-           Array.from({ length:n }, (_, k) => xl(k)), label);
-    document.getElementById("h-vs").innerHTML = `Comparatif avec ${R.plabel} · ${lab} cumulés ${arrow(sum(cur, metric), sum(prev, metric))}`;
-  } else { vsEl.innerHTML = '<div class="sub">Choisis une période (7 j, 30 j, une année…) pour la comparer à la précédente.</div>'; document.getElementById("h-vs").textContent = "Comparatif"; }
-
-  // in-depth analyses (average per post over the period)
-  perAvg = avgOf(cur, metric) || allAvg;
-  const groupAvg = (keyf, keys) => keys.map(k => { const ps = cur.filter(p => keyf(p) === k); return { x:k, v:Math.round(avgOf(ps, metric)), n:ps.length }; });
-  const hours = groupAvg(p => p.hour, [...Array(24).keys()]).map(d => ({ ...d, x:String(d.x).padStart(2, "0") + "h" }));
-  bars("c-hour", hours, `${label} moyennes / post`, false);
-  const bh = hours.filter(h => h.n >= 2).sort((a, b) => b.v - a.v)[0];
-  document.getElementById("h-hour").textContent = `Par heure de publication (Paris)${bh ? " · meilleure : " + bh.x : ""}`;
-  const wds = groupAvg(p => p.wd, [0, 1, 2, 3, 4, 5, 6]).map(d => ({ ...d, x:DAYS[d.x].slice(0, 3) + "." }));
-  bars("c-wd", wds, `${label} moyennes / post`, true);
-  const table = (rows, name) => rows.length ? `<table><tr><th>${name}</th><th class="n">Posts</th><th class="n">${label} moy.</th><th class="n">vs moy. période</th></tr>` +
-    rows.map(r => `<tr><td>${esc(r.x)}</td><td class="n">${r.n}</td><td class="n">${nf.format(r.v)}</td><td class="n">${times(r.v, perAvg)}</td></tr>`).join("") + "</table>"
-    : '<div class="sub">Pas assez de posts sur la période.</div>';
-  const grp = (keyf, min) => { const m = new Map(); for (const p of cur) { const k = keyf(p); if (!k) continue; (m.get(k) || m.set(k, []).get(k)).push(p); }
-    return [...m].filter(([, ps]) => ps.length >= min).map(([k, ps]) => ({ x:k, n:ps.length, v:Math.round(avgOf(ps, metric)) })).sort((a, b) => b.v - a.v); };
-  document.getElementById("t-style").innerHTML = table(grp(p => STYLE_FR[p.style || "other"] || p.style, 1), "Style");
-  document.getElementById("t-topic").innerHTML = table(grp(p => p.topic, 2).slice(0, 15), "Sujet");
-  document.getElementById("t-credit").innerHTML = table(grp(p => p.credit && "@" + p.credit, 2).slice(0, 15), "Créateur");
-
-  const tiers = [[0, 1e4, "< 10 k"], [1e4, 5e4, "10–50 k"], [5e4, 1e5, "50–100 k"], [1e5, 5e5, "100–500 k"], [5e5, 1e6, "500 k–1 M"], [1e6, Infinity, "> 1 M"]];
-  const scale = metric === "views" ? 1 : metric === "likes" ? 0.1 : 0.01;
-  bars("c-viral", tiers.map(([a, b, l]) => ({ x:metric === "views" ? l : `${cf.format(a * scale)}+`, v:has(cur, metric).filter(p => val(p, metric) >= a * scale && val(p, metric) < b * scale).length, n:0 })), "posts", true);
-  document.getElementById("h-viral").textContent = `Viralité : nombre de posts par palier de ${lab}`;
-
-  const engT = (k, a, b, hint) => tile(k, rate(cur, a, b).toLocaleString("fr-FR", { maximumFractionDigits:1 }) + " %",
-    (R.pfrom ? arrow(rate(cur, a, b), rate(prev, a, b)) + " vs " + R.plabel + "<br>" : "") + hint);
-  document.getElementById("eng").innerHTML = engT("Likes / vues", "likes", "views", "part des vues qui likent") +
-    engT("Partages / vues", "shares", "views", "le signal le plus fort pour Instagram") +
-    engT("Commentaires / vues", "comments", "views", "") +
-    tile("Posts > 100 k vues", nf.format(cur.filter(p => (p.views || 0) >= 1e5).length), `sur ${cur.length} posts`);
-
-  // best posts
-  const best = (ps, n) => has(ps, metric).sort((a, b) => val(b, metric) - val(a, metric)).slice(0, n);
-  const topTable = (ps, withYear) => ps.length ? `<table><tr><th>Date</th><th>Post</th><th class="n">${label}</th><th class="n">× ta moy.</th></tr>` +
-    ps.map(p => `<tr><td>${p.d}/${p.m}${withYear ? "/" + String(p.y).slice(2) : ""}</td><td>${link(p)}${p.credit ? `<div class="creator">@${esc(p.credit)}</div>` : ""}</td><td class="n">${nf.format(val(p, metric))}</td><td class="n">${times(val(p, metric), allAvg)}</td></tr>`).join("") + "</table>"
-    : `<div class="sub">Aucun post sur la période.</div>`;
-  document.getElementById("h-top").textContent = `Top 10 ${R.label} · ${lab}`;
-  document.getElementById("top").innerHTML = topTable(best(cur, 10), true);
-  const months = new Map(); for (const p of cur) { const k = p.y * 12 + p.m; (months.get(k) || months.set(k, []).get(k)).push(p); }
-  const bm = [...months].sort((a, b) => b[0] - a[0]).map(([k, ps]) => ({ k, p:best(ps, 1)[0] })).filter(r => r.p);
-  document.getElementById("bestm").innerHTML = bm.length ? `<table><tr><th>Mois</th><th>Post</th><th class="n">${label}</th><th class="n">× ta moy.</th></tr>` +
-    bm.map(r => `<tr><td>${MONTHS[(r.k - 1) % 12]} ${String(Math.floor((r.k - 1) / 12)).slice(2)}</td><td>${link(r.p)}</td><td class="n">${nf.format(val(r.p, metric))}</td><td class="n">${times(val(r.p, metric), allAvg)}</td></tr>`).join("") + "</table>"
-    : '<div class="sub">Aucun post sur la période.</div>';
-
-  // all time + year by year
-  document.getElementById("alltime").innerHTML =
-    tile("Abonnés", nf.format(S.profile.followers_count || 0)) + tile("Posts", nf.format(S.profile.media_count || P.length)) +
-    METRICS.map(([k, l]) => tile(l + " au total", cf.format(sum(P, k)), "moy. " + nf.format(Math.round(avgOf(P, k))) + " / post")).join("");
-  const years = [...new Set(P.map(p => p.y))].sort();
-  const yd = years.map(y => ({ x:String(y), v:sum(P.filter(p => p.y === y), metric), n:P.filter(p => p.y === y).length }));
-  yd.forEach((d, i) => d.prev = i ? yd[i - 1].v : null);
-  bars("c-years", yd, label, true);
-}
-
-/* ---------- charts (inline SVG, one axis, tap/hover tooltips) ---------- */
-function frame(id) {
-  const el = document.getElementById(id), W = Math.max(300, el.clientWidth - 16), H = 210;
-  return { el, W, H, L:44, R:10, T:16, B:26 };
-}
-function niceMax(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); return Math.ceil(v / p * 2) / 2 * p; }
-function grid(f, max) {
-  let s = "";
-  for (let i = 0; i <= 4; i++) {
-    const y = f.T + (f.H - f.T - f.B) * (1 - i / 4);
-    s += `<line x1="${f.L}" x2="${f.W - f.R}" y1="${y}" y2="${y}" stroke="${i ? "var(--grid)" : "var(--axis)"}" stroke-width="1"/>` +
-         `<text x="${f.L - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${cf.format(max * i / 4)}</text>`;
-  }
-  return s;
-}
-function tipper(f, svg, n, x0, step, html) {
-  const tip = document.createElement("div"); tip.className = "tip"; f.el.appendChild(tip);
-  const move = e => {
-    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * f.W / r.width;
-    const i = Math.max(0, Math.min(n - 1, Math.floor((x - x0) / step)));
-    const h = html(i); if (!h) { tip.style.display = "none"; return; }
-    tip.innerHTML = h; tip.style.display = "block";
-    tip.style.left = Math.min(Math.max((x0 + step * (i + .5)) * r.width / f.W + 8, 70), r.width - 60) + "px";
-    tip.style.top = "8px";
-  };
-  svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move);
-  svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") tip.style.display = "none"; });   // touch: stays until the next tap
-  document.addEventListener("pointerdown", e => { if (!svg.contains(e.target)) tip.style.display = "none"; });
-}
-function bars(id, data, label, labelAll) {
-  const f = frame(id), max = niceMax(Math.max(...data.map(d => d.v)) * (labelAll ? 1.25 : 1));   // room for value + arrow
-  const n = data.length, step = (f.W - f.L - f.R) / n, bw = Math.max(4, Math.min(36, step - 2)), ph = f.H - f.T - f.B;
-  let s = grid(f, max);
-  const best = data.reduce((a, d, i) => d.v > data[a].v ? i : a, 0);
-  data.forEach((d, i) => {
-    const h = d.v / max * ph, x = f.L + step * i + (step - bw) / 2, y = f.T + ph - h, r = Math.min(4, bw / 2, h);
-    if (h > 0) s += `<path d="M${x},${f.T + ph} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${f.T + ph} Z" fill="var(--series-1)"/>`;
-    if (step >= 30 || i % 2 === 0) s += `<text x="${x + bw / 2}" y="${f.H - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(d.x)}</text>`;
-    if ((labelAll || i === best) && d.v > 0) s += `<text x="${x + bw / 2}" y="${y - 5}" text-anchor="middle" font-size="11" fill="var(--text)">${cf.format(d.v)}</text>`;
-    if (labelAll && d.prev) { const g = (d.v - d.prev) / d.prev * 100, up = g >= 0;
-      s += `<text x="${x + bw / 2}" y="${y - 19}" text-anchor="middle" font-size="11" font-weight="700" fill="${up ? "var(--up)" : "var(--down)"}">${up ? "▲ +" : "▼ "}${g.toFixed(0)} %</text>`; }
-  });
-  f.el.innerHTML = `<svg viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(label)}">${s}</svg>`;
-  tipper(f, f.el.querySelector("svg"), n, f.L, step, i => `${esc(data[i].x)} · <b>${nf.format(data[i].v)}</b> ${esc(label.toLowerCase())}${data[i].n ? "<br>" + data[i].n + " posts" : ""}` +
-    (data[i].prev != null ? ` · ${arrow(data[i].v, data[i].prev)} vs préc.` : ""));
-}
-function curve(id, data, label) {        // the white evolution curve (one series, no legend)
-  const f = frame(id), max = niceMax(Math.max(1, ...data.map(d => d.v)) * 1.2);
-  const n = data.length, step = (f.W - f.L - f.R) / n, ph = f.H - f.T - f.B;
-  const X = i => f.L + step * (i + .5), Y = v => f.T + ph - v / max * ph;
-  let s = grid(f, max);
-  const every = Math.max(1, Math.ceil(n / 6));
-  data.forEach((d, i) => { if ((n - 1 - i) % every === 0) s += `<text x="${i === n - 1 ? f.W - f.R : X(i)}" y="${f.H - 8}" text-anchor="${i === n - 1 ? "end" : "middle"}" font-size="11" fill="var(--muted)">${esc(d.x)}</text>`; });
-  const pts = data.map((d, i) => [X(i), Y(d.v)]);
-  // smooth curve (Catmull-Rom -> Bézier)
-  let path = `M${pts[0][0]},${pts[0][1]}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-    const cl = y => Math.max(f.T, Math.min(f.T + ph, y));
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, cl(p1[1] + (p2[1] - p0[1]) / 6)];
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, cl(p2[1] - (p3[1] - p1[1]) / 6)];
-    path += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
-  }
-  s += `<path d="${path}" fill="none" stroke="var(--text)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-  const bi = data.reduce((a, d, i) => d.v > data[a].v ? i : a, 0), li = n - 1;
-  for (const i of new Set([bi, li])) {
-    s += `<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="4" fill="var(--text)" stroke="var(--card)" stroke-width="2"/>`;
-    s += `<text x="${Math.min(pts[i][0], f.W - 30)}" y="${pts[i][1] - 9}" text-anchor="middle" font-size="11" fill="var(--text)">${i === bi ? "record " : ""}${cf.format(data[i].v)}</text>`;
-  }
-  f.el.innerHTML = `<svg viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(label)} par mois depuis le début">${s}</svg>`;
-  tipper(f, f.el.querySelector("svg"), n, f.L, step, i => `${esc(data[i].x)} · <b>${nf.format(data[i].v)}</b> ${esc(label.toLowerCase())}<br>${data[i].n} posts` +
-    (data[i].prev != null ? ` · ${arrow(data[i].v, data[i].prev)} vs mois préc.` : ""));
-}
-function lines(id, series, label) {
-  const f = frame(id), all = series.flatMap(s => s.vals.filter(v => v != null)), max = niceMax(Math.max(1, ...all));
-  const n = 12, step = (f.W - f.L - f.R - 34) / n, ph = f.H - f.T - f.B;
-  const X = i => f.L + step * (i + .5), Y = v => f.T + ph - v / max * ph;
-  let s = grid(f, max);
-  MONTHS.forEach((m, i) => { if (i % 2 === 0) s += `<text x="${X(i)}" y="${f.H - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${m}</text>`; });
-  const ends = [];
-  series.forEach(se => {
-    const pts = se.vals.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean);
-    if (!pts.length) return;
-    s += `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${se.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-    const last = pts[pts.length - 1];
-    s += `<circle cx="${last[0]}" cy="${last[1]}" r="4" fill="${se.color}" stroke="var(--card)" stroke-width="2"/>`;
-    ends.push({ y:last[1], x:last[0], name:se.name });
-  });
-  ends.sort((a, b) => a.y - b.y).forEach((e, k, arr) => { if (k && e.y - arr[k - 1].y < 13) e.y = arr[k - 1].y + 13;
-    s += `<text x="${e.x + 8}" y="${e.y + 4}" font-size="11" fill="var(--text)">${esc(e.name)}</text>`; });
-  f.el.innerHTML = `<div class="cap">${series.map(se => `<span><i style="background:${se.color}"></i>${esc(se.name)}</span>`).join("")}</div>` +
-    `<svg viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(label)} cumulés">${s}</svg>`;
-  tipper(f, f.el.querySelector("svg"), n, f.L, step, i => {
-    const rows = series.filter(se => se.vals[i] != null).map(se => `${esc(se.name)} : <b>${nf.format(se.vals[i])}</b>`);
-    return rows.length ? `fin ${MONTHS[i]} · cumul ${esc(label.toLowerCase())}<br>` + rows.join("<br>") : "";
-  });
-}
-function lines2(id, series, xl, label) {
-  const f = frame(id), all = series.flatMap(s => s.vals.filter(v => v != null)), max = niceMax(Math.max(1, ...all) * 1.1);
-  const n = xl.length, step = (f.W - f.L - f.R - 60) / n, ph = f.H - f.T - f.B;
-  const X = i => f.L + step * (i + .5), Y = v => f.T + ph - v / max * ph;
-  let s = grid(f, max);
-  const every = Math.max(1, Math.ceil(n / 5));
-  xl.forEach((t, i) => { if (i % every === 0) s += `<text x="${X(i)}" y="${f.H - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(t)}</text>`; });
-  const ends = [];
-  series.forEach(se => {
-    const pts = se.vals.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean);
-    if (!pts.length) return;
-    s += `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${se.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-    const l = pts[pts.length - 1];
-    s += `<circle cx="${l[0]}" cy="${l[1]}" r="4" fill="${se.color}" stroke="var(--card)" stroke-width="2"/>`;
-    ends.push({ x:l[0], y:l[1], v:se.vals[se.vals.length - 1] });
-  });
-  ends.sort((a, b) => a.y - b.y).forEach((e, k, arr) => { if (k && e.y - arr[k - 1].y < 13) e.y = arr[k - 1].y + 13;
-    s += `<text x="${e.x + 8}" y="${e.y + 4}" font-size="11" fill="var(--text)">${cf.format(e.v)}</text>`; });
-  f.el.innerHTML = `<div class="cap">${series.map(se => `<span><i style="background:${se.color}"></i>${esc(se.name)}</span>`).join("")}</div>` +
-    `<svg viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(label)} cumulés">${s}</svg>`;
-  tipper(f, f.el.querySelector("svg"), n, f.L, step, i => {
-    const rows = series.filter(se => se.vals[i] != null).map(se => `${esc(se.name)} : <b>${nf.format(se.vals[i])}</b>`);
-    return rows.length ? `${esc(xl[i])} · cumul ${esc(label.toLowerCase())}<br>` + rows.join("<br>") : "";
-  });
-}
-addEventListener("resize", () => { if (!document.getElementById("stats").hidden) render(); });
-
-/* ---------- start ---------- */
-loadLive();
-setInterval(loadLive, 90000);
-setInterval(() => { if (S) loadStats(true); }, 300000);       // statistics: re-read every 5 min
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadLive(); if (S) loadStats(true); } });
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  // Safety net: if the app scripts cannot run, say so instead of showing a frozen page.
+  setTimeout(function () {
+    if (document.documentElement.classList.contains("booted")) return;
+    var p = document.createElement("p"); p.className = "empty";
+    p.textContent = "L'application n'a pas pu démarrer. Vérifie ta connexion puis recharge la page.";
+    document.getElementById("main").prepend(p);
+  }, 9000);
 </script>
 </body>
 </html>
