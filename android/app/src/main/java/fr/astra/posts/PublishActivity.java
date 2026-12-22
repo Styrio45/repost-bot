@@ -102,6 +102,7 @@ public class PublishActivity extends Activity {
         Context c = getApplicationContext();
         copyCaption(c, it);
         String app = tiktok(c);
+        if (app != null) c.grantUriPermission(app, video, Intent.FLAG_GRANT_READ_URI_PERMISSION);    // as TikTok asks
         try {
             startActivity(app != null ? send(video).setPackage(app) : Intent.createChooser(send(video), "Publier avec"));
         } catch (ActivityNotFoundException e) {

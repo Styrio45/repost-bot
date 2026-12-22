@@ -15,8 +15,8 @@ import java.util.Iterator;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Every 15 minutes, even with the app closed: refreshes the queue, sets the alarms, downloads the
- *  next videos and tells you what was published. */
+/** Every 15 minutes, even with the app closed: refreshes the queue and your numbers, sets the
+ *  alarms, downloads the next videos and tells you what was published. */
 public class StatusJob extends JobService {
     private static final int JOB_ID = 1;
     private static final AtomicBoolean DOWNLOADING = new AtomicBoolean();
@@ -53,6 +53,7 @@ public class StatusJob extends JobService {
                 if (Queue.items(c).isEmpty()) automatic(c);
             } catch (Exception ignored) {               // no network or bad read: next time
             }
+            Profile.refresh(c);
         }
         if (!DOWNLOADING.compareAndSet(false, true)) return;
         try {

@@ -107,7 +107,9 @@ final class Queue {
             for (JSONObject it : items(c)) {
                 String id = it.optString("id"), s = state(c, id);
                 if (published(it)) {                        // the bot saw it on the profile
-                    if (!first && !before.contains(id) && !s.equals("seen")) Notifier.published(c, it);
+                    if (first || before.contains(id) || s.equals("seen")) continue;
+                    Notifier.published(c, it);
+                    Profile.stale = true;
                 } else if (s.equals("handed") && at(it) > stamp(c, id) + 30 * MIN) {
                     set(c, id, "");                         // moved to a later slot: it never went out
                 }

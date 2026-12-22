@@ -36,7 +36,8 @@ final class Bridge {
             }
             out.put("version", BuildConfig.VERSION_CODE).put("notifications", Notifier.allowed(c))
                     .put("tiktok", PublishActivity.tiktok(c) != null)
-                    .put("synced", Queue.prefs(c).getLong("synced", 0)).put("items", items);
+                    .put("synced", Queue.prefs(c).getLong("synced", 0)).put("items", items)
+                    .put("profile", Profile.last(c));       // null: no such key
         } catch (JSONException ignored) {
         }
         return out.toString();
