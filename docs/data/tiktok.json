@@ -1,22 +1,36 @@
 {
- "updated": "2026-12-22T13:36:55+01:00",
+ "updated": "2026-12-22T14:11:31+01:00",
  "account": {
   "username": "astraquantinutum40k",
   "followers": 211,
   "following": 0,
   "likes": 2526,
-  "videos": 8
+  "videos": 10
  },
  "history": [
   {
    "d": "2026-12-22",
    "followers": 211,
    "likes": 2526,
-   "views": 44282,
-   "videos": 8
+   "views": 44290,
+   "videos": 9
   }
  ],
  "videos": [
+  {
+   "id": "7722113953396018471",
+   "t": "2026-12-22T14:06:12+01:00",
+   "title": "#Imperial?, this?, imperial?? All credits to @aegonsdream #warhammer #40k #necrons #astraquantinutum40k",
+   "views": 7,
+   "likes": 0,
+   "comments": 0,
+   "shares": 1,
+   "saves": 0,
+   "duration": 17,
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722113953396018471",
+   "creator": "aegonsdream",
+   "bot": true
+  },
   {
    "id": "7457861111182986498",
    "t": "2025-01-09T11:30:10+01:00",
@@ -49,7 +63,7 @@
    "id": "7456757022977953046",
    "t": "2025-01-06T12:05:42+01:00",
    "title": "Mega Gargants are the largest class of Ork Gargants, colossal Titan-class machines of war that the Ork race considers effigies to their Gods Gork and…",
-   "views": 2547,
+   "views": 2548,
    "likes": 61,
    "comments": 0,
    "shares": 0,
@@ -93,7 +107,7 @@
    "title": "The World Eaters are one of the Traitor Legions of Chaos Space Marines who now inhabit the Warp rift known as the Eye of Terror in the Imperium of Ma…",
    "views": 15900,
    "likes": 791,
-   "comments": 6,
+   "comments": 7,
    "shares": 17,
    "saves": 101,
    "duration": 60,

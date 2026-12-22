@@ -10580,6 +10580,27 @@
         "instagram": "18151353544575189"
       },
       "errors": {}
+    },
+    {
+      "key": "tiktok:7694702859257990413",
+      "url": "https://www.tiktok.com/@aegonsdream/video/7694702859257990413",
+      "title": "Imperial?, this?, imperial??",
+      "uploader": "aegonsdream",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "c48c6ac8e2e5b9bc",
+        "8d2d6db5c415257a",
+        "e52d65d5f452342a",
+        "cd2d6db5c415252b",
+        "e92d6d95e151358c"
+      ],
+      "posted_at": "2026-12-22T14:06:12+01:00",
+      "results": {
+        "tiktok": "7722113953396018471"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722113953396018471"
     }
   ],
   "rejected": {
@@ -10821,7 +10842,8 @@
     "2026-12-20T16:00:00+01:00",
     "2026-12-20T22:00:00+01:00",
     "2026-12-21T16:00:00+01:00",
-    "2026-12-21T22:00:00+01:00"
+    "2026-12-21T22:00:00+01:00",
+    "2026-12-22T13:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {

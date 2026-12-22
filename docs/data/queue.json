@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T13:36:55+01:00",
+ "updated": "2026-12-22T14:11:31+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -11,14 +11,14 @@
   "start": "2026-12-22",
   "days": 190,
   "per_day": 3,
-  "done": 0
+  "done": 1
  },
  "items": [
   {
    "id": "t7694702859257990413",
    "at": "2026-12-22T13:00:00+01:00",
    "ts": 1797940800,
-   "state": "ready",
+   "state": "published",
    "title": "Imperial?, this?, imperial??",
    "creator": "aegonsdream",
    "caption": "Imperial?, this?, imperial??\nAll credits to @aegonsdream\n#warhammer #40k #necrons #astraquantinutum40k #warhammer40k",
@@ -28,8 +28,8 @@
    "sha256": "3684637f42558c7566b81222155f85a7b772f5446c70654ed2ccad5669c9d957",
    "duration": 17.0,
    "source": "https://www.tiktok.com/@aegonsdream/video/7694702859257990413",
-   "link": null,
-   "published_at": null,
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722113953396018471",
+   "published_at": "2026-12-22T14:06:12+01:00",
    "key": "tiktok:7694702859257990413",
    "tags": "Imperial?, this?, imperial?? #warhammer #warhammer40k #40k #necrons #warhammer40kmeme ",
    "hashes": [
