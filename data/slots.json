@@ -1,13 +1,6 @@
 {
- "updated": "2026-12-22T03:42:33+00:00",
+ "updated": "2026-12-22T03:43:24+00:00",
  "slots": {
-  "2026-12-14T10:18:55.671839+00:00": {
-   "state": "failed",
-   "updated": "2026-12-14T10:22:40+00:00",
-   "title": "Warhammer 40K World Eaters edit",
-   "creator": "averageduckenjoyer",
-   "detail": "Meta a refusé la publication (erreur 2207085) - abandonné"
-  },
   "2026-12-14T13:00:00+01:00": {
    "state": "failed",
    "title": "Episode 2, Konrad Curze vs. Lion El'Jonson. This episode covers Lions reception of the beacon from Curze.",
@@ -274,6 +267,13 @@
    "updated": "2026-12-22T03:42:33+00:00",
    "title": "The Adeptus Titanicus",
    "creator": "k4srkin",
+   "detail": "prêt : à publier depuis ton application"
+  },
+  "2026-12-27T13:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-22T03:43:24+00:00",
+   "title": "The Necrons Are NOT EVIL According To Cawl",
+   "creator": "deadliftsforthedarkgods",
    "detail": "prêt : à publier depuis ton application"
   }
  }
