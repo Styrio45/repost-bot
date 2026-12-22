@@ -27,6 +27,10 @@ export const CLIP_STATE = { published: "posted", seen: "seen", checking: "checki
 const FROM_RECENT = { published: "posted", scheduled: "scheduled", failed: "failed" };
 const MATCH_MS = 30 * 60_000;
 
+/** The bot's own warnings ("the queue is running low") arrive as a failure dated midnight,
+ *  when nothing is ever posted: they are shown as a warning, not counted as a post. */
+export const isBotAlert = x => x.state === "failed" && paris(x.at).h === 0 && paris(x.at).min === 0;
+
 export function liveState(entry) {
   if (!entry || !STATES[entry.state]) return "unknown";
   // old entries of the first TikTok mode: sent to TikTok but not published by the bot

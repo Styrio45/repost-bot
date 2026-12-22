@@ -2,7 +2,7 @@
 // (while the page is open; new results are read only while it is visible).
 // The Android app sends its own notifications.
 import { store, fmtTime, cleanTitle } from "./util.js";
-import { outcomes } from "./slots.js";
+import { outcomes, isBotAlert } from "./slots.js";
 
 const ON = "astra.notify", SEEN = "astra.seen";
 const WINDOW = 30 * 60_000, FRESH = 6 * 3600_000;
@@ -45,7 +45,7 @@ export function check(data) {
     const what = o.state === "failed" ? (o.detail || cleanTitle(o.title) || "Le bot n'a pas pu publier.")
       : o.state === "missed" ? "La vidéo n'est pas sur ton profil. " + cleanTitle(o.title)
       : cleanTitle(o.title) || "Le post du créneau est en ligne.";
-    show(`${HEAD[o.state]} · ${fmtTime(o.at)}`, what, "slot-" + o.t);
+    show(isBotAlert(o) ? o.title : `${HEAD[o.state]} · ${fmtTime(o.at)}`, what, "slot-" + o.t);
   }
 }
 

@@ -5,7 +5,7 @@ import { icon } from "./icons.js";
 import { data, refreshNow, accountReading } from "./data.js";
 import { native } from "./native.js";
 import { clipList, findClip, heroClip, actionable, publish, confirmPublished, notYet, setSkip, phoneMode } from "./clips.js";
-import { STATES, CLIP_STATE, queueSlots, daySlots, nextPost } from "./slots.js";
+import { STATES, CLIP_STATE, queueSlots, daySlots, nextPost, isBotAlert } from "./slots.js";
 import { createOrbit } from "./orbit.js";
 import { openClip } from "./sheet.js";
 import { statusPill, legendItems, whenText, countdownText, titleOf, clipMeta, thumbnail, captionEditor, clipActions, fileState, stepsBar, inApp } from "./ui.js";
@@ -108,6 +108,9 @@ export function createPublish() {
         h("button", { type: "button", class: "linkbtn", onclick: () => { store.set("astra.noNotifBanner", true); sig.banners = ""; render(); } }, "Plus tard"));
     if (!phoneMode())
       banner("auto", "green", "robot", "Publication automatique activée : le bot publie tout seul, en public. Rien à faire ici.");
+    const alert = (data.live?.slots || []).find(e => isBotAlert(e) && paris(e.at).key === paris(now).key);
+    if (alert)
+      banner("bot " + alert.detail, "orange", "alert", [alert.title, alert.detail].filter(Boolean).join(" : "));
     const updated = data.queue?.updated;
     if (phoneMode() && updated && now - updated > 30 * 3600_000)
       banner("stale", "orange", "alert", `La file n'a pas été mise à jour ${ago(updated, now)}. Le bot a peut-être un problème.`);
@@ -243,6 +246,7 @@ export function createPublish() {
     slots = phoneMode()
       ? (data.queue ? queueSlots(today, { clips: list, times: data.queue.times.length ? data.queue.times : DEFAULT_TIMES, live: data.live, now }) : [])
       : daySlots(today, { bot: data.bot, live: data.live, now });
+    slots = slots.filter(s => !isBotAlert(s));
     const key = JSON.stringify(slots.map(s => [s.key, +s.at, s.state, s.title])) + selected;
     if (key !== sig.orbit) { sig.orbit = key; orbit.update(slots); }
     $("#today-label").textContent = fmtDayLong(now);
