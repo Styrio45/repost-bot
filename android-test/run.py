@@ -3,8 +3,9 @@
 
     python3 android-test/run.py OUT APP.apk FAKE_TIKTOK.apk
 
-One PASS or FAIL line per check; the exit code is 1 when one failed. OUT receives the screenshots,
-the phone's log and its state (dumpsys). Long delays are skipped by moving the phone's clock.
+One PASS, FAIL or SKIP line per check (SKIP: this virtual phone cannot do it, with the reason); the
+exit code is 1 when one failed. OUT receives the screenshots, the phone's log and its state (dumpsys).
+Long delays are skipped by moving the phone's clock.
 """
 import base64
 import hashlib
@@ -16,7 +17,7 @@ import sys
 import time
 import traceback
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -25,12 +26,17 @@ from server import ACCOUNT, Server
 APP = "fr.astra.posts"
 OUT, APK, FAKE = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
 HOUR = 3600
-results: list[tuple[bool, str, str]] = []
+BROWSER = 86                                                # the oldest Chrome that can run docs/js
+results: list[tuple[str, str, str]] = []
+
+
+def note(result: str, what: str, detail="") -> None:
+    results.append((result, what, str(detail)))
+    print(f"{result}  {what}" + (f"  [{detail}]" if detail != "" else ""), flush=True)
 
 
 def check(what: str, ok, detail="") -> bool:
-    results.append((bool(ok), what, str(detail)))
-    print(f"{'PASS' if ok else 'FAIL'}  {what}" + (f"  [{detail}]" if detail != "" else ""), flush=True)
+    note("PASS" if ok else "FAIL", what, detail)
     if not ok:
         shot("FAIL")
     return bool(ok)
@@ -79,14 +85,18 @@ def start_phone(old_start: str = "") -> None:
         sys.exit("the phone does not start: " + sh("getprop sys.boot_completed"))
     adb("root")
     wait(lambda: sh("id -u") == "0", 30)
-    for scale in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
-        sh(f"settings put global {scale} 0")
+    animations(False)
     for command in ("settings put global auto_time 0", "settings put global auto_time_zone 0",
                     "cmd alarm set-timezone Europe/Paris",
                     "settings put global hide_error_dialogs 1", "settings put global verifier_verify_adb_installs 0",
                     "settings put system screen_off_timeout 1800000", "svc power stayon true",
                     "locksettings set-disabled true", "input keyevent KEYCODE_WAKEUP", "wm dismiss-keyguard"):
         sh(command)
+
+
+def animations(on: bool) -> None:
+    for scale in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
+        sh(f"settings put global {scale} {int(on)}")
 
 
 def start_id() -> str:
@@ -713,6 +723,104 @@ def without_queue() -> None:
         n["title"] == "❌ Publication échouée" for n in notifications().values()), 20), notifications())
 
 
+def seen_in_page(part: str) -> str:
+    """The text of this part of the page (a CSS selector)."""
+    return server.js(f"(document.querySelector({json.dumps(part)}) || {{}}).textContent || ''")
+
+
+def touch_page(part: str) -> None:
+    """Your finger on the middle of this part of the page."""
+    x, y = json.loads(server.js(f"""(function (r, k) {{ return JSON.stringify([(r.left + r.right) / 2 * k,
+        (r.top + r.bottom) / 2 * k]); }})(document.querySelector({json.dumps(part)}).getBoundingClientRect(),
+        devicePixelRatio)"""))
+    top = {}                                                # where the page begins, under the phone's own bar
+    for line in sh(f"dumpsys activity {APP}/.MainActivity").splitlines():
+        if view := re.match(r"( +)([\w.$]+)\{\w+ \S+ \S+ -?\d+,(-?\d+)-", line):
+            depth = len(view[1])
+            top[depth] = top.get(depth - 2, 0) + int(view[3])
+            if view[2] == "android.webkit.WebView":
+                return touch({"x": round(x), "y": round(y) + top[depth]})
+    raise ValueError("the page is not on the screen")
+
+
+def real_page() -> None:
+    """The real page (docs/) in the app, with the clips of this queue at your next posting times."""
+    today = datetime.fromtimestamp(now(), ZoneInfo("Europe/Paris")).replace(minute=0, second=0, microsecond=0)
+    times = [(today + timedelta(days=d)).replace(hour=h).timestamp() for d in range(-1, 4) for h in (13, 16, 22)]
+    server.items.clear()
+    server.clip("tShown_0", [x for x in times if x < now()][-1], "Already online", "yesterday", state="published",
+                link=f"https://www.tiktok.com/@{ACCOUNT}/video/9", published_at="2026-01-01T12:00:00+01:00")
+    coming = [server.clip(f"yShown-{n}", at, text, creator) for n, (at, text, creator) in enumerate(zip(
+        [x for x in times if x > now() + 600], ("Sanguinius, l’ange de Baal", "Krieg: nobody asks why", "Ultramarines",
+                                               "The Lion & the Wolf", "Tau: greater good", "Mechanicus hymn"),
+        ("baal.archive", "trench_coat", "macragge", "first.legion", "sept_40k", "omnissiah")), 1)]
+    clip = coming[0]
+    server.real_page()
+    server.ahead = now() - time.time()
+    animations(True)                                        # as on your phone: without them the 3D stands still
+    sh(f"am force-stop {APP}")
+    mark = log.mark()
+    open_app()
+    browser = int(re.search(r"Chrome/(\d+)", server.js("navigator.userAgent"))[1])
+    if browser < BROWSER:
+        time.sleep(10)
+        shot("real-page-old-browser")
+        return note("SKIP", "the real page in the app", f"the browser inside this virtual phone is Chrome {browser}, "
+                    f"the page needs {BROWSER}; a real phone gets the current one from the Play Store")
+    shown = wait(lambda: seen_in_page("#hero-title") == clip["title"], 40)
+    when = seen_in_page("#hero .when")
+    check("real page: the next clip is on top, with its time", shown and clip["at"][11:16] in when,
+          f"{seen_in_page('#hero-title')} / {when}")
+    check("real page: its video is ready on the phone",
+          wait(lambda: "Vidéo prête sur ton téléphone" in seen_in_page("#hero"), 60))
+    followers = f"{server.numbers['followerCount']} abonnés"
+    check("real page: the numbers read by the phone", wait(lambda: followers in seen_in_page("#account-strip")
+          and "lu sur ton téléphone" in seen_in_page("#account-strip"), 20), seen_in_page("#account-strip"))
+    check("real page: notifications are allowed, no banner asks for them", info()["notifications"]
+          and "notifications" not in seen_in_page("#banners"), seen_in_page("#banners"))
+    tabs, opened, drawn = ["publier", "stats", "bot", "archive"], [], {}
+    for tab in tabs:
+        touch_page("#tab-" + tab)
+        time.sleep(3)
+        opened.append(server.js("document.documentElement.dataset.tab"))
+        shot("real-page-" + tab)
+        view = f"document.querySelector('#panel-{tab} canvas.gl')"
+        if server.js(f"{view} ? ({view}.scrollIntoView({{block: 'center'}}), 'yes') : ''"):
+            time.sleep(3)                                   # the 3D draws only while you see it
+            shot(f"real-page-{tab}-3d")
+            drawn[tab] = int(server.js(f"{view}.parentNode.dataset.frames || 0"))
+    check("real page: your finger opens each tab", opened == tabs, opened)
+    flat = server.js("document.querySelector('#orbit').dataset.mode") == "flat"
+    if flat:
+        note("SKIP", "real page: the 3D is drawn", "no WebGL 2 in this virtual phone: the page shows its flat drawing")
+    else:
+        check("real page: the 3D is drawn", drawn and all(drawn.values()), f"images: {drawn}")
+    touch_page("#tab-publier")
+    time.sleep(1)
+    server.js("document.querySelector('#orbit').scrollIntoView({block: 'center'}), ''")
+    time.sleep(1)
+    start = log.mark()
+    touch_page("#dock .publish")
+    received('real page: "Publier sur TikTok"', clip, start)
+    open_app()
+    check("real page: back from TikTok, it asks if the clip is published",
+          wait(lambda: "C'est publié ?" in seen_in_page("#dock"), 15), seen_in_page("#dock"))
+    shot("real-page-back-from-tiktok")
+    images = [flat or int(server.js("document.querySelector('#orbit').dataset.frames"))]
+    time.sleep(4)
+    shot("real-page-back-from-tiktok-later")
+    if not flat:
+        images.append(int(server.js("document.querySelector('#orbit').dataset.frames")))
+        check("real page: back from TikTok, the 3D still moves", images[1] > images[0], f"images: {images}")
+
+    def errors(since: int) -> list[str]:
+        return [x for x in log.since(since) if "CONSOLE" in x and re.search(r"Uncaught|pageerror|\b[A-Z]\w*Error\b", x)]
+    check("real page: no JavaScript error in the phone's log", not errors(mark), errors(mark)[:3] or "")
+    start = log.mark()
+    server.js("setTimeout(function () { throw new Error('on purpose'); })")
+    check("real page: (an error made on purpose is seen there)", wait(lambda: errors(start), 10))
+
+
 def no_crash() -> None:
     lines = log.since(0)
     bad = [x for x in lines if re.search(rf"(am_crash|am_anr): \[.*({APP}|com\.zhiliaoapp)", x)]
@@ -725,14 +833,16 @@ def report() -> None:
     for name in ("alarm", "notification --noredact", "jobscheduler", f"package {APP}", "deviceidle", "connectivity"):
         (OUT / f"dumpsys-{name.split()[0]}.txt").write_bytes(adb("shell", f"dumpsys {name}"))
     (OUT / "app-preferences.xml").write_bytes(adb("exec-out", f"cat /data/data/{APP}/shared_prefs/queue.xml"))
-    failed = sum(1 for ok, *_ in results if not ok)
-    text = f"Android {sh('getprop ro.build.version.release')} (API {SDK}): {len(results) - failed} passed, {failed} failed"
+    passed, failed, skipped = (sum(1 for x in results if x[0] == kind) for kind in ("PASS", "FAIL", "SKIP"))
+    text = (f"Android {sh('getprop ro.build.version.release')} (API {SDK}): "
+            f"{passed} passed, {failed} failed, {skipped} skipped")
     print("\n" + text)
     (OUT / "results.txt").write_text(text + "\n" + "".join(
-        f"{'PASS' if ok else 'FAIL'}  {what}  [{detail}]\n" for ok, what, detail in results), encoding="utf-8")
+        f"{result}  {what}  [{detail}]\n" for result, what, detail in results), encoding="utf-8")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-            f.write(f"### {text}\n\n" + "".join(f"- {'✅' if ok else '❌'} {what}\n" for ok, what, _ in results))
+            f.write(f"### {text}\n\n" + "".join(
+                f"- {result} {what}" + (f" ({detail})" if result != "PASS" else "") + "\n" for result, what, detail in results))
     sys.exit(1 if failed else 0)
 
 
@@ -743,7 +853,7 @@ print(f"Android {sh('getprop ro.build.version.release')}, API {SDK}, {ZONE}", fl
 server, log, clips = Server(OUT / "server.txt"), Log(), {}
 for test in (first_start, reminder, from_the_page, restart, install_again, confirmed, ignored, offline, later,
              seen_by_the_bot, numbers_kept, phone_was_off, left_during_the_download, edited, repaired,
-             page_without_network, without_queue, no_crash):
+             page_without_network, without_queue, real_page, no_crash):
     started = time.monotonic()
     print(f"\n--- {test.__name__}", flush=True)
     try:
