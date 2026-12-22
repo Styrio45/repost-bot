@@ -48,7 +48,8 @@ official_block:
              "\\bofficial\\b", "\\bcinematic trailer\\b", "\\bcinematics\\b", "\\bannouncement\\b", "\\breveal\\b",
              "astartes\\s*(ii|2)\\b", "astartes\\s*(episode|ep\\.?|part)\\s*\\d", "syama", "secret level",
              "angels of death", "hammer and bolter", "pariah nexus", "helsreach", "interrogator",
-             "the exodite", "broken blade", "warhammer\\s*tv", "henry cavill", "amazon"]
+             "the exodite", "broken blade", "warhammer\\s*tv", "henry cavill", "amazon",
+             "audio\\s*(book|drama)", "\\bdramatic reading\\b"]      # their novels read aloud
 
 # Your PC never posts by itself: GitHub (triggered by cron-job.org) is the only automatic poster.
 # The PC tools stay available for manual use (clipboard_poster, post_now).
