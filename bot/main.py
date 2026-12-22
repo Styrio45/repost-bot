@@ -6,6 +6,7 @@
 """
 import argparse
 import json
+import math
 import os
 import re
 import shutil
@@ -107,7 +108,8 @@ def account_profile() -> dict:
 
 def preference_score(cfg, c, rng) -> float:
     """Higher = tried first. Mostly learned from your own account (styles, topics, creators
-    you post and how they perform), plus the notes in config (style.prefer), plus randomness."""
+    you post and how they perform), plus the clip's own views, the notes in config
+    (style.prefer) and some randomness."""
     import re
     from . import variety as _v
     pref = cfg["style"].get("prefer") or {}
@@ -127,6 +129,9 @@ def preference_score(cfg, c, rng) -> float:
         if who and _v.creator(name) == who:
             score += row.get("score", 0)
             break
+    views = int(c.get("views") or 0)
+    if views:          # a clip that already worked for its creator has better chances on your account
+        score += max(-30, min(30, pref.get("views", 15) * math.log10(max(views, 100) / 10_000)))
     return score + rng.uniform(0, pref.get("randomness", 35))
 
 

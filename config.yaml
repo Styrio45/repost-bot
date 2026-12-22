@@ -32,7 +32,7 @@ off_topic:
     - "#(dexter\\w*|brianmoser\\w*|skiing|dune\\d*\\b|kpopdemon\\w*|asoiaf|aknightofthesevenkingdoms|theodyssey)"
     - "#(warhammerfantasy|totalwar\\w*|warhammeraos|aos\\b|\\w*oldworld|flesheater\\w*|grandcathay|kislev|brettonia|vermintide\\w*|ogres\\b)|age\\s*of\\s*sigmar"
     - "#(dawnofwar\\w*|dow\\d?\\b|\\w*gameplay|darktideedit)|boltgun edit|space\\s*marine\\s*2 edit"
-    - "video isn.?t mine|not my video|#reaction\\b"
+    - "video isn.?t mine|not my video|#reaction\\b|non.?warhammer"
     - "#[а-яё]+|lindsay\\s*clancy"
 
 official_block:
@@ -229,7 +229,8 @@ style:
       world eater: 12    # your 22:46 post (World Eaters vs Iron ...): 12.6k likes in 13 h
       iron warrior: 8
       iron hand: 8
-    randomness: 50   # 0 = always the "best" first; higher = more variety and exploration
+    views: 15        # clips that already have many views first: +15 for each ×10 (10 000 views = 0)
+    randomness: 30   # 0 = always the "best" first; higher = more variety and exploration
   # Used in free mode (claude.enabled: false): a clip needs at least one keyword
   # in its title/description, and none of the excluded words.
   keywords: ["warhammer", "40k", "40000", "space marine", "astartes", "imperium", "emperor",
