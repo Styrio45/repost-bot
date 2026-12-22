@@ -6,7 +6,9 @@ import { copyButton, createSteps, giveKey, outLink } from "./steps.js";
 
 const TOOL = "Astra Publisher";
 const PAGE = "https://styrio45.github.io/repost-bot/snapchat.html";       // the redirect URI of our app: Snapchat wants exactly this one
+const MAIL = "profile-api-dev-support@snapchat.com";                     // the team of this API (its "Announcements" page)
 const SUPPORT = "https://businesshelp.snapchat.com/s/contactsupport";
+const SITE = "https://my.snapchat.com/";                                 // Snapchat's own page to schedule by hand
 const NAMES = { anime: "Animé", foot: "Football" };                      // before the data is there
 const find = id => data.snap?.accounts.find(a => a.id === id) || { id, name: "", title: NAMES[id] || id };
 
@@ -16,7 +18,7 @@ const sentence = t => t && t[0].toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ?
 const loginUrl = id => "https://accounts.snapchat.com/login/oauth2/authorize?" + new URLSearchParams({
   response_type: "code", client_id: data.snap.clientId, redirect_uri: PAGE, scope: "snapchat-profile-api", state: id });
 
-/** What you send to Snapchat's support, or null while something is missing. */
+/** What you send to Snapchat, or null while something is missing. */
 function request() {
   const s = data.snap, named = s?.accounts.filter(a => a.name) || [];
   if (!s?.clientId || !named.length) return null;
@@ -50,9 +52,14 @@ function stepsOf(id) {
       actions: [copyButton("Copier le nom", TOOL, "Nom copié"), copyButton("Copier l'adresse", PAGE, "Adresse copiée")] },
     { id: "snap.given", sure: s.given, ...giveKey("SNAP_KEYS", s.problem === "given", null, "le Client ID, et la Client Secret Key juste en dessous."), title: "Donne les deux clés au bot" },
     { id: "snap.asked", yours: true, sure: s.asked, key: text, title: "Envoie la demande à Snapchat",
-      text: text ? "Ouvre leur aide, colle ce message, puis réponds à leurs questions." : "Le message se prépare tout seul, dès que le bot a les clés et le nom du compte.",
-      actions: text && [copyButton("Copier le message", text, "Message copié"), outLink("Ouvrir l'aide", SUPPORT)] },
-    { id: "snap.approved", sure: s.approved, title: "Snapchat donne son accord", text: "Là, c'est à eux : ils n'annoncent pas de délai. Dis-moi ce qu'ils répondent." },
+      text: text ? "Un e-mail à leur équipe, déjà écrit : il ne reste qu'à l'envoyer. Pas de réponse après une semaine ? Copie le message dans leur aide."
+        : "L'e-mail s'écrit tout seul, dès que le bot a les clés et le nom du compte.",
+      actions: text && [
+        h("a", { class: "btn small primary", href: `mailto:${MAIL}?subject=${encodeURIComponent("Public Profile API: allowlist request for " + TOOL)}&body=${encodeURIComponent(text.replace(/\n/g, "\r\n"))}` }, "Écrire l'e-mail"),
+        copyButton("Copier le message", text, "Message copié"), outLink("Ouvrir l'aide", SUPPORT)] },
+    { id: "snap.approved", sure: s.approved, title: "Snapchat donne son accord",
+      text: "Là, c'est à eux : ils n'annoncent pas de délai et peuvent refuser. Dis-moi ce qu'ils répondent. En attendant, leur site programme déjà tes vidéos à l'avance, gratuitement, mais à la main.",
+      actions: [outLink("Ouvrir leur site", SITE)] },
     { id: `snap.${id}.linked`, sure: a.linked, problem: sentence(a.problem), key: s.approved, title: "Relie ce compte",
       text: s.approved ? "Accepte sur Snapchat, connecté avec ce compte-là. Une seule fois." : "Un seul bouton, dès que Snapchat a dit oui.",
       actions: s.approved && data.snap.clientId && [outLink("Relier", loginUrl(id), "primary")] },
