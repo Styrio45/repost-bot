@@ -17,6 +17,7 @@ import subprocess
 import sys
 import time
 import traceback
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
@@ -820,7 +821,7 @@ def real_page() -> None:
     for tab in ("stats", "archive", "publier"):
         touch_page("#tab-" + tab)
         time.sleep(1)
-        server.js(f"document.querySelector('#panel-{tab} .gl, #orbit').scrollIntoView({{block: 'center'}}), ''")
+        server.js(f"document.querySelector('#panel-{tab} .gl').scrollIntoView({{block: 'center'}}), ''")
         time.sleep(3)
         shot(f"real-page-{tab}-again")
         again[tab] = 0 if flat else lit(f"#panel-{tab} .gl")
@@ -854,11 +855,15 @@ def real_page() -> None:
 def real_download() -> None:
     """The real thing: the APK you download, the bot's real queue, its videos and page on GitHub.
     Only TikTok stays fake: nothing is published."""
-    apk = OUT / "AstraPosts.apk"
+    try:
+        with urllib.request.urlopen("https://raw.githubusercontent.com/Styrio45/repost-bot/main/docs/data/queue.json") as f:
+            coming = [x for x in json.load(f)["items"] if x["state"] == "ready" and x["ts"] > time.time() + 300]
+    except urllib.error.HTTPError:                          # automatic publishing: no queue for the phone
+        coming = []
+    if not coming:
+        return note("SKIP", "the real download", "no clip is waiting in the real queue")
+    apk, clip = OUT / "AstraPosts.apk", coming[0]
     urllib.request.urlretrieve("https://github.com/Styrio45/repost-bot/releases/download/app/AstraPosts.apk", apk)
-    with urllib.request.urlopen("https://raw.githubusercontent.com/Styrio45/repost-bot/main/docs/data/queue.json") as f:
-        coming = [x for x in json.load(f)["items"] if x["state"] == "ready" and x["ts"] > time.time() + 300]
-    clip = coming[0]
     animations(False)                                       # screen() reads a page that stands still
     adb("uninstall", APP)
     sh("date -u " + time.strftime("%m%d%H%M%Y.%S", time.gmtime()))              # back to the real time
