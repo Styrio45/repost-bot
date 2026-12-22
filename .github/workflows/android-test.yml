@@ -30,16 +30,17 @@ jobs:
       - name: Build both apps, and start the emulator meanwhile
         env:
           IMAGE: system-images;android-${{ matrix.api }};google_apis;x86_64
+          ANDROID_AVD_HOME: ${{ runner.temp }}/avd            # the same place for both tools
         run: |
-          mkdir -p out
+          mkdir -p out "$ANDROID_AVD_HOME"
           (gradle -p android assembleDebug && gradle -p android-test assembleDebug) > out/build.txt 2>&1 & build=$!
           sudo chmod 666 /dev/kvm                             # full speed
           tools=$ANDROID_HOME/cmdline-tools/latest/bin
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"   # adb
           yes | $tools/sdkmanager --install emulator platform-tools "$IMAGE" > out/sdk.txt 2>&1 || { tail -40 out/sdk.txt; exit 1; }
           echo no | $tools/avdmanager create avd --name test --package "$IMAGE"
-          ini=$(ls ~/.android/avd/test.avd/config.ini ~/.config/.android/avd/test.avd/config.ini 2>/dev/null | head -1)
-          sed -i '/^hw.lcd\./d; /^hw.keyboard=/d' "$ini"      # a phone of 360 x 760 dp
+          ini=$ANDROID_AVD_HOME/test.avd/config.ini          # a phone of 360 x 760 dp:
+          sed -i '/^hw.lcd\./d; /^hw.keyboard=/d' "$ini"
           printf 'hw.lcd.width=720\nhw.lcd.height=1520\nhw.lcd.density=320\nhw.keyboard=yes\n' >> "$ini"
           nohup $ANDROID_HOME/emulator/emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot \
             -gpu swiftshader_indirect -camera-back none -camera-front none -timezone Europe/Paris \
