@@ -8,7 +8,8 @@ Le bot prépare tout à l'avance sur GitHub ; ton application publie. Aucun ordi
 1. **Recherche** : le bot surveille des créateurs TikTok, en découvre d'autres et garde une réserve
    de clips (`data/pool.json`).
 2. **Tri** : jamais de contenu officiel Games Workshop, jamais LichkeanVO, jamais deux fois le même
-   clip (comparaison des images), en anglais, avec de la variété (créateur, style, sujet).
+   clip (comparaison des images), en anglais, avec de la variété (créateur, style, sujet). Le bot
+   regarde aussi les images : un clip monté avec des scènes de film, de dessin animé ou de jeu est refusé.
 3. **File d'attente** : une semaine de clips prêts (21) dans `docs/data/queue.json`, avec la légende
    finale : titre, crédit du créateur, ses hashtags, puis les tiens (5 au total, la limite de TikTok).
    Les vidéos attendent dans la version GitHub « queue » et sont effacées après publication.
@@ -32,6 +33,7 @@ Le code est dans `android/`, l'écran est la page `docs/status.html` (mise à jo
 | File d'attente et vérification | `bot/phonequeue.py` |
 | Statistiques de l'application | `bot/appdata.py` |
 | Choix des clips | `bot/pool.py`, `bot/variety.py`, `bot/judge.py`, `bot/dedupe.py` |
+| Images de films refusées | `bot/footage.py`, seuil dans `config.yaml` (`footage`) |
 | Historique (jamais reposté) | `data/history.json` |
 
 Workflows : « Daily repost » remplit la file (4 fois par jour), « Refresh app data (TikTok) » lit ton

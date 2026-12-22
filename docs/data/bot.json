@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T05:25:59+01:00",
+ "updated": "2026-12-22T05:58:10+01:00",
  "mode": "phone",
  "queue": [
   {
@@ -89,8 +89,8 @@
   },
   {
    "at": "2026-12-27T22:00:00+01:00",
-   "title": "Warhammer 40k edit",
-   "creator": "_maasi_"
+   "title": "Ciaphas Cain meets Amberley Vail from \"For the Emperor\"",
+   "creator": "rufusjuice"
   },
   {
    "at": "2026-12-28T13:00:00+01:00",
@@ -104,15 +104,15 @@
   },
   {
    "at": "2026-12-28T22:00:00+01:00",
-   "title": "Ohh Bobby G what would we do without your maths",
-   "creator": "rxstat"
+   "title": "Angron edit",
+   "creator": "kenji.wr"
   }
  ],
  "recent": [],
  "reserve": {
-  "ready": 157,
-  "later": 129,
-  "creators": 49
+  "ready": 156,
+  "later": 126,
+  "creators": 48
  },
  "times": [
   "13:00",

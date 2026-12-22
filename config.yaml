@@ -48,7 +48,8 @@ official_block:
              "\\bofficial\\b", "\\bcinematic trailer\\b", "\\bcinematics\\b", "\\bannouncement\\b", "\\breveal\\b",
              "astartes\\s*(ii|2)\\b", "astartes\\s*(episode|ep\\.?|part)\\s*\\d", "syama", "secret level",
              "angels of death", "hammer and bolter", "pariah nexus", "helsreach", "interrogator",
-             "the exodite", "broken blade", "warhammer\\s*tv", "henry cavill", "amazon"]
+             "the exodite", "broken blade", "warhammer\\s*tv", "henry cavill", "amazon",
+             "audio\\s*(book|drama)", "\\bdramatic reading\\b"]      # their novels read aloud
 
 # Your PC never posts by itself: GitHub (triggered by cron-job.org) is the only automatic poster.
 # The PC tools stay available for manual use (clipboard_poster, post_now).
@@ -292,6 +293,11 @@ variety:
   style_window_posts: 6        # in the last 6 posts...
   style_max_in_window: 3       # ...one style (meme, edit, lore, animation) at most 3 times
                                # and the 2 clips of a day are never the same style
+
+# The bot looks at the pictures: a clip made of film, animation or game footage is refused, even
+# when its title does not say so (bot/footage.py)
+footage:
+  max_share: 0.30                  # 0 = refuses everything, 1 = accepts everything
 
 # Duplicate detection (perceptual hash of 5 frames per clip)
 dedupe:
