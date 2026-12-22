@@ -1,10 +1,11 @@
 """Plays GitHub and TikTok for the debug build of the app, which sees this computer as 10.0.2.2:8000.
 
 GitHub: the bot's queue.json, slots.json and the videos. TikTok: the public profile page. It also
-serves the app's page: a small one that runs in the app the JavaScript that the test sends it.
+serves the app's page: a small one, or the real one (docs/). Both run the JavaScript that the test sends.
 """
 import hashlib
 import json
+import mimetypes
 import random
 import threading
 import time
@@ -17,6 +18,7 @@ from zoneinfo import ZoneInfo
 URL = "http://10.0.2.2:8000"
 ACCOUNT = "astraquantinutum40k"
 CLIP = (Path(__file__).parent / "clip.mp4").read_bytes()
+SITE = Path(__file__).resolve().parent.parent / "docs"
 
 PAGE = """<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Test</title><style>body{background:#0f1115;color:#efefef;font:13px monospace;margin:14px}
@@ -24,6 +26,10 @@ pre{white-space:pre-wrap;word-break:break-all}</style><h3>Page de test : AstraNa
 var calls = 0, app = window.AstraNative;
 function show() { document.getElementById("o").textContent = JSON.stringify(JSON.parse(app.info()), null, 1); }
 window.onAstra = function () { calls++; show(); };
+show();
+</script></html>"""
+
+LISTEN = """<script>
 function ask(method, path, body, done) {
   var x = new XMLHttpRequest(); x.open(method, path);
   x.onloadend = function () { done(x.status === 200 ? x.responseText : ""); }; x.send(body);
@@ -35,8 +41,8 @@ function loop() {
     ask("POST", "/answer", said, loop);
   });
 }
-show(); loop();
-</script></html>"""
+loop();
+</script>"""
 
 
 def make_video(name: str, size: int) -> bytes:
@@ -54,6 +60,7 @@ class Server(ThreadingHTTPServer):
         self.damaged, self.slow = set(), {}             # videos sent wrong / bytes per second
         self.numbers = {"followerCount": 211, "heartCount": 2526, "videoCount": 8}
         self.profile = "ok"                             # "other": another page form, "down": an error
+        self.site = {}                                  # the real page and its files, once real_page() asks
         self.out, self.page = log.open("w", encoding="utf-8"), threading.Condition()
         self.turn, self.code, self.answer = 0, None, None
         threading.Thread(target=self.serve_forever, daemon=True).start()
@@ -79,7 +86,12 @@ class Server(ThreadingHTTPServer):
 
     def queue(self) -> str:
         return json.dumps({"updated": datetime.now(timezone.utc).isoformat(), "account": ACCOUNT,
-                           "times": ["13:00", "16:00", "22:00"], "items": self.items}, ensure_ascii=False)
+                           "times": ["13:00", "16:00", "22:00"], "items": self.items,
+                           "goal": {"start": None, "days": 190, "per_day": 3, "done": 0}}, ensure_ascii=False)
+
+    def real_page(self) -> None:
+        """From now on the app's page is the real one, with the bot's real data but this queue."""
+        self.site = {"/" + f.relative_to(SITE).as_posix(): f for f in SITE.rglob("*") if f.is_file()}
 
     # ---------- TikTok ----------
 
@@ -142,7 +154,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(s.next_code().encode())
         s.hits.append((time.monotonic(), path))
         if path == "/status.html":
-            self.reply(PAGE.encode())
+            self.reply((s.site[path].read_bytes() if s.site else PAGE.encode()) + LISTEN.encode())
         elif path == "/data/queue.json" and s.items:
             self.reply(s.queue().encode(), "application/json")
         elif path == "/data/slots.json" and s.slots:
@@ -156,6 +168,8 @@ class Handler(BaseHTTPRequestHandler):
             self.video(path.replace("/storage/", "/videos/"))
         elif path == f"/profile/@{ACCOUNT}" and s.profile != "down":
             self.reply(s.profile_page().encode())
+        elif path in s.site and path != "/data/queue.json":
+            self.reply(s.site[path].read_bytes(), mimetypes.guess_type(path)[0] or "application/octet-stream")
         else:
             self.reply(b"not here", code=503 if path.startswith("/profile") else 404)
 
