@@ -9,17 +9,19 @@
    "icon": "star",
    "study": {
     "on": "2026-12-22",
-    "videos": 32,
+    "videos": 454,
+    "counted": 32,
     "middle": 72,
     "full": [
-     2,
-     30
+     12,
+     454
     ],
+    "side": 36,
     "batch": 10,
     "best": [
      {
       "views": 476,
-      "title": "Dragon Ball : une transformation après l'autre"
+      "title": "Dragon Ball : la fusion de Vegito, puis celle de Zamasu"
      },
      {
       "views": 434,
@@ -35,8 +37,8 @@
      }
     ],
     "good": [
-     "Un héros que tout le monde connaît,",
-     "qui se transforme ou qui tombe : c'est le cas de tes 4 meilleures."
+     "Un héros connu et une phrase qui lance une histoire,",
+     "comme « Sukuna thinking he's the strongest sorcerer »."
     ],
     "bad": [
      "Les combats sans héros connu :",
@@ -98,12 +100,14 @@
    "followers": 31700,
    "study": {
     "on": "2026-12-22",
-    "videos": 32,
+    "videos": 606,
+    "counted": 32,
     "middle": 31,
     "full": [
-     3,
-     22
+     7,
+     606
     ],
+    "side": 6,
     "batch": 10,
     "best": [
      {
@@ -124,8 +128,8 @@
      }
     ],
     "good": [
-     "Une petite histoire ou une question,",
-     "qui donne envie de voir la fin : c'est le cas de tes 4 meilleures."
+     "Une phrase qui lance une histoire ou une question,",
+     "dès la première seconde : tes 4 meilleures le font toutes."
     ],
     "bad": [
      "Les compilations de buts et de gestes :",

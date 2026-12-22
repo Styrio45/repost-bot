@@ -100,7 +100,7 @@ const normApp = raw => ({ version: num(raw.version), url: safeUrl(raw.url) || ""
 function normStudy(raw) {
   const x = obj(raw), best = list(x.best).map(b => ({ views: num(b.views), title: str(b.title) })).filter(b => b.title);
   const two = v => (Array.isArray(v) && v.length === 2 ? v : null);
-  return best.length ? { on: str(x.on), videos: num(x.videos), middle: num(x.middle), batch: num(x.batch), best, full: two(x.full), good: two(x.good), bad: two(x.bad) } : null;
+  return best.length ? { on: str(x.on), videos: num(x.videos), counted: num(x.counted), side: num(x.side), middle: num(x.middle), batch: num(x.batch), best, full: two(x.full), good: two(x.good), bad: two(x.bad) } : null;
 }
 
 const normSnap = raw => ({

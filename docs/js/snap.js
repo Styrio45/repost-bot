@@ -75,14 +75,14 @@ const rule = (tone, ico, title, text) => h("li", null, h("span", { class: `rule 
 /** What your own videos say about what works on this account. */
 function study(x) {
   return [
-    h("header", { class: "card-head" }, h("div", null, h("p", { class: "eyebrow" }, `Tes ${x.videos} dernières vidéos`), h("h2", null, "Ce qui marche chez toi"))),
+    h("header", { class: "card-head" }, h("div", null, h("p", { class: "eyebrow" }, x.counted ? `Tes ${fmt(x.videos)} vidéos, toutes regardées` : `Tes ${x.videos} dernières vidéos`), h("h2", null, "Ce qui marche chez toi"))),
     h("ol", { class: "top-list" }, x.best.map((b, i) => h("li", null, h("span", { class: "rank" }, String(i + 1)),
       h("div", { class: "top-main" }, h("p", null, b.title)), h("div", { class: "top-value" }, h("strong", null, fmt(b.views)), h("span", { class: "sub" }, "vues"))))),
-    h("p", { class: "sub" }, `La moitié de tes vidéos ont ${fmt(x.middle)} vues ou moins.`),
+    h("p", { class: "sub" }, x.counted ? `Snapchat n'affiche les vues que de tes ${x.counted} dernières Spotlight : la moitié en ont ${fmt(x.middle)} ou moins.` : `La moitié de tes vidéos ont ${fmt(x.middle)} vues ou moins.`),
     h("ul", { class: "rules" },
       x.good && rule("green", "check", ...x.good), x.bad && rule("red", "cross", ...x.bad),
-      x.full && rule("orange", "alert", `${x.full[1] - x.full[0]} des ${x.full[1]} vidéos que j'ai pu voir ne remplissent pas l'écran :`,
-        "Snapchat ne met pas en avant les vidéos avec des bandes noires. On ne prendra que du plein écran."),
+      x.full && rule("orange", "alert", `${x.full[1] - x.full[0]} vidéos sur ${x.full[1]} ne remplissent pas l'écran${x.side ? `, dont ${x.side} couchées sur le côté` : ""} :`,
+        "Snapchat ne met pas en avant les vidéos avec des bandes noires. On ne prendra que du plein écran, bien droit."),
       x.batch && rule("orange", "alert", `Jusqu'à ${x.batch} vidéos d'un coup :`, "on en mettra une à la fois, chacune avec son propre titre.")),
     h("p", { class: "sub" }, `Lu sur ton profil public le ${fmtKeyLong(x.on)}.`)];
 }
