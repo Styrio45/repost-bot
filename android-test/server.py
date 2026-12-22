@@ -61,6 +61,7 @@ class Server(ThreadingHTTPServer):
         self.numbers = {"followerCount": 211, "heartCount": 2526, "videoCount": 8}
         self.profile = "ok"                             # "other": another page form, "down": an error
         self.site = {}                                  # the real page and its files, once real_page() asks
+        self.ahead = 0.0                                # seconds: the phone's clock, moved forward by the test
         self.out, self.page = log.open("w", encoding="utf-8"), threading.Condition()
         self.turn, self.code, self.answer = 0, None, None
         threading.Thread(target=self.serve_forever, daemon=True).start()
@@ -85,7 +86,8 @@ class Server(ThreadingHTTPServer):
         return item
 
     def queue(self) -> str:
-        return json.dumps({"updated": datetime.now(timezone.utc).isoformat(), "account": ACCOUNT,
+        updated = datetime.fromtimestamp(time.time() + self.ahead, timezone.utc).isoformat()
+        return json.dumps({"updated": updated, "account": ACCOUNT,
                            "times": ["13:00", "16:00", "22:00"], "items": self.items,
                            "goal": {"start": None, "days": 190, "per_day": 3, "done": 0}}, ensure_ascii=False)
 

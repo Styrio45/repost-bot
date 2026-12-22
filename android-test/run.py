@@ -756,6 +756,7 @@ def real_page() -> None:
         ("baal.archive", "trench_coat", "macragge", "first.legion", "sept_40k", "omnissiah")), 1)]
     clip = coming[0]
     server.real_page()
+    server.ahead = now() - time.time()
     animations(True)                                        # as on your phone: without them the 3D stands still
     sh(f"am force-stop {APP}")
     mark = log.mark()
@@ -789,11 +790,14 @@ def real_page() -> None:
             shot(f"real-page-{tab}-3d")
             drawn[tab] = int(server.js(f"{view}.parentNode.dataset.frames || 0"))
     check("real page: your finger opens each tab", opened == tabs, opened)
-    if server.js("document.querySelector('#orbit').dataset.mode") == "flat":
+    flat = server.js("document.querySelector('#orbit').dataset.mode") == "flat"
+    if flat:
         note("SKIP", "real page: the 3D is drawn", "no WebGL 2 in this virtual phone: the page shows its flat drawing")
     else:
         check("real page: the 3D is drawn", drawn and all(drawn.values()), f"images: {drawn}")
     touch_page("#tab-publier")
+    time.sleep(1)
+    server.js("document.querySelector('#orbit').scrollIntoView({block: 'center'}), ''")
     time.sleep(1)
     start = log.mark()
     touch_page("#dock .publish")
@@ -802,6 +806,12 @@ def real_page() -> None:
     check("real page: back from TikTok, it asks if the clip is published",
           wait(lambda: "C'est publié ?" in seen_in_page("#dock"), 15), seen_in_page("#dock"))
     shot("real-page-back-from-tiktok")
+    images = [flat or int(server.js("document.querySelector('#orbit').dataset.frames"))]
+    time.sleep(4)
+    shot("real-page-back-from-tiktok-later")
+    if not flat:
+        images.append(int(server.js("document.querySelector('#orbit').dataset.frames")))
+        check("real page: back from TikTok, the 3D still moves", images[1] > images[0], f"images: {images}")
 
     def errors(since: int) -> list[str]:
         return [x for x in log.since(since) if "CONSOLE" in x and re.search(r"Uncaught|pageerror|\b[A-Z]\w*Error\b", x)]
