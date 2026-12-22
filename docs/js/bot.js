@@ -1,0 +1,171 @@
+// "Bot" screen: mode, reserve, the bot's own statuses and history, this device's alerts.
+import { h, $, paris, ago, fmtTime, fmtDayLong, fmt, toast, upperFirst } from "./util.js";
+import { icon } from "./icons.js";
+import { data } from "./data.js";
+import { native } from "./native.js";
+import { phoneMode } from "./clips.js";
+import { STATES, daySlots, liveState } from "./slots.js";
+import { statusPill, legendItems, whenText, titleOf } from "./ui.js";
+import * as notify from "./notify.js";
+
+export function createBot({ install }) {
+  const sig = { mode: "", tiles: "", live: "", recent: "", past: "", device: "", legend: "" };
+
+  function changed(part, value) {
+    const key = JSON.stringify(value);
+    if (sig[part] === key) return false;
+    sig[part] = key;
+    return true;
+  }
+
+  function modeCard() {
+    const bot = data.bot;
+    const updated = bot?.updated || data.queue?.updated;
+    if (!changed("mode", [phoneMode(), bot === null, +updated, Math.floor(Date.now() / 60_000)])) return;
+    const phone = phoneMode();
+    $("#mode-card").replaceChildren(
+      h("div", { class: "mode-ico tone-green" }, icon(phone ? "send" : "robot")),
+      h("div", null,
+        h("p", { class: "eyebrow" }, "Mode de publication"),
+        h("h2", null, phone ? "Tu publies depuis ton téléphone" : "Publication automatique (Buffer)"),
+        h("p", null, phone
+          ? "Le bot prépare les vidéos et leur légende, puis vérifie sur ton profil qu'elles sont bien en ligne. Toi, tu publies d'un geste depuis l'onglet Publier."
+          : "Le bot envoie les vidéos à Buffer, qui les publie seul, en public."),
+        updated ? h("p", { class: "sub" }, `Infos du bot ${ago(updated)}`) : h("p", { class: "sub" }, "Les infos du bot ne sont pas encore disponibles.")));
+  }
+
+  function tiles() {
+    const bot = data.bot, items = data.queue?.items || [];
+    const ready = bot?.reserve.ready, perDay = (phoneMode() ? data.queue?.times : bot?.times)?.length || 3;
+    const posted = bot?.totals.posted, failed = bot?.totals.failed;
+    const waiting = items.filter(c => c.state === "ready").length;
+    if (!changed("tiles", [ready, bot?.reserve, bot?.totals, waiting, phoneMode()])) return;
+    const tile = (label, value, note) => h("div", { class: "tile" }, h("span", { class: "k" }, label), h("strong", { class: "v" }, value), note ? h("span", { class: "s" }, note) : null);
+    const out = [];
+    if (phoneMode() && data.queue) out.push(tile("Dans la file", fmt(waiting), waiting ? `≈ ${fmt(Math.ceil(waiting / perDay))} jour(s) de posts` : null));
+    out.push(tile("Réserve prête", fmt(ready), ready != null ? `≈ ${fmt(Math.floor(ready / perDay))} jour(s) à ${perDay} par jour` : null));
+    out.push(tile("Pour plus tard", fmt(bot?.reserve.later), "clips gardés de côté"));
+    out.push(tile("Créateurs", fmt(bot?.reserve.creators), "dans la réserve"));
+    out.push(tile("Publiés (30 j)", fmt(posted), null));
+    out.push(tile("Échecs (30 j)", fmt(failed), posted != null && failed != null && posted + failed ? `${Math.round(posted / (posted + failed) * 100)} % de réussite` : null));
+    $("#bot-tiles").replaceChildren(...out);
+  }
+
+  const postRow = ({ state, time, title, creator, link, detail }) => h("li", { class: `post tone-edge-${STATES[state].tone}` },
+    h("div", { class: "post-top" }, h("b", null, time), statusPill(state, false)),
+    h("p", { class: "post-title" }, titleOf({ title })),
+    creator ? h("p", { class: "clip-meta" }, "Crédit : @" + creator.replace(/^@/, "")) : null,
+    detail ? h("p", { class: "clip-meta" }, detail) : null,
+    link ? h("a", { href: link, target: "_blank", rel: "noopener" }, "Voir le post") : null);
+
+  function live() {
+    const now = new Date(), today = paris(now).key;
+    const reported = (data.live?.slots || []).some(e => paris(e.at).key === today);
+    const slots = phoneMode() ? daySlots(today, { live: data.live, bot: { times: [], recent: [], queue: [] }, now }) : daySlots(today, { bot: data.bot, live: data.live, now });
+    if (changed("live", [today, slots.map(s => [s.key, s.state, s.title, s.detail])])) {
+      $("#live-list").replaceChildren(...slots.map(s => postRow({ ...s, time: fmtTime(s.at), detail: s.state === "sent" ? "" : s.detail })));
+      if (!slots.length) $("#live-list").replaceChildren(h("li", { class: "empty" }, reported ? "Rien à signaler." : "Le bot n'a rien signalé aujourd'hui."));
+    }
+    liveStatus(now);
+  }
+
+  function liveStatus(now = new Date()) {
+    const el = $("#live-status");
+    const parts = [];
+    if (data.live?.updated) parts.push(`Mis à jour par le bot ${ago(data.live.updated, now)}`);
+    if (data.liveError) parts.push(data.liveError);
+    else if (data.liveNextAt > Date.now()) parts.push(`prochaine lecture dans ${Math.ceil((data.liveNextAt - Date.now()) / 1000)} s`);
+    el.textContent = parts.join(" · ") || "Lecture du statut…";
+  }
+
+  function recent() {
+    const list = data.bot?.recent || [];
+    if (!changed("recent", [list.map(r => [+r.at, r.state, r.title]), paris(new Date()).key])) return;
+    const map = { published: "posted", scheduled: "scheduled", failed: "failed" };
+    $("#recent").replaceChildren(...list.slice(0, 8).map(r => postRow({ state: map[r.state], time: whenText(r.at), title: r.title, creator: r.creator, link: r.link, detail: r.error })));
+    if (!list.length) $("#recent").replaceChildren(h("li", { class: "empty" }, "Aucune publication pour l'instant."));
+  }
+
+  function past() {
+    const today = paris(new Date()).key;
+    const days = new Map();
+    for (const e of [...(data.live?.slots || [])].reverse()) {
+      const k = paris(e.at).key;
+      if (k >= today) continue;
+      (days.get(k) || days.set(k, []).get(k)).push(e);
+    }
+    if (!changed("past", [...days].map(([k, l]) => [k, l.map(e => e.state)]))) return;
+    const box = $("#past-list");
+    box.replaceChildren(...[...days].slice(0, 7).map(([, list]) => h("section", { class: "day" },
+      h("h3", null, upperFirst(fmtDayLong(list[0].at))),
+      h("ul", { class: "list" }, list.reverse().map(e => {
+        const state = liveState(e);
+        return postRow({ state: state === "unknown" ? "unknown" : state, time: fmtTime(e.at), title: e.title, creator: e.creator, link: e.link, detail: state === "sent" ? "" : e.detail });
+      })))));
+    if (!days.size) box.replaceChildren(h("p", { class: "empty" }, "Rien à afficher."));
+  }
+
+  /* ---------- this device ---------- */
+  function device() {
+    const info = native.info, app = data.app;
+    const permission = notify.supported() ? Notification.permission : "unsupported";
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    if (!changed("device", [native.available, info && [info.version, info.notifications, info.tiktok], app, permission, notify.enabled(), install.available, standalone])) return;
+    const card = (title, ...body) => h("div", { class: "device-item" }, h("h3", null, title), body);
+    const btn = (label, iconName, onclick, cls = "") => h("button", { type: "button", class: `btn ${cls}`, onclick }, icon(iconName), label);
+    const items = [];
+    if (native.available) {
+      const outdated = app?.version && app.url && (info?.version ?? 0) < app.version;
+      items.push(card("Application Android", h("p", null, info?.version ? `Version ${info.version} installée.` : "Application installée.",
+        outdated ? " Une version plus récente est disponible." : ""),
+        outdated ? h("a", { class: "btn primary", href: app.url }, icon("download"), "Mettre à jour") : null,
+        native.has("sync") ? btn("Synchroniser", "refresh", () => { native.call("sync"); toast("Synchronisation lancée."); }) : null));
+      items.push(card("Notifications du téléphone",
+        h("p", null, info?.notifications === false ? "Désactivées : active-les pour être prévenu à chaque créneau." : "Activées : un rappel à chaque créneau, avec la vidéo prête à publier."),
+        info?.notifications === false ? btn("Activer", "bell", () => native.call("askNotifications"), "primary") : null,
+        native.has("test") ? btn("Envoyer un test", "bell", () => native.call("test")) : null));
+    } else {
+      let body;
+      if (permission === "unsupported") body = [h("p", null, native.inWebView
+        ? "Cette version de l'application ne sait pas notifier : installe la nouvelle version, ou ouvre la page dans Chrome."
+        : "Ce navigateur ne gère pas les notifications.")];
+      else if (permission === "denied") body = [h("p", null, "Notifications bloquées : autorise-les dans les réglages du site, dans ton navigateur.")];
+      else if (notify.enabled()) body = [h("p", null, "Activées : à chaque créneau, et quand une publication est confirmée ou manquée, tant que la page reste ouverte."),
+        btn("Tester", "bell", () => notify.show("Astra posts", "Les notifications fonctionnent.", "test")),
+        btn("Désactiver", "close", () => { notify.disable(); sig.device = ""; device(); })];
+      else body = [h("p", null, "Un rappel à chaque créneau et une alerte quand une publication est confirmée ou manquée (page ouverte)."),
+        btn("Activer les notifications", "bell", async () => {
+          const p = await notify.enable();
+          if (p === "granted") toast("Notifications activées.");
+          sig.device = ""; device();
+        }, "primary")];
+      items.push(card("Notifications", body));
+      if (!standalone) {
+        const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        items.push(card("Installer l'application",
+          install.available ? h("p", null, "Ajoute-la à ton écran d'accueil ou à ton ordinateur : elle s'ouvre seule et marche hors connexion.")
+            : h("p", null, ios ? "Sur iPhone : bouton Partager, puis « Sur l'écran d'accueil »."
+              : native.inWebView ? "Tu es déjà dans l'application Android."
+              : "Sur ordinateur ou Android avec Chrome : menu du navigateur, puis « Installer l'application »."),
+          install.available ? btn("Installer", "download", () => install.prompt(), "primary") : null));
+      }
+    }
+    $("#device").replaceChildren(...items);
+  }
+
+  function legend() {
+    const keys = ["pending", "scheduled", "working", "confirming", "posted", "retrying", "failed"];
+    if (changed("legend", keys)) $("#legend-bot").replaceChildren(...legendItems(keys));
+  }
+
+  function render() {
+    modeCard();
+    tiles();
+    live();
+    recent();
+    past();
+    device();
+    legend();
+  }
+  return { render, tick: liveStatus };
+}

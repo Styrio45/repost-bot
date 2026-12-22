@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T04:48:03+01:00",
+ "updated": "2026-12-22T05:25:59+01:00",
  "mode": "phone",
  "queue": [
   {
@@ -39,8 +39,8 @@
   },
   {
    "at": "2026-12-24T16:00:00+01:00",
-   "title": "THE SALAMANDER PROPAGANDA EDIT",
-   "creator": "harkyn82"
+   "title": "Warhammer Emperor’s Children edit but flippin evil edition",
+   "creator": "averageduckenjoyer"
   },
   {
    "at": "2026-12-24T22:00:00+01:00",
@@ -90,7 +90,7 @@
   {
    "at": "2026-12-27T22:00:00+01:00",
    "title": "Warhammer 40k edit",
-   "creator": "thugwaffle72"
+   "creator": "_maasi_"
   },
   {
    "at": "2026-12-28T13:00:00+01:00",
@@ -104,15 +104,15 @@
   },
   {
    "at": "2026-12-28T22:00:00+01:00",
-   "title": "World Eaters",
-   "creator": "tsorby27"
+   "title": "Ohh Bobby G what would we do without your maths",
+   "creator": "rxstat"
   }
  ],
  "recent": [],
  "reserve": {
-  "ready": 165,
-  "later": 133,
-  "creators": 51
+  "ready": 157,
+  "later": 129,
+  "creators": 49
  },
  "times": [
   "13:00",

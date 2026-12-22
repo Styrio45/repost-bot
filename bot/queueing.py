@@ -9,7 +9,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from . import campaign, dedupe, incidents, manual, media, planned, status, variety
+from . import campaign, dedupe, incidents, manual, media, phonequeue, planned, status, variety
 from .posters import buffer
 from .state import save_history
 
@@ -117,6 +117,7 @@ def fill(cfg: dict, hist: dict, now_count: int = 0) -> None:
     print(f"Buffer connected to TikTok @{buffer.short(ch.get('name'))}"
           + (" (QUEUE PAUSED in Buffer!)" if ch.get("isQueuePaused") else ""))
     hist.setdefault("post_slots", [])
+    phonequeue.retire(cfg, hist)
     failed = check_sent(hist, org, cid)
 
     now = datetime.now(timezone.utc).replace(microsecond=0)
