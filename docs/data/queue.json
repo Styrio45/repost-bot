@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T05:25:54+01:00",
+ "updated": "2026-12-22T05:34:10+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -507,35 +507,6 @@
    "added": "2026-12-22T03:44:20+00:00"
   },
   {
-   "id": "t7718549533218688274",
-   "at": "2026-12-27T22:00:00+01:00",
-   "ts": 1798405200,
-   "state": "ready",
-   "title": "Warhammer 40k edit",
-   "creator": "_maasi_",
-   "caption": "Warhammer 40k edit\nAll credits to @_maasi_\n#astartes #wh40k #astraquantinutum40k #warhammer40k #warhammer40000",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7718549533218688274.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7718549533218688274.jpg",
-   "bytes": 10880706,
-   "sha256": "37f1f03e1f9877add1c5bccff51f8ca1fc326148b19452c89edd4be6107dd2eb",
-   "duration": 38.6,
-   "source": "https://www.tiktok.com/@_maasi_/video/7718549533218688274",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7718549533218688274",
-   "tags": "finally got the banner update | #astartes #warhammer40k #wh40k ",
-   "hashes": [
-    "c18f230e467636d7",
-    "d9a3dc8938638d6a",
-    "e1c3354f0639995e",
-    "929d9fc129d27c83",
-    "b1c73cd02c386f9c"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T04:24:59+00:00"
-  },
-  {
    "id": "t7705560599945612566",
    "at": "2026-12-28T13:00:00+01:00",
    "ts": 1798459200,
@@ -592,35 +563,6 @@
    "label": "warhammer",
    "fit_score": 100,
    "added": "2026-12-22T03:46:05+00:00"
-  },
-  {
-   "id": "t7668519585401834759",
-   "at": "2026-12-28T22:00:00+01:00",
-   "ts": 1798491600,
-   "state": "ready",
-   "title": "Ohh Bobby G what would we do without your maths",
-   "creator": "rxstat",
-   "caption": "Ohh Bobby G what would we do without your maths\nAll credits to @rxstat\n#robutegulliman #primarch #astraquantinutum40k #warhammer40k #warhammer40000",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7668519585401834759.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7668519585401834759.jpg",
-   "bytes": 13571687,
-   "sha256": "a6c46c0a5b4bb25ccda46fa7aa951b17a0d554107121c84275a1cc17454a73a8",
-   "duration": 34.0,
-   "source": "https://www.tiktok.com/@rxstat/video/7668519585401834759",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7668519585401834759",
-   "tags": "Ohh Bobby G what would we do without your maths #robutegulliman #warhammer40k #edit #trend #primarch ",
-   "hashes": [
-    "a1670f48a63fdae0",
-    "8565ca4eb54a6772",
-    "e19d1687c36071ed",
-    "8cb17b4ec5a4371a",
-    "cccc3333cccc3333"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T04:25:54+00:00"
   }
  ]
 }

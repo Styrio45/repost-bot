@@ -43,7 +43,7 @@ official_block:
              "fatshark", "darktide", "owlcatgames", "creativeassembly", "totalwar",
              "frontierdevelopments", "relicentertainment", "relic", "dawnofwar", "boltgungame",
              "secretlevel", "primevideo", "amazonprimevideo",
-             "tsorby27", "harkyn82"]             # their edits are made of official animations
+             "tsorby27", "harkyn82", "_maasi_"]  # their edits are made of official animations
   patterns: ["warhammer\\s*\\+", "warhammer\\s*plus", "\\btrailers?\\b", "\\bteasers?\\b",
              "\\bofficial\\b", "\\bcinematic trailer\\b", "\\bcinematics\\b", "\\bannouncement\\b", "\\breveal\\b",
              "astartes\\s*(ii|2)\\b", "astartes\\s*(episode|ep\\.?|part)\\s*\\d", "syama", "secret level",
