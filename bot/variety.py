@@ -73,10 +73,11 @@ def style(text: str) -> str:
     return "other"
 
 
-def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict]) -> str | None:
-    """Return why this clip would make the feed repetitive, or None if it's fine."""
+def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict], day: str | None = None) -> str | None:
+    """Return why this clip would make the feed repetitive, or None if it's fine.
+    day: the date it is chosen for (default: now)."""
     v = cfg.get("variety") or {}
-    now = datetime.now(timezone.utc)
+    now = datetime.fromisoformat(f"{day}T12:00:00+00:00") if day else datetime.now(timezone.utc)
     recent = posted[-v.get("topic_window_posts", 10):]
 
     # 1. same (or almost same) title as something already posted = recycled content
@@ -94,15 +95,15 @@ def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict]) ->
         if any(creator(p.get("uploader")) == c for p in today_picks):
             return f"creator {clip.get('uploader')} already picked today"
         for p in reversed(posted):
+            if creator(p.get("uploader")) != c:
+                continue
             try:
                 when = datetime.fromisoformat(p["posted_at"])
             except Exception:
                 continue
             if when.tzinfo is None:
                 when = when.replace(tzinfo=timezone.utc)
-            if now - when > timedelta(days=days):
-                break
-            if creator(p.get("uploader")) == c:
+            if abs(now - when) <= timedelta(days=days):     # before or after: some are queued for later
                 return f"creator {clip.get('uploader')} posted less than {days} days ago"
 
     # 3. keep the mix of styles: never two of the same style on one day,

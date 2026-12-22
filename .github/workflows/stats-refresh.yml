@@ -1,13 +1,15 @@
-name: Refresh app statistics (light)
+name: Refresh app data (TikTok)
 
+# Every 30 minutes: reads your TikTok profile, confirms the posts that are really online, moves
+# the ones that are not (bot/phonequeue.py) and refreshes the app's numbers (bot/appdata.py).
 on:
   schedule:
-    - cron: "*/20 * * * *"     # GitHub runs these "as soon as it can": usually every 20-60 min
+    - cron: "7,37 * * * *"     # every 30 minutes; GitHub starts these "as soon as it can", often later
   workflow_dispatch:
 
 concurrency:
-  group: stats
-  cancel-in-progress: true
+  group: daily-repost            # the same as daily-repost.yml: only one job writes at a time
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -18,21 +20,18 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main              # always the latest history, and only main is ever pushed
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q requests pyyaml
-      - name: Re-read the last 45 days of posts + followers
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Read your TikTok account and check the queue
         env:
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          LIGHT: "1"
-        run: python scripts/analyze_instagram.py
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: if [ -n "$BUFFER_API_KEY" ]; then python -m bot.appdata; else python -m bot.phonequeue --check; fi
       - name: Save
-        run: |
-          git config user.name "repost-bot"
-          git config user.email "repost-bot@users.noreply.github.com"
-          git add docs/stats.json
-          git diff --cached --quiet && exit 0
-          git commit -q -m "App statistics refresh"
-          for i in 1 2 3 4; do git pull --rebase -q -X theirs origin main && git push -q origin HEAD:main && break; sleep $((i*5)); done
+        if: ${{ !cancelled() }}                   # keeps what was read even if one file had a problem
+        run: bash scripts/save_history.sh

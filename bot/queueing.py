@@ -71,9 +71,41 @@ def check_sent(hist: dict, org_id: str, channel_id: str) -> int:
     return failed
 
 
+def choose(cfg: dict, hist: dict, plan: list, slot: datetime, planned_ok: bool = True,
+           extra: list | None = None, exclude: set | None = None, cands: list | None = None):
+    """The clip for one slot: the one you planned, else the best of the reserve that fits that
+    day. Returns (clip, planned entry or None), or (None, None)."""
+    from .main import WORK, pick_clips
+    extra = extra or []
+    entry = planned.due(plan, slot) if planned_ok else None
+    clip = None
+    if entry:
+        try:
+            clip = planned.prepare(entry, WORK)
+        except Exception as e:
+            print(f"planned clip failed ({str(e)[:200]}): a searched clip takes the slot")
+            entry = None
+    if clip:                        # even planned: never official, never LichkeanVO, never a repeat
+        d = cfg["dedupe"]
+        why = "official or blocked creator" if variety.blocked(dict(cfg, off_topic={}), clip) else \
+            "already posted" if dedupe.is_duplicate(clip["hashes"], hist["posted"] + extra, d["frame_distance"],
+                                                    d["matching_frames"]) else ""
+        if not why:
+            return clip, entry
+        print(f"planned clip skipped ({why}): a searched clip takes the slot")
+        entry.update(done=True, result="skipped", skipped=why)
+        planned.save(plan)
+        entry = None
+    picked = pick_clips(cfg, hist, 1, day=slot.astimezone(ZoneInfo(cfg["timezone"])).date().isoformat(),
+                        extra=manual.as_history_entries() + planned.history_entries(plan) + extra,
+                        exclude=exclude, cands=cands)
+    save_history(hist)
+    return (picked[0], None) if picked else (None, None)
+
+
 def fill(cfg: dict, hist: dict, now_count: int = 0) -> None:
     """Top up the queue. now_count > 0: publish that many clips right away, one minute apart."""
-    from .main import WORK, build_caption, pick_clips
+    from .main import WORK, build_caption
     tk = cfg["targets"]["tiktok"]
     try:
         ch = buffer.tiktok_channel(tk.get("account", ""))
@@ -92,7 +124,7 @@ def fill(cfg: dict, hist: dict, now_count: int = 0) -> None:
     if now_count:
         slots = [now + timedelta(minutes=2 + k) for k in range(min(now_count, 5))]
     else:
-        room = max(tk.get("queue_size", 9) - len(queued), 0)        # Buffer free: 10 at most
+        room = max(min(tk.get("queue_size", 9), 9) - len(queued), 0)     # Buffer free: 10 at most
         slots = free_slots(cfg, hist, queued, now)[:room]
     plan = planned.load()
     if not now_count:                                           # posts you planned at other times
@@ -111,30 +143,10 @@ def fill(cfg: dict, hist: dict, now_count: int = 0) -> None:
     for slot in slots:
         local = slot.astimezone(ZoneInfo(cfg["timezone"]))
         day = local.date().isoformat()
-        entry = None if now_count or slot in asap else planned.due(plan, slot)
-        try:
-            clip = planned.prepare(entry, WORK) if entry else None
-        except Exception as e:
-            print(f"planned clip failed ({str(e)[:200]}): a searched clip takes the slot")
-            clip, entry = None, None
-        if clip:                    # even planned: never official, never LichkeanVO, never a repeat
-            d = cfg["dedupe"]
-            why = "official or blocked creator" if variety.blocked(dict(cfg, off_topic={}), clip) else \
-                "already posted" if dedupe.is_duplicate(clip["hashes"], hist["posted"], d["frame_distance"],
-                                                        d["matching_frames"]) else ""
-            if why:
-                print(f"planned clip skipped ({why}): a searched clip takes the slot")
-                entry.update(done=True, result="skipped", skipped=why)
-                planned.save(plan)
-                clip, entry = None, None
+        clip, entry = choose(cfg, hist, plan, slot, planned_ok=not now_count and slot not in asap)
         if not clip:
-            picked = pick_clips(cfg, hist, 1, day=day,
-                                extra=manual.as_history_entries() + planned.history_entries(plan, entry))
-            save_history(hist)
-            if not picked:
-                print("no clip available for this slot")
-                break
-            clip = picked[0]
+            print("no clip available for this slot")
+            break
         caption = build_caption(cfg, clip, "tiktok")[1]
         try:
             video = media.make_vertical(clip["path"])

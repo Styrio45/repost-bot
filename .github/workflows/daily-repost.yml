@@ -1,17 +1,16 @@
 name: Daily repost
 
 on:
-  schedule:                      # Buffer only (UTC): check each post after its time, replace a failed
-    - cron: "17 7 * * *"         # one, keep the queue full. Backup to cron-job.org.
+  schedule:                      # (UTC) keeps a week of clips ready in the queue; delays don't matter
+    - cron: "17 7 * * *"
     - cron: "20 12 * * *"
     - cron: "20 15 * * *"
     - cron: "20 21 * * *"
-  # Triggered by cron-job.org (15:40 and 21:40 Paris) and by hand. The GitHub timer above is only
-  # used with Buffer: runs never wait then, so its delays don't matter.
+  # Also triggered by cron-job.org (15:40 and 21:40 Paris) and by hand.
   workflow_dispatch:
     inputs:
       mode:
-        description: "dry-run = no posting · upload-test = upload to Instagram without publishing · now = post immediately · scheduled = wait for 12:00"
+        description: "dry-run = no posting · upload-test = upload to Instagram without publishing · now = post immediately · scheduled = check the posts and fill the queue"
         type: choice
         options: [dry-run, upload-test, tiktok-test, now, scheduled, planned]
         default: dry-run
@@ -20,7 +19,7 @@ on:
         required: false
         default: ""
       count:
-        description: "With now: how many clips to send, one minute apart (max 5)"
+        description: "With now: how many extra clips to put in the queue for right now (max 5)"
         required: false
         default: "1"
 

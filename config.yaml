@@ -32,7 +32,7 @@ off_topic:
     - "#(dexter\\w*|brianmoser\\w*|skiing|dune\\d*\\b|kpopdemon\\w*|asoiaf|aknightofthesevenkingdoms|theodyssey)"
     - "#(warhammerfantasy|totalwar\\w*|warhammeraos|aos\\b|\\w*oldworld|flesheater\\w*|grandcathay|kislev|brettonia|vermintide\\w*|ogres\\b)|age\\s*of\\s*sigmar"
     - "#(dawnofwar\\w*|dow\\d?\\b|\\w*gameplay|darktideedit)|boltgun edit|space\\s*marine\\s*2 edit"
-    - "video isn.?t mine|not my video|#reaction\\b"
+    - "video isn.?t mine|not my video|#reaction\\b|non.?warhammer"
     - "#[а-яё]+|lindsay\\s*clancy"
 
 official_block:
@@ -229,7 +229,8 @@ style:
       world eater: 12    # your 22:46 post (World Eaters vs Iron ...): 12.6k likes in 13 h
       iron warrior: 8
       iron hand: 8
-    randomness: 50   # 0 = always the "best" first; higher = more variety and exploration
+    views: 15        # clips that already have many views first: +15 for each ×10 (10 000 views = 0)
+    randomness: 30   # 0 = always the "best" first; higher = more variety and exploration
   # Used in free mode (claude.enabled: false): a clip needs at least one keyword
   # in its title/description, and none of the excluded words.
   keywords: ["warhammer", "40k", "40000", "space marine", "astartes", "imperium", "emperor",
@@ -310,9 +311,12 @@ targets:
                                    # draft = inbox only (TikTok does not let the caption be pre-filled)
                                    # direct = direct post only (private until TikTok approves the app)
     credit_format: "All credits to @{username}"   # @mention = clickable, the creator is notified
-    # With the BUFFER_API_KEY secret, Buffer publishes each post publicly by itself (no drafts)
+    # Your own queue (docs/data/queue.json): the Android app reminds you at each time and opens
+    # TikTok with the video and the caption. (With the optional secret BUFFER_API_KEY, Buffer
+    # publishes by itself instead.)
     account: astraquantinutum40k   # never post on another account
-    queue_size: 9                  # posts waiting in Buffer (its free plan allows 10)
+    queue_size: 21                 # clips ready in advance: 21 = a week
+    goal_days: 190                 # 3 posts a day for 190 days (progress shown in the app)
     max_hashtags: 5                # TikTok only makes 5 clickable
     keep_hashtags: ["#astraquantinutum40k", "#warhammer40k"]   # always; then the creator's
     privacy: PUBLIC_TO_EVERYONE    # unaudited TikTok apps must use SELF_ONLY

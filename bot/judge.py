@@ -120,26 +120,9 @@ def judge_trusted(cfg: dict, clip: dict) -> dict:
             "reason": f"official Warhammer {good[0]}", "caption": caption}
 
 
-def clean_caption(clip: dict, limit: int = 120) -> str:
-    """Short, clean caption from the original post.
+def clean_caption(clip: dict) -> str:
+    """The creator's title without the noise ("" when there is none: see bot/captions.py)."""
+    from . import captions
+    return captions.clean(clip)
 
-    Keeps the first meaningful part (before '|', a new line or ' - '), drops
-    hashtags, '...', and the creator's chatter ("repost cause it flopped",
-    "follow for more"...). Never ends on a cut word.
-    """
-    import re
-    title, desc = clip.get("title") or "", clip.get("description") or ""
-    text = desc if (clip.get("platform") == "tiktok" or title.rstrip().endswith(("...", "…"))) and desc else title
-    text = re.sub(r"#\S*", "", text)
-    text = re.sub(r"\(?\s*\b(full (version|video|vid|animation)|watch (it )?(here|on \w+))\s*:?\s*(https?://|www\.)\S+", "", text, flags=re.I)
-    text = re.sub(r"(https?://|www\.)\S+", "", text)          # no links in a caption
-    chatter = re.compile(r"\b(repost|reposted|flopp|follow|like and|subscribe|link in bio|part \d|credit|"
-                         r"sound|song|music|edit by|my edit|low effort|tiktok|fyp|bullsh)", re.I)
-    parts = [p.strip(" -|·:,") for p in re.split(r"\s*\|\s*|\n+|\s+-\s+", text)]
-    parts = [p for p in parts if p and not chatter.search(p)]
-    text = parts[0] if parts else ""
-    text = re.sub(r"(\.\.\.|…)\s*$", "", text)
-    text = re.sub(r"\s+", " ", text).strip(" -|·")
-    if len(text) > limit:
-        text = text[:limit].rsplit(" ", 1)[0]
-    return text
+
