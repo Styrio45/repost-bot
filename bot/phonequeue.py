@@ -130,28 +130,28 @@ def _norm(text: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", (text or "").lower()))
 
 
-def match(item: dict, videos: list[dict]) -> dict | None:
-    """The video of your profile that is this clip, or None. Only videos newer than the clip's
-    arrival in the queue count."""
-    since = _when(item["added"]) - timedelta(minutes=10)
-    want, best = _norm(item["caption"]), (0.0, None)
-    for v in videos:
-        if _when(v["t"]) < since:
-            continue
-        text = _norm(v.get("title"))                        # TikTok may only give the start of it
-        like = max(SequenceMatcher(None, w, text, autojunk=False).ratio()
-                   for w in (want, want[:len(text)])) if text else 0.0
-        same_length = bool(v.get("duration")) and abs(v["duration"] - item["duration"]) <= 1.5
-        credit = bool(item["creator"]) and _norm(item["creator"]) in text
-        if same_length and (credit or like >= 0.4):
-            like = max(like, 0.9)
-        elif same_length and not text:                      # published without any caption
-            like = max(like, 0.62)
-        elif not same_length and v.get("duration") and like < 0.85:
-            continue                                        # another clip of the same creator
-        if like > best[0]:
-            best = (like, v)
-    return best[1] if best[0] >= 0.6 else None
+def likeness(item: dict, video: dict) -> float:
+    """How much a video of your profile looks like this clip (0 = another video). The hashtags
+    don't count: every caption has almost the same ones."""
+    if _when(video["t"]) < _when(item["added"]) - timedelta(minutes=10):
+        return 0.0                                          # older than the clip's arrival in the queue
+    raw, text = (video.get("title") or "").lower(), _norm(video.get("title"))
+    if re.fullmatch(r"tiktok video \d+", text):             # what yt-dlp writes for an empty caption
+        raw = text = ""
+    title = _norm(item["title"])
+    head = re.split(r"\ball credits? to\b", text)[0].strip()   # its own title line
+    same_title = max([SequenceMatcher(None, x, y, autojunk=False).ratio() for x, y in
+                      ((title, head), (title, text[:len(title)]))]
+                     + [SequenceMatcher(None, title[:len(head)], head, autojunk=False).ratio()] * (len(head) >= 12)
+                     ) if title and text else 0.0
+    credit = bool(item["creator"]) and bool(re.search(rf"(?<![\w.]){re.escape(item['creator'].lower())}(?!\w)", raw))
+    gap = abs(video["duration"] - item["duration"]) if video.get("duration") else 99
+    same_length, late = gap <= 1.5, (_when(video["t"]) - _when(item["at"])).total_seconds() / 3600
+    if not (credit and (same_length or same_title >= 0.75) or same_title >= 0.75 and same_length
+            or same_title >= 0.9 and len(title) >= 8 or not text and same_length and -1 <= late <= 12):
+        return 0.0
+    return (2 * credit + 2 * same_title * (same_title >= 0.75) + (1.5 - gap / 3) * same_length
+            + 0.5 / (1 + abs(late) / 6))                    # twins: the one planned at that time
 
 
 def confirm(cfg: dict, hist: dict, q: dict, profile: dict | None, now: datetime) -> int:
@@ -161,15 +161,21 @@ def confirm(cfg: dict, hist: dict, q: dict, profile: dict | None, now: datetime)
     tz = ZoneInfo(cfg["timezone"])
     free = [v for v in profile["videos"] if str(v["id"]) not in
             {str((p.get("results") or {}).get("tiktok", "")) for p in hist["posted"]}]
+    pairs = sorted(((likeness(i, v), n, i, v) for i in waiting(q) for n, v in enumerate(free)),
+                   key=lambda x: (-x[0], x[2]["ts"], x[1]))
+    found, used = {}, set()                                 # the surest pairs first, each video once
+    for score, n, i, v in pairs:
+        if score and i["id"] not in found and n not in used:
+            found[i["id"]] = v
+            used.add(n)
     n = 0
     for i in sorted(waiting(q), key=lambda i: i["ts"]):
-        v = match(i, free)
+        v = found.get(i["id"])
         if not v:
             seen_after = _when(i["at"]) + timedelta(minutes=30)
             if now >= seen_after and _when(i.get("checked") or i["added"]) < seen_after:
                 i["checked"] = now.isoformat(timespec="seconds")   # the profile was read after its slot: not there
             continue
-        free.remove(v)
         i.update(state="published", link=v["link"], published_at=v["t"])
         hist["posted"].append({
             "key": i["key"], "url": i["source"], "title": i["title"], "uploader": i["creator"],
@@ -226,6 +232,34 @@ def free_slots(cfg: dict, hist: dict, q: dict, now: datetime, days: int) -> list
             not any(abs((s - t).total_seconds()) < 45 * 60 for t in taken)]
 
 
+def make_room(cfg: dict, hist: dict, q: dict, plan: list, now: datetime) -> None:
+    """A clip you planned yourself keeps its time: the bot's clip that has it goes to a later slot."""
+    for e in plan:
+        if e.get("done") or not now < planned.at(e) < now + timedelta(days=8):
+            continue
+        for i in waiting(q):
+            if abs(i["ts"] - planned.at(e).timestamp()) < 60 and i.get("label") != "planned":
+                new = next(iter(free_slots(cfg, hist, q, now, days=60)), None)
+                if new:
+                    i.update(at=new.isoformat(timespec="seconds"), ts=int(new.timestamp()))
+                    print(f"moved to {new:%d/%m %H:%M}, its time is for your planned clip: {i['key']}")
+
+
+def retire(cfg: dict, hist: dict) -> None:
+    """Buffer publishes from now on: the clips waiting here go back to the reserve, so that none
+    is published twice."""
+    q = load()
+    if not waiting(q):
+        return
+    print(f"Buffer took over: {len(waiting(q))} clips leave the phone queue")
+    q["items"] = [i for i in q["items"] if i["state"] == "published"]
+    save(cfg, hist, q)
+    try:
+        Release().clean(q)
+    except Exception as e:                                  # only housekeeping
+        print(f"old videos not deleted: {str(e)[:150]}")
+
+
 def add(cfg: dict, q: dict, rel: "Release", clip: dict, slot: datetime) -> dict:
     """Stores the clip's video and puts the clip in the queue."""
     from .main import build_caption
@@ -256,14 +290,15 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
     from .main import WORK
     from .queueing import choose
     tz = ZoneInfo(cfg["timezone"])
+    plan = planned.load()
     if now_count:
         slots = [now + timedelta(minutes=1 + k) for k in range(min(now_count, 5))]
     else:
         size = cfg["targets"]["tiktok"].get("queue_size", 21)
         room = max(size - len(waiting(q)), 0)
         slots = free_slots(cfg, hist, q, now, days=size // len(cfg["post_times"]) + 1)[:room]
-    plan = planned.load()
     if not now_count:                                       # posts you planned at other times
+        make_room(cfg, hist, q, plan, now)
         taken = slots + [_when(i["at"]) for i in q["items"]]
         slots = sorted(slots + [t for t in (planned.at(e) for e in plan if not e.get("done"))
                                 if now < t < now + timedelta(days=8)
@@ -315,6 +350,11 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
     save(cfg, hist, q)
     save_history(hist)
     failures = fill(cfg, hist, q, now, now_count) if prepare else 0
+    if prepare and len(waiting(q)) < 2 * len(cfg["post_times"]):      # less than two days ahead
+        print(f"::warning::only {len(waiting(q))} clips left in the queue")
+        status.update(now.astimezone(ZoneInfo(cfg["timezone"])).replace(hour=0, minute=0, second=0), "failed",
+                      "La file se vide", detail=f"{len(waiting(q))} clips prêts seulement")
+        failures += 1
     try:
         if prepare:
             Release().clean(q)
