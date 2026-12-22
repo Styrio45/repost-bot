@@ -1,13 +1,6 @@
 {
- "updated": "2026-12-22T15:20:24+00:00",
+ "updated": "2026-12-22T15:31:03+00:00",
  "slots": {
-  "2026-12-16T22:00:00+01:00": {
-   "state": "failed",
-   "updated": "2026-12-16T23:03:19+00:00",
-   "title": "my chaos termies so far, lots of fun with the iron warriors one. not so much the world eaters one :p",
-   "creator": "xaratangasrevenge",
-   "detail": "Instagram (Meta) refuse les vidéos à cause d'une panne de son côté, pas à cause du clip"
-  },
   "2026-12-17T16:00:00+01:00": {
    "state": "failed",
    "updated": "2026-12-17T17:04:23+00:00",
@@ -278,6 +271,13 @@
    "title": "Chad Emprah does what Chad Emprah wants",
    "creator": "royalke.40k",
    "detail": "prêt : à publier depuis ton application"
+  },
+  "2026-12-29T16:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-22T15:31:03+00:00",
+   "title": "Devastation of Baal: Dante meets Gulliman",
+   "creator": "scaraboccult",
+   "detail": "prêt : partira tout seul"
   }
  }
 }
