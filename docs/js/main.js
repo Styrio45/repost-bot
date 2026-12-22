@@ -1,4 +1,4 @@
-// Entry point: tabs, clock, connection pill, data updates, the Android hooks and the service worker.
+// Entry point: the two spaces (TikTok, Snapchat) and their tabs, clock, connection pill, data updates, the Android hooks and the service worker.
 import { $, fmtDayLong, fmtClock, ago, reducedMotion } from "./util.js";
 import { fillIcons } from "./icons.js";
 import { data, subscribe, start, loadArchive, refreshFiles } from "./data.js";
@@ -7,10 +7,13 @@ import { clipList, prune } from "./clips.js";
 import { createPublish } from "./publish.js";
 import { createStats } from "./stats.js";
 import { createBot } from "./bot.js";
+import { createSnap } from "./snap.js";
 import { refreshClip } from "./sheet.js";
 import * as notify from "./notify.js";
 
-const TABS = ["publier", "stats", "bot", "archive"];
+const SPACES = { tiktok: ["publier", "stats", "bot", "archive"], snap: ["anime", "foot"] };
+const TABS = Object.values(SPACES).flat(), spaceOf = tab => Object.keys(SPACES).find(s => SPACES[s].includes(tab));
+const last = {};                                // the tab you left in each space
 let current = null, deferredInstall = null;
 
 /* ---------- install button (Chrome on computer and Android) ---------- */
@@ -29,7 +32,7 @@ addEventListener("appinstalled", () => { deferredInstall = null; update(); });
 
 fillIcons();
 const publish = createPublish();
-const bot = createBot({ install });
+const bot = createBot({ install }), snap = createSnap();
 let tiktok = null, archive = null;
 
 /* ---------- statistics views (built on first visit) ---------- */
@@ -59,6 +62,7 @@ function update() {
     queued = 0;
     if (current === "publier") publish.render();
     if (current === "bot") bot.render();
+    if (spaceOf(current) === "snap") snap.render(current);
     refreshClip();
   }, 0);
 }
@@ -69,6 +73,7 @@ function reminders() {
 subscribe(kind => {
   if (kind === "tiktok") feedTikTok();
   if (kind === "insta") feedArchive();
+  if (kind === "snap") update();
   if (["queue", "bot", "live", "app", "tiktok"].includes(kind)) {
     if (kind === "queue") prune();
     if (!native.available) { notify.check(data); reminders(); }   // the app notifies by itself
@@ -82,11 +87,14 @@ addEventListener("astra:clips", update);
 function show(tab) {
   if (!TABS.includes(tab)) tab = "publier";
   if (tab === current) return;
-  current = tab;
+  const space = spaceOf(tab);
+  current = last[space] = tab;
   document.documentElement.dataset.tab = tab;
+  for (const b of document.querySelectorAll(".spaces button")) b.setAttribute("aria-pressed", String(b.dataset.space === space));
   for (const t of TABS) {
     const panel = $("#panel-" + t), button = $("#tab-" + t);
     panel.hidden = t !== tab;
+    button.hidden = spaceOf(t) !== space;
     button.setAttribute("aria-selected", String(t === tab));
     button.tabIndex = t === tab ? 0 : -1;
   }
@@ -108,6 +116,7 @@ function show(tab) {
     loadArchive();
   } else archive?.setActive(false);
   if (tab === "bot") bot.render();
+  if (space === "snap") snap.render(tab);
 }
 
 function go(tab) {
@@ -126,9 +135,13 @@ tablist.addEventListener("keydown", e => {
   const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
   if (!step) return;
   e.preventDefault();
-  const next = TABS[(TABS.indexOf(current) + step + TABS.length) % TABS.length];
+  const tabs = SPACES[spaceOf(current)], next = tabs[(tabs.indexOf(current) + step + tabs.length) % tabs.length];
   go(next);
   $("#tab-" + next).focus();
+});
+$(".spaces").addEventListener("click", e => {
+  const b = e.target.closest("[data-space]");
+  if (b && b.dataset.space !== spaceOf(current)) go(last[b.dataset.space] || SPACES[b.dataset.space][0]);
 });
 $(".brand").addEventListener("click", e => { e.preventDefault(); go("publier"); });
 

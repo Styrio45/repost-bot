@@ -10,7 +10,7 @@ import { createOrbit } from "./orbit.js";
 import { openClip } from "./sheet.js";
 import { statusPill, legendItems, whenText, countdownText, titleOf, clipMeta, thumbnail, captionEditor, clipActions, fileState, stepsBar, inApp } from "./ui.js";
 import * as notify from "./notify.js";
-import { createSteps, outLink, BUFFER, SECRETS } from "./steps.js";
+import { createSteps, tiktokSteps, outLink, BUFFER, SECRETS } from "./steps.js";
 
 const DEFAULT_TIMES = ["13:00", "16:00", "22:00"];
 const SEEN_DELAY = 2 * 3600_000;          // time the bot needs to see a post on the profile
@@ -19,7 +19,10 @@ const weekdayShort = new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", weekday
 
 export function createPublish() {
   const hero = $("#hero"), dock = $("#dock"), week = $("#week"), agenda = $("#agenda"), banners = $("#banners");
-  const orbit = createOrbit($("#orbit"), { onSelect: pickSlot }), steps = createSteps();
+  const orbit = createOrbit($("#orbit"), { onSelect: pickSlot }), steps = createSteps({
+    box: $("#setup"), list: tiktokSteps, open: "astra.stepsOpen", done: "Tout est fait : tes vidéos partent toutes seules", checked: "Le bot vérifie à son prochain passage.",
+    foot: "Pourquoi Buffer ? TikTok n'autorise la publication automatique en public qu'aux applications qu'il a validées. Buffer en fait partie, gratuitement.",
+  });
   const detail = $("#orbit-detail");
   let heroKey = null, parts = null, editor = null, target = null, slots = [], selected = null;
   const sig = { dock: "", agenda: "", week: "", orbit: "", banners: "", legend: "", challenge: "", account: "" };

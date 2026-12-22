@@ -1014,6 +1014,14 @@ def real_page() -> None:
             shot(f"real-page-{tab}-3d")
             drawn[tab] = int(server.js(f"{view}.parentNode.dataset.frames || 0"))
     check("real page: your finger opens each tab", opened == tabs, opened)
+    there = []
+    for target in ("[data-space=snap]", "#tab-foot", "[data-space=tiktok]"):
+        touch_page(target)
+        time.sleep(2)
+        there.append(server.js("document.documentElement.dataset.tab"))
+        shot("real-page-space-" + there[-1])
+    check("real page: your finger opens Snapchat, its two accounts, then TikTok again",
+          there == ["anime", "foot", tabs[-1]], there)
     flat = server.js("document.querySelector('#orbit').dataset.mode") == "flat"
     if flat:
         note("SKIP", "real page: the 3D is drawn", "no WebGL 2 in this virtual phone: the page shows its flat drawing")

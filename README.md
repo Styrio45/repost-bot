@@ -17,12 +17,15 @@ Le bot prépare tout à l'avance sur GitHub, Buffer publie. Aucun ordinateur à 
    des 3 prochains jours. Ils partent seuls, en public, même si GitHub s'arrête. Buffer garde 10 posts
    en attente au maximum : le bot complète à chaque passage. Un clip refusé par TikTok est remplacé.
    **À faire une fois** : ajouter TikTok dans Buffer, y créer une clé, la mettre dans le secret GitHub
-   `BUFFER_API_KEY` (la page « Publier » de l'application guide en 4 étapes). La clé dure 1 an.
+   `BUFFER_API_KEY` (la page « Publier » de l'application montre ces étapes et les coche). La clé dure 1 an.
    Sans cette clé, ou si Buffer s'arrête, l'application te prévient à l'heure exacte et ouvre TikTok
    avec la vidéo ; la légende est déjà copiée.
 5. **Vérification** : le téléphone, puis le bot, regardent ton profil public. Vu en ligne = confirmé.
 
 ## Application Android
+
+En haut de la page, on choisit TikTok (Warhammer) ou Snapchat (comptes animé et football). Snapchat
+n'est pas encore relié : ses étapes sont dans `docs/data/snap.json`.
 
 [Télécharger AstraPosts.apk](https://github.com/Styrio45/repost-bot/releases/download/app/AstraPosts.apk).
 À partir de la version 3.1, elle s'installe ses nouvelles versions toute seule (Android 12 et plus ; avant,

@@ -1,0 +1,7 @@
+{
+ "accounts": [
+  {"id": "anime", "name": "", "seen": false, "linked": false},
+  {"id": "foot", "name": "", "seen": false, "linked": false}
+ ],
+ "setup": {"tool": false, "key": false, "given": false}
+}

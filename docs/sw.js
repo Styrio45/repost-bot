@@ -4,13 +4,13 @@ const VERSION = "astra-v1";
 const SHELL = [
   "status.html", "app.css", "manifest.json",
   "js/main.js", "js/util.js", "js/icons.js", "js/data.js", "js/native.js", "js/clips.js", "js/slots.js", "js/notify.js",
-  "js/publish.js", "js/sheet.js", "js/ui.js", "js/stats.js", "js/bot.js", "js/charts.js",
+  "js/publish.js", "js/steps.js", "js/snap.js", "js/sheet.js", "js/ui.js", "js/stats.js", "js/bot.js", "js/charts.js",
   "js/stage.js", "js/orbit.js", "js/skyline.js",
   "vendor/three-0.188.0.min.js",
   "app-icon-192.png", "app-icon-512.png", "app-icon-180.png",
 ];
 // may not exist yet: cached only when they do
-const DATA = ["data/queue.json", "data/bot.json", "data/tiktok.json", "stats.json"];
+const DATA = ["data/queue.json", "data/bot.json", "data/tiktok.json", "data/snap.json", "stats.json"];
 const TIMEOUT = 5000;
 
 self.addEventListener("install", event => {

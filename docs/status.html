@@ -33,12 +33,19 @@
     <button type="button" role="tab" id="tab-stats" data-tab="stats" aria-controls="panel-stats" aria-selected="false" tabindex="-1"><svg data-icon="chart"></svg><span>Stats</span></button>
     <button type="button" role="tab" id="tab-bot" data-tab="bot" aria-controls="panel-bot" aria-selected="false" tabindex="-1"><svg data-icon="robot"></svg><span>Bot</span></button>
     <button type="button" role="tab" id="tab-archive" data-tab="archive" aria-controls="panel-archive" aria-selected="false" tabindex="-1"><svg data-icon="archive"></svg><span>Archive</span></button>
+    <button type="button" role="tab" id="tab-anime" data-tab="anime" aria-controls="panel-anime" aria-selected="false" tabindex="-1" hidden><svg data-icon="star"></svg><span>Animé</span></button>
+    <button type="button" role="tab" id="tab-foot" data-tab="foot" aria-controls="panel-foot" aria-selected="false" tabindex="-1" hidden><svg data-icon="ball"></svg><span>Football</span></button>
   </nav>
   <div class="conn" id="conn" role="status" data-state="loading"><i></i><span>Connexion…</span></div>
 </header>
 
 <main id="main">
   <noscript><p class="empty">Active JavaScript pour voir le tableau de bord.</p></noscript>
+
+  <div class="spaces" role="group" aria-label="Réseau">
+    <button type="button" data-space="tiktok" aria-pressed="true"><svg data-icon="play"></svg><span>TikTok <small>Warhammer</small></span></button>
+    <button type="button" data-space="snap" aria-pressed="false"><svg data-icon="camera"></svg><span>Snapchat <small>2 comptes</small></span></button>
+  </div>
 
   <!-- ===== File de publication ===== -->
   <section class="panel" id="panel-publier" role="tabpanel" aria-labelledby="tab-publier">
@@ -112,6 +119,10 @@
     <h1 class="sr-only">Archive Instagram</h1>
     <div id="archive-root"></div>
   </section>
+
+  <!-- ===== Snapchat : une page par compte ===== -->
+  <section class="panel" id="panel-anime" role="tabpanel" aria-labelledby="tab-anime" hidden></section>
+  <section class="panel" id="panel-foot" role="tabpanel" aria-labelledby="tab-foot" hidden></section>
 </main>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>

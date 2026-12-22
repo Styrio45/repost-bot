@@ -9,7 +9,7 @@ const FILES_EVERY = 5 * 60_000;
 
 /** undefined = not loaded yet, null = not available */
 export const data = {
-  tiktok: undefined, bot: undefined, insta: undefined, queue: undefined, app: undefined,
+  tiktok: undefined, bot: undefined, insta: undefined, queue: undefined, app: undefined, snap: undefined,
   live: null, liveAt: 0, liveError: null, liveNextAt: 0,
 };
 
@@ -96,6 +96,11 @@ function normQueue(raw) {
 
 const normApp = raw => ({ version: num(raw.version), url: safeUrl(raw.url) || "" });
 
+const normSnap = raw => ({
+  setup: obj(raw.setup), stopped: str(raw.stopped),
+  accounts: list(raw.accounts).map(a => ({ id: str(a.id), name: str(a.name).replace(/^@/, ""), seen: a.seen === true, linked: a.linked === true })),
+});
+
 function normInsta(raw) {
   const p = obj(raw.profile);
   return {
@@ -161,7 +166,7 @@ let filesAt = 0;
 export function refreshFiles() {
   filesAt = Date.now();
   const files = [loadFile("queue", "data/queue.json", normQueue), loadFile("bot", "data/bot.json", normBot),
-    loadFile("tiktok", "data/tiktok.json", normTikTok)];
+    loadFile("tiktok", "data/tiktok.json", normTikTok), loadFile("snap", "data/snap.json", normSnap)];
   // only the Android app cares about its own updates (avoids a 404 in browsers)
   if (native.available || native.inWebView) files.push(loadFile("app", "data/app.json", normApp));
   return Promise.all(files);
