@@ -1,11 +1,17 @@
 {
- "updated": "2026-12-22T04:26:54+01:00",
+ "updated": "2026-12-22T04:28:54+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
   "16:00",
   "22:00"
  ],
+ "goal": {
+  "start": "2026-12-22",
+  "days": 190,
+  "per_day": 3,
+  "done": 0
+ },
  "items": [
   {
    "id": "t7694702859257990413",
@@ -41,9 +47,9 @@
    "at": "2026-12-22T16:00:00+01:00",
    "ts": 1797951600,
    "state": "ready",
-   "title": "request @Will Clarke :)",
+   "title": "Fulgrim edit",
    "creator": "primarchs.on.top",
-   "caption": "request @Will Clarke :)\nAll credits to @primarchs.on.top\n#wahammer40k #warhammercommunity #fulgrimwarhammer #astraquantinutum40k #warhammer40k",
+   "caption": "Fulgrim edit\nAll credits to @primarchs.on.top\n#wahammer40k #warhammercommunity #fulgrimwarhammer #astraquantinutum40k #warhammer40k",
    "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7709552816229993749.mp4",
    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7709552816229993749.jpg",
    "bytes": 12809174,
@@ -157,9 +163,9 @@
    "at": "2026-12-23T22:00:00+01:00",
    "ts": 1798059600,
    "state": "ready",
-   "title": "I need a hero 🗣🔥 (special 400 followers)  . ultramarines edit (nightl...",
+   "title": "I need a hero 🗣🔥",
    "creator": "doodxyy",
-   "caption": "I need a hero 🗣🔥 (special 400 followers)  . ultramarines edit (nightl...\nAll credits to @doodxyy\n#warhammer #warhammeredit #spacemarines #astraquantinutum40k #warhammer40k",
+   "caption": "I need a hero 🗣🔥\nAll credits to @doodxyy\n#warhammer #warhammeredit #spacemarines #astraquantinutum40k #warhammer40k",
    "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7689760237607193878.mp4",
    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7689760237607193878.jpg",
    "bytes": 14783740,

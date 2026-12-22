@@ -5,12 +5,18 @@ import subprocess
 from pathlib import Path
 
 
+class NoVideo(Exception):
+    """The file only has sound: a TikTok photo post."""
+
+
 def probe(path: str) -> dict:
     out = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0",
          "-show_entries", "stream=width,height:format=duration", "-of", "json", path],
         capture_output=True, text=True, check=True).stdout
     j = json.loads(out)
+    if not j.get("streams"):
+        raise NoVideo("photo post, not a video")
     s = j["streams"][0]
     return {"width": int(s["width"]), "height": int(s["height"]),
             "duration": float(j["format"]["duration"])}

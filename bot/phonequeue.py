@@ -274,17 +274,19 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
     rel, failures, bad = Release(), 0, set()
     cands = pool.candidates(cfg, hist)
     for slot in slots:
-        clip, entry = choose(cfg, hist, plan, slot, planned_ok=not now_count, cands=cands,
-                             extra=as_history_entries(q), exclude=bad | {i["key"] for i in q["items"]})
-        if not clip:
-            print("no clip available for this slot")
-            break
+        clip = None
         try:
+            clip, entry = choose(cfg, hist, plan, slot, planned_ok=not now_count, cands=cands,
+                                 extra=as_history_entries(q), exclude=bad | {i["key"] for i in q["items"]})
+            if not clip:
+                print("no clip available for this slot")
+                break
             item = add(cfg, q, rel, clip, slot)
         except Exception as e:
-            print(f"not queued {clip['key']}: {str(e)[:300]}")
+            print(f"not queued {clip['key'] if clip else 'for this slot'}: {str(e)[:300]}")
             incidents.record("queue", str(e)[:200], "unresolved")
-            bad.add(clip["key"])
+            if clip:
+                bad.add(clip["key"])
             failures += 1
             if failures >= 3:
                 break

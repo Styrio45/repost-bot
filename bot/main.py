@@ -202,19 +202,27 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
             hist["rejected"][c["key"]] = "off topic (not Warhammer 40k)"
             log(f"skipped {c['key']}: not Warhammer 40k")
             continue
-        info = media.probe(clip["path"])
-        if can_cut and info["duration"] > cfg["max_duration_sec"]:
-            clip["path"] = media.best_segment(clip["path"], lv.get("clip_length_sec", 60))
-            log(f"cut {c['key']} ({info['duration']:.0f}s) to its most action-packed {lv.get('clip_length_sec', 60)}s")
+        try:
             info = media.probe(clip["path"])
-        if not (cfg["min_duration_sec"] <= info["duration"] <= cfg["max_duration_sec"] + 1):
-            hist["rejected"][c["key"]] = f"duration {info['duration']:.0f}s"
+            if can_cut and info["duration"] > cfg["max_duration_sec"]:
+                clip["path"] = media.best_segment(clip["path"], lv.get("clip_length_sec", 60))
+                log(f"cut {c['key']} ({info['duration']:.0f}s) to its most action-packed {lv.get('clip_length_sec', 60)}s")
+                info = media.probe(clip["path"])
+            if not (cfg["min_duration_sec"] <= info["duration"] <= cfg["max_duration_sec"] + 1):
+                hist["rejected"][c["key"]] = f"duration {info['duration']:.0f}s"
+                continue
+            frames = media.frames(clip["path"], WORK / "frames")
+            clip["hashes"], mirrored = dedupe.frame_hashes(frames), dedupe.frame_hashes(frames, mirrored=True)
+        except media.NoVideo as e:
+            log(f"skipped {c['key']}: {e}")
+            hist["rejected"][c["key"]] = str(e)
             continue
-        frames = media.frames(clip["path"], WORK / "frames")
-        clip["hashes"] = dedupe.frame_hashes(frames)
+        except Exception as e:              # a damaged file must not stop the others; tried again another day
+            log(f"skipped {c['key']}: unreadable file ({str(e)[:150]})")
+            incidents.record("video", str(e)[:200], "handled")
+            continue
         dup = dedupe.is_duplicate(clip["hashes"], previous + picked,
-                                  d["frame_distance"], d["matching_frames"],
-                                  mirror_hashes=dedupe.frame_hashes(frames, mirrored=True))
+                                  d["frame_distance"], d["matching_frames"], mirror_hashes=mirrored)
         if dup:
             log(f"SKIP duplicate {c['key']} == already posted {dup['key']} ({dup['posted_at'][:10] if 'posted_at' in dup else 'today'})")
             hist["rejected"][c["key"]] = f"duplicate of {dup['key']}"
