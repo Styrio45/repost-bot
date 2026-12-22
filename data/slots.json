@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T03:25:49+00:00",
+ "updated": "2026-12-22T03:26:55+00:00",
  "slots": {
   "2026-12-14T09:00:00+01:00": {
    "state": "failed",
@@ -210,6 +210,13 @@
    "updated": "2026-12-22T03:25:49+00:00",
    "title": "XII Legion",
    "creator": "couldbekharn",
+   "detail": "prêt : à publier depuis ton application"
+  },
+  "2026-12-23T22:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-22T03:26:55+00:00",
+   "title": "I need a hero 🗣🔥 (special 400 followers)  . ultramarines edit (nightl...",
+   "creator": "doodxyy",
    "detail": "prêt : à publier depuis ton application"
   }
  }
