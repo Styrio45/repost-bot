@@ -1,9 +1,10 @@
 // "Bot" screen: mode, reserve, the bot's own statuses and history, this device's alerts.
-import { h, $, paris, ago, fmtTime, fmtDayLong, fmt, toast, upperFirst } from "./util.js";
+import { h, $, paris, ago, fmtTime, fmtDayLong, fmtKeyMedium, fmt, toast, upperFirst } from "./util.js";
 import { icon } from "./icons.js";
 import { data } from "./data.js";
 import { native } from "./native.js";
 import { autoMode } from "./clips.js";
+import { givenUntil } from "./steps.js";
 import { STATES, reportedSlots, liveState } from "./slots.js";
 import { statusPill, legendItems, whenText, titleOf } from "./ui.js";
 import * as notify from "./notify.js";
@@ -20,11 +21,12 @@ export function createBot({ install }) {
 
   function modeCard() {
     const bot = data.bot;
-    const updated = bot?.updated || data.queue?.updated, stopped = data.queue?.auto && data.queue.stopped;
-    if (!changed("mode", [autoMode(), stopped, bot === null, +updated, Math.floor(Date.now() / 60_000)])) return;
+    const updated = bot?.updated || data.queue?.updated, stopped = data.queue?.auto && data.queue.stopped, until = givenUntil();
+    if (!changed("mode", [autoMode(), stopped, +until, bot === null, +updated, Math.floor(Date.now() / 60_000)])) return;
     const [tone, ico, title, text] = stopped ? ["red", "alert", "Publication automatique arrêtée", `${upperFirst(stopped)}. Les vidéos repartent toutes seules dès que c'est réparé.`]
       : autoMode() ? ["green", "robot", "Publication automatique", "Le bot choisit les vidéos et les programme 3 jours à l'avance. Elles partent toutes seules, en public, puis il vérifie qu'elles sont en ligne. Tu n'as rien à faire."]
-      : ["orange", "send", "Tu publies depuis ton téléphone", "Le bot prépare les vidéos et leur légende. Pour qu'elles partent toutes seules, suis les 4 étapes de l'onglet Publier."];
+      : until ? ["orange", "robot", "Automatique, pour l'instant", `Tes vidéos partent toutes seules, avec leur légende, jusqu'au ${fmtKeyMedium(paris(until).key)} à ${fmtTime(until)}. Pour que ça continue après, donne la clé au bot (onglet Publier).`]
+      : ["orange", "send", "Tu publies depuis ton téléphone", "Le bot prépare les vidéos et leur légende. Pour qu'elles partent toutes seules, termine tes étapes dans l'onglet Publier."];
     $("#mode-card").replaceChildren(
       h("div", { class: `mode-ico tone-${tone}` }, icon(ico)),
       h("div", null,

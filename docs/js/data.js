@@ -81,6 +81,7 @@ function normQueue(raw) {
     account: str(raw.account).replace(/^@/, ""),
     times: (Array.isArray(raw.times) ? raw.times : []).filter(x => /^\d{1,2}:\d{2}$/.test(x)),
     auto: raw.mode === "auto", stopped: str(raw.stopped),      // clips go out by themselves; what is wrong with that
+    setup: obj(raw.setup),                                     // your steps, as far as the bot could check them
     items: [...list(raw.items), ...list(raw.auto)]
       .map(x => ({
         id: str(x.id), at: date(x.at), title: str(x.title), creator: str(x.creator), caption: str(x.caption),

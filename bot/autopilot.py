@@ -9,6 +9,7 @@ A clip in Buffer's hands has "auto": true and "buffer", its number there. A clip
 not take stays with the phone, which reminds you at its time.
 """
 import hashlib
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -42,9 +43,13 @@ def _late(i: dict) -> int:
     return i["ts"]
 
 
-def stop(cfg: dict, q: dict, now: datetime, why: str, title: str = "Publication automatique arrêtée") -> None:
+def stop(cfg: dict, q: dict, now: datetime, why: str, title: str = "Publication automatique arrêtée",
+         step: str = "") -> None:
     """Tells you, in the app, what to repair. Until then the phone reminds you."""
     q["stopped"] = why[:200]
+    if step:                                                # this one of your steps is to do again
+        q["setup"] = {**q.get("setup", {}), "given": bool(os.environ.get("GITHUB_ACTIONS")),
+                      **({"account": True, "key": True} if step == "tiktok" else {}), step: False, "problem": step}
     status.update(_midnight(cfg, now), "failed", title, detail=q["stopped"])
 
 
@@ -59,10 +64,12 @@ def connect(cfg: dict, q: dict, now: datetime) -> dict | None:
         print(f"::warning::Buffer does not publish: {str(e)[:300]}")
         q["silent"] = q.get("silent", 0) + 1
         if isinstance(e, buffer.Stopped) or q["silent"] >= 3:      # (once or twice: only the network)
-            stop(cfg, q, now, str(e))
+            stop(cfg, q, now, str(e), step=getattr(e, "step", ""))
         return None
     print(f"Buffer connected to TikTok @{buffer.short(ch.get('name'))}: {len(found)} posts these days")
     q.pop("silent", None)
+    # your steps, ticked in the app (the last one only counts when it is GitHub that has the key)
+    q["setup"] = {"account": True, "tiktok": True, "key": True, "given": bool(os.environ.get("GITHUB_ACTIONS"))}
     if ch.get("isQueuePaused"):
         stop(cfg, q, now, "la file est en pause dans Buffer : appuie sur « Reprendre » là-bas",
              "Publication automatique en pause")
@@ -190,7 +197,7 @@ def hand_over(cfg: dict, hist: dict, q: dict, now: datetime, link: dict) -> int:
                 x = {"id": buffer.schedule(link["channel"], asset, i["caption"], at)}
             except buffer.Stopped as e:                     # for example a key that may only read
                 print(f"::warning::Buffer does not publish: {e}")
-                stop(cfg, q, now, str(e))
+                stop(cfg, q, now, str(e), step=e.step)
                 pq.save(cfg, hist, q)
                 return failures + 1
             except Exception as e:

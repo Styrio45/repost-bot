@@ -22,7 +22,11 @@ BAD_KEY = "Buffer refuse la clé : crées-en une nouvelle, avec toutes les permi
 
 
 class Stopped(RuntimeError):
-    """Buffer cannot publish until you repair something (these messages are shown in the app)."""
+    """Buffer cannot publish until you repair something (these messages are shown in the app).
+    step: which of your steps it is about, "key" or "tiktok"."""
+    def __init__(self, why: str, step: str = "key"):
+        super().__init__(why)
+        self.step = step
 
 
 def enabled() -> bool:
@@ -85,15 +89,15 @@ def tiktok_channel(wanted: str) -> dict:
     """The TikTok channel of `wanted` (your account): never post on another one by mistake."""
     tiktoks = [c for c in channels() if str(c.get("service")).lower() == "tiktok"]
     if not tiktoks:
-        raise Stopped("TikTok n'est pas encore ajouté dans Buffer")
+        raise Stopped("TikTok n'est pas encore ajouté dans Buffer", "tiktok")
     for c in tiktoks:
         page = str(c.get("externalLink") or "").split("?")[0].rstrip("/").rsplit("/", 1)[-1]    # tiktok.com/@name
         if not wanted or _norm(wanted) in (_norm(c.get("name")), _norm(c.get("displayName")), _norm(page)):
             if c.get("isDisconnected") or c.get("isLocked"):
-                raise Stopped("TikTok est déconnecté dans Buffer : reconnecte-le")
+                raise Stopped("TikTok est déconnecté dans Buffer : reconnecte-le", "tiktok")
             return c
     raise Stopped("Buffer est relié à @" + ", @".join(short(c.get("name")) for c in tiktoks)
-                  + f" et pas à @{wanted}")
+                  + f" et pas à @{wanted}", "tiktok")
 
 
 def posts(org_id: str, channel_id: str, since: datetime, pages: int = 3) -> list[dict]:

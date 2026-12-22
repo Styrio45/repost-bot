@@ -66,7 +66,7 @@ def save(cfg: dict, hist: dict, q: dict) -> None:
            "goal": {"start": start, "days": cfg["targets"]["tiktok"].get("goal_days", 190),
                     "per_day": len(cfg["post_times"]), "done": done},
            "items": [i for i in q["items"] if i not in alone], "auto": alone}
-    out.update({k: q[k] for k in ("stopped", "silent") if q.get(k)})        # Buffer's problem, if any
+    out.update({k: q[k] for k in ("setup", "stopped", "silent") if q.get(k)})      # your steps; Buffer's problem
     old = _read()
     if {k: v for k, v in old.items() if k != "updated"} == {k: v for k, v in out.items() if k != "updated"}:
         return                                              # nothing new: no useless commit
@@ -387,8 +387,9 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
             autopilot.bring_forward(cfg, hist, q, now, now_count, most=99)      # "now": clips that are ready
             now_count = 0
     elif prepare:
-        q["mode"] = "phone"
+        q["mode"] = "phone"                                 # (clips given to Buffer from elsewhere still go out)
         q.pop("stopped", None), q.pop("silent", None)
+        q["setup"] = {k: v for k, v in q.get("setup", {}).items() if k != "problem"} | {"given": False}
     move_missed(cfg, hist, q, now, without_buffer=prepare and not link and (q["mode"] == "phone" or bool(q.get("stopped"))))
     q["items"] = [i for i in q["items"] if i["state"] != "published" or when(i["published_at"]) > now - KEEP_DONE]
     save(cfg, hist, q)

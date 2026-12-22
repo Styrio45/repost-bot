@@ -10,17 +10,16 @@ import { createOrbit } from "./orbit.js";
 import { openClip } from "./sheet.js";
 import { statusPill, legendItems, whenText, countdownText, titleOf, clipMeta, thumbnail, captionEditor, clipActions, fileState, stepsBar, inApp } from "./ui.js";
 import * as notify from "./notify.js";
+import { createSteps, outLink, BUFFER, SECRETS } from "./steps.js";
 
 const DEFAULT_TIMES = ["13:00", "16:00", "22:00"];
-const BUFFER = "https://publish.buffer.com/settings/";
-const SECRETS = "https://github.com/Styrio45/repost-bot/settings/secrets/actions/";
 const SEEN_DELAY = 2 * 3600_000;          // time the bot needs to see a post on the profile
 const toneOf = c => STATES[CLIP_STATE[c.status]].tone;
 const weekdayShort = new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", weekday: "short" });
 
 export function createPublish() {
   const hero = $("#hero"), dock = $("#dock"), week = $("#week"), agenda = $("#agenda"), banners = $("#banners");
-  const orbit = createOrbit($("#orbit"), { onSelect: pickSlot });
+  const orbit = createOrbit($("#orbit"), { onSelect: pickSlot }), steps = createSteps();
   const detail = $("#orbit-detail");
   let heroKey = null, parts = null, editor = null, target = null, slots = [], selected = null;
   const sig = { dock: "", agenda: "", week: "", orbit: "", banners: "", legend: "", challenge: "", account: "" };
@@ -96,18 +95,9 @@ export function createPublish() {
   function renderBanners(now) {
     const list = [], info = native.info, app = data.app;
     const banner = (key, tone, iconName, text, ...actions) => list.push({ key, node: h("div", { class: `banner tone-${tone}` }, icon(iconName), h("p", null, text), h("div", { class: "banner-actions" }, actions)) });
-    const outdated = (native.available || native.inWebView) && app?.version && app.url && (info?.version ?? 0) < app.version;
     if (info?.update)
       banner("install", "blue", "download", "Une mise à jour est prête.",
         h("button", { type: "button", class: "btn small primary", onclick: () => native.call("update") }, "Installer"));
-    else if (info?.updates === false)
-      banner("allow", "blue", "refresh", "Autorise l'application à se mettre à jour toute seule : tu n'auras plus jamais à la réinstaller.",
-        h("button", { type: "button", class: "btn small primary", onclick: () => native.call("allowUpdates") }, "Autoriser"));
-    else if (outdated && info?.updates === undefined)        // the versions that cannot update themselves
-      banner("update", "blue", "download", native.available
-        ? "Dernière installation à la main : télécharge cette version et ouvre-la, sans rien désinstaller. Après, l'application se met à jour toute seule."
-        : "Dernière installation à la main : télécharge la nouvelle application, désinstalle celle-ci, puis ouvre le fichier téléchargé. Après, elle se met à jour toute seule.",
-        h("a", { class: "btn small primary", href: app.url }, "Télécharger"));
     if (info && info.notifications === false)
       banner("notif", "orange", "bell", "Les notifications de l'application sont désactivées : tu ne seras pas prévenu aux créneaux.",
         h("button", { type: "button", class: "btn", onclick: () => native.call("askNotifications") }, "Activer"));
@@ -118,11 +108,10 @@ export function createPublish() {
         h("button", { type: "button", class: "btn primary", onclick: async () => { await notify.enable(); sig.banners = ""; render(); } }, "Activer les notifications"),
         h("button", { type: "button", class: "linkbtn", onclick: () => { store.set("astra.noNotifBanner", true); sig.banners = ""; render(); } }, "Plus tard"));
     const stopped = data.queue?.auto && data.queue.stopped;
-    const link = (text, href) => h("a", { class: "btn small", href, target: "_blank", rel: "noopener" }, text);
     if (stopped)
       banner("stopped " + stopped, "red", "alert", `Publication automatique arrêtée. ${stopped[0].toUpperCase() + stopped.slice(1)}. En attendant, publie d'ici.`,
-        ...(/clé/.test(stopped) ? [link("1. Nouvelle clé", BUFFER + "api"), link("2. La coller", SECRETS + "BUFFER_API_KEY")]
-          : [link("Ouvrir Buffer", BUFFER + "channels")]));
+        ...(/clé/.test(stopped) ? [outLink("1. Nouvelle clé", BUFFER + "api"), outLink("2. La coller", SECRETS + "BUFFER_API_KEY")]
+          : [outLink("Ouvrir Buffer", BUFFER + "channels")]));
     const alert = (data.live?.slots || []).find(e => isBotAlert(e) && paris(e.at).key === paris(now).key);
     if (alert && !(stopped && /^Publication automatique/.test(alert.title)))
       banner("bot " + alert.detail, "orange", "alert", [alert.title, alert.detail].filter(Boolean).join(" : "));
@@ -132,29 +121,6 @@ export function createPublish() {
     const key = list.map(b => b.key).join() + (app?.version ?? "");
     if (key !== sig.banners) { sig.banners = key; banners.replaceChildren(...list.map(b => b.node)); }
     banners.hidden = !list.length;
-  }
-
-  /* ---------- the one thing that makes everything automatic ---------- */
-  function renderSetup() {
-    const box = $("#setup"), shown = !!data.queue && !data.queue.auto;
-    box.hidden = !shown;
-    if (!shown || box.childNodes.length) return;
-    const step = (n, title, text, action) => h("li", null, h("b", { class: "num", "aria-hidden": "true" }, String(n)),
-      h("div", null, h("strong", null, title), h("p", null, text)), action);
-    const open = href => h("a", { class: "btn small", href, target: "_blank", rel: "noopener" }, "Ouvrir");
-    box.replaceChildren(
-      h("p", { class: "eyebrow" }, "Une seule fois, 5 minutes"),
-      h("h2", null, "Faire partir tes vidéos toutes seules"),
-      h("p", { class: "sub" }, "TikTok n'autorise la publication automatique en public qu'aux applications qu'il a validées. Buffer en fait partie, gratuitement : le bot lui donne tes vidéos, tu ne touches plus à rien."),
-      h("ol", { class: "setup-steps" },
-        step(1, "Crée un compte Buffer", "Le forfait gratuit suffit.", open("https://buffer.com")),
-        step(2, "Ajoute ton TikTok", `Connecte @${data.queue.account || "astraquantinutum40k"} et choisis la publication automatique, pas les notifications.`, open(BUFFER + "channels")),
-        step(3, "Crée une clé", "Toutes les permissions, durée 1 an. Copie-la, ne l'envoie à personne.", open(BUFFER + "api")),
-        step(4, "Donne la clé au bot", h("span", null, "Name : ", h("code", null, "BUFFER_API_KEY"), ". Secret : la clé copiée."),
-          h("div", { class: "setup-actions" },
-            h("button", { type: "button", class: "btn small", onclick: () => { copyText("BUFFER_API_KEY"); toast("Nom copié"); } }, "Copier le nom"),
-            open(SECRETS + "new")))),
-      h("p", { class: "sub" }, "Ensuite, le bot programme tout à son prochain passage (15:40 ou 21:40)."));
   }
 
   /* ---------- hero ---------- */
@@ -386,7 +352,7 @@ export function createPublish() {
     const now = new Date();
     const list = clipList(now);
     renderBanners(now);
-    renderSetup();
+    steps.render();
     renderChallenge(now);
     renderAccountStrip();
     renderHero(list, now);

@@ -264,7 +264,18 @@ textarea.caption {
 .setup-steps li { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px; border-radius: 12px; background: var(--surface-2); }
 .setup-steps li > div:not(.setup-actions) { flex: 1 1 170px; min-width: 0; }
 .setup-steps p { font-size: 13px; color: var(--ink-2); }
-.setup-steps .num { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; }
+.setup-steps li.done { padding: 6px 10px; background: none; }
+.setup-steps li.done strong { color: var(--ink-2); font-weight: 600; }
+.setup-steps li.wrong { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 60%, transparent); }
+.setup-steps .why { color: var(--red); }
+.tick { display: grid; place-items: center; flex: none; width: 30px; height: 30px; padding: 0; border: 2px solid var(--accent); border-radius: 50%; background: none; color: var(--ink); font-size: 13px; font-weight: 700; }
+button.tick { cursor: pointer; }
+.tick .ico { width: 16px; height: 16px; stroke-width: 3; }
+.tick.on { border-color: var(--green); background: var(--green); color: #06210f; }
+.tick.on.mine { background: none; color: var(--green); }
+.wrong .tick { border-color: var(--red); color: var(--red); }
+.tick.pop { animation: tick-pop .5s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes tick-pop { from { transform: scale(.4); } }
 .setup-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .steps3 li { display: flex; min-width: 0; }
