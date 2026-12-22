@@ -10580,86 +10580,6 @@
         "instagram": "18151353544575189"
       },
       "errors": {}
-    },
-    {
-      "key": "tiktok:7693588932084174094",
-      "url": "https://www.tiktok.com/@aegonsdream/video/7693588932084174094",
-      "title": "#warhammer40k #warhammer #40k #warhammer40kmemes #memes",
-      "uploader": "aegonsdream",
-      "label": "warhammer",
-      "fit_score": 100,
-      "hashes": [
-        "d97866a67942857c",
-        "d97866a67942857c",
-        "d97866a67942857c",
-        "d97866a67942857c",
-        "d97866a67942857c"
-      ],
-      "posted_at": "2026-12-19T23:14:45+01:00",
-      "results": {
-        "tiktok": "v_inbox_file~v2.7721141597844719638"
-      },
-      "errors": {}
-    },
-    {
-      "key": "tiktok:7714064817769827597",
-      "url": "https://www.tiktok.com/@hell5cream/video/7714064817769827597",
-      "title": "•",
-      "uploader": "hell5cream",
-      "label": "warhammer",
-      "fit_score": 100,
-      "hashes": [
-        "cce63a9964cfa328",
-        "cce63b9964cda360",
-        "f03f20082f793ee3",
-        "cc62333799cce326",
-        "0000000000000000"
-      ],
-      "posted_at": "2026-12-20T00:32:24+01:00",
-      "results": {
-        "tiktok": "v_inbox_file~v2.7721161757695182870"
-      },
-      "errors": {}
-    },
-    {
-      "key": "tiktok:7282465639460179205",
-      "url": "https://www.tiktok.com/@dogehammerfortykay/video/7282465639460179205",
-      "title": "Space Sharks the Outer Dank Full version: https://youtu.be/Frx1KsfvWHg?si=t0kBIbYrInWRSYP0",
-      "uploader": "dogehammerfortykay",
-      "label": "warhammer",
-      "fit_score": 100,
-      "hashes": [
-        "96b4654969d4ecd2",
-        "981a568eee0ce71e",
-        "ee97c8704a5e3391",
-        "8555e9bcb6294783",
-        "ca4732ba27d4d13a"
-      ],
-      "posted_at": "2026-12-21T16:02:08+01:00",
-      "results": {
-        "tiktok": "v_inbox_file~v2.7721772445807544342"
-      },
-      "errors": {}
-    },
-    {
-      "key": "tiktok:7641696633452891394",
-      "url": "https://www.tiktok.com/@dreadanon/video/7641696633452891394",
-      "title": "Why Kastelan Robots are peak",
-      "uploader": "dreadanon",
-      "label": "warhammer",
-      "fit_score": 100,
-      "hashes": [
-        "8ee1781e3f12f318",
-        "b31910a7acccbf8c",
-        "e41d9561da95656a",
-        "af2ad6c08001dfdf",
-        "934ca6a5c933f1cc"
-      ],
-      "posted_at": "2026-12-21T22:01:28+01:00",
-      "results": {
-        "tiktok": "v_inbox_file~v2.7721865180569077762"
-      },
-      "errors": {}
     }
   ],
   "rejected": {
@@ -10835,7 +10755,10 @@
     "tiktok:7718538492174781727": "review 22/12: not Warhammer 40k, official footage or not fan work",
     "tiktok:7718543053824298271": "review 22/12: not Warhammer 40k, official footage or not fan work",
     "tiktok:7721176105977236766": "review 22/12: not Warhammer 40k, official footage or not fan work",
-    "tiktok:7717791499106258206": "review 22/12: not Warhammer 40k, official footage or not fan work"
+    "tiktok:7717791499106258206": "review 22/12: not Warhammer 40k, official footage or not fan work",
+    "tiktok:7386717990437309729": "duration 264s",
+    "tiktok:7457364436572015894": "photo post, not a video",
+    "tiktok:7708062139814038814": "duplicate of instagram:18155921329547320"
   },
   "post_days": [
     "2026-12-12",
@@ -10875,5 +10798,7 @@
       "url": "",
       "parts_done": 0
     }
-  }
+  },
+  "replacements": [],
+  "queue_start": "2026-12-22"
 }

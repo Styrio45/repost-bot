@@ -1,8 +1,11 @@
 package fr.astra.posts;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -33,6 +36,18 @@ public class MainActivity extends Activity {
             }
         });
         setContentView(web);
+        // notifications of published / failed posts, also when the app is closed
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+        }
+        StatusJob.schedule(this);
+        new Thread(() -> {
+            try {
+                StatusJob.check(getApplicationContext());
+            } catch (Exception ignored) {
+            }
+        }).start();
         if (state != null) web.restoreState(state); else web.loadUrl(HOME);
     }
 

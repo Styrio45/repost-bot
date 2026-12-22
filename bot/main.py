@@ -6,6 +6,7 @@
 """
 import argparse
 import json
+import math
 import os
 import re
 import shutil
@@ -107,7 +108,8 @@ def account_profile() -> dict:
 
 def preference_score(cfg, c, rng) -> float:
     """Higher = tried first. Mostly learned from your own account (styles, topics, creators
-    you post and how they perform), plus the notes in config (style.prefer), plus randomness."""
+    you post and how they perform), plus the clip's own views, the notes in config
+    (style.prefer) and some randomness."""
     import re
     from . import variety as _v
     pref = cfg["style"].get("prefer") or {}
@@ -127,11 +129,14 @@ def preference_score(cfg, c, rng) -> float:
         if who and _v.creator(name) == who:
             score += row.get("score", 0)
             break
+    views = int(c.get("views") or 0)
+    if views:          # a clip that already worked for its creator has better chances on your account
+        score += max(-30, min(30, pref.get("views", 15) * math.log10(max(views, 100) / 10_000)))
     return score + rng.uniform(0, pref.get("randomness", 35))
 
 
 def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None = None,
-               day: str | None = None) -> list[dict]:
+               day: str | None = None, cands: list | None = None) -> list[dict]:
     if n <= 0:
         return []
     previous = hist["posted"] + (extra or [])
@@ -144,7 +149,8 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
         client = anthropic.Anthropic()
     seen = seen_keys(hist) | (exclude or set())
     from . import pool
-    all_cands = pool.candidates(cfg, hist)      # the reserve (100-200 clips), refreshed every few hours
+    # the reserve (100-200 clips), refreshed every few hours
+    all_cands = pool.candidates(cfg, hist) if cands is None else cands
     log(f"reserve: {len(all_cands)} clips ready to post")
     cands = [c for c in all_cands if c["key"] not in seen and not variety.blocked(cfg, c)]
     # de-duplicate keys across sources, keep order (newest first per source)
@@ -164,7 +170,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
     for c in uniq:
         if len(picked) >= n or judged >= cfg["style"]["max_clips_judged_per_day"]:
             break
-        why = variety.check(cfg, c, previous, picked + posted_today)
+        why = variety.check(cfg, c, previous, picked + posted_today, day=day)
         if why:            # not rejected forever: the same clip may fit another day
             log(f"later {c['key']}: {why}")
             continue
@@ -201,24 +207,32 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
             hist["rejected"][c["key"]] = "off topic (not Warhammer 40k)"
             log(f"skipped {c['key']}: not Warhammer 40k")
             continue
-        info = media.probe(clip["path"])
-        if can_cut and info["duration"] > cfg["max_duration_sec"]:
-            clip["path"] = media.best_segment(clip["path"], lv.get("clip_length_sec", 60))
-            log(f"cut {c['key']} ({info['duration']:.0f}s) to its most action-packed {lv.get('clip_length_sec', 60)}s")
+        try:
             info = media.probe(clip["path"])
-        if not (cfg["min_duration_sec"] <= info["duration"] <= cfg["max_duration_sec"] + 1):
-            hist["rejected"][c["key"]] = f"duration {info['duration']:.0f}s"
+            if can_cut and info["duration"] > cfg["max_duration_sec"]:
+                clip["path"] = media.best_segment(clip["path"], lv.get("clip_length_sec", 60))
+                log(f"cut {c['key']} ({info['duration']:.0f}s) to its most action-packed {lv.get('clip_length_sec', 60)}s")
+                info = media.probe(clip["path"])
+            if not (cfg["min_duration_sec"] <= info["duration"] <= cfg["max_duration_sec"] + 1):
+                hist["rejected"][c["key"]] = f"duration {info['duration']:.0f}s"
+                continue
+            frames = media.frames(clip["path"], WORK / "frames")
+            clip["hashes"], mirrored = dedupe.frame_hashes(frames), dedupe.frame_hashes(frames, mirrored=True)
+        except media.NoVideo as e:
+            log(f"skipped {c['key']}: {e}")
+            hist["rejected"][c["key"]] = str(e)
             continue
-        frames = media.frames(clip["path"], WORK / "frames")
-        clip["hashes"] = dedupe.frame_hashes(frames)
+        except Exception as e:              # a damaged file must not stop the others; tried again another day
+            log(f"skipped {c['key']}: unreadable file ({str(e)[:150]})")
+            incidents.record("video", str(e)[:200], "handled")
+            continue
         dup = dedupe.is_duplicate(clip["hashes"], previous + picked,
-                                  d["frame_distance"], d["matching_frames"],
-                                  mirror_hashes=dedupe.frame_hashes(frames, mirrored=True))
+                                  d["frame_distance"], d["matching_frames"], mirror_hashes=mirrored)
         if dup:
             log(f"SKIP duplicate {c['key']} == already posted {dup['key']} ({dup['posted_at'][:10] if 'posted_at' in dup else 'today'})")
             hist["rejected"][c["key"]] = f"duplicate of {dup['key']}"
             continue
-        why = variety.check(cfg, clip, previous, picked + posted_today)
+        why = variety.check(cfg, clip, previous, picked + posted_today, day=day)
         if why:
             log(f"later {c['key']}: {why}")
             continue
@@ -256,12 +270,8 @@ CLIP_FAULT = re.compile(r"format_check|rate_check|duration_check|picture_size|fi
 def build_caption(cfg, clip, platform: str = "") -> tuple[str, str]:
     """title / credit / hashtags. On TikTok the credit is an @mention of the creator's TikTok
     account (clickable, they get notified) when the clip comes from TikTok."""
-    cap = clip.get("caption") or clip["title"]
-    if len(re.sub(r"[^\w]", "", re.sub(r"#\w+", "", cap or ""))) < 3:   # "•", emojis or hashtags only
-        desc = (clip.get("description") or "").strip().splitlines()
-        cap = next((l for l in desc if len(re.sub(r"[^\w]", "", re.sub(r"#\w+", "", l))) >= 3), "")
-        cap = cap[:150] or variety.topic(cfg, f"{clip.get('title', '')} {clip.get('description', '')}") or ""
-        cap = cap[:1].upper() + cap[1:]
+    from . import captions
+    cap = clip.get("caption") or captions.clean(clip) or captions.fallback(clip)
     credit = ""
     if cfg["caption"].get("credit"):
         h = clip.get("uploader_handle") or ""
@@ -591,13 +601,17 @@ def main():
         log("NOT LIVE: set 'live: true' in config.yaml to allow real posts. Nothing posted.")
         return
     from .posters import buffer
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not buffer.enabled():
-        log("GitHub timer: only used once Buffer is connected (nothing to do)"); return
-    if buffer.enabled() and not args.dry_run and cfg["targets"].get("tiktok", {}).get("enabled") \
+    if not args.dry_run and not args.slot and cfg["targets"].get("tiktok", {}).get("enabled") \
             and not cfg["targets"].get("instagram", {}).get("enabled"):
-        from . import queueing
-        queueing.fill(cfg, hist, now_count=args.count if args.now else 0)
-        return
+        count = args.count if args.now else 0
+        if buffer.enabled():                    # Buffer's key is set: it publishes by itself
+            from . import queueing
+            queueing.fill(cfg, hist, now_count=count)
+            return
+        if os.environ.get("GITHUB_ACTIONS") == "true":      # your own queue, published from your phone
+            from . import phonequeue
+            phonequeue.run(cfg, hist, now_count=count)
+            return
     hist.setdefault("post_slots", [])
     run_slot = None
     plan = planned.load()
