@@ -3,8 +3,8 @@ import { h, $, paris, ago, fmtTime, fmtDayLong, fmt, toast, upperFirst } from ".
 import { icon } from "./icons.js";
 import { data } from "./data.js";
 import { native } from "./native.js";
-import { phoneMode } from "./clips.js";
-import { STATES, daySlots, liveState } from "./slots.js";
+import { autoMode } from "./clips.js";
+import { STATES, reportedSlots, liveState } from "./slots.js";
 import { statusPill, legendItems, whenText, titleOf } from "./ui.js";
 import * as notify from "./notify.js";
 
@@ -20,29 +20,30 @@ export function createBot({ install }) {
 
   function modeCard() {
     const bot = data.bot;
-    const updated = bot?.updated || data.queue?.updated;
-    if (!changed("mode", [phoneMode(), bot === null, +updated, Math.floor(Date.now() / 60_000)])) return;
-    const phone = phoneMode();
+    const updated = bot?.updated || data.queue?.updated, stopped = data.queue?.auto && data.queue.stopped;
+    if (!changed("mode", [autoMode(), stopped, bot === null, +updated, Math.floor(Date.now() / 60_000)])) return;
+    const [tone, ico, title, text] = stopped ? ["red", "alert", "Publication automatique arrêtée", `${upperFirst(stopped)}. Les vidéos repartent toutes seules dès que c'est réparé.`]
+      : autoMode() ? ["green", "robot", "Publication automatique", "Le bot choisit les vidéos et les programme 3 jours à l'avance. Elles partent toutes seules, en public, puis il vérifie qu'elles sont en ligne. Tu n'as rien à faire."]
+      : ["orange", "send", "Tu publies depuis ton téléphone", "Le bot prépare les vidéos et leur légende. Pour qu'elles partent toutes seules, suis les 4 étapes de l'onglet Publier."];
     $("#mode-card").replaceChildren(
-      h("div", { class: "mode-ico tone-green" }, icon(phone ? "send" : "robot")),
+      h("div", { class: `mode-ico tone-${tone}` }, icon(ico)),
       h("div", null,
         h("p", { class: "eyebrow" }, "Mode de publication"),
-        h("h2", null, phone ? "Tu publies depuis ton téléphone" : "Publication automatique (Buffer)"),
-        h("p", null, phone
-          ? "Le bot prépare les vidéos et leur légende, puis vérifie sur ton profil qu'elles sont bien en ligne. Toi, tu publies d'un geste depuis l'onglet Publier."
-          : "Le bot envoie les vidéos à Buffer, qui les publie seul, en public."),
+        h("h2", null, title),
+        h("p", null, text),
         updated ? h("p", { class: "sub" }, `Infos du bot ${ago(updated)}`) : h("p", { class: "sub" }, "Les infos du bot ne sont pas encore disponibles.")));
   }
 
   function tiles() {
     const bot = data.bot, items = data.queue?.items || [];
-    const ready = bot?.reserve.ready, perDay = (phoneMode() ? data.queue?.times : bot?.times)?.length || 3;
+    const ready = bot?.reserve.ready, perDay = data.queue?.times.length || 3;
     const posted = bot?.totals.posted, failed = bot?.totals.failed;
-    const waiting = items.filter(c => c.state === "ready").length;
-    if (!changed("tiles", [ready, bot?.reserve, bot?.totals, waiting, phoneMode()])) return;
+    const waiting = items.filter(c => c.state === "ready").length, given = items.filter(c => c.state === "ready" && c.auto).length;
+    if (!changed("tiles", [ready, bot?.reserve, bot?.totals, waiting, given])) return;
     const tile = (label, value, note) => h("div", { class: "tile" }, h("span", { class: "k" }, label), h("strong", { class: "v" }, value), note ? h("span", { class: "s" }, note) : null);
     const out = [];
-    if (phoneMode() && data.queue) out.push(tile("Dans la file", fmt(waiting), waiting ? `≈ ${fmt(Math.ceil(waiting / perDay))} jour(s) de posts` : null));
+    if (data.queue) out.push(tile("Dans la file", fmt(waiting), waiting ? `≈ ${fmt(Math.ceil(waiting / perDay))} jour(s) de posts` : null));
+    if (given) out.push(tile("Déjà programmées", fmt(given), "partent même si le bot s'arrête"));
     out.push(tile("Réserve prête", fmt(ready), ready != null ? `≈ ${fmt(Math.floor(ready / perDay))} jour(s) à ${perDay} par jour` : null));
     out.push(tile("Pour plus tard", fmt(bot?.reserve.later), "clips gardés de côté"));
     out.push(tile("Créateurs", fmt(bot?.reserve.creators), "dans la réserve"));
@@ -60,11 +61,10 @@ export function createBot({ install }) {
 
   function live() {
     const now = new Date(), today = paris(now).key;
-    const reported = (data.live?.slots || []).some(e => paris(e.at).key === today);
-    const slots = phoneMode() ? daySlots(today, { live: data.live, bot: { times: [], recent: [], queue: [] }, now }) : daySlots(today, { bot: data.bot, live: data.live, now });
+    const slots = reportedSlots(today, data.live);
     if (changed("live", [today, slots.map(s => [s.key, s.state, s.title, s.detail])])) {
       $("#live-list").replaceChildren(...slots.map(s => postRow({ ...s, time: fmtTime(s.at), detail: s.state === "sent" ? "" : s.detail })));
-      if (!slots.length) $("#live-list").replaceChildren(h("li", { class: "empty" }, reported ? "Rien à signaler." : "Le bot n'a rien signalé aujourd'hui."));
+      if (!slots.length) $("#live-list").replaceChildren(h("li", { class: "empty" }, "Le bot n'a rien signalé aujourd'hui."));
     }
     liveStatus(now);
   }
@@ -110,18 +110,24 @@ export function createBot({ install }) {
     const info = native.info, app = data.app;
     const permission = notify.supported() ? Notification.permission : "unsupported";
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-    if (!changed("device", [native.available, info && [info.version, info.notifications, info.tiktok], app, permission, notify.enabled(), install.available, standalone])) return;
+    if (!changed("device", [native.available, info && [info.version, info.notifications, info.tiktok, info.updates, info.update], autoMode(), app, permission, notify.enabled(), install.available, standalone])) return;
     const card = (title, ...body) => h("div", { class: "device-item" }, h("h3", null, title), body);
     const btn = (label, iconName, onclick, cls = "") => h("button", { type: "button", class: `btn ${cls}`, onclick }, icon(iconName), label);
     const items = [];
     if (native.available) {
       const outdated = app?.version && app.url && (info?.version ?? 0) < app.version;
+      const byHand = outdated && info?.updates === undefined;            // the versions that cannot update themselves
       items.push(card("Application Android", h("p", null, info?.version ? `Version ${info.version} installée.` : "Application installée.",
-        outdated ? " Une version plus récente est disponible." : ""),
-        outdated ? h("a", { class: "btn primary", href: app.url }, icon("download"), "Mettre à jour") : null,
+        info?.updates ? outdated ? " La nouvelle version s'installe toute seule." : " Elle se met à jour toute seule."
+          : outdated ? " Une version plus récente est disponible." : ""),
+        byHand ? h("a", { class: "btn primary", href: app.url }, icon("download"), "Mettre à jour") : null,
+        info?.updates === false ? btn("Autoriser les mises à jour", "refresh", () => native.call("allowUpdates"), "primary") : null,
+        info?.update ? btn("Installer la mise à jour", "download", () => native.call("update"), "primary") : null,
         native.has("sync") ? btn("Synchroniser", "refresh", () => { native.call("sync"); toast("Synchronisation lancée."); }) : null));
       items.push(card("Notifications du téléphone",
-        h("p", null, info?.notifications === false ? "Désactivées : active-les pour être prévenu à chaque créneau." : "Activées : un rappel à chaque créneau, avec la vidéo prête à publier."),
+        h("p", null, info?.notifications === false ? "Désactivées : active-les pour savoir quand une vidéo est en ligne."
+          : autoMode() ? "Activées : tu es prévenu quand une vidéo est en ligne, ou si elle est refusée."
+          : "Activées : un rappel à chaque créneau, avec la vidéo prête à publier."),
         info?.notifications === false ? btn("Activer", "bell", () => native.call("askNotifications"), "primary") : null,
         native.has("test") ? btn("Envoyer un test", "bell", () => native.call("test")) : null));
     } else {
@@ -154,7 +160,7 @@ export function createBot({ install }) {
   }
 
   function legend() {
-    const keys = ["pending", "scheduled", "working", "confirming", "posted", "retrying", "failed"];
+    const keys = ["pending", "confirming", "posted", "retrying", "failed"];
     if (changed("legend", keys)) $("#legend-bot").replaceChildren(...legendItems(keys));
   }
 

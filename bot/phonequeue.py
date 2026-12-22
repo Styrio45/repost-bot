@@ -1,13 +1,15 @@
-"""Your own Buffer: a week of clips ready to publish from your phone or your computer.
+"""Your queue: a week of clips ready to go out, one per posting time (docs/data/queue.json).
 
-docs/data/queue.json is the queue, one clip per posting time. The videos wait in the GitHub
-release "queue"; the Android app downloads them in advance, reminds you at the exact time and
-opens TikTok with the video and the caption. Each run here:
-  1. looks at your TikTok profile to see what was really published;
+The videos wait in the GitHub release "queue". With the secret BUFFER_API_KEY they go out by
+themselves (bot/autopilot.py). Without it, or for a clip Buffer does not take, the Android app
+downloads the video in advance, reminds you at the exact time and opens TikTok with the video and
+the caption. Each run here:
+  1. looks at your TikTok profile, and at Buffer, to see what was really published;
   2. gives a later slot to clips that were not;
-  3. prepares new clips until every slot of the coming week has one.
+  3. prepares new clips until every slot of the coming week has one;
+  4. gives Buffer the next ones.
 
-    python -m bot.phonequeue --check    # 1 and 2 only
+    python -m bot.phonequeue --check    # 1 and 2 only, without asking Buffer
 """
 import hashlib
 import json
@@ -22,7 +24,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from . import campaign, incidents, manual, media, planned, status, variety
+from . import campaign, dedupe, incidents, manual, media, planned, status, variety
+from .posters import buffer
 from .state import ROOT, load_config, load_history, save_history
 
 QUEUE = ROOT / "docs" / "data" / "queue.json"
@@ -32,15 +35,21 @@ MISSED_AFTER = timedelta(hours=12)      # a clip can be published late, until th
 KEEP_DONE = timedelta(days=2)           # published clips stay visible in the app this long
 
 
-def _when(text) -> datetime:
+def when(text) -> datetime:
     t = datetime.fromisoformat(str(text).replace("Z", "+00:00"))
     return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
 
 
+def _read() -> dict:
+    return json.loads(QUEUE.read_text(encoding="utf-8")) if QUEUE.exists() else {"items": []}
+
+
 def load() -> dict:
-    if QUEUE.exists():
-        return json.loads(QUEUE.read_text(encoding="utf-8"))
-    return {"items": []}
+    """The file keeps the clips that go out by themselves in a list of their own ("auto"), so that
+    an app that does not know them never reminds you about them. Here: all together."""
+    q = _read()
+    q["items"] = sorted(q["items"] + q.pop("auto", []), key=lambda i: i["ts"])
+    return q
 
 
 def save(cfg: dict, hist: dict, q: dict) -> None:
@@ -48,14 +57,17 @@ def save(cfg: dict, hist: dict, q: dict) -> None:
     if q["items"]:
         hist.setdefault("queue_start", q["items"][0]["at"][:10])
     start = hist.get("queue_start")
-    done = sum(1 for p in hist["posted"] if str((p.get("results") or {}).get("tiktok", "")).isdigit()
+    done = sum(1 for p in hist["posted"] if re.fullmatch(r"\d+|published", str((p.get("results") or {}).get("tiktok", "")))
                and str(p.get("posted_at"))[:10] >= (start or "9"))
+    alone = [i for i in q["items"] if i.get("auto") and i["state"] != "published"]
     out = {"updated": datetime.now(ZoneInfo(cfg["timezone"])).isoformat(timespec="seconds"),
            "account": cfg["targets"]["tiktok"].get("account", ""), "times": cfg["post_times"],
+           "mode": q.get("mode", "phone"),
            "goal": {"start": start, "days": cfg["targets"]["tiktok"].get("goal_days", 190),
                     "per_day": len(cfg["post_times"]), "done": done},
-           "items": q["items"]}
-    old = load()
+           "items": [i for i in q["items"] if i not in alone], "auto": alone}
+    out.update({k: q[k] for k in ("stopped", "silent") if q.get(k)})        # Buffer's problem, if any
+    old = _read()
     if {k: v for k, v in old.items() if k != "updated"} == {k: v for k, v in out.items() if k != "updated"}:
         return                                              # nothing new: no useless commit
     QUEUE.parent.mkdir(parents=True, exist_ok=True)
@@ -133,7 +145,7 @@ def _norm(text: str) -> str:
 def likeness(item: dict, video: dict) -> float:
     """How much a video of your profile looks like this clip (0 = another video). The hashtags
     don't count: every caption has almost the same ones."""
-    if _when(video["t"]) < _when(item["added"]) - timedelta(minutes=10):
+    if when(video["t"]) < when(item["added"]) - timedelta(minutes=10):
         return 0.0                                          # older than the clip's arrival in the queue
     raw, text = (video.get("title") or "").lower(), _norm(video.get("title"))
     if re.fullmatch(r"tiktok video \d+", text):             # what yt-dlp writes for an empty caption
@@ -146,7 +158,7 @@ def likeness(item: dict, video: dict) -> float:
                      ) if title and text else 0.0
     credit = bool(item["creator"]) and bool(re.search(rf"(?<![\w.]){re.escape(item['creator'].lower())}(?!\w)", raw))
     gap = abs(video["duration"] - item["duration"]) if video.get("duration") else 99
-    same_length, late = gap <= 1.5, (_when(video["t"]) - _when(item["at"])).total_seconds() / 3600
+    same_length, late = gap <= 1.5, (when(video["t"]) - when(item["at"])).total_seconds() / 3600
     if not (credit and (same_length or same_title >= 0.75) or same_title >= 0.75 and same_length
             or same_title >= 0.9 and len(title) >= 8 or not text and same_length and -1 <= late <= 12):
         return 0.0
@@ -154,11 +166,25 @@ def likeness(item: dict, video: dict) -> float:
             + 0.5 / (1 + abs(late) / 6))                    # twins: the one planned at that time
 
 
+def published(cfg: dict, hist: dict, i: dict, at: datetime, link: str | None, video_id: str) -> None:
+    """This clip is online: queue, history (never posted again) and live status."""
+    tz = ZoneInfo(cfg["timezone"])
+    i.update(state="published", link=link, published_at=at.astimezone(tz).isoformat(timespec="seconds"))
+    hist["posted"].append({
+        "key": i["key"], "url": i["source"], "title": i["title"], "uploader": i["creator"],
+        "label": i.get("label"), "fit_score": i.get("fit_score"), "hashes": i.get("hashes", []),
+        "posted_at": i["published_at"], "results": {"tiktok": video_id}, "errors": {}, "link": link,
+        **({"buffer": i["buffer"]} if i.get("buffer") else {})})
+    hist.setdefault("post_slots", []).append(i["at"])
+    status.update(when(i["at"]).astimezone(tz), "posted", i["title"], i["creator"],
+                  detail="publié sur TikTok", link=link or "")
+    print(f"published: {i['key']} {link or ''}")
+
+
 def confirm(cfg: dict, hist: dict, q: dict, profile: dict | None, now: datetime) -> int:
     """Marks the clips seen on the profile as published (history, live status). Returns how many."""
     if not profile:
         return 0
-    tz = ZoneInfo(cfg["timezone"])
     free = [v for v in profile["videos"] if str(v["id"]) not in
             {str((p.get("results") or {}).get("tiktok", "")) for p in hist["posted"]}]
     pairs = sorted(((likeness(i, v), n, i, v) for i in waiting(q) for n, v in enumerate(free)),
@@ -172,34 +198,25 @@ def confirm(cfg: dict, hist: dict, q: dict, profile: dict | None, now: datetime)
     for i in sorted(waiting(q), key=lambda i: i["ts"]):
         v = found.get(i["id"])
         if not v:
-            seen_after = _when(i["at"]) + timedelta(minutes=30)
-            if now >= seen_after and _when(i.get("checked") or i["added"]) < seen_after:
+            seen_after = when(i["at"]) + timedelta(minutes=30)
+            if now >= seen_after and when(i.get("checked") or i["added"]) < seen_after:
                 i["checked"] = now.isoformat(timespec="seconds")   # the profile was read after its slot: not there
             continue
-        i.update(state="published", link=v["link"], published_at=v["t"])
-        hist["posted"].append({
-            "key": i["key"], "url": i["source"], "title": i["title"], "uploader": i["creator"],
-            "label": i.get("label"), "fit_score": i.get("fit_score"), "hashes": i.get("hashes", []),
-            "posted_at": _when(v["t"]).astimezone(tz).isoformat(timespec="seconds"),
-            "results": {"tiktok": str(v["id"])}, "errors": {}, "link": v["link"]})
-        hist.setdefault("post_slots", []).append(i["at"])
-        status.update(_when(i["at"]).astimezone(tz), "posted", i["title"], i["creator"],
-                      detail="publié sur TikTok", link=v["link"])
-        print(f"published: {i['key']} {v['link']}")
+        published(cfg, hist, i, when(v["t"]), v["link"], str(v["id"]))
         n += 1
     return n
 
 
-def move_missed(cfg: dict, hist: dict, q: dict, now: datetime) -> None:
+def move_missed(cfg: dict, hist: dict, q: dict, now: datetime, without_buffer: bool = True) -> None:
     """Clips that are not on the profile long after their slot get a new one; after two misses
     they leave the queue. When the profile cannot be read they are counted as published, so
-    that nothing is ever posted twice."""
+    that nothing is ever posted twice. without_buffer: Buffer has stopped, its clips are missed too."""
     tz = ZoneInfo(cfg["timezone"])
     for i in sorted(waiting(q), key=lambda i: i["ts"]):
-        slot = _when(i["at"])
-        if now < slot + MISSED_AFTER:
+        slot = when(i["at"])
+        if now < slot + MISSED_AFTER or i.get("auto") and not without_buffer:
             continue
-        if _when(i.get("checked") or i["added"]) < slot + timedelta(minutes=30):
+        if when(i.get("checked") or i["added"]) < slot + timedelta(minutes=30):
             if now > slot + timedelta(days=2):
                 print(f"profile unreadable for 2 days: {i['key']} counted as published")
                 q["items"].remove(i)
@@ -207,6 +224,7 @@ def move_missed(cfg: dict, hist: dict, q: dict, now: datetime) -> None:
                                        "uploader": i["creator"], "hashes": i.get("hashes", []), "posted_at": i["at"],
                                        "results": {"tiktok": "unverified"}, "errors": {}})
             continue
+        i.pop("auto", None), i.pop("buffer", None)
         i["missed"] = i.get("missed", 0) + 1
         if i["missed"] >= 2:
             q["items"].remove(i)
@@ -225,7 +243,7 @@ def move_missed(cfg: dict, hist: dict, q: dict, now: datetime) -> None:
 # ---------- filling the queue ----------
 
 def free_slots(cfg: dict, hist: dict, q: dict, now: datetime, days: int) -> list[datetime]:
-    taken = [_when(i["at"]) for i in q["items"]] + [_when(x) for x in hist.get("post_slots", [])]
+    taken = [when(i["at"]) for i in q["items"]] + [when(x) for x in hist.get("post_slots", [])]
     today = now.astimezone(ZoneInfo(cfg["timezone"])).date()
     return [s for d in range(days) for s in campaign.slot_times(cfg, today + timedelta(days=d))
             if s > now + timedelta(minutes=10) and
@@ -238,26 +256,43 @@ def make_room(cfg: dict, hist: dict, q: dict, plan: list, now: datetime) -> None
         if e.get("done") or not now < planned.at(e) < now + timedelta(days=8):
             continue
         for i in waiting(q):
-            if abs(i["ts"] - planned.at(e).timestamp()) < 60 and i.get("label") != "planned":
+            if abs(i["ts"] - planned.at(e).timestamp()) < 60 and i.get("label") != "planned" and not i.get("auto"):
                 new = next(iter(free_slots(cfg, hist, q, now, days=60)), None)
                 if new:
                     i.update(at=new.isoformat(timespec="seconds"), ts=int(new.timestamp()))
                     print(f"moved to {new:%d/%m %H:%M}, its time is for your planned clip: {i['key']}")
 
 
-def retire(cfg: dict, hist: dict) -> None:
-    """Buffer publishes from now on: the clips waiting here go back to the reserve, so that none
-    is published twice."""
-    q = load()
-    if not waiting(q):
-        return
-    print(f"Buffer took over: {len(waiting(q))} clips leave the phone queue")
-    q["items"] = [i for i in q["items"] if i["state"] == "published"]
-    save(cfg, hist, q)
-    try:
-        Release().clean(q)
-    except Exception as e:                                  # only housekeeping
-        print(f"old videos not deleted: {str(e)[:150]}")
+def choose(cfg: dict, hist: dict, plan: list, slot: datetime, planned_ok: bool = True,
+           extra: list | None = None, exclude: set | None = None, cands: list | None = None):
+    """The clip for one slot: the one you planned, else the best of the reserve that fits that
+    day. Returns (clip, planned entry or None), or (None, None)."""
+    from .main import WORK, pick_clips
+    extra = extra or []
+    entry = planned.due(plan, slot) if planned_ok else None
+    clip = None
+    if entry:
+        try:
+            clip = planned.prepare(entry, WORK)
+        except Exception as e:
+            print(f"planned clip failed ({str(e)[:200]}): a searched clip takes the slot")
+            entry = None
+    if clip:                        # even planned: never official, never LichkeanVO, never a repeat
+        d = cfg["dedupe"]
+        why = "official or blocked creator" if variety.blocked(dict(cfg, off_topic={}), clip) else \
+            "already posted" if dedupe.is_duplicate(clip["hashes"], hist["posted"] + extra, d["frame_distance"],
+                                                    d["matching_frames"]) else ""
+        if not why:
+            return clip, entry
+        print(f"planned clip skipped ({why}): a searched clip takes the slot")
+        entry.update(done=True, result="skipped", skipped=why)
+        planned.save(plan)
+        entry = None
+    picked = pick_clips(cfg, hist, 1, day=slot.astimezone(ZoneInfo(cfg["timezone"])).date().isoformat(),
+                        extra=manual.as_history_entries() + planned.history_entries(plan) + extra,
+                        exclude=exclude, cands=cands)
+    save_history(hist)
+    return (picked[0], None) if picked else (None, None)
 
 
 def add(cfg: dict, q: dict, rel: "Release", clip: dict, slot: datetime) -> dict:
@@ -288,7 +323,6 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
     """Gives every coming slot a clip. now_count: clips to publish right now. Returns the failures."""
     from . import pool
     from .main import WORK
-    from .queueing import choose
     tz = ZoneInfo(cfg["timezone"])
     plan = planned.load()
     if now_count:
@@ -299,7 +333,7 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
         slots = free_slots(cfg, hist, q, now, days=size // len(cfg["post_times"]) + 1)[:room]
     if not now_count:                                       # posts you planned at other times
         make_room(cfg, hist, q, plan, now)
-        taken = slots + [_when(i["at"]) for i in q["items"]]
+        taken = slots + [when(i["at"]) for i in q["items"]]
         slots = sorted(slots + [t for t in (planned.at(e) for e in plan if not e.get("done"))
                                 if now < t < now + timedelta(days=8)
                                 and not any(abs((t - x).total_seconds()) < 60 for x in taken)])
@@ -332,24 +366,39 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
         save(cfg, hist, q)                                        # an interrupted run keeps what is ready
         save_history(hist)
         status.update(slot.astimezone(tz), "pending", item["title"], item["creator"],
-                      detail="prêt : à publier depuis ton application")
+                      detail="prêt : partira tout seul" if q.get("mode") == "auto" else "prêt : à publier depuis ton application")
         print(f"ready for {slot.astimezone(tz):%d/%m %H:%M}: {item['key']}\n{item['caption']}")
     shutil.rmtree(WORK, ignore_errors=True)
     return failures
 
 
 def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None:
-    from . import appdata
+    from . import appdata, autopilot
     now = datetime.now(timezone.utc).replace(microsecond=0)
     q = load()
     profile = appdata.read_profile(cfg)
     print(f"TikTok profile: {len(profile['videos'])} videos" if profile else "TikTok profile not readable this time")
     confirm(cfg, hist, q, profile, now)
-    move_missed(cfg, hist, q, now)
-    q["items"] = [i for i in q["items"] if i["state"] != "published" or _when(i["published_at"]) > now - KEEP_DONE]
+    link, failures = None, 0
+    if prepare and buffer.enabled():
+        link = autopilot.connect(cfg, q, now)
+        if link:
+            autopilot.check(cfg, hist, q, now, link, bool(profile))
+            autopilot.bring_forward(cfg, hist, q, now, now_count, most=99)      # "now": clips that are ready
+            now_count = 0
+    elif prepare:
+        q["mode"] = "phone"
+        q.pop("stopped", None), q.pop("silent", None)
+    move_missed(cfg, hist, q, now, without_buffer=prepare and not link and (q["mode"] == "phone" or bool(q.get("stopped"))))
+    q["items"] = [i for i in q["items"] if i["state"] != "published" or when(i["published_at"]) > now - KEEP_DONE]
     save(cfg, hist, q)
     save_history(hist)
-    failures = fill(cfg, hist, q, now, now_count) if prepare else 0
+    if link:                                                # the next clips first: they are ready
+        failures = autopilot.hand_over(cfg, hist, q, now, link)
+    if prepare:
+        failures += fill(cfg, hist, q, now, now_count)
+    if link and not failures:
+        failures = autopilot.hand_over(cfg, hist, q, now, link)
     if prepare and len(waiting(q)) < 2 * len(cfg["post_times"]):      # less than two days ahead
         print(f"::warning::only {len(waiting(q))} clips left in the queue")
         status.update(now.astimezone(ZoneInfo(cfg["timezone"])).replace(hour=0, minute=0, second=0), "failed",

@@ -551,10 +551,9 @@ def tiktok_test() -> None:
     hist = load_history()
     if buffer.enabled():                    # publishing goes through Buffer: check that instead
         ch = buffer.tiktok_channel(cfg["targets"]["tiktok"].get("account", ""))
-        queued = buffer.posts(ch["organizationId"], ch["id"], ["scheduled", "sending"])
-        sent = buffer.posts(ch["organizationId"], ch["id"], ["sent", "error"], pages=1)[:8]
-        log(f"Buffer connected to TikTok @{buffer.short(ch.get('name'))}; {len(queued)} posts queued")
-        for x in sorted(queued, key=lambda x: x.get("dueAt") or "") + sent:
+        found = buffer.posts(ch["organizationId"], ch["id"], datetime.now(timezone.utc) - timedelta(days=3))
+        log(f"Buffer connected to TikTok @{buffer.short(ch.get('name'))}; {len(found)} posts these days")
+        for x in reversed(found):
             log(f"  {x['status']} {x.get('dueAt')} {x.get('externalLink') or ''} "
                 f"{(x.get('error') or {}).get('message') or ''}")
         return
@@ -611,17 +610,11 @@ def main():
     if not args.dry_run and not cfg.get("live", False):
         log("NOT LIVE: set 'live: true' in config.yaml to allow real posts. Nothing posted.")
         return
-    from .posters import buffer
     if not args.dry_run and not args.slot and cfg["targets"].get("tiktok", {}).get("enabled") \
             and not cfg["targets"].get("instagram", {}).get("enabled"):
-        count = args.count if args.now else 0
-        if buffer.enabled():                    # Buffer's key is set: it publishes by itself
-            from . import queueing
-            queueing.fill(cfg, hist, now_count=count)
-            return
-        if os.environ.get("GITHUB_ACTIONS") == "true":      # your own queue, published from your phone
+        if os.environ.get("GITHUB_ACTIONS") == "true":      # the queue: goes out by itself, or from your phone
             from . import phonequeue
-            phonequeue.run(cfg, hist, now_count=count)
+            phonequeue.run(cfg, hist, now_count=args.count if args.now else 0)
             return
     hist.setdefault("post_slots", [])
     run_slot = None

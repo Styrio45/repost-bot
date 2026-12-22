@@ -21,6 +21,26 @@ def _remote():
     return r
 
 
+def clear(slot) -> None:
+    """Forget one entry (a warning that is no longer true). Never raises."""
+    try:
+        r = _remote()
+        if r is None:
+            return
+        key = slot.isoformat()
+
+        def without(cur: bytes) -> bytes:
+            data = json.loads(cur) if cur else {"slots": {}}
+            data["slots"].pop(key, None)
+            return (json.dumps(data, indent=1, ensure_ascii=False) + "\n").encode()
+
+        cur = r.get(PATH, BRANCH)
+        if cur and key in json.loads(cur).get("slots", {}):
+            r.put(PATH, without(cur), "status: warning over", merge=without, branch=BRANCH)
+    except Exception as e:
+        print(f"[status] not updated: {e}")
+
+
 def update(slot, state: str, title: str = "", creator: str = "", detail: str = "", link: str = "",
            upcoming: list | None = None) -> None:
     """Set the state of one slot (and add today's upcoming slots as pending). Never raises."""

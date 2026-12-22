@@ -3,7 +3,7 @@ import { $, fmtDayLong, fmtClock, ago, reducedMotion } from "./util.js";
 import { fillIcons } from "./icons.js";
 import { data, subscribe, start, loadArchive, refreshFiles } from "./data.js";
 import { native } from "./native.js";
-import { clipList, phoneMode, prune } from "./clips.js";
+import { clipList, prune } from "./clips.js";
 import { createPublish } from "./publish.js";
 import { createStats } from "./stats.js";
 import { createBot } from "./bot.js";
@@ -63,7 +63,7 @@ function update() {
   }, 0);
 }
 function reminders() {
-  notify.remind(phoneMode() ? clipList() : []);
+  notify.remind(clipList());
 }
 
 subscribe(kind => {

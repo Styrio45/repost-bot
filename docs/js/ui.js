@@ -3,7 +3,7 @@ import { h, paris, addDays, fmtTime, fmtDayShort, fmt1, cleanTitle } from "./uti
 import { icon } from "./icons.js";
 import { STATES } from "./slots.js";
 import { native } from "./native.js";
-import { setCaption, copy, confirmPublished, setSkip, later, saveVideo, openedTikTok, findClip, UPLOAD_URL } from "./clips.js";
+import { setCaption, copy, confirmPublished, setSkip, later, saveVideo, openedTikTok, findClip, actionable, UPLOAD_URL } from "./clips.js";
 import { enabled as webNotifications } from "./notify.js";
 
 export const titleOf = c => cleanTitle(c.title) || "Clip sans titre";
@@ -52,8 +52,10 @@ export function thumbnail(clip, cls, onOpen) {
   return box;
 }
 
-/** A caption field that saves itself (on the phone app, or in this browser). */
+/** A caption field that saves itself (on the phone app, or in this browser). Read only once
+ *  the clip is out of your hands. */
 export function captionEditor(getClip, id) {
+  const label = h("label", { for: id, class: "field-label" });
   const area = h("textarea", { class: "caption", id, rows: "5" });
   const count = h("span", { class: "count" });
   const reset = h("button", { type: "button", class: "linkbtn" }, "Rétablir l'originale");
@@ -62,11 +64,11 @@ export function captionEditor(getClip, id) {
     clearTimeout(timer);
     timer = 0;
     const clip = getClip();
-    if (clip) setCaption(clip, area.value);
+    if (clip && !area.readOnly) setCaption(clip, area.value);
   };
   const sync = () => {
     const clip = getClip();
-    reset.hidden = !clip || area.value === clip.caption;
+    reset.hidden = !clip || area.readOnly || area.value === clip.caption;
     count.textContent = `${area.value.length} / 2200 caractères`;
     count.classList.toggle("over", area.value.length > 2200);
   };
@@ -76,9 +78,11 @@ export function captionEditor(getClip, id) {
   reset.addEventListener("click", () => { const clip = getClip(); if (!clip) return; area.value = clip.caption; setCaption(clip, clip.caption); sync(); });
   return {
     node: h("div", { class: "caption-box" },
-      h("label", { for: id, class: "field-label" }, "Légende (modifiable)"), area,
+      label, area,
       h("div", { class: "caption-foot" }, count, reset)),
     update(clip) {
+      area.readOnly = !actionable(clip) && clip.status !== "skipped";
+      label.textContent = area.readOnly ? "Légende" : "Légende (modifiable)";
       if (document.activeElement !== area && !timer && area.value !== clip.text) area.value = clip.text;
       sync();
     },
@@ -109,6 +113,11 @@ export function stepsBar(clip, getText, cls = "") {
 
 /** The other actions of a clip (the big "publish" button is separate). */
 export function clipActions(clip, getText) {
+  if (clip.status === "auto" || clip.status === "sending") {
+    return h("div", { class: "clip-actions" }, h("p", { class: "done-note alone" }, icon("robot"), h("span", null,
+      clip.status === "auto" ? "Rien à faire : elle part à l'heure prévue, en public." : "Rien à faire : le bot regarde qu'elle est bien en ligne.")),
+      clip.auto ? h("div", { class: "actions" }, linkButton("Voir dans Buffer", "external", "https://publish.buffer.com")) : null);
+  }
   const isApp = inApp();
   const done = ["published", "seen", "checking"].includes(clip.status);
   const row = h("div", { class: "actions" });
@@ -132,7 +141,7 @@ export function clipActions(clip, getText) {
 
 /** File already on the phone, or downloading (Android app only). */
 export function fileState(clip) {
-  if (!clip.file) return null;
+  if (!clip.file || clip.status === "auto" || clip.status === "sending") return null;
   if (clip.file === "yes") return h("p", { class: "file ok" }, icon("check"), "Vidéo prête sur ton téléphone");
   if (clip.file === "loading") {
     const p = Math.max(0, Math.min(100, Math.round(clip.progress ?? 0)));

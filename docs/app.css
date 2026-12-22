@@ -258,6 +258,14 @@ textarea.caption {
 }
 /* three numbered steps (browser) */
 .clip-actions { display: flex; flex-direction: column; gap: 8px; }
+.setup { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); display: flex; flex-direction: column; gap: 10px; }
+.setup h2 { font-size: 18px; line-height: 1.3; }
+.setup-steps { display: flex; flex-direction: column; gap: 8px; }
+.setup-steps li { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px; border-radius: 12px; background: var(--surface-2); }
+.setup-steps li > div:not(.setup-actions) { flex: 1 1 170px; min-width: 0; }
+.setup-steps p { font-size: 13px; color: var(--ink-2); }
+.setup-steps .num { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; }
+.setup-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .steps3 li { display: flex; min-width: 0; }
 .steps3 .btn { flex: 1; min-width: 0; flex-direction: column; gap: 4px; padding: 8px 4px; font-size: 12px; line-height: 1.2; text-align: center; }
@@ -383,6 +391,8 @@ dialog.sheet[open] { animation: sheet-up .32s cubic-bezier(.2, .8, .2, 1); }
 .sheet-main .big { width: 100%; }
 .done-note { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .done-note .ico { color: var(--green); }
+.done-note.alone { flex-wrap: nowrap; font-size: 13.5px; }
+.done-note.alone .ico { flex: none; }
 
 /* ---------- statistics ---------- */
 .stats-body { display: flex; flex-direction: column; gap: 12px; }

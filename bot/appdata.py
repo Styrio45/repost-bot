@@ -17,12 +17,11 @@ from zoneinfo import ZoneInfo
 import requests
 
 from . import sources, variety
-from .posters import buffer
 from .state import HISTORY, ROOT, load_config
 
 TIKTOK = ROOT / "docs" / "data" / "tiktok.json"
 BOT = ROOT / "docs" / "data" / "bot.json"
-QUEUE = ROOT / "docs" / "data" / "queue.json"      # what the phone app publishes (bot/phonequeue.py)
+QUEUE = ROOT / "docs" / "data" / "queue.json"      # the clips that wait (bot/phonequeue.py)
 POOL = ROOT / "data" / "pool.json"
 MAX_VIDEOS = 1000        # 3 posts a day for 190 days is under 600
 RECENT = 30
@@ -191,19 +190,15 @@ def history_posts(hist: dict) -> list[dict]:
     """The bot's TikTok posts in data/history.json. state None: waiting for the phone."""
     out = []
     for p in hist.get("posted", []):
-        b = p.get("buffer") or {}
         sent = str((p.get("results") or {}).get("tiktok") or "")
-        if not (b or sent):
+        if not sent:
             continue
         try:
             at = when(p["posted_at"])
         except (KeyError, ValueError):
             continue
         extra = {}
-        if b:
-            state = {"sent": "published", "failed": "failed"}.get(b.get("status"), "scheduled")
-            extra = {"link": b.get("link") or None, "error": b.get("error") or None, "early": 3600, "late": 86400}
-        elif sent.startswith("v_"):                 # inbox draft: never published by the bot
+        if sent.startswith("v_"):                 # inbox draft: never published by the bot
             state, extra = "draft", {"early": 3600, "late": 30 * 86400}
         elif sent.isdigit():
             state, extra = "published", {"video_id": sent}
@@ -216,9 +211,9 @@ def history_posts(hist: dict) -> list[dict]:
 
 
 def queue_posts(queue: dict) -> list[dict]:
-    """The items of docs/data/queue.json: ready, published or missed."""
+    """The clips of docs/data/queue.json: ready, published or missed."""
     out = []
-    for i in queue.get("items") or []:
+    for i in (queue.get("items") or []) + (queue.get("auto") or []):
         state = {"ready": "ready", "published": "published", "missed": "failed"}.get(i.get("state"))
         try:
             slot = when(i["at"])
@@ -322,11 +317,11 @@ def reserve(old: dict) -> dict:
             "later": sum(i["status"] == "later" for i in items), "creators": len(creators)}
 
 
-def write_bot(cfg: dict, posts: list, queued: bool, now: datetime) -> bool:
+def write_bot(cfg: dict, posts: list, queue: dict, now: datetime) -> bool:
     tz = ZoneInfo(cfg["timezone"])
     old = load(BOT)
-    # with a phone queue, the history only adds what was really published
-    shown = [p for p in posts if p["queued"] or p["state"] == "published" or p["state"] and not queued]
+    # with a queue, the history only adds what was really published
+    shown = [p for p in posts if p["queued"] or p["state"] == "published" or p["state"] and not queue]
 
     def upcoming(p):
         return p["state"] == "ready" or p["state"] == "scheduled" and p["at"] > now
@@ -343,7 +338,7 @@ def write_bot(cfg: dict, posts: list, queued: bool, now: datetime) -> bool:
         rest = [p for p in past if p not in keep][: RECENT - len(keep)]
         past = sorted(keep + rest, key=lambda p: p["at"], reverse=True)
     recent = [{**item(p), "state": p["state"], "link": p["link"], "error": p["error"]} for p in past]
-    return save(BOT, {"mode": "buffer" if buffer.enabled() else "phone",
+    return save(BOT, {"mode": "buffer" if queue.get("mode") == "auto" else "phone",
                       "queue": waiting, "recent": recent, "reserve": reserve(old), "times": cfg["post_times"],
                       "totals": {"posted_30d": sum(p["state"] == "published" and p["at"] >= month for p in shown),
                                  "failed_30d": len(failed)}}, iso(now, tz))
@@ -357,9 +352,7 @@ def write(cfg: dict, hist: dict | None, profile: dict | None, queue: dict | None
     A damaged file is never overwritten: the other one is written, then the error is raised."""
     now = now or datetime.now(timezone.utc)
     problem, bad_queue, changed = None, False, False
-    if buffer.enabled():
-        queue = None
-    elif queue is None:
+    if queue is None:
         try:
             queue = load(QUEUE)
         except ValueError as e:
@@ -374,7 +367,7 @@ def write(cfg: dict, hist: dict | None, profile: dict | None, queue: dict | None
             problem = e
     if hist is not None and not bad_queue:
         try:
-            changed = write_bot(cfg, posts, bool(queue), now) or changed
+            changed = write_bot(cfg, posts, queue or {}, now) or changed
         except Exception as e:
             warn(f"bot.json not written: {str(e)[:150]}")
             problem = e

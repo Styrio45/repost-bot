@@ -14,9 +14,15 @@ from urllib.parse import urljoin
 
 import requests
 
-API = "https://api.buffer.com"
+API = "https://api.buffer.com/graphql"
 UPLOADS = "https://uploads.buffer.com/uploads"
 CHUNK = 8 * 1024 * 1024
+RIGHTS = re.compile(r"scope|permission|forbidden|unauthori[sz]ed|unauthenticated|token is not valid", re.I)
+BAD_KEY = "Buffer refuse la clé : crées-en une nouvelle, avec toutes les permissions"
+
+
+class Stopped(RuntimeError):
+    """Buffer cannot publish until you repair something (these messages are shown in the app)."""
 
 
 def enabled() -> bool:
@@ -27,18 +33,28 @@ def _auth() -> dict:
     return {"Authorization": f"Bearer {os.environ['BUFFER_API_KEY'].strip()}"}
 
 
-def gql(query: str, variables: dict | None = None) -> dict:
+def _send(method, url: str, **options):
+    """Buffer says 429 when it wants fewer requests or files a minute, and how long to wait."""
     for attempt in range(3):
-        r = requests.post(API, headers=_auth(), json={"query": query, "variables": variables or {}}, timeout=60)
+        r = method(url, **options)
         if r.status_code != 429 or attempt == 2:
-            break
-        time.sleep(min(int(r.headers.get("Retry-After") or 30), 120))
+            return r
+        wait = str(r.headers.get("Retry-After") or "")
+        time.sleep(min(int(wait) if wait.isdigit() else 30, 90))
+
+
+def gql(query: str, variables: dict | None = None) -> dict:
+    r = _send(requests.post, API, headers=_auth(), json={"query": query, "variables": variables or {}}, timeout=60)
     try:
         j = r.json()
-    except ValueError:
+    except ValueError:                                      # a page of its network: only for a while
         raise RuntimeError(f"Buffer answered HTTP {r.status_code}: {r.text[:300]}")
     if r.status_code >= 400 or j.get("errors"):
-        raise RuntimeError(f"Buffer error {r.status_code}: {str(j.get('errors') or j)[:300]}")
+        why = f"Buffer error {r.status_code}: {str(j.get('errors') or j)[:300]}"
+        if r.status_code in (401, 403) or RIGHTS.search(why):
+            print(why)
+            raise Stopped(BAD_KEY)
+        raise RuntimeError(why)
     return j["data"]
 
 
@@ -47,7 +63,7 @@ def channels() -> list[dict]:
     out = []
     for org in gql("query { account { organizations { id } } }")["account"]["organizations"]:
         data = gql("query Channels($input: ChannelsInput!) { channels(input: $input) "
-                   "{ id name displayName service isDisconnected isQueuePaused } }",
+                   "{ id name displayName externalLink service isDisconnected isLocked isQueuePaused } }",
                    {"input": {"organizationId": org["id"]}})
         out += [dict(c, organizationId=org["id"]) for c in data["channels"]]
     return out
@@ -69,30 +85,38 @@ def tiktok_channel(wanted: str) -> dict:
     """The TikTok channel of `wanted` (your account): never post on another one by mistake."""
     tiktoks = [c for c in channels() if str(c.get("service")).lower() == "tiktok"]
     if not tiktoks:
-        raise RuntimeError("no TikTok channel in Buffer yet (publish.buffer.com/settings/channels)")
+        raise Stopped("TikTok n'est pas encore ajouté dans Buffer")
     for c in tiktoks:
-        if not wanted or _norm(wanted) in (_norm(c.get("name")), _norm(c.get("displayName"))):
-            if c.get("isDisconnected"):
-                raise RuntimeError("the TikTok channel is disconnected in Buffer: reconnect it")
+        page = str(c.get("externalLink") or "").split("?")[0].rstrip("/").rsplit("/", 1)[-1]    # tiktok.com/@name
+        if not wanted or _norm(wanted) in (_norm(c.get("name")), _norm(c.get("displayName")), _norm(page)):
+            if c.get("isDisconnected") or c.get("isLocked"):
+                raise Stopped("TikTok est déconnecté dans Buffer : reconnecte-le")
             return c
-    raise RuntimeError(f"Buffer is not connected to @{wanted} but to: "
-                       + ", ".join(short(c.get("name")) for c in tiktoks))
+    raise Stopped("Buffer est relié à @" + ", @".join(short(c.get("name")) for c in tiktoks)
+                  + f" et pas à @{wanted}")
 
 
-def posts(org_id: str, channel_id: str, statuses: list[str], pages: int = 3) -> list[dict]:
+def posts(org_id: str, channel_id: str, since: datetime, pages: int = 3) -> list[dict]:
+    """The channel's posts due after `since`: waiting, sent or refused."""
     query = ("query Posts($after: String, $first: Int, $input: PostsInput!) "
              "{ posts(after: $after, first: $first, input: $input) "
-             "{ edges { node { id status dueAt sentAt externalLink error { message rawError } } } "
+             "{ edges { node { id status text dueAt sentAt externalLink error { message rawError } } } "
              "pageInfo { hasNextPage endCursor } } }")
     out, after = [], None
     for _ in range(pages):
         data = gql(query, {"first": 50, "after": after, "input": {
-            "organizationId": org_id, "filter": {"channelIds": [channel_id], "status": statuses}}})["posts"]
+            "organizationId": org_id, "sort": [{"field": "dueAt", "direction": "desc"}],
+            "filter": {"channelIds": [channel_id], "status": ["scheduled", "sending", "sent", "error"],
+                       "dueAt": {"start": _time(since)}}}})["posts"]
         out += [e["node"] for e in data["edges"]]
         if not data["pageInfo"]["hasNextPage"]:
             break
         after = data["pageInfo"]["endCursor"]
     return out
+
+
+def _time(t: datetime) -> str:
+    return t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 
 def upload(path: str, org_id: str) -> str:
@@ -102,16 +126,20 @@ def upload(path: str, org_id: str) -> str:
                     for k, v in (("filename", os.path.basename(path)), ("organizationId", org_id)))
     tus = _auth() | {"Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream"}
     with open(path, "rb") as f:
-        r = requests.post(UPLOADS, data=f.read(CHUNK), timeout=600,
-                          headers=tus | {"Upload-Length": str(size), "Upload-Metadata": meta})
+        r = _send(requests.post, UPLOADS, data=f.read(CHUNK), timeout=600,
+                  headers=tus | {"Upload-Length": str(size), "Upload-Metadata": meta})
         if r.status_code not in (200, 201):
-            raise RuntimeError(f"Buffer upload refused {r.status_code}: {r.text[:300]}")
+            why = f"Buffer upload refused {r.status_code}: {r.text[:300]}"
+            if r.status_code == 401 or RIGHTS.search(why + str(r.headers.get("WWW-Authenticate"))):
+                print(why)
+                raise Stopped(BAD_KEY)
+            raise RuntimeError(why)
         location = urljoin(UPLOADS, r.headers.get("Location", ""))
         offset = int(r.headers.get("Upload-Offset") or 0)
         while offset < size:
             f.seek(offset)
-            r = requests.patch(location, data=f.read(CHUNK), timeout=600,
-                               headers=tus | {"Upload-Offset": str(offset)})
+            r = _send(requests.patch, location, data=f.read(CHUNK), timeout=600,
+                      headers=tus | {"Upload-Offset": str(offset)})
             if r.status_code not in (200, 204):
                 raise RuntimeError(f"Buffer upload stopped at {offset}: {r.status_code} {r.text[:300]}")
             offset = int(r.headers["Upload-Offset"])
@@ -131,8 +159,11 @@ def schedule(channel_id: str, asset_id: str, text: str, due: datetime) -> str:
              + " } }")
     res = gql(query, {"input": {
         "channelId": channel_id, "text": text, "schedulingType": "automatic", "mode": "customScheduled",
-        "dueAt": due.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+        "dueAt": _time(due),
         "assets": [{"video": {"id": asset_id}}]}})["createPost"]
+    if res.get("__typename") == "UnauthorizedError":
+        print(f"Buffer refused the post: {res.get('message')}")
+        raise Stopped(BAD_KEY)
     if res.get("__typename") != "PostActionSuccess":
         raise RuntimeError(f"Buffer refused the post ({res.get('__typename')}): {res.get('message')}")
     return res["post"]["id"]

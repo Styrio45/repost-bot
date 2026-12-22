@@ -318,9 +318,9 @@ targets:
                                    # draft = inbox only (TikTok does not let the caption be pre-filled)
                                    # direct = direct post only (private until TikTok approves the app)
     credit_format: "All credits to @{username}"   # @mention = clickable, the creator is notified
-    # Your own queue (docs/data/queue.json): the Android app reminds you at each time and opens
-    # TikTok with the video and the caption. (With the optional secret BUFFER_API_KEY, Buffer
-    # publishes by itself instead.)
+    # Your own queue (docs/data/queue.json). With the secret BUFFER_API_KEY its clips go out by
+    # themselves (bot/autopilot.py); without it, the Android app reminds you at each time and opens
+    # TikTok with the video and the caption.
     account: astraquantinutum40k   # never post on another account
     queue_size: 21                 # clips ready in advance: 21 = a week
     goal_days: 190                 # 3 posts a day for 190 days (progress shown in the app)

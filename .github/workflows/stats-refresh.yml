@@ -29,9 +29,8 @@ jobs:
       - run: pip install -q -r requirements.txt
       - name: Read your TikTok account and check the queue
         env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: if [ -n "$BUFFER_API_KEY" ]; then python -m bot.appdata; else python -m bot.phonequeue --check; fi
+        run: python -m bot.phonequeue --check
       - name: Save
         if: ${{ !cancelled() }}                   # keeps what was read even if one file had a problem
         run: bash scripts/save_history.sh

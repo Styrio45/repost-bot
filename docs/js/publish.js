@@ -1,17 +1,19 @@
-// First screen: the publishing queue. Next video on top with its countdown and the big
-// "publish" button, today's orbit, the week, then every video by day.
+// First screen: the publishing queue. Next video on top with its countdown (and the big "publish"
+// button when it does not go out by itself), today's orbit, the week, then every video by day.
 import { h, $, paris, addDays, daysBetween, keyDate, parisDate, fmtTime, fmtDayLong, fmtKeyLong, fmtKeyMedium, upperFirst, ago, fmt, compact, countUp, store, toast } from "./util.js";
 import { icon } from "./icons.js";
 import { data, refreshNow, accountReading } from "./data.js";
 import { native } from "./native.js";
-import { clipList, findClip, heroClip, actionable, publish, confirmPublished, notYet, setSkip, phoneMode } from "./clips.js";
-import { STATES, CLIP_STATE, queueSlots, daySlots, nextPost, isBotAlert } from "./slots.js";
+import { clipList, findClip, heroClip, actionable, publish, copyText, confirmPublished, notYet, setSkip, autoMode } from "./clips.js";
+import { STATES, CLIP_STATE, queueSlots, isBotAlert } from "./slots.js";
 import { createOrbit } from "./orbit.js";
 import { openClip } from "./sheet.js";
 import { statusPill, legendItems, whenText, countdownText, titleOf, clipMeta, thumbnail, captionEditor, clipActions, fileState, stepsBar, inApp } from "./ui.js";
 import * as notify from "./notify.js";
 
 const DEFAULT_TIMES = ["13:00", "16:00", "22:00"];
+const BUFFER = "https://publish.buffer.com/settings/";
+const NEW_SECRET = "https://github.com/Styrio45/repost-bot/settings/secrets/actions/new";
 const SEEN_DELAY = 2 * 3600_000;          // time the bot needs to see a post on the profile
 const toneOf = c => STATES[CLIP_STATE[c.status]].tone;
 const weekdayShort = new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", weekday: "short" });
@@ -32,7 +34,7 @@ export function createPublish() {
   /* ---------- the challenge (top) and the account figures (orbit card) ---------- */
   let shownAccount = null, ageNode = null;
   function renderChallenge(now) {
-    const box = $("#challenge"), goal = phoneMode() ? data.queue?.goal : null;
+    const box = $("#challenge"), goal = data.queue?.goal;
     box.hidden = !goal;
     if (!goal) return;
     const total = goal.days * goal.perDay, today = paris(now).key;
@@ -94,9 +96,17 @@ export function createPublish() {
   function renderBanners(now) {
     const list = [], info = native.info, app = data.app;
     const banner = (key, tone, iconName, text, ...actions) => list.push({ key, node: h("div", { class: `banner tone-${tone}` }, icon(iconName), h("p", null, text), h("div", { class: "banner-actions" }, actions)) });
-    if ((native.available || native.inWebView) && app?.version && app.url && (info?.version ?? 0) < app.version)
-      banner("update", "blue", "download", native.available ? "Nouvelle version de l'application"
-        : "Nouvelle application, avec les rappels à l'heure. Télécharge-la, désinstalle celle-ci, puis ouvre le fichier téléchargé.",
+    const outdated = (native.available || native.inWebView) && app?.version && app.url && (info?.version ?? 0) < app.version;
+    if (info?.update)
+      banner("install", "blue", "download", "Une mise à jour est prête.",
+        h("button", { type: "button", class: "btn small primary", onclick: () => native.call("update") }, "Installer"));
+    else if (info?.updates === false)
+      banner("allow", "blue", "refresh", "Autorise l'application à se mettre à jour toute seule : tu n'auras plus jamais à la réinstaller.",
+        h("button", { type: "button", class: "btn small primary", onclick: () => native.call("allowUpdates") }, "Autoriser"));
+    else if (outdated && info?.updates === undefined)        // the versions that cannot update themselves
+      banner("update", "blue", "download", native.available
+        ? "Dernière installation à la main : télécharge cette version et ouvre-la, sans rien désinstaller. Après, l'application se met à jour toute seule."
+        : "Dernière installation à la main : télécharge la nouvelle application, désinstalle celle-ci, puis ouvre le fichier téléchargé. Après, elle se met à jour toute seule.",
         h("a", { class: "btn small primary", href: app.url }, "Télécharger"));
     if (info && info.notifications === false)
       banner("notif", "orange", "bell", "Les notifications de l'application sont désactivées : tu ne seras pas prévenu aux créneaux.",
@@ -107,17 +117,42 @@ export function createPublish() {
       banner("web-notif", "blue", "bell", "Sois prévenu à chaque créneau de publication.",
         h("button", { type: "button", class: "btn primary", onclick: async () => { await notify.enable(); sig.banners = ""; render(); } }, "Activer les notifications"),
         h("button", { type: "button", class: "linkbtn", onclick: () => { store.set("astra.noNotifBanner", true); sig.banners = ""; render(); } }, "Plus tard"));
-    if (!phoneMode())
-      banner("auto", "green", "robot", "Publication automatique activée : le bot publie tout seul, en public. Rien à faire ici.");
+    const stopped = data.queue?.auto && data.queue.stopped;
+    if (stopped)
+      banner("stopped " + stopped, "red", "alert", `Publication automatique arrêtée : ${stopped}. En attendant, publie d'ici.`,
+        h("a", { class: "btn small", href: BUFFER + (/clé/.test(stopped) ? "api" : "channels"), target: "_blank", rel: "noopener" }, "Ouvrir Buffer"));
     const alert = (data.live?.slots || []).find(e => isBotAlert(e) && paris(e.at).key === paris(now).key);
-    if (alert)
+    if (alert && !(stopped && /^Publication automatique/.test(alert.title)))
       banner("bot " + alert.detail, "orange", "alert", [alert.title, alert.detail].filter(Boolean).join(" : "));
     const updated = data.queue?.updated;
-    if (phoneMode() && updated && now - updated > 30 * 3600_000)
+    if (updated && now - updated > 30 * 3600_000)
       banner("stale", "orange", "alert", `Dernière mise à jour de la file ${ago(updated, now)}. Le bot a peut-être un problème.`);
     const key = list.map(b => b.key).join() + (app?.version ?? "");
     if (key !== sig.banners) { sig.banners = key; banners.replaceChildren(...list.map(b => b.node)); }
     banners.hidden = !list.length;
+  }
+
+  /* ---------- the one thing that makes everything automatic ---------- */
+  function renderSetup() {
+    const box = $("#setup"), shown = !!data.queue && !data.queue.auto;
+    box.hidden = !shown;
+    if (!shown || box.childNodes.length) return;
+    const step = (n, title, text, action) => h("li", null, h("b", { class: "num", "aria-hidden": "true" }, String(n)),
+      h("div", null, h("strong", null, title), h("p", null, text)), action);
+    const open = href => h("a", { class: "btn small", href, target: "_blank", rel: "noopener" }, "Ouvrir");
+    box.replaceChildren(
+      h("p", { class: "eyebrow" }, "Une seule fois, 5 minutes"),
+      h("h2", null, "Faire partir tes vidéos toutes seules"),
+      h("p", { class: "sub" }, "TikTok n'autorise la publication automatique en public qu'aux applications qu'il a validées. Buffer en fait partie, gratuitement : le bot lui donne tes vidéos, tu ne touches plus à rien."),
+      h("ol", { class: "setup-steps" },
+        step(1, "Crée un compte Buffer", "Le forfait gratuit suffit.", open("https://buffer.com")),
+        step(2, "Ajoute ton TikTok", `Connecte @${data.queue.account || "astraquantinutum40k"} et choisis la publication automatique, pas les notifications.`, open(BUFFER + "channels")),
+        step(3, "Crée une clé", "Toutes les permissions, durée 1 an. Copie-la, ne l'envoie à personne.", open(BUFFER + "api")),
+        step(4, "Donne la clé au bot", h("span", null, "Name : ", h("code", null, "BUFFER_API_KEY"), ". Secret : la clé copiée."),
+          h("div", { class: "setup-actions" },
+            h("button", { type: "button", class: "btn small", onclick: () => { copyText("BUFFER_API_KEY"); toast("Nom copié"); } }, "Copier le nom"),
+            open(NEW_SECRET)))),
+      h("p", { class: "sub" }, "Ensuite, le bot programme tout à son prochain passage (15:40 ou 21:40)."));
   }
 
   /* ---------- hero ---------- */
@@ -177,39 +212,18 @@ export function createPublish() {
     const ms = target.at - now;
     let l, d;
     if (target.status === "scheduled") { l = "Créneau dans"; d = countdownText(ms); }
+    else if (target.status === "auto") { l = "Part toute seule dans"; d = countdownText(ms); }
+    else if (target.status === "sending") { l = `Partie à ${fmtTime(target.at)}`; d = "Vérification"; }
     else if (target.status === "due") { l = `Prévu à ${fmtTime(target.at)}`; d = "Maintenant"; }
     else if (target.status === "missed") { l = `Prévu ${whenText(target.at, now).toLowerCase()}`; d = "À publier"; }
     else if (target.status === "handed") { l = "Tu as ouvert TikTok"; d = "C'est publié ?"; }
-    else if (target.status === "auto") { l = "Publication automatique dans"; d = countdownText(ms); }
     else { l = "Le bot regarde ton profil"; d = "Vérification"; }
     if (label.textContent !== l) label.textContent = l;
     if (digits.textContent !== d) digits.textContent = d;
     parts.countdown.classList.toggle("urgent", target.status === "due" || target.status === "missed");
   }
 
-  /* Buffer mode: the bot publishes by itself, just show what comes next */
-  function autoHero(now) {
-    const next = nextPost(now, data.bot);
-    if (!next) return placeholder("Publication automatique", "Le bot publie tout seul. Aucun créneau à venir pour l'instant.", "robot");
-    const key = "auto:" + next.at.getTime() + next.title;
-    if (heroKey !== key) {
-      editor?.flush();
-      heroKey = key; editor = null;
-      parts = { countdown: countdownBox() };
-      hero.className = "card hero tone-edge-orange";
-      hero.replaceChildren(
-        h("div", { class: "hero-head" }, h("div", null, h("p", { class: "eyebrow" }, "Prochain post automatique"), statusPill("scheduled")), h("span", { class: "when" }, whenText(next.at, now))),
-        parts.countdown,
-        h("h2", { id: "hero-title" }, next.title ? titleOf(next) : "Vidéo choisie par le bot au moment du post"),
-        h("p", { class: "meta" }, next.creator ? "@" + next.creator : ""));
-      renderDock(null);
-    }
-    target = { at: next.at, status: "auto" };
-    tickHero(now);
-  }
-
   function renderHero(list, now) {
-    if (!phoneMode()) return autoHero(now);
     if (data.queue === undefined) return placeholder("Chargement de la file…", "");
     if (!data.queue) return placeholder("La file n'est pas encore là", "Dès que le bot l'a préparée, les vidéos à publier apparaissent ici.");
     if (!list.length) return placeholder("La file est vide", "Le bot ajoute les prochaines vidéos automatiquement.");
@@ -244,9 +258,7 @@ export function createPublish() {
   /* ---------- orbit ---------- */
   function renderOrbit(list, now) {
     const today = paris(now).key;
-    slots = phoneMode()
-      ? (data.queue ? queueSlots(today, { clips: list, times: data.queue.times.length ? data.queue.times : DEFAULT_TIMES, live: data.live, now }) : [])
-      : daySlots(today, { bot: data.bot, live: data.live, now });
+    slots = data.queue ? queueSlots(today, { clips: list, times: data.queue.times.length ? data.queue.times : DEFAULT_TIMES, live: data.live }) : [];
     slots = slots.filter(s => !isBotAlert(s));
     const key = JSON.stringify(slots.map(s => [s.key, +s.at, s.state, s.title])) + selected;
     if (key !== sig.orbit) { sig.orbit = key; orbit.update(slots); }
@@ -272,7 +284,7 @@ export function createPublish() {
   /* ---------- week calendar ---------- */
   function renderWeek(list, now) {
     const card = $("#week-card");
-    card.hidden = !phoneMode() || !data.queue;
+    card.hidden = !data.queue;
     if (card.hidden) return;
     const times = data.queue.times.length ? data.queue.times : DEFAULT_TIMES;
     const today = paris(now).key, days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(today, i));
@@ -331,7 +343,6 @@ export function createPublish() {
     h("h3", null, title, h("span", null, String(clips.length))), h("ul", { class: "clips" }, clips.map(row)));
 
   function renderAgenda(list, now) {
-    if (!phoneMode()) return autoAgenda(now);
     const today = paris(now).key;
     const key = today + JSON.stringify(list.map(c => [c.id, c.status, c.title, +c.at, c.thumb]));
     if (key === sig.agenda) return;
@@ -356,18 +367,6 @@ export function createPublish() {
     keepFocus(agenda, () => agenda.replaceChildren(...nodes));
   }
 
-  function autoAgenda(now) {
-    const items = (data.bot?.queue || []).filter(q => q.at > now);
-    const key = "auto" + JSON.stringify(items.map(q => [+q.at, q.title]));
-    if (key === sig.agenda) return;
-    sig.agenda = key;
-    agenda.replaceChildren(items.length ? h("section", { class: "day" }, h("h3", null, "File du bot"), h("ul", { class: "clips" }, items.map(q =>
-      h("li", { class: "clip tone-edge-orange auto" }, h("div", { class: "clip-main" },
-        h("span", { class: "clip-top" }, h("b", null, whenText(q.at, now)), statusPill("scheduled", false)),
-        h("span", { class: "clip-title" }, titleOf(q)),
-        h("span", { class: "clip-meta" }, q.creator ? "@" + q.creator : "")))))) : h("p", { class: "empty" }, "La file du bot est vide."));
-  }
-
   function keepFocus(box, redraw) {
     const key = box.contains(document.activeElement) ? document.activeElement.dataset.focus : null;
     redraw();
@@ -375,15 +374,17 @@ export function createPublish() {
   }
 
   function legend() {
-    const keys = phoneMode() ? ["scheduled", "due", "handed", "checking", "posted", ...(native.available ? ["seen"] : []), "missed", "skipped"]
-      : ["pending", "working", "confirming", "posted", "retrying", "failed"];
+    const seen = native.available ? ["seen"] : [];
+    const keys = autoMode() ? ["auto", "sending", "posted", ...seen, "retrying", "failed"]
+      : ["scheduled", "due", "handed", "checking", "posted", ...seen, "missed", "skipped"];
     if (keys.join() !== sig.legend) { sig.legend = keys.join(); $("#legend-publier").replaceChildren(...legendItems(keys)); }
   }
 
   function render() {
     const now = new Date();
-    const list = phoneMode() ? clipList(now) : [];
+    const list = clipList(now);
     renderBanners(now);
+    renderSetup();
     renderChallenge(now);
     renderAccountStrip();
     renderHero(list, now);
@@ -395,8 +396,7 @@ export function createPublish() {
 
   function tick(now) {
     // the slot time just passed: statuses change
-    if (target && target.status === "scheduled" && target.at <= now) return render();
-    if (target && target.status === "auto" && target.at <= now) return render();
+    if (target && ["scheduled", "auto"].includes(target.status) && target.at <= now) return render();
     tickHero(now);
     renderAccountStrip();
   }

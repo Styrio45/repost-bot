@@ -16,7 +16,8 @@ function patch(id, values) {
 addEventListener("storage", e => { if (e.key === KEY) { memory = null; changed(); } });
 const changed = () => dispatchEvent(new CustomEvent("astra:clips"));
 
-export const phoneMode = () => data.bot?.mode !== "buffer";
+/** The bot publishes by itself. */
+export const autoMode = () => !!data.queue?.auto && !data.queue.stopped;
 
 /* ---------- state ---------- */
 function view(item, fromApp = {}, note = {}, now = new Date()) {
@@ -26,8 +27,11 @@ function view(item, fromApp = {}, note = {}, now = new Date()) {
   const useApp = fromApp.state !== undefined && (fromApp.t ?? Infinity) >= (here.t || 0);
   let user = (useApp ? fromApp.state : here.state) || "";
   if (user === "handed" && here.notYet && here.notYet >= (useApp ? fromApp.t || 0 : here.t || 0)) user = "";
+  // goes out by itself: already given to Buffer, or will be in time (the bot does it 3 days ahead)
+  const alone = item.auto || autoMode() && item.at - now > 24 * 3600_000;
   const status = item.state === "published" ? "published"
     : fromApp.state === "seen" ? "seen"              // the phone saw the video on the profile
+    : alone ? (item.at > now ? "auto" : "sending")
     : user === "skipped" ? "skipped"
     : user === "done" ? "checking"
     : user === "handed" ? "handed"
@@ -49,13 +53,14 @@ export function clipList(now = new Date()) {
 }
 export const findClip = id => clipList().find(c => c.id === id) || null;
 
-/** Which clip goes on top: the one to confirm, else the one due now, else the next one. */
+/** Which clip goes on top: the one to confirm or going out right now, else the one due now, else the next one. */
 export function heroClip(list, now = new Date()) {
-  const handed = list.filter(c => c.status === "handed").sort((a, b) => (b.since || 0) - (a.since || 0))[0];
+  const handed = list.filter(c => c.status === "handed").sort((a, b) => (b.since || 0) - (a.since || 0))[0]
+    || list.find(c => c.status === "sending" && now - c.at < 30 * 60_000);
   if (handed) return handed;
   const open = list.filter(c => c.status === "due" || c.status === "missed");
   const recent = [...open].reverse().find(c => now - c.at < 3 * 3600_000);
-  return recent || list.find(c => c.status === "scheduled") || open[open.length - 1] || null;
+  return recent || list.find(c => c.status === "scheduled" || c.status === "auto") || open[open.length - 1] || null;
 }
 
 export const actionable = c => ["scheduled", "due", "missed", "handed"].includes(c.status);

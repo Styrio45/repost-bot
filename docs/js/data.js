@@ -54,7 +54,6 @@ function normBot(raw) {
   const r = obj(raw.reserve), t = obj(raw.totals);
   return {
     updated: date(raw.updated),
-    mode: raw.mode === "buffer" ? "buffer" : "phone",
     queue: list(raw.queue).map(q => ({ at: date(q.at), title: str(q.title), creator: str(q.creator) }))
       .filter(q => q.at).sort((a, b) => a.at - b.at),
     recent: list(raw.recent).map(q => ({
@@ -81,12 +80,13 @@ function normQueue(raw) {
     goal: normGoal(raw.goal),
     account: str(raw.account).replace(/^@/, ""),
     times: (Array.isArray(raw.times) ? raw.times : []).filter(x => /^\d{1,2}:\d{2}$/.test(x)),
-    items: list(raw.items)
+    auto: raw.mode === "auto", stopped: str(raw.stopped),      // clips go out by themselves; what is wrong with that
+    items: [...list(raw.items), ...list(raw.auto)]
       .map(x => ({
         id: str(x.id), at: date(x.at), title: str(x.title), creator: str(x.creator), caption: str(x.caption),
         video: https(x.video), thumb: https(x.thumb), bytes: num(x.bytes), duration: num(x.duration),
         source: https(x.source), link: https(x.link), publishedAt: date(x.published_at),
-        state: ["ready", "published", "missed"].includes(x.state) ? x.state : "ready",
+        state: ["ready", "published", "missed"].includes(x.state) ? x.state : "ready", auto: x.auto === true,
       }))
       .filter(x => x.at && /^[A-Za-z0-9_-]+$/.test(x.id))
       .sort((a, b) => a.at - b.at),
