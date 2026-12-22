@@ -1,0 +1,12 @@
+{
+  "name": "astra-quiz",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/anton": "5.3.1",
+    "@fontsource/bangers": "5.3.1",
+    "@fontsource/dela-gothic-one": "5.3.1",
+    "@iconify-json/circle-flags": "1.2.15",
+    "@iconify-json/fluent-emoji": "1.2.7"
+  }
+}

@@ -31,6 +31,12 @@ Snapchat, mettre ses deux clés dans le secret GitHub `SNAP_KEYS`, puis demander
 l'accès (l'application montre ces étapes et prépare le message). Rien ne part avant leur accord.
 **Vidéos d'autres créateurs** : seulement après leur « oui » (bouton « Il a dit oui » de l'application), avec
 leur nom dans la description ; sans accord noté, le bot ne donne pas la vidéo à Snapchat.
+**Nos propres vidéos** : `quiz/` fabrique des quiz animés de 30 secondes. Dessins, musique et bruitages sont
+faits par le code : aucune image de match ou d'anime, donc personne à qui demander. Dans ce dossier, `npm ci`
+puis `node make.mjs foot quiz.mp4` (ou `anime`) ; les questions sont dans `quizzes.json`. Il faut ffmpeg,
+Playwright et Python avec numpy et scipy. Polices sous licence OFL ; emojis
+[Fluent](https://github.com/microsoft/fluentui-emoji) et drapeaux
+[circle-flags](https://github.com/HatScripts/circle-flags) sous licence MIT.
 **Ajouter un compte** : une ligne dans `config.yaml` (`snapchat`), puis le bouton « Relier » de son onglet.
 La page `docs/snapchat.html` présente l'outil et reçoit le code quand tu relies un compte ; les accès sont
 gardés chiffrés dans `data/snap_state.enc`.
@@ -54,6 +60,7 @@ Le code est dans `android/`, l'écran est la page `docs/status.html`. Pour publi
 | File d'attente et vérification | `bot/phonequeue.py` |
 | Publication automatique | `bot/autopilot.py`, `bot/posters/buffer.py` |
 | Snapchat | `bot/snap.py`, `bot/posters/snapchat.py`, `docs/data/snap.json` |
+| Quiz animés | `quiz/make.mjs`, questions dans `quiz/quizzes.json` |
 | Statistiques de l'application | `bot/appdata.py` |
 | Choix des clips | `bot/pool.py`, `bot/variety.py`, `bot/judge.py`, `bot/dedupe.py` |
 | Images de films refusées | `bot/footage.py`, seuil dans `config.yaml` (`footage`) |
