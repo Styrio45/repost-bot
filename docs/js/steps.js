@@ -53,6 +53,9 @@ function toggle(id) {
   store.set(TICKS, { ...mine, [id]: !mine[id] });
 }
 
+/** Did you tick this step yourself, on this device? */
+export const ticked = id => !!(store.get(TICKS) || {})[id];
+
 /** Fills the card `box` with the steps that list() gives (none: no card). Once all are done, "OK" hides it:
  *  `open` is the name under which this device remembers it. checked: when your own ticks are verified.
  *  one: only the next step is open, the ones after it are a title that you can tap. */

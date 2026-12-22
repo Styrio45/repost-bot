@@ -1,7 +1,8 @@
 """Snapchat: your accounts, published by our own tool (bot/posters/snapchat.py).
 
     python -m bot.snap check      are the keys right, are the accounts still linked? (ticks your steps)
-    python -m bot.snap link       links the account whose code the page docs/snapchat.html just sent
+    python -m bot.snap link       answers your issue: links the account whose code docs/snapchat.html
+                                  just sent, or checks the keys ("Vérifier" in the app)
     python -m bot.snap publish    gives Snapchat the next videos, and looks at what became of the others
 
 The accounts are in config.yaml: a new one is one more line. docs/data/snap.json is what the app
@@ -37,6 +38,9 @@ def load(cfg: dict) -> dict:
 
 
 def save(d: dict) -> None:
+    old = json.loads(FILE.read_text(encoding="utf-8")) if FILE.exists() else {}
+    if {**old, "updated": ""} == {**d, "updated": ""}:
+        return                                              # nothing new: no commit, no new page
     d["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     FILE.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -203,10 +207,14 @@ def main(what: str) -> tuple[str, bool]:
     cfg = load_config()
     d, said, ok = load(cfg), "", True
     try:
+        title = os.environ.get("TITLE", "")
         if what == "check":
             check(d)
+        elif what == "link" and re.search(r":\s*clés\s*$", title):
+            check(d)
+            said = "Les deux clés sont bonnes ✅ Reviens dans l'application dans une minute : l'étape sera cochée."
         elif what == "link":
-            said = link(d, os.environ.get("TITLE", ""), os.environ.get("BODY", ""))
+            said = link(d, title, os.environ.get("BODY", ""))
         else:
             publish(cfg, d, datetime.now(timezone.utc))
     except Stopped as e:
