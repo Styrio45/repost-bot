@@ -32,17 +32,26 @@ def free_slots(cfg: dict, hist: dict, queued: list[datetime], now: datetime, day
     return out
 
 
-def check_sent(hist: dict, org_id: str, channel_id: str) -> None:
-    """What happened to the posts queued earlier: published (keep the link) or failed."""
+def check_sent(hist: dict, org_id: str, channel_id: str) -> int:
+    """What happened to the posts queued earlier: published (keep the link), failed, or still
+    waiting after their time. Returns how many recent ones failed (to be replaced at once)."""
     open_ = [p for p in hist["posted"] if (p.get("buffer") or {}).get("status") == "scheduled"]
     if not open_:
-        return
+        return 0
+    now = datetime.now(timezone.utc)
     done = {x["id"]: x for x in buffer.posts(org_id, channel_id, ["sent", "error"])}
+    failed = 0
     for p in open_:
         x = done.get(p["buffer"]["id"])
-        if not x:
-            continue
         slot = _when(p["posted_at"])
+        if not x:
+            late = (now - slot).total_seconds() / 60
+            if late > 45:
+                why = "Buffer ne l'a pas encore publié"
+                print(f"late: {p['key']} was due {slot:%d/%m %H:%M}")
+                status.update(slot, "failed" if late > 180 else "retrying", p.get("title", ""),
+                              p.get("uploader", ""), detail=why)
+            continue
         if x["status"] == "sent":
             p["buffer"].update(status="sent", link=x.get("externalLink") or "")
             status.update(slot, "posted", p.get("title", ""), p.get("uploader", ""),
@@ -57,19 +66,26 @@ def check_sent(hist: dict, org_id: str, channel_id: str) -> None:
         hist["posted"].remove(p)                       # not on the account: it may be offered again...
         if "video" in why.lower():                     # ...unless the video itself was the problem
             hist["rejected"][p["key"]] = f"TikTok refused it: {why}"
+        failed += (now - slot).total_seconds() < 24 * 3600
     save_history(hist)
+    return failed
 
 
 def fill(cfg: dict, hist: dict, now_count: int = 0) -> None:
     """Top up the queue. now_count > 0: publish that many clips right away, one minute apart."""
     from .main import WORK, build_caption, pick_clips
     tk = cfg["targets"]["tiktok"]
-    ch = buffer.tiktok_channel(tk.get("account", ""))
+    try:
+        ch = buffer.tiktok_channel(tk.get("account", ""))
+    except Exception as e:                              # tell the phone, once a day
+        today = datetime.now(ZoneInfo(cfg["timezone"])).replace(hour=0, minute=0, second=0, microsecond=0)
+        status.update(today, "failed", "Connexion à Buffer", detail=str(e)[:200])
+        raise
     org, cid = ch["organizationId"], ch["id"]
     print(f"Buffer connected to TikTok @{buffer.short(ch.get('name'))}"
           + (" (QUEUE PAUSED in Buffer!)" if ch.get("isQueuePaused") else ""))
     hist.setdefault("post_slots", [])
-    check_sent(hist, org, cid)
+    failed = check_sent(hist, org, cid)
 
     now = datetime.now(timezone.utc).replace(microsecond=0)
     queued = [_when(x["dueAt"]) for x in buffer.posts(org, cid, ["scheduled", "sending"]) if x.get("dueAt")]
@@ -84,13 +100,18 @@ def fill(cfg: dict, hist: dict, now_count: int = 0) -> None:
             if now + timedelta(minutes=10) < at < now + timedelta(days=4) and \
                     not any(abs((at - t).total_seconds()) < 60 for t in slots + queued):
                 slots = sorted(slots + [at])
-    print(f"{len(queued)} posts already queued, {len(slots)} to add")
+    # a post that failed is replaced right away (3 replacements a day at most)
+    today = now.date().isoformat()
+    used = sum(x.startswith(today) for x in hist.get("replacements", []))
+    asap = [] if now_count else [now + timedelta(minutes=5 + 2 * k) for k in range(min(failed, 3 - used))]
+    slots = asap + slots
+    print(f"{len(queued)} posts already queued, {len(slots)} to add ({len(asap)} replacing failed ones)")
 
     failures = 0
     for slot in slots:
         local = slot.astimezone(ZoneInfo(cfg["timezone"]))
         day = local.date().isoformat()
-        entry = None if now_count else planned.due(plan, slot)
+        entry = None if now_count or slot in asap else planned.due(plan, slot)
         try:
             clip = planned.prepare(entry, WORK) if entry else None
         except Exception as e:
@@ -134,7 +155,9 @@ def fill(cfg: dict, hist: dict, now_count: int = 0) -> None:
             "results": {"tiktok": f"buffer:{post_id}"}, "errors": {},
             "buffer": {"id": post_id, "status": "scheduled"},
         })
-        if not now_count:
+        if slot in asap:
+            hist.setdefault("replacements", []).append(slot.isoformat())
+        elif not now_count:
             hist["post_slots"].append(slot.isoformat())
         if entry:
             entry["done"], entry["result"] = True, "queued"

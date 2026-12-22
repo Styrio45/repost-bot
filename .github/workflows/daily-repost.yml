@@ -1,9 +1,11 @@
 name: Daily repost
 
 on:
-  schedule:                      # backup to cron-job.org: keeps the Buffer queue full (times in UTC)
-    - cron: "17 7 * * *"
-    - cron: "43 17 * * *"
+  schedule:                      # Buffer only (UTC): check each post after its time, replace a failed
+    - cron: "17 7 * * *"         # one, keep the queue full. Backup to cron-job.org.
+    - cron: "20 12 * * *"
+    - cron: "20 15 * * *"
+    - cron: "20 21 * * *"
   # Triggered by cron-job.org (15:40 and 21:40 Paris) and by hand. The GitHub timer above is only
   # used with Buffer: runs never wait then, so its delays don't matter.
   workflow_dispatch:

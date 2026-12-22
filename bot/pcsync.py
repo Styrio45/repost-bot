@@ -47,7 +47,7 @@ def merge_history(remote: dict, local: dict) -> dict:
         out["unpublished"] = sorted(gone)
     out["posted"].sort(key=lambda p: str(p.get("posted_at", "")))
     out["rejected"] = {**remote.get("rejected", {}), **local.get("rejected", {})}
-    for k in ("post_days", "post_slots", "checkpoints_done"):
+    for k in ("post_days", "post_slots", "checkpoints_done", "replacements"):
         out[k] = sorted(set(remote.get(k, [])) | set(local.get(k, [])))
     out["campaign_start"] = remote.get("campaign_start") or local.get("campaign_start")
     for k, v in local.items():          # any other key only the PC knows
