@@ -592,35 +592,6 @@
    "label": "warhammer",
    "fit_score": 100,
    "added": "2026-12-22T03:46:05+00:00"
-  },
-  {
-   "id": "t7704866995828886804",
-   "at": "2026-12-28T22:00:00+01:00",
-   "ts": 1798491600,
-   "state": "ready",
-   "title": "Angron edit",
-   "creator": "kenji.wr",
-   "caption": "Angron edit\nAll credits to @kenji.wr\n#angron #wrath #worldeaters #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7704866995828886804.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7704866995828886804.jpg",
-   "bytes": 3101818,
-   "sha256": "96b4c6e7c48e8cce29dac6ae802542f4755f90eeb7f09c57f51db9dfb01e0208",
-   "duration": 9.9,
-   "source": "https://www.tiktok.com/@kenji.wr/video/7704866995828886804",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7704866995828886804",
-   "tags": "Angron edit || #warhammer40k #edit #angron #wrath #worldeaters",
-   "hashes": [
-    "992565f6f3c8c059",
-    "ada163f4e5d8e250",
-    "cc021f3d9c728773",
-    "bb1f99e118f284c9",
-    "dc4b7ca4700ff01b"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T04:58:05+00:00"
   }
  ]
 }
