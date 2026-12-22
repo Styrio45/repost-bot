@@ -302,6 +302,8 @@ def received(what: str, clip: dict, mark: int, caption: str = "") -> bool:
         tap(":id/permission_allow_button")
     line = wait(lambda: next((x for x in log.since(mark) if "FakeTikTok: got " in x), ""), 45)
     if not check(f"{what}: TikTok opens", line):
+        about = re.compile(rf"{APP}|zhiliaoapp|MediaScanner|MediaProvider|Not enough space")
+        print("".join(f"      {x[:240]}\n" for x in log.since(mark) if about.search(x))[-9000:], flush=True)
         return False
     got = json.loads(line.split("FakeTikTok: got ", 1)[1])
     text = base64.b64decode(got["caption64"]).decode("utf-8")
@@ -894,7 +896,7 @@ def real_download() -> None:
     mark = log.mark()
     on_time("real queue: the reminder comes at the exact time", clip, clip["ts"], mark, title(clip))
     mark = log.mark()
-    press("Publier", title(clip))
+    check("real queue: the button of the reminder", press("Publier", title(clip)))
     received('real queue: "Publier"', clip, mark)
     shot("published-app-tiktok")
 
