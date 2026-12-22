@@ -17,6 +17,7 @@ import subprocess
 import sys
 import time
 import traceback
+import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -845,6 +846,59 @@ def real_page() -> None:
     check("real page: (an error made on purpose is seen there)", wait(lambda: errors(start), 10))
 
 
+def real_download() -> None:
+    """The real thing: the APK you download, the bot's real queue, its videos and page on GitHub.
+    Only TikTok stays fake: nothing is published."""
+    apk = OUT / "AstraPosts.apk"
+    urllib.request.urlretrieve("https://github.com/Styrio45/repost-bot/releases/download/app/AstraPosts.apk", apk)
+    with urllib.request.urlopen("https://raw.githubusercontent.com/Styrio45/repost-bot/main/docs/data/queue.json") as f:
+        coming = [x for x in json.load(f)["items"] if x["state"] == "ready" and x["ts"] > time.time() + 300]
+    clip = coming[0]
+    animations(False)                                       # screen() reads a page that stands still
+    adb("uninstall", APP)
+    sh("date -u " + time.strftime("%m%d%H%M%Y.%S", time.gmtime()))              # back to the real time
+    adb("install", "-r", FAKE)
+    installed = b"Success" in adb("install", str(apk))
+    version = re.search(r"versionName=(\S+)", sh(f"dumpsys package {APP}"))
+    check("the APK of the release installs", installed, version and version[1])
+    if SDK >= 33:
+        sh(f"pm grant {APP} android.permission.POST_NOTIFICATIONS")
+    if SDK < 29:
+        sh(f"pm grant {APP} android.permission.WRITE_EXTERNAL_STORAGE")
+    open_app()
+    times = {x["ts"] for x in coming}
+    check("real queue: one alarm per clip, at its time", wait(lambda: times <= set(alarms("DUE")), 60, 2),
+          f"{len(times & set(alarms('DUE')))} of {len(times)} alarms, next: {clip['at']}")
+    file = f"/data/data/{APP}/files/videos/{clip['id']}.mp4"
+    check("real queue: the next video is downloaded from GitHub, whole",
+          wait(lambda: sh(f"sha256sum {file}").split()[0] == clip["sha256"], 90, 2), f"{clip['title']}, {clip['bytes']} bytes")
+    note("INFO", "real queue: your real profile, as the phone reads it", pref("profile") or "TikTok did not answer")
+
+    def on_page() -> bool:
+        return any(clip["title"] in v["text"] for v in screen())
+    chrome = re.search(r"Current WebView package.*?, (\d+)\.", sh("dumpsys webviewupdate"))
+    page = chrome and int(chrome[1]) >= BROWSER
+    if page:
+        check("real page on GitHub: the next clip is on top", wait(on_page, 60, 2), clip["title"])
+        shot("published-app")
+        network(False)
+        sh(f"am force-stop {APP}")
+        open_app()
+        check("real page without network: the copy kept on the phone opens", wait(on_page, 60, 2))
+        shot("published-app-offline")
+        network(True)
+    else:
+        note("SKIP", "real page on GitHub", f"Chrome {chrome and chrome[1]} in this virtual phone, the page needs {BROWSER}")
+    close_app()
+    clock(clip["ts"] - 20)
+    mark = log.mark()
+    on_time("real queue: the reminder comes at the exact time", clip, clip["ts"], mark, title(clip))
+    mark = log.mark()
+    press("Publier", title(clip))
+    received('real queue: "Publier"', clip, mark)
+    shot("published-app-tiktok")
+
+
 def no_crash() -> None:
     lines = log.since(0)
     bad = [x for x in lines if re.search(rf"(am_crash|am_anr): \[.*({APP}|com\.zhiliaoapp)", x)]
@@ -877,7 +931,7 @@ print(f"Android {sh('getprop ro.build.version.release')}, API {SDK}, {ZONE}", fl
 server, log, clips = Server(OUT / "server.txt"), Log(), {}
 for test in (first_start, reminder, from_the_page, restart, install_again, confirmed, ignored, offline, later,
              seen_by_the_bot, numbers_kept, phone_was_off, left_during_the_download, edited, repaired,
-             page_without_network, without_queue, real_page, no_crash):
+             page_without_network, without_queue, real_page, real_download, no_crash):
     if ONLY and test.__name__ not in ONLY:
         continue
     started = time.monotonic()

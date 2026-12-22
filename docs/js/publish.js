@@ -114,7 +114,7 @@ export function createPublish() {
       banner("bot " + alert.detail, "orange", "alert", [alert.title, alert.detail].filter(Boolean).join(" : "));
     const updated = data.queue?.updated;
     if (phoneMode() && updated && now - updated > 30 * 3600_000)
-      banner("stale", "orange", "alert", `La file n'a pas été mise à jour ${ago(updated, now)}. Le bot a peut-être un problème.`);
+      banner("stale", "orange", "alert", `Dernière mise à jour de la file ${ago(updated, now)}. Le bot a peut-être un problème.`);
     const key = list.map(b => b.key).join() + (app?.version ?? "");
     if (key !== sig.banners) { sig.banners = key; banners.replaceChildren(...list.map(b => b.node)); }
     banners.hidden = !list.length;
