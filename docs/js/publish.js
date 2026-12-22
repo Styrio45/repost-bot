@@ -13,7 +13,7 @@ import * as notify from "./notify.js";
 
 const DEFAULT_TIMES = ["13:00", "16:00", "22:00"];
 const BUFFER = "https://publish.buffer.com/settings/";
-const NEW_SECRET = "https://github.com/Styrio45/repost-bot/settings/secrets/actions/new";
+const SECRETS = "https://github.com/Styrio45/repost-bot/settings/secrets/actions/";
 const SEEN_DELAY = 2 * 3600_000;          // time the bot needs to see a post on the profile
 const toneOf = c => STATES[CLIP_STATE[c.status]].tone;
 const weekdayShort = new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", weekday: "short" });
@@ -118,9 +118,11 @@ export function createPublish() {
         h("button", { type: "button", class: "btn primary", onclick: async () => { await notify.enable(); sig.banners = ""; render(); } }, "Activer les notifications"),
         h("button", { type: "button", class: "linkbtn", onclick: () => { store.set("astra.noNotifBanner", true); sig.banners = ""; render(); } }, "Plus tard"));
     const stopped = data.queue?.auto && data.queue.stopped;
+    const link = (text, href) => h("a", { class: "btn small", href, target: "_blank", rel: "noopener" }, text);
     if (stopped)
-      banner("stopped " + stopped, "red", "alert", `Publication automatique arrêtée : ${stopped}. En attendant, publie d'ici.`,
-        h("a", { class: "btn small", href: BUFFER + (/clé/.test(stopped) ? "api" : "channels"), target: "_blank", rel: "noopener" }, "Ouvrir Buffer"));
+      banner("stopped " + stopped, "red", "alert", `Publication automatique arrêtée. ${stopped[0].toUpperCase() + stopped.slice(1)}. En attendant, publie d'ici.`,
+        ...(/clé/.test(stopped) ? [link("1. Nouvelle clé", BUFFER + "api"), link("2. La coller", SECRETS + "BUFFER_API_KEY")]
+          : [link("Ouvrir Buffer", BUFFER + "channels")]));
     const alert = (data.live?.slots || []).find(e => isBotAlert(e) && paris(e.at).key === paris(now).key);
     if (alert && !(stopped && /^Publication automatique/.test(alert.title)))
       banner("bot " + alert.detail, "orange", "alert", [alert.title, alert.detail].filter(Boolean).join(" : "));
@@ -151,7 +153,7 @@ export function createPublish() {
         step(4, "Donne la clé au bot", h("span", null, "Name : ", h("code", null, "BUFFER_API_KEY"), ". Secret : la clé copiée."),
           h("div", { class: "setup-actions" },
             h("button", { type: "button", class: "btn small", onclick: () => { copyText("BUFFER_API_KEY"); toast("Nom copié"); } }, "Copier le nom"),
-            open(NEW_SECRET)))),
+            open(SECRETS + "new")))),
       h("p", { class: "sub" }, "Ensuite, le bot programme tout à son prochain passage (15:40 ou 21:40)."));
   }
 

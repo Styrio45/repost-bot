@@ -183,7 +183,7 @@ details summary { cursor: pointer; color: var(--ink-2); font-size: 13.5px; font-
 }
 .banner > .ico { color: var(--c); width: 20px; height: 20px; }
 .banner p { flex: 1 1 150px; font-size: 13.5px; }
-.banner-actions { display: flex; gap: 8px; align-items: center; }
+.banner-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
 /* ---------- challenge and account ---------- */
 .pulse { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px 12px; }
