@@ -9,6 +9,7 @@ public class AlarmReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent i) {
         Context c = context.getApplicationContext();
         String action = String.valueOf(i.getAction()), id = String.valueOf(i.getStringExtra("id"));
+        Queue.prefs(c).edit().remove(action + id).commit();         // this alarm has rung
         switch (action) {
             case Alarms.DUE:
                 Alarms.due(c, id);

@@ -18,6 +18,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -101,7 +102,11 @@ final class Queue {
             String body = Net.text(BuildConfig.DATA + "queue.json", null);
             new JSONObject(body).getJSONArray("items");
             Set<String> before = new HashSet<>();
-            for (JSONObject it : items(c)) if (published(it)) before.add(it.optString("id"));
+            Map<String, Long> slots = new HashMap<>();
+            for (JSONObject it : items(c)) {
+                if (published(it)) before.add(it.optString("id"));
+                slots.put(it.optString("id"), at(it));
+            }
             boolean first = !prefs(c).contains("json");
             prefs(c).edit().putString("json", body).putLong("synced", System.currentTimeMillis()).commit();
             for (JSONObject it : items(c)) {
@@ -110,7 +115,7 @@ final class Queue {
                     if (first || before.contains(id) || s.equals("seen")) continue;
                     Notifier.published(c, it);
                     Profile.stale = true;
-                } else if (s.equals("handed") && at(it) > stamp(c, id) + 30 * MIN) {
+                } else if (s.equals("handed") && at(it) > stamp(c, id) + 30 * MIN && at(it) > slots.getOrDefault(id, 0L)) {
                     set(c, id, "");                         // moved to a later slot: it never went out
                 }
             }

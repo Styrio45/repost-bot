@@ -26,6 +26,8 @@ public class PublishActivity extends Activity {
             "com.tiktok.lite.go", "com.zhiliaoapp.musically.go"};
     private String id;
     private TextView text;
+    private Runnable ready;                                 // opens TikTok, once the video is there
+    private boolean front;
 
     static Intent intent(Context c, String id) {
         return new Intent(c, PublishActivity.class).setData(Uri.parse("astra:" + id)).putExtra("id", id)
@@ -41,6 +43,9 @@ public class PublishActivity extends Activity {
         Intent i = new Intent(Intent.ACTION_SEND).setType("video/mp4").putExtra(Intent.EXTRA_STREAM, video)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
         i.setClipData(ClipData.newRawUri("video", video));
+        // TikTok still open from an earlier clip: the same intent again would only bring it back, without the video
+        if (Build.VERSION.SDK_INT >= 29) i.setIdentifier(String.valueOf(System.currentTimeMillis()));
+        else i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         return i;
     }
 
@@ -79,6 +84,20 @@ public class PublishActivity extends Activity {
         prepare();
     }
 
+    /** Android opens TikTok only from the screen: if you left during a download, it opens when you come back. */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        front = true;
+        if (ready != null) ready.run();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        front = false;
+    }
+
     private void prepare() {
         Context c = getApplicationContext();
         new Thread(() -> {
@@ -87,7 +106,10 @@ public class PublishActivity extends Activity {
                 if (it == null) throw new IOException("ce clip n'est plus dans la file");
                 if (!Queue.has(c, it)) runOnUiThread(() -> text.setText("Téléchargement de la vidéo…"));
                 Uri video = Gallery.put(c, id, Queue.video(c, it));
-                runOnUiThread(() -> open(it, video));
+                runOnUiThread(() -> {
+                    ready = () -> open(it, video);
+                    if (front) ready.run();
+                });
             } catch (IOException | RuntimeException e) {
                 runOnUiThread(() -> {
                     Toast.makeText(c, "Vidéo indisponible : " + e.getMessage(), Toast.LENGTH_LONG).show();

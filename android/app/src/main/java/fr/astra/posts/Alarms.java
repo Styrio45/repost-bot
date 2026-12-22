@@ -33,6 +33,7 @@ final class Alarms {
     }
 
     private static void set(Context c, String action, String id, long when) {
+        if (!action.equals(DUE)) Queue.prefs(c).edit().putLong(action + id, when).commit();   // for schedule()
         AlarmManager am = manager(c);
         if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms())
             am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, when, broadcast(c, action, id));
@@ -46,7 +47,12 @@ final class Alarms {
         JSONObject missed = null;
         for (JSONObject it : Queue.items(c)) {
             String id = it.optString("id");
-            if (!Queue.open(c, it) || Queue.state(c, id).equals("handed")) continue;
+            if (!Queue.open(c, it)) continue;
+            for (String action : new String[]{REMIND, CHECK}) {     // lost in a restart (not the one ringing now)
+                long when = Queue.prefs(c).getLong(action + id, 0);
+                if (when > now || when > 0 && when < now - Queue.MIN) set(c, action, id, Math.max(when, now));
+            }
+            if (Queue.state(c, id).equals("handed")) continue;
             long at = Queue.at(it);
             if (at > now) {
                 if (set.size() < 30) {
