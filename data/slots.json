@@ -1,13 +1,6 @@
 {
- "updated": "2026-12-22T03:44:34+00:00",
+ "updated": "2026-12-22T03:44:43+00:00",
  "slots": {
-  "2026-12-14T19:02:19.516367+00:00": {
-   "state": "failed",
-   "updated": "2026-12-14T21:12:54+00:00",
-   "title": "Dante's Just Showing Off Now",
-   "creator": "curtisccoomber",
-   "detail": "Instagram (Meta) refuse les vidéos à cause d'une panne de son côté, pas à cause du clip"
-  },
   "2026-12-14T22:00:00+01:00": {
    "state": "failed",
    "creator": "acronym925",
@@ -274,6 +267,13 @@
    "updated": "2026-12-22T03:44:34+00:00",
    "title": "Warhammer 40k edit",
    "creator": "thugwaffle72",
+   "detail": "prêt : à publier depuis ton application"
+  },
+  "2026-12-28T13:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-22T03:44:43+00:00",
+   "title": "Warhammer 40k Meme Dub: Tyranid Rippers Get A Surprise",
+   "creator": "idioticsynergy",
    "detail": "prêt : à publier depuis ton application"
   }
  }
