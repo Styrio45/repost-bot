@@ -166,7 +166,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
     uniq.sort(key=lambda c: -preference_score(cfg, c, rng))
     log(f"{len(uniq)} new candidates (best-performing styles and topics first)")
 
-    picked, judged, yt_blocked = [], 0, 0
+    picked, judged, yt_blocked, filmed = [], 0, 0, []
     d = cfg["dedupe"]
     for c in uniq:
         if len(picked) >= n or judged >= cfg["style"]["max_clips_judged_per_day"]:
@@ -238,6 +238,11 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
             log(f"later {c['key']}: {why}")
             continue
         why = footage.check(cfg, clip["path"])          # the pictures: never an official video
+        filmed = filmed + [c["key"]] if why else []
+        if len(filmed) >= 30:                           # not believable: these clips stay in the reserve
+            for k in filmed:
+                hist["rejected"].pop(k, None)
+            raise footage.Unavailable("30 clips refused in a row: the image check is broken")
         if why:
             log(f"SKIP {c['key']}: {why}")
             hist["rejected"][c["key"]] = why
