@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-22T16:20:26+01:00",
+ "updated": "2026-12-22T16:31:02+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
   "16:00",
   "22:00"
  ],
- "mode": "phone",
+ "mode": "auto",
  "goal": {
   "start": "2026-12-22",
   "days": 190,
@@ -394,6 +394,35 @@
    "label": "warhammer",
    "fit_score": 100,
    "added": "2026-12-22T14:42:43+00:00"
+  },
+  {
+   "id": "t7706426016050334998",
+   "at": "2026-12-29T16:00:00+01:00",
+   "ts": 1798556400,
+   "state": "ready",
+   "title": "Devastation of Baal: Dante meets Gulliman",
+   "creator": "scaraboccult",
+   "caption": "Devastation of Baal: Dante meets Gulliman\nAll credits to @scaraboccult\n#40k #bloodangel #ultramarine #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7706426016050334998.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7706426016050334998.jpg",
+   "bytes": 13213217,
+   "sha256": "48ee0601b2deb52c5c8cc42228cabbe7808beefb9916f8e4beec564616f4be74",
+   "duration": 100.9,
+   "source": "https://www.tiktok.com/@scaraboccult/video/7706426016050334998",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7706426016050334998",
+   "tags": "Devastation of Baal: Dante meets Gulliman. #warhammer40k #40k #bloodangel #ultramarine #40klore ",
+   "hashes": [
+    "ce94b12a26554ddb",
+    "ce94b12a26554ddb",
+    "ce94b12a26554ddb",
+    "ce94b12a2e55cccb",
+    "ce94b12a26554ddb"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-22T15:31:02+00:00"
   }
  ],
  "auto": [
@@ -691,5 +720,6 @@
   "tiktok": true,
   "key": true,
   "given": false
- }
+ },
+ "silent": 1
 }
