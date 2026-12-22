@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T06:16:14+01:00",
+ "updated": "2026-12-22T06:19:09+01:00",
  "mode": "phone",
  "queue": [
   {
@@ -104,14 +104,14 @@
   },
   {
    "at": "2026-12-28T22:00:00+01:00",
-   "title": "Angron edit",
-   "creator": "kenji.wr"
+   "title": "Crazy boys",
+   "creator": "boris40k"
   }
  ],
  "recent": [],
  "reserve": {
-  "ready": 148,
-  "later": 113,
+  "ready": 147,
+  "later": 110,
   "creators": 46
  },
  "times": [
