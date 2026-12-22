@@ -74,8 +74,8 @@ def shot(name: str) -> None:
 def start_phone(old_start: str = "") -> None:
     """Waits until the phone is on (again: not the start called old_start), then gets it ready."""
     if not wait(lambda: sh("getprop sys.boot_completed") == "1" and start_id() != old_start
-                and "package:" in sh("pm path android"), 300, 1):
-        sys.exit("the phone does not start")
+                and "package:" in sh("pm path android"), 240, 1):
+        sys.exit("the phone does not start: " + sh("getprop sys.boot_completed"))
     adb("root")
     wait(lambda: sh("id -u") == "0", 30)
     for scale in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):

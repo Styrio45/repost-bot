@@ -49,6 +49,9 @@ jobs:
       - name: Test
         timeout-minutes: 16
         run: python3 android-test/run.py out android/app/build/outputs/apk/debug/app-debug.apk android-test/build/outputs/apk/debug/FakeTikTok-debug.apk
+      - name: What the emulator said
+        if: failure()
+        run: ls -l /dev/kvm; df -h . | tail -1; tail -60 out/emulator.txt
       - name: Screenshots, log and state of the phone
         if: always()
         uses: actions/upload-artifact@v4
