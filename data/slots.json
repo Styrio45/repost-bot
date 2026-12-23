@@ -1,13 +1,6 @@
 {
- "updated": "2026-12-23T14:41:45+00:00",
+ "updated": "2026-12-23T14:43:15+00:00",
  "slots": {
-  "2026-12-17T22:00:00+01:00": {
-   "state": "retrying",
-   "updated": "2026-12-17T22:35:23+00:00",
-   "title": "Warhammer 40K World Eaters edit",
-   "creator": "averageduckenjoyer",
-   "detail": "Meta refuse la publication (erreur 2207085) - nouvel essai 5/5 dans 20 min"
-  },
   "2026-12-18T16:00:00+01:00": {
    "state": "retrying",
    "updated": "2026-12-18T16:58:10+00:00",
@@ -279,6 +272,13 @@
    "updated": "2026-12-22T21:05:45+00:00",
    "title": "What Happens After a Necron Victory?",
    "creator": "paul_the_geek",
+   "detail": "prêt : partira tout seul"
+  },
+  "2026-12-30T13:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-23T14:43:15+00:00",
+   "title": "What RPGs boil down to anyway.",
+   "creator": "oruzekuvo",
    "detail": "prêt : partira tout seul"
   }
  }
