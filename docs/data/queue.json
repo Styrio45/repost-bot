@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:00:08+01:00",
+ "updated": "2026-12-23T16:03:53+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -139,6 +139,35 @@
    "auto": true,
    "buffer": "6b2a9322b3666b0b01a20b86",
    "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7677077191238159634",
+   "at": "2026-12-26T16:00:00+01:00",
+   "ts": 1798297200,
+   "state": "ready",
+   "title": "The true Primarch fantasy",
+   "creator": "rxstat",
+   "caption": "The true Primarch fantasy\nAll credits to @rxstat\n#primarch #fantasy #man #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7677077191238159634.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7677077191238159634.jpg",
+   "bytes": 6619664,
+   "sha256": "af586ebac92e9a148f2f17fd0827ee8383d9bd829ee230661710328f13f36c17",
+   "duration": 37.3,
+   "source": "https://www.tiktok.com/@rxstat/video/7677077191238159634",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7677077191238159634",
+   "tags": "The true Primarch fantasy #warhammer40k #edit #primarch #fantasy #man ",
+   "hashes": [
+    "8e445b3339ac84fe",
+    "decd24083a3d9f83",
+    "d95967626261d9e2",
+    "c857373778c0a726",
+    "e24b2729deb0794c"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-23T15:03:03+00:00"
   },
   {
    "id": "t7467066239555243294",
@@ -429,6 +458,35 @@
    "label": "warhammer",
    "fit_score": 100,
    "added": "2026-12-22T21:05:44+00:00"
+  },
+  {
+   "id": "t7687202700475305234",
+   "at": "2026-12-30T13:00:00+01:00",
+   "ts": 1798632000,
+   "state": "ready",
+   "title": "Sanguinius vs Ka’Bandha REMATCH",
+   "creator": "abatilus",
+   "caption": "Sanguinius vs Ka’Bandha REMATCH\nAll credits to @abatilus\n#sanguinius #chaosdemon #horusheresy #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7687202700475305234.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7687202700475305234.jpg",
+   "bytes": 12174057,
+   "sha256": "b2d2e1f60e0ddfce1e1246517cde00e43da04e084a795c10b5ab053a29bd7d4f",
+   "duration": 25.8,
+   "source": "https://www.tiktok.com/@abatilus/video/7687202700475305234",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7687202700475305234",
+   "tags": "Sanguinius vs Ka’Bandha REMATCH #warhammer40k #sanguinius #chaosdemon #horusheresy #bloodangels ",
+   "hashes": [
+    "9b96a4c99b625666",
+    "9b8da647ea624a59",
+    "eca8c318acec2fc5",
+    "ecede10ab8e43487",
+    "eceda338b0e4a8b2"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-23T15:03:53+00:00"
   }
  ],
  "auto": [

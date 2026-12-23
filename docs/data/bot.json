@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:43:17+01:00",
+ "updated": "2026-12-23T16:03:59+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -49,8 +49,8 @@
   },
   {
    "at": "2026-12-26T16:00:00+01:00",
-   "title": "Saint Celestine edit",
-   "creator": "frdrc04"
+   "title": "The true Primarch fantasy",
+   "creator": "rxstat"
   },
   {
    "at": "2026-12-26T22:00:00+01:00",
@@ -104,8 +104,8 @@
   },
   {
    "at": "2026-12-30T13:00:00+01:00",
-   "title": "What RPGs boil down to anyway.",
-   "creator": "oruzekuvo"
+   "title": "Sanguinius vs Ka’Bandha REMATCH",
+   "creator": "abatilus"
   }
  ],
  "recent": [
@@ -143,9 +143,9 @@
   }
  ],
  "reserve": {
-  "ready": 136,
-  "later": 164,
-  "creators": 50
+  "ready": 133,
+  "later": 163,
+  "creators": 48
  },
  "times": [
   "13:00",
