@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T22:05:44+01:00",
+ "updated": "2026-12-23T14:37:16+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -11,7 +11,7 @@
   "start": "2026-12-22",
   "days": 190,
   "per_day": 3,
-  "done": 3
+  "done": 4
  },
  "items": [
   {
@@ -106,6 +106,38 @@
    "added": "2026-12-22T03:23:12+00:00",
    "auto": true,
    "buffer": "6b2a930bb3666b0b01a1ff5e",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7630259765314309398",
+   "at": "2026-12-23T13:00:00+01:00",
+   "ts": 1798027200,
+   "state": "published",
+   "title": "The Weirdest Weirdboy",
+   "creator": "dreadanon",
+   "caption": "The Weirdest Weirdboy\nAll credits to @dreadanon\n#orks #40kmemes #astraquantinutum40k #warhammer40k #warhammer40000",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7630259765314309398.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7630259765314309398.jpg",
+   "bytes": 34862709,
+   "sha256": "5108711ec1d31a01d118db5427c2355e49c569b5a13b8970d88ab6824e3b0c72",
+   "duration": 89.4,
+   "source": "https://www.tiktok.com/@dreadanon/video/7630259765314309398",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722468824997580071",
+   "published_at": "2026-12-23T13:02:54+01:00",
+   "key": "tiktok:7630259765314309398",
+   "tags": "The Weirdest Weirdboy #orks #warhammer40k #40kmemes",
+   "hashes": [
+    "8bb454486a7d3f0b",
+    "e7a49c52999ec49a",
+    "a8df968fd7c90980",
+    "efd1902e96729a91",
+    "c9d5e313de4a4a43"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-22T03:25:19+00:00",
+   "auto": true,
+   "buffer": "6b2a9322b3666b0b01a20b86",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
@@ -458,38 +490,6 @@
   }
  ],
  "auto": [
-  {
-   "id": "t7630259765314309398",
-   "at": "2026-12-23T13:00:00+01:00",
-   "ts": 1798027200,
-   "state": "ready",
-   "title": "The Weirdest Weirdboy",
-   "creator": "dreadanon",
-   "caption": "The Weirdest Weirdboy\nAll credits to @dreadanon\n#orks #40kmemes #astraquantinutum40k #warhammer40k #warhammer40000",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7630259765314309398.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7630259765314309398.jpg",
-   "bytes": 34862709,
-   "sha256": "5108711ec1d31a01d118db5427c2355e49c569b5a13b8970d88ab6824e3b0c72",
-   "duration": 89.4,
-   "source": "https://www.tiktok.com/@dreadanon/video/7630259765314309398",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7630259765314309398",
-   "tags": "The Weirdest Weirdboy #orks #warhammer40k #40kmemes",
-   "hashes": [
-    "8bb454486a7d3f0b",
-    "e7a49c52999ec49a",
-    "a8df968fd7c90980",
-    "efd1902e96729a91",
-    "c9d5e313de4a4a43"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T03:25:19+00:00",
-   "auto": true,
-   "buffer": "6b2a9322b3666b0b01a20b86",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7684179956699516168",
    "at": "2026-12-23T16:00:00+01:00",

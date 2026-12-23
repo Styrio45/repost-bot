@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-23T06:51:53+01:00",
+ "updated": "2026-12-23T14:37:16+01:00",
  "account": {
   "username": "astraquantinutum40k",
   "followers": 212,
   "following": 0,
-  "likes": 2616,
-  "videos": 11
+  "likes": 2622,
+  "videos": 12
  },
  "history": [
   {
@@ -18,17 +18,31 @@
   {
    "d": "2026-12-23",
    "followers": 212,
-   "likes": 2616,
-   "views": 45511,
-   "videos": 11
+   "likes": 2622,
+   "views": 45609,
+   "videos": 12
   }
  ],
  "videos": [
   {
+   "id": "7722468824997580071",
+   "t": "2026-12-23T13:02:54+01:00",
+   "title": "The Weirdest Weirdboy All credits to @dreadanon #orks #40kmemes #astraquantinutum40k #warhammer40k #warhammer40000",
+   "views": 7,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "duration": 89,
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722468824997580071",
+   "creator": "dreadanon",
+   "bot": true
+  },
+  {
    "id": "7722236485809736993",
    "t": "2026-12-22T22:01:21+01:00",
    "title": "The World Eaters All credits to @kharn.13.7 #40k #warhammercommunity #worldeaters #astraquantinutum40k #warhammer40k",
-   "views": 243,
+   "views": 244,
    "likes": 16,
    "comments": 2,
    "shares": 1,
@@ -42,11 +56,11 @@
    "id": "7722147919557659943",
    "t": "2026-12-22T16:17:45+01:00",
    "title": "Fulgrim edit All credits to @primarchs.on.top #wahammer40k #warhammercommunity #fulgrimwarhammer #astraquantinutum40k #warhammer40k",
-   "views": 860,
-   "likes": 71,
+   "views": 908,
+   "likes": 75,
    "comments": 1,
    "shares": 3,
-   "saves": 10,
+   "saves": 12,
    "duration": 33,
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722147919557659943",
    "creator": "primarchs.on.top",
@@ -56,7 +70,7 @@
    "id": "7722113953396018471",
    "t": "2026-12-22T14:06:12+01:00",
    "title": "#Imperial?, this?, imperial?? All credits to @aegonsdream #warhammer #40k #necrons #astraquantinutum40k",
-   "views": 123,
+   "views": 163,
    "likes": 3,
    "comments": 0,
    "shares": 1,
@@ -70,7 +84,7 @@
    "id": "7457861111182986498",
    "t": "2025-01-09T11:30:10+01:00",
    "title": "Jaghatai Khan (pronounced Jagg-a-tie KAAN), also known as \"The Great Khan,\" \"the Khagan\" and \"the Warhawk,\" was the primarch of the V Legion of Space…",
-   "views": 1408,
+   "views": 1409,
    "likes": 67,
    "comments": 0,
    "shares": 1,
@@ -168,7 +182,7 @@
    "id": "7453838504854850838",
    "t": "2024-12-29T15:20:21+01:00",
    "title": "In the Warhammer 40k universe, the Adeptus Custodes, or Custodian Guard, are the Emperor of Mankind's bodyguards. These individual transhuman warrior…",
-   "views": 1739,
+   "views": 1740,
    "likes": 40,
    "comments": 0,
    "shares": 0,

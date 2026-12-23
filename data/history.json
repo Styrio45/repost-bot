@@ -10645,6 +10645,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722236485809736993",
       "buffer": "6b2a930bb3666b0b01a1ff5e"
+    },
+    {
+      "key": "tiktok:7630259765314309398",
+      "url": "https://www.tiktok.com/@dreadanon/video/7630259765314309398",
+      "title": "The Weirdest Weirdboy",
+      "uploader": "dreadanon",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "8bb454486a7d3f0b",
+        "e7a49c52999ec49a",
+        "a8df968fd7c90980",
+        "efd1902e96729a91",
+        "c9d5e313de4a4a43"
+      ],
+      "posted_at": "2026-12-23T13:02:54+01:00",
+      "results": {
+        "tiktok": "7722468824997580071"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722468824997580071",
+      "buffer": "6b2a9322b3666b0b01a20b86"
     }
   ],
   "rejected": {
@@ -10892,7 +10914,8 @@
     "2026-12-21T22:00:00+01:00",
     "2026-12-22T13:00:00+01:00",
     "2026-12-22T16:17:32+01:00",
-    "2026-12-22T22:00:00+01:00"
+    "2026-12-22T22:00:00+01:00",
+    "2026-12-23T13:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {

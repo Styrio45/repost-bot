@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-22T22:05:47+01:00",
+ "updated": "2026-12-23T14:37:16+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-23T13:00:00+01:00",
-   "title": "The Weirdest Weirdboy",
-   "creator": "dreadanon"
-  },
   {
    "at": "2026-12-23T16:00:00+01:00",
    "title": "XII Legion",
@@ -110,6 +105,14 @@
  ],
  "recent": [
   {
+   "at": "2026-12-23T13:02:54+01:00",
+   "title": "The Weirdest Weirdboy",
+   "creator": "dreadanon",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722468824997580071",
+   "error": null
+  },
+  {
    "at": "2026-12-22T22:01:21+01:00",
    "title": "The World Eaters",
    "creator": "kharn.13.7",
@@ -145,7 +148,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 3,
+  "posted_30d": 4,
   "failed_30d": 0
  }
 }
