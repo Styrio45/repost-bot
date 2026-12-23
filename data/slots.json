@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:16:26+00:00",
+ "updated": "2026-12-23T23:51:47+00:00",
  "slots": {
   "2026-12-18T22:00:00+01:00": {
    "state": "working",
@@ -136,11 +136,12 @@
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722515473723690273"
   },
   "2026-12-23T22:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-22T03:26:55+00:00",
-   "title": "I need a hero 🗣🔥 (special 400 followers)  . ultramarines edit (nightl...",
+   "state": "posted",
+   "updated": "2026-12-23T23:51:47+00:00",
+   "title": "I need a hero 🗣🔥",
    "creator": "doodxyy",
-   "detail": "prêt : à publier depuis ton application"
+   "detail": "publié sur TikTok",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722607919048494375"
   },
   "2026-12-24T13:00:00+01:00": {
    "state": "pending",
