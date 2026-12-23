@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:03:03+00:00",
+ "updated": "2026-12-23T15:03:54+00:00",
  "slots": {
   "2026-12-18T16:00:00+01:00": {
    "state": "retrying",
@@ -276,9 +276,9 @@
   },
   "2026-12-30T13:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-23T14:43:15+00:00",
-   "title": "What RPGs boil down to anyway.",
-   "creator": "oruzekuvo",
+   "updated": "2026-12-23T15:03:54+00:00",
+   "title": "Sanguinius vs Ka’Bandha REMATCH",
+   "creator": "abatilus",
    "detail": "prêt : partira tout seul"
   }
  }
