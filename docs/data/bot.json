@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:37:16+01:00",
+ "updated": "2026-12-23T15:43:17+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -101,6 +101,11 @@
    "at": "2026-12-29T22:00:00+01:00",
    "title": "What Happens After a Necron Victory?",
    "creator": "paul_the_geek"
+  },
+  {
+   "at": "2026-12-30T13:00:00+01:00",
+   "title": "What RPGs boil down to anyway.",
+   "creator": "oruzekuvo"
   }
  ],
  "recent": [
@@ -138,9 +143,9 @@
   }
  ],
  "reserve": {
-  "ready": 96,
-  "later": 204,
-  "creators": 49
+  "ready": 136,
+  "later": 164,
+  "creators": 50
  },
  "times": [
   "13:00",

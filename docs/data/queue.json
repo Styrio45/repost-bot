@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:37:16+01:00",
+ "updated": "2026-12-23T15:43:14+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -139,35 +139,6 @@
    "auto": true,
    "buffer": "6b2a9322b3666b0b01a20b86",
    "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
-  {
-   "id": "t7639204116312476960",
-   "at": "2026-12-26T13:00:00+01:00",
-   "ts": 1798286400,
-   "state": "ready",
-   "title": "Terminus Decree be like",
-   "creator": "adwordx",
-   "caption": "Terminus Decree be like\nAll credits to @adwordx\n#warhammer #spacewolves #greyknights #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7639204116312476960.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7639204116312476960.jpg",
-   "bytes": 7865769,
-   "sha256": "cc0bc8eb9459538e2049e127d593f048dc36839e198a9196cf58f1a44bebb42e",
-   "duration": 22.7,
-   "source": "https://www.tiktok.com/@adwordx/video/7639204116312476960",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7639204116312476960",
-   "tags": "Terminus Decree be like: #warhammer #warhammer40k #edit #spacewolves #greyknights ",
-   "hashes": [
-    "cc71778a224dcf32",
-    "abb5c6c2854b999c",
-    "e118ff003ce10f3f",
-    "c4e44830ab6b4fde",
-    "957566aa49d9b4a4"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T03:40:39+00:00"
   },
   {
    "id": "t7489209195116399904",
@@ -487,6 +458,35 @@
    "label": "warhammer",
    "fit_score": 100,
    "added": "2026-12-22T21:05:44+00:00"
+  },
+  {
+   "id": "t7356208195649424658",
+   "at": "2026-12-30T13:00:00+01:00",
+   "ts": 1798632000,
+   "state": "ready",
+   "title": "What RPGs boil down to anyway.",
+   "creator": "oruzekuvo",
+   "caption": "What RPGs boil down to anyway.\nAll credits to @oruzekuvo\n#dnd #dndtiktok #ork #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7356208195649424658.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7356208195649424658.jpg",
+   "bytes": 3135974,
+   "sha256": "215346efdbbbea70b6bc2595bd013484efb30b58871dc6e59909abee4b5c65c6",
+   "duration": 43.6,
+   "source": "https://www.tiktok.com/@oruzekuvo/video/7356208195649424658",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7356208195649424658",
+   "tags": "What RPGs boil down to anyway.... #dnd #dndtiktok #ork #voiceover #voiceactor #funny #funnyvideos ",
+   "hashes": [
+    "dae2251dd8e2561d",
+    "939f20225ff078ad",
+    "89d76a4e14c1f13e",
+    "d5e0213f6a0f3693",
+    "a0cd5d32179ce8c7"
+   ],
+   "label": "ork",
+   "fit_score": 80,
+   "added": "2026-12-23T14:43:14+00:00"
   }
  ],
  "auto": [
@@ -744,6 +744,38 @@
    "added": "2026-12-22T03:40:03+00:00",
    "auto": true,
    "buffer": "6b2ae5afa30292cd831fe2f8",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7639204116312476960",
+   "at": "2026-12-26T13:00:00+01:00",
+   "ts": 1798286400,
+   "state": "ready",
+   "title": "Terminus Decree be like",
+   "creator": "adwordx",
+   "caption": "Terminus Decree be like\nAll credits to @adwordx\n#warhammer #spacewolves #greyknights #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7639204116312476960.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7639204116312476960.jpg",
+   "bytes": 7865769,
+   "sha256": "cc0bc8eb9459538e2049e127d593f048dc36839e198a9196cf58f1a44bebb42e",
+   "duration": 22.7,
+   "source": "https://www.tiktok.com/@adwordx/video/7639204116312476960",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7639204116312476960",
+   "tags": "Terminus Decree be like: #warhammer #warhammer40k #edit #spacewolves #greyknights ",
+   "hashes": [
+    "cc71778a224dcf32",
+    "abb5c6c2854b999c",
+    "e118ff003ce10f3f",
+    "c4e44830ab6b4fde",
+    "957566aa49d9b4a4"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-22T03:40:39+00:00",
+   "auto": true,
+   "buffer": "6b2bdda8ff3a78fdea5679c5",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   }
  ],

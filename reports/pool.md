@@ -1,38 +1,36 @@
-# Réserve de clips (22/12 21:04 UTC)
+# Réserve de clips (23/12 14:42 UTC)
 
-- **96 prêts** à poster, 204 pour plus tard, 1000 écartés, 0 postés
+- **136 prêts** à poster, 164 pour plus tard, 1000 écartés, 0 postés
 
 ## Les 20 prochains (meilleur score d'abord)
 
-- the secret Skitarii Cancer no Jutsu #darktide #warhammer40k #40klore — dreadanon (tiktok, 158800 vues)
-- the Celestial Lions make a friend :) #spacemarines #warmmer40k #histo. — dreadanon (tiktok, 102800 vues)
-- The Weirdest Weirdboy #orks #warhammer40k #40kmemes — dreadanon (tiktok, 200500 vues)
 - The Avenging Son #warhammer #warhammer40k #40kmemes #40kedit #40kfans. — femboy_licker (tiktok, 228900 vues)
+- Lionel Heresy #warhammer #warhammer40k #40kmemes #40kedit #40kfans #p. — femboy_licker (tiktok, 548000 vues)
+- PART 1 of warhammer primarchs that are shaved vs unshaved #warhammer . — barbarina333 (tiktok, 106100 vues)
+- The Greatest #warhammer #warhammer40k #40kmemes #40kedit #40kfans #sa. — femboy_licker (tiktok, 601000 vues)
+- Terminus Decree be like: #warhammer #warhammer40k #edit #spacewolves . — adwordx (tiktok, 241200 vues)
+- Hello Fellow Guardsmen #shorts #funnyvideo #funny #funnytiktok #memes. — lordbepismaximus (tiktok, 112000 vues)
+- Edit for my moot @𝐕𝐢𝐨𝐥𝐢𝐭𝐳 𝟒𝟎𝐤 #warhammer #warhammer40k #40kmemes #40k. — femboy_licker (tiktok, 111500 vues)
+- Konrad Curze Edit; the most innocent primarch || can you tell I got a. — divinehotdog (tiktok, 308100 vues)
+- Fulgrim VS Ferrus #warhammer40k #warhammer #warhammercommunity #warha. — deadliftsforthedarkgods (tiktok, 5884 vues)
+- PART 2 of Warhammer Primarchs that are shaved vs unshaved #warhammer . — barbarina333 (tiktok, 41900 vues)
+- •| IMPERIUM OF MAN |•  // song : @xpominki - oculus (slowed) //      . — hell5cream (tiktok, 145000 vues)
+- The Last HAPPY Necron - Nemesor Zahndrekh EXPLAINED #warhammer40k #wa. — deadliftsforthedarkgods (tiktok, 7332 vues)
+- The Lamenters Experience Songs used: In the Hall of the Mountain King. — dogehammerfortykay (tiktok, 102600 vues)
 - Custodes vs Clowns #doge #dogehammer #dogehammerfortykay #dogehammer4. — dogehammerfortykay (tiktok, 14100 vues)
-- Intro by SODAZ #warhammer #warhammer40k #40kmemes #40kedit #40kfans #. — femboy_licker (tiktok, 160000 vues)
-- Yvraine generates unethical goons of Guilliman and the Lion and is pr. — dreadanon (tiktok, 94200 vues)
-- Who am I #warhammer #warhammer40k #40kmemes #40kedit #40kfans #alphar. — femboy_licker (tiktok, 228600 vues)
-- Space Sharks the Outer Dank Full version: https://youtu.be/Frx1KsfvWH. — dogehammerfortykay (tiktok, 8966 vues)
-- Warhammer 40k Meme Dub: Tyranid Rippers Get A Surprise #warhammer #ga. — idioticsynergy (tiktok, 26300 vues)
-- Lionel Heresy #warhammer #warhammer40k #40kmemes #40kedit #40kfans #p. — femboy_licker (tiktok, 547600 vues)
-- PART 1 of warhammer primarchs that are shaved vs unshaved #warhammer . — barbarina333 (tiktok, 105500 vues)
-- The Last HAPPY Necron - Nemesor Zahndrekh EXPLAINED #warhammer40k #wa. — deadliftsforthedarkgods (tiktok, 7263 vues)
-- Hello Fellow Guardsmen #shorts #funnyvideo #funny #funnytiktok #memes. — lordbepismaximus (tiktok, 111800 vues)
-- Terminus Decree be like: #warhammer #warhammer40k #edit #spacewolves . — adwordx (tiktok, 240900 vues)
-- harlequins are prob some of the most underrated armies in warhammer l. — frdrc04 (tiktok, 14200 vues)
-- •| IMPERIUM OF MAN |•  // song : @xpominki - oculus (slowed) //      . — hell5cream (tiktok, 144100 vues)
-- To be honest, they both bring up great points. #warhammer40k #doge #4. — dogehammerfortykay (tiktok, 8703 vues)
-- When the Primaris Marines talk back to a Custodes #warhammer40k #warh. — dogehammerfortykay (tiktok, 60500 vues)
-- The Necrons Are NOT EVIL According To Cawl #warhammer40k #warhammer #. — deadliftsforthedarkgods (tiktok, 6152 vues)
+- really felt like making another celestine edit tbh #warhammer #warham. — frdrc04 (tiktok, 611800 vues)
+- Chad Emprah does what Chad Emprah wants | #warhammer#warhammer40k#war. — royalke.40k (tiktok, 101100 vues)
+- WANTED TO MAKE A NECRON EDIT FOR SO LONG NOW😭🙏 #warhammer #warhammer4. — frdrc04 (tiktok, 30800 vues)
+- Chaos Invading Cadia/Catachan (With Doges!) Music audio pitched down . — dogehammerfortykay (tiktok, 298700 vues)
+- What Happens When The Necrons WIN? #warhammer40k #warhammer #warhamme. — deadliftsforthedarkgods (tiktok, 8119 vues)
+- HYDRA DOMINATUS 🐲🐉🐲 #warhammer#warhammer40k#warhammer40000#warhammere. — royalke.40k (tiktok, 112700 vues)
 
 ## Pourquoi pas encore postés
 
-- 853 × hors Warhammer / pas dans ton style
-- 111 × contenu officiel
-- 91 × style déjà pris aujourd'hui / trop souvent
-- 75 × trop de clips du même créateur (diversité)
-- 33 × créateur déjà posté récemment
-- 17 × pas en anglais
-- 15 × déjà sur ton compte
-- 5 × sujet déjà traité récemment
+- 882 × hors Warhammer / pas dans ton style
+- 123 × trop de clips du même créateur (diversité)
+- 84 × contenu officiel
+- 41 × créateur déjà posté récemment
+- 20 × pas en anglais
+- 10 × déjà sur ton compte
 - 4 × durée hors limites
