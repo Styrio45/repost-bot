@@ -13,14 +13,17 @@ LAST_ERROR = ""
 EMPTY: set = set()   # TikTok creators read this time that gave no video
 
 
+def _cookies() -> dict:
+    """The cookies for one yt-dlp instance only: each rewrites its copy when it closes, and parallel
+    reads of one shared file broke it (and printed pieces of it in the log)."""
+    path = os.environ.get("YTDLP_COOKIES_FILE")
+    if not path or not Path(path).exists():
+        return {}
+    return {"cookiefile": io.StringIO(Path(path).read_text(encoding="utf-8", errors="ignore"))}
+
+
 def _base_opts() -> dict:
-    opts = {"quiet": True, "no_warnings": True, "ignoreerrors": True}
-    cookies = os.environ.get("YTDLP_COOKIES_FILE")
-    if cookies and Path(cookies).exists():
-        # each instance gets its own copy in memory: yt-dlp rewrites the file when it closes, and
-        # parallel reads of one shared file broke it (and printed pieces of it in the log)
-        opts["cookiefile"] = io.StringIO(Path(cookies).read_text(encoding="utf-8", errors="ignore"))
-    return opts
+    return {"quiet": True, "no_warnings": True, "ignoreerrors": True} | _cookies()
 
 
 def _tiktok_secuid(url: str) -> str | None:
@@ -42,7 +45,7 @@ def _extract(url: str, opts: dict):
     if not info and "tiktok.com/@" in url:
         sec = _tiktok_secuid(url)
         if sec:
-            with YoutubeDL(opts) as ydl:
+            with YoutubeDL(opts | _cookies()) as ydl:   # the first instance used up its copy
                 info = ydl.extract_info(f"tiktokuser:{sec}", download=False)
             if info and not info.get("uploader"):
                 info["uploader"] = url.rstrip("/").split("@")[-1]
