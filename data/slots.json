@@ -1,13 +1,6 @@
 {
- "updated": "2026-12-23T19:12:18+00:00",
+ "updated": "2026-12-23T19:16:26+00:00",
  "slots": {
-  "2026-12-18T16:00:00+01:00": {
-   "state": "retrying",
-   "updated": "2026-12-18T16:58:10+00:00",
-   "title": "How to Tell the Assassin Temples Apart",
-   "creator": "curtisccoomber",
-   "detail": "Meta refuse la publication (erreur 2207085) - nouvel essai 5/5 dans 20 min"
-  },
   "2026-12-18T22:00:00+01:00": {
    "state": "working",
    "updated": "2026-12-18T21:00:00+00:00",
@@ -280,6 +273,13 @@
    "updated": "2026-12-23T15:03:54+00:00",
    "title": "Sanguinius vs Ka’Bandha REMATCH",
    "creator": "abatilus",
+   "detail": "prêt : partira tout seul"
+  },
+  "2026-12-30T16:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-23T19:16:26+00:00",
+   "title": "Konrad Curze Edit; the most innocent primarch",
+   "creator": "divinehotdog",
    "detail": "prêt : partira tout seul"
   }
  }
