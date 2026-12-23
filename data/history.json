@@ -10667,6 +10667,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722468824997580071",
       "buffer": "6b2a9322b3666b0b01a20b86"
+    },
+    {
+      "key": "tiktok:7684179956699516168",
+      "url": "https://www.tiktok.com/@couldbekharn/video/7684179956699516168",
+      "title": "XII Legion",
+      "uploader": "couldbekharn",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "edd9c9d919999190",
+        "ddd5937682948996",
+        "93426d5c295cec75",
+        "a51b1dd28c43787e",
+        "83c94ee3259d5a3c"
+      ],
+      "posted_at": "2026-12-23T16:03:58+01:00",
+      "results": {
+        "tiktok": "7722515473723690273"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722515473723690273",
+      "buffer": "6b2a93259a04942bf8a39a32"
     }
   ],
   "rejected": {
@@ -10882,7 +10904,8 @@
     "tiktok:7683229929546304776": "film, animation or game footage (45%)",
     "tiktok:7662942661136911624": "photo post, not a video",
     "tiktok:7356208195649424658": "off topic (not Warhammer 40k)",
-    "tiktok:7489209195116399904": "official animation (seen)"
+    "tiktok:7489209195116399904": "official animation (seen)",
+    "tiktok:7444721435844644118": "duplicate of instagram:18009411599779013"
   },
   "post_days": [
     "2026-12-12",
@@ -10917,7 +10940,8 @@
     "2026-12-22T13:00:00+01:00",
     "2026-12-22T16:17:32+01:00",
     "2026-12-22T22:00:00+01:00",
-    "2026-12-23T13:00:00+01:00"
+    "2026-12-23T13:00:00+01:00",
+    "2026-12-23T16:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
