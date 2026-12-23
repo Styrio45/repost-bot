@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:03:54+00:00",
+ "updated": "2026-12-23T19:12:14+00:00",
  "slots": {
   "2026-12-18T16:00:00+01:00": {
    "state": "retrying",
@@ -135,11 +135,12 @@
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722468824997580071"
   },
   "2026-12-23T16:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-22T03:25:49+00:00",
+   "state": "posted",
+   "updated": "2026-12-23T19:12:14+00:00",
    "title": "XII Legion",
    "creator": "couldbekharn",
-   "detail": "prêt : à publier depuis ton application"
+   "detail": "publié sur TikTok",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722515473723690273"
   },
   "2026-12-23T22:00:00+01:00": {
    "state": "pending",
