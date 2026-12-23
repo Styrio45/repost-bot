@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T21:05:45+00:00",
+ "updated": "2026-12-23T13:37:15+00:00",
  "slots": {
   "2026-12-17T22:00:00+01:00": {
    "state": "retrying",
@@ -134,11 +134,12 @@
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722236485809736993"
   },
   "2026-12-23T13:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-22T03:25:19+00:00",
+   "state": "posted",
+   "updated": "2026-12-23T13:37:15+00:00",
    "title": "The Weirdest Weirdboy",
    "creator": "dreadanon",
-   "detail": "prêt : à publier depuis ton application"
+   "detail": "publié sur TikTok",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722468824997580071"
   },
   "2026-12-23T16:00:00+01:00": {
    "state": "pending",
