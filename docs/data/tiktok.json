@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-23T21:50:11+01:00",
+ "updated": "2026-12-24T00:51:49+01:00",
  "account": {
   "username": "astraquantinutum40k",
-  "followers": 211,
+  "followers": 212,
   "following": 0,
-  "likes": 2629,
-  "videos": 13
+  "likes": 2643,
+  "videos": 14
  },
  "history": [
   {
@@ -21,17 +21,38 @@
    "likes": 2629,
    "views": 45757,
    "videos": 13
+  },
+  {
+   "d": "2026-12-24",
+   "followers": 212,
+   "likes": 2643,
+   "views": 45972,
+   "videos": 14
   }
  ],
  "videos": [
   {
+   "id": "7722607919048494375",
+   "t": "2026-12-23T22:02:41+01:00",
+   "title": "I need a hero 🗣🔥 All credits to @doodxyy #warhammer #warhammeredit #spacemarines #astraquantinutum40k #warhammer40k",
+   "views": 202,
+   "likes": 15,
+   "comments": 0,
+   "shares": 1,
+   "saves": 1,
+   "duration": 20,
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722607919048494375",
+   "creator": "doodxyy",
+   "bot": true
+  },
+  {
    "id": "7722515473723690273",
    "t": "2026-12-23T16:03:58+01:00",
    "title": "XII Legion All credits to @couldbekharn #worldeaters #wh40k #astraquantinutum40k #warhammer40k #warhammer40000",
-   "views": 98,
+   "views": 99,
    "likes": 3,
    "comments": 0,
-   "shares": 0,
+   "shares": 1,
    "saves": 0,
    "duration": 16,
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722515473723690273",
@@ -42,7 +63,7 @@
    "id": "7722468824997580071",
    "t": "2026-12-23T13:02:54+01:00",
    "title": "The Weirdest Weirdboy All credits to @dreadanon #orks #40kmemes #astraquantinutum40k #warhammer40k #warhammer40000",
-   "views": 12,
+   "views": 13,
    "likes": 2,
    "comments": 0,
    "shares": 1,
@@ -70,8 +91,8 @@
    "id": "7722147919557659943",
    "t": "2026-12-22T16:17:45+01:00",
    "title": "Fulgrim edit All credits to @primarchs.on.top #wahammer40k #warhammercommunity #fulgrimwarhammer #astraquantinutum40k #warhammer40k",
-   "views": 945,
-   "likes": 77,
+   "views": 954,
+   "likes": 76,
    "comments": 1,
    "shares": 3,
    "saves": 12,
@@ -140,7 +161,7 @@
    "id": "7456589853447310614",
    "t": "2025-01-06T01:17:07+01:00",
    "title": "The Storm Wardens is a Codex Astartes-compliant Loyalist Space Marine Chapter of unknown origin and Founding located on the Forbidden World of Sacris…",
-   "views": 1328,
+   "views": 1330,
    "likes": 43,
    "comments": 0,
    "shares": 0,

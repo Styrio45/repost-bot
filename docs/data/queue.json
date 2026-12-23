@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T20:16:25+01:00",
+ "updated": "2026-12-24T00:51:49+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -11,7 +11,7 @@
   "start": "2026-12-22",
   "days": 190,
   "per_day": 3,
-  "done": 5
+  "done": 6
  },
  "items": [
   {
@@ -170,6 +170,38 @@
    "added": "2026-12-22T03:25:49+00:00",
    "auto": true,
    "buffer": "6b2a93259a04942bf8a39a32",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7689760237607193878",
+   "at": "2026-12-23T22:00:00+01:00",
+   "ts": 1798059600,
+   "state": "published",
+   "title": "I need a hero 🗣🔥",
+   "creator": "doodxyy",
+   "caption": "I need a hero 🗣🔥\nAll credits to @doodxyy\n#warhammer #warhammeredit #spacemarines #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7689760237607193878.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7689760237607193878.jpg",
+   "bytes": 14783740,
+   "sha256": "b6a034845e479d2eebf283131cf79fe9d1550d7dc0821846d3732fbe5084989d",
+   "duration": 20.1,
+   "source": "https://www.tiktok.com/@doodxyy/video/7689760237607193878",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722607919048494375",
+   "published_at": "2026-12-23T22:02:41+01:00",
+   "key": "tiktok:7689760237607193878",
+   "tags": "I need a hero 🗣🔥 (special 400 followers)  . ultramarines edit (nightlords  today ?👀)  . #warhammer #warhammeredit #warhammer40k #spacemarines #ultramarine ",
+   "hashes": [
+    "bab398e6db24c6c0",
+    "92b1f8d8e625ccc3",
+    "d8e6935b73996094",
+    "ccd61290d9bb23e5",
+    "a5ad0256c2eabea5"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-22T03:26:54+00:00",
+   "auto": true,
+   "buffer": "6b2a93292e1b306d3e2c35bd",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
@@ -522,38 +554,6 @@
   }
  ],
  "auto": [
-  {
-   "id": "t7689760237607193878",
-   "at": "2026-12-23T22:00:00+01:00",
-   "ts": 1798059600,
-   "state": "ready",
-   "title": "I need a hero 🗣🔥",
-   "creator": "doodxyy",
-   "caption": "I need a hero 🗣🔥\nAll credits to @doodxyy\n#warhammer #warhammeredit #spacemarines #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7689760237607193878.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7689760237607193878.jpg",
-   "bytes": 14783740,
-   "sha256": "b6a034845e479d2eebf283131cf79fe9d1550d7dc0821846d3732fbe5084989d",
-   "duration": 20.1,
-   "source": "https://www.tiktok.com/@doodxyy/video/7689760237607193878",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7689760237607193878",
-   "tags": "I need a hero 🗣🔥 (special 400 followers)  . ultramarines edit (nightlords  today ?👀)  . #warhammer #warhammeredit #warhammer40k #spacemarines #ultramarine ",
-   "hashes": [
-    "bab398e6db24c6c0",
-    "92b1f8d8e625ccc3",
-    "d8e6935b73996094",
-    "ccd61290d9bb23e5",
-    "a5ad0256c2eabea5"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T03:26:54+00:00",
-   "auto": true,
-   "buffer": "6b2a93292e1b306d3e2c35bd",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7503623746826325294",
    "at": "2026-12-24T13:00:00+01:00",

@@ -10689,6 +10689,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722515473723690273",
       "buffer": "6b2a93259a04942bf8a39a32"
+    },
+    {
+      "key": "tiktok:7689760237607193878",
+      "url": "https://www.tiktok.com/@doodxyy/video/7689760237607193878",
+      "title": "I need a hero 🗣🔥",
+      "uploader": "doodxyy",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "bab398e6db24c6c0",
+        "92b1f8d8e625ccc3",
+        "d8e6935b73996094",
+        "ccd61290d9bb23e5",
+        "a5ad0256c2eabea5"
+      ],
+      "posted_at": "2026-12-23T22:02:41+01:00",
+      "results": {
+        "tiktok": "7722607919048494375"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722607919048494375",
+      "buffer": "6b2a93292e1b306d3e2c35bd"
     }
   ],
   "rejected": {
@@ -10941,7 +10963,8 @@
     "2026-12-22T16:17:32+01:00",
     "2026-12-22T22:00:00+01:00",
     "2026-12-23T13:00:00+01:00",
-    "2026-12-23T16:00:00+01:00"
+    "2026-12-23T16:00:00+01:00",
+    "2026-12-23T22:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
