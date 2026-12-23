@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:12:14+00:00",
+ "updated": "2026-12-23T19:12:18+00:00",
  "slots": {
   "2026-12-18T16:00:00+01:00": {
    "state": "retrying",
@@ -200,10 +200,10 @@
   },
   "2026-12-26T16:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-23T15:03:03+00:00",
+   "updated": "2026-12-23T19:12:18+00:00",
    "title": "The true Primarch fantasy",
    "creator": "rxstat",
-   "detail": "prêt : partira tout seul"
+   "detail": "programmé : part tout seul"
   },
   "2026-12-26T22:00:00+01:00": {
    "state": "pending",
