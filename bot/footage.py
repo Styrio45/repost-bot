@@ -3,7 +3,8 @@
 Official Warhammer videos closed the Instagram account, and a title rarely says what an edit is made
 of. An open image model (OpenAI CLIP) describes frames spread over the clip; a small classifier,
 trained on clips sorted by eye (data/footage.npz), says how much each frame looks like footage
-rather than artwork, miniatures or a meme picture.
+rather than artwork, miniatures or a meme picture. A few seconds are enough to lose an account, so
+the worst quarter of the clip counts too, not only the average.
 """
 import os
 import subprocess
@@ -21,6 +22,7 @@ SOURCES = [
     "https://storage.googleapis.com/ailia-models/clip/ViT-B32-encode_image.onnx",
 ]
 FRAMES = 16
+PART = 4            # frames in a row: a quarter of the clip
 MEAN = np.array([0.48145466, 0.4578275, 0.40821073], np.float32)
 STD = np.array([0.26862954, 0.26130258, 0.27577711], np.float32)
 PLAIN = 14          # frames with less contrast than this (black, white, blur) say nothing
@@ -94,20 +96,24 @@ def pictures(path: str) -> np.ndarray:
     return np.frombuffer(raw, np.uint8).reshape(-1, 224, 224, 3)
 
 
-def rate(path: str) -> float:
-    """0 (artwork, miniatures, memes) to 1 (footage): the average over the readable frames."""
+def rate(path: str) -> tuple[float, float]:
+    """0 (artwork, miniatures, memes) to 1 (footage), over the readable frames: (the whole clip, its worst part)."""
     ready()
     session, w = _eyes
     shots = pictures(path)
     shots = shots[shots.reshape(len(shots), -1).std(1) > PLAIN] if len(shots) else shots
     if not len(shots):
-        return 1.0                          # nothing to see: not worth posting
-    return float((1 / (1 + np.exp(-(_describe(session, shots) @ w["weights"] + w["bias"])))).mean())
+        return 1.0, 1.0                     # nothing to see: not worth posting
+    each = 1 / (1 + np.exp(-(_describe(session, shots) @ w["weights"] + w["bias"])))
+    return float(each.mean()), float(max(each[i:i + PART].mean() for i in range(max(1, len(each) - PART + 1))))
 
 
 def check(cfg: dict, path: str) -> str:
     """Why this clip must not be posted, or ""."""
-    limit = (cfg.get("footage") or {}).get("max_share", 0.25)
-    share = rate(path)
-    print(f"pictures: {share:.0%} footage (limit {limit:.0%})", flush=True)
-    return f"film, animation or game footage ({share:.0%})" if share > limit else ""
+    rules = cfg.get("footage") or {}
+    limit, limit_part = rules.get("max_share", 0.25), rules.get("max_part", 0.4)
+    share, part = rate(path)
+    print(f"pictures: {share:.0%} footage (limit {limit:.0%}), worst part {part:.0%} (limit {limit_part:.0%})", flush=True)
+    if share > limit:
+        return f"film, animation or game footage ({share:.0%})"
+    return f"film, animation or game footage in a part of it ({part:.0%})" if part > limit_part else ""

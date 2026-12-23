@@ -311,7 +311,8 @@ variety:
 # The bot looks at the pictures: a clip made of film, animation or game footage is refused, even
 # when its title does not say so (bot/footage.py)
 footage:
-  max_share: 0.25                  # 0 = refuses everything, 1 = accepts everything
+  max_share: 0.25                  # whole clip: 0 = refuses everything, 1 = accepts everything
+  max_part: 0.4                    # its worst quarter: a few seconds of an official video are enough
 
 # Duplicate detection (perceptual hash of 5 frames per clip)
 dedupe:
