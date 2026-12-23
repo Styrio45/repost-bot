@@ -253,6 +253,11 @@ style:
              "tzeentch", "slaanesh", "titus", "astartes", "techpriest", "mechanicus",
              "black templar", "blood angel", "ultramarine", "world eater", "iron warrior", "iron hand",
              "imperial guard", "guardsman", "commissar", "tyranids", "orks", "waaagh", "adeptus"]
+  # These also exist outside Warhammer (Genghis Khan, D&D orks, Magnus Carlsen...): a clip that has
+  # only these is refused, it needs one of the other words too.
+  weak_keywords: ["ork", "orks", "chaos", "emperor", "lore", "imperium", "inquisitor", "grimdark", "heresy",
+                  "horus", "konrad", "magnus", "russ", "lion", "dorn", "vulkan", "ferrus", "khan", "titus",
+                  "imperial guard", "guardsman", "commissar"]
   exclude_keywords: ["giveaway", "sponsor", "unboxing", "live stream", "podcast",
                      "painting", "tutorial", "how to paint", "trailer", "review"]
   min_fit_score: 70                # 0-100; clips below this are skipped

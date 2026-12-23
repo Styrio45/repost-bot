@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:43:14+01:00",
+ "updated": "2026-12-23T16:00:08+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -139,35 +139,6 @@
    "auto": true,
    "buffer": "6b2a9322b3666b0b01a20b86",
    "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
-  {
-   "id": "t7489209195116399904",
-   "at": "2026-12-26T16:00:00+01:00",
-   "ts": 1798297200,
-   "state": "ready",
-   "title": "Saint Celestine edit",
-   "creator": "frdrc04",
-   "caption": "Saint Celestine edit\nAll credits to @frdrc04\n#warhammer #warhammer30k #astraquantinutum40k #warhammer40k #warhammer40000",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7489209195116399904.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7489209195116399904.jpg",
-   "bytes": 16186613,
-   "sha256": "3a0c9f823a2b800950471da145740d9e2475a0df01d8594b1cafcdc6105ba4cb",
-   "duration": 26.9,
-   "source": "https://www.tiktok.com/@frdrc04/video/7489209195116399904",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7489209195116399904",
-   "tags": "really felt like making another celestine edit tbh #warhammer #warhammer40k #warhammer30k",
-   "hashes": [
-    "9c9583476b6a391d",
-    "d5d6060b3e5f58c8",
-    "e88707f0d80fe2ec",
-    "c6841f1962e2e76d",
-    "cccd3333cccc3331"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T03:41:53+00:00"
   },
   {
    "id": "t7467066239555243294",
@@ -458,35 +429,6 @@
    "label": "warhammer",
    "fit_score": 100,
    "added": "2026-12-22T21:05:44+00:00"
-  },
-  {
-   "id": "t7356208195649424658",
-   "at": "2026-12-30T13:00:00+01:00",
-   "ts": 1798632000,
-   "state": "ready",
-   "title": "What RPGs boil down to anyway.",
-   "creator": "oruzekuvo",
-   "caption": "What RPGs boil down to anyway.\nAll credits to @oruzekuvo\n#dnd #dndtiktok #ork #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7356208195649424658.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7356208195649424658.jpg",
-   "bytes": 3135974,
-   "sha256": "215346efdbbbea70b6bc2595bd013484efb30b58871dc6e59909abee4b5c65c6",
-   "duration": 43.6,
-   "source": "https://www.tiktok.com/@oruzekuvo/video/7356208195649424658",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7356208195649424658",
-   "tags": "What RPGs boil down to anyway.... #dnd #dndtiktok #ork #voiceover #voiceactor #funny #funnyvideos ",
-   "hashes": [
-    "dae2251dd8e2561d",
-    "939f20225ff078ad",
-    "89d76a4e14c1f13e",
-    "d5e0213f6a0f3693",
-    "a0cd5d32179ce8c7"
-   ],
-   "label": "ork",
-   "fit_score": 80,
-   "added": "2026-12-23T14:43:14+00:00"
   }
  ],
  "auto": [

@@ -90,6 +90,9 @@ def judge_free(cfg: dict, clip: dict) -> dict:
                          + r"(?:s|es|\d\w*)?(?![a-z])", words)]
     if bad:
         return {"label": "excluded", "fit_score": 0, "reason": f"contains {bad[0]!r}", "caption": ""}
+    if good and not set(good) - set(style.get("weak_keywords", [])):
+        return {"label": "excluded", "fit_score": 0, "caption": "",
+                "reason": f"no word that is only Warhammer (just {', '.join(good)})"}
     score = min(100, 60 + 20 * len(good)) if good else 0
     label = good[0] if good else "no keyword"
     caption = clean_caption(clip)
