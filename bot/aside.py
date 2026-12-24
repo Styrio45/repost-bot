@@ -1,6 +1,7 @@
 """Your own list (data/aside.json): each clip goes out once, before anything the bot finds.
 It holds the clips you put aside and the videos of your former account ("was": its id there,
-"hits": its views there). "file": a video you gave yourself, kept in the branch "files".
+"hits": its views there). "file": a video you gave yourself, kept in the branch "files", or in a ZIP
+in a release ("archive.zip!name").
 
 You chose them as a whole, so the rules that sort the bot's own finds (style, pictures, length,
 language) do not apply to them. What stays true for them too: never a creator you do not want

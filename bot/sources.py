@@ -2,6 +2,7 @@
 import io
 import os
 import re
+import zipfile
 from pathlib import Path
 
 import requests
@@ -253,16 +254,65 @@ def list_candidates(cfg: dict) -> list[dict]:
     return out
 
 
+class _Remote(io.RawIOBase):
+    """A file of a GitHub release, read piece by piece: a video is taken out of a big ZIP without
+    downloading the ZIP."""
+
+    def __init__(self, url: str, headers: dict):
+        r = requests.get(url, headers=headers, timeout=60, allow_redirects=False)      # -> its address for a few minutes
+        r.raise_for_status()
+        self.url, self.at = r.headers["Location"], 0
+        r = requests.get(self.url, headers={"Range": "bytes=0-0"}, timeout=60)
+        r.raise_for_status()
+        self.size = int(r.headers["Content-Range"].rsplit("/", 1)[1])
+
+    def readable(self) -> bool:
+        return True
+
+    def seekable(self) -> bool:
+        return True
+
+    def tell(self) -> int:
+        return self.at
+
+    def seek(self, to: int, whence: int = 0) -> int:
+        self.at = to + (0, self.at, self.size)[whence]
+        return self.at
+
+    def readinto(self, buffer) -> int:
+        n = min(len(buffer), self.size - self.at)
+        if n <= 0:
+            return 0
+        r = requests.get(self.url, headers={"Range": f"bytes={self.at}-{self.at + n - 1}"}, timeout=300)
+        r.raise_for_status()
+        if r.status_code != 206 or len(r.content) != n:
+            raise OSError(f"HTTP {r.status_code}, {len(r.content)} bytes of {n}")
+        buffer[:n] = r.content
+        self.at += n
+        return n
+
+
 def _given(cand: dict, workdir: Path) -> dict | None:
-    """A video you gave yourself ("file": its name in the branch GIVEN of this repository)."""
+    """A video you gave yourself. "file": its name in the branch GIVEN of this repository, or
+    "archive.zip!name": inside a ZIP you put in a release (a draft: nobody else sees it)."""
     global LAST_ERROR
     path, token = workdir / f"{cand['key'].replace(':', '_')}.mp4", os.environ.get("GITHUB_TOKEN")
+    api, h = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}", {"Authorization": f"Bearer {token}"} if token else {}
     try:
-        r = requests.get(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/contents/{cand['file']}",
-                         params={"ref": GIVEN}, timeout=300, headers={"Accept": "application/vnd.github.raw+json"} |
-                         ({"Authorization": f"Bearer {token}"} if token else {}))
-        r.raise_for_status()
-        path.write_bytes(r.content)
+        archive, _, name = cand["file"].partition("!")
+        if name:
+            r = requests.get(f"{api}/releases", params={"per_page": 100}, headers=h, timeout=60)
+            r.raise_for_status()
+            asset = next((a for rel in r.json() for a in rel["assets"] if a["name"] == archive), None)
+            if not asset:
+                raise FileNotFoundError("this ZIP is in no release")
+            with zipfile.ZipFile(io.BufferedReader(_Remote(asset["url"], h | {"Accept": "application/octet-stream"}), 4 << 20)) as z:
+                path.write_bytes(z.read(name))              # (its checksum is verified)
+        else:
+            r = requests.get(f"{api}/contents/{archive}", params={"ref": GIVEN}, timeout=300,
+                             headers=h | {"Accept": "application/vnd.github.raw+json"})
+            r.raise_for_status()
+            path.write_bytes(r.content)
     except Exception as e:
         LAST_ERROR = f"file {cand['file']}: {e}"
         print(f"[download] {LAST_ERROR[:200]}")
