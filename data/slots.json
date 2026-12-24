@@ -1,10 +1,6 @@
 {
- "updated": "2026-12-24T01:53:25+00:00",
+ "updated": "2026-12-24T01:53:40+00:00",
  "slots": {
-  "2026-12-20T13:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-19T23:31:13+00:00"
-  },
   "2026-12-20T16:00:00+01:00": {
    "state": "failed",
    "updated": "2026-12-20T15:01:25+00:00",
@@ -282,6 +278,13 @@
    "updated": "2026-12-24T01:53:25+00:00",
    "title": "When You Make a Mistake at Work",
    "creator": "bazingagamingvideos",
+   "detail": "prêt : partira tout seul"
+  },
+  "2027-01-02T22:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-24T01:53:40+00:00",
+   "title": "The Gene Seed no one wanted but got",
+   "creator": "norths006",
    "detail": "prêt : partira tout seul"
   }
  }
