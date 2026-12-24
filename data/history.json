@@ -10733,6 +10733,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722840277634829607",
       "buffer": "6b2a93302a13061f472d9d0f"
+    },
+    {
+      "key": "tiktok:7682056587766271262",
+      "url": "https://www.tiktok.com/@averageduckenjoyer/video/7682056587766271262",
+      "title": "Warhammer Emperor’s Children edit but flippin evil edition",
+      "uploader": "averageduckenjoyer",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "cdc98726ce3632c6",
+        "c5b74e61566228cf",
+        "c14644bdb1933f78",
+        "ac1458e3dd2703f6",
+        "93d6562929276a6d"
+      ],
+      "posted_at": "2026-12-24T16:05:05+01:00",
+      "results": {
+        "tiktok": "7722886862121094433"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722886862121094433",
+      "buffer": "6b2a93352a13061f472d9d31"
     }
   ],
   "rejected": {
@@ -10987,7 +11009,8 @@
     "2026-12-23T13:00:00+01:00",
     "2026-12-23T16:00:00+01:00",
     "2026-12-23T22:00:00+01:00",
-    "2026-12-24T13:00:00+01:00"
+    "2026-12-24T13:00:00+01:00",
+    "2026-12-24T16:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {

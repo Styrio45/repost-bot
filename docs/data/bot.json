@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-24T15:43:08+01:00",
+ "updated": "2026-12-24T20:03:41+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-24T16:00:00+01:00",
-   "title": "Warhammer Emperor’s Children edit but flippin evil edition",
-   "creator": "averageduckenjoyer"
-  },
   {
    "at": "2026-12-24T22:00:00+01:00",
    "title": "Blood angels namemog",
@@ -151,9 +146,22 @@
    "at": "2027-01-03T13:00:00+01:00",
    "title": "The virgin Cyberpsycho vs the CHAD Techpriest",
    "creator": "dreadanon"
+  },
+  {
+   "at": "2027-01-03T16:00:00+01:00",
+   "title": "Why did the Emperor choose the Grey Knights over the Custodes?",
+   "creator": "fanaticalvarez"
   }
  ],
  "recent": [
+  {
+   "at": "2026-12-24T16:05:05+01:00",
+   "title": "Warhammer Emperor’s Children edit but flippin evil edition",
+   "creator": "averageduckenjoyer",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722886862121094433",
+   "error": null
+  },
   {
    "at": "2026-12-24T13:04:20+01:00",
    "title": "Lionel Heresy",
@@ -199,7 +207,7 @@
    "title": "Fulgrim edit",
    "creator": "primarchs.on.top",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722147919557659943",
+   "link": null,
    "error": null
   },
   {
@@ -212,15 +220,15 @@
   }
  ],
  "reserve": {
-  "ready": 144,
-  "later": 156,
-  "creators": 52
+  "ready": 99,
+  "later": 201,
+  "creators": 54
  },
  "aside": {
   "total": 336,
-  "posted": 6,
+  "posted": 7,
   "waiting": 18,
-  "left": 312,
+  "left": 311,
   "held": 0,
   "computer": 222,
   "gone": 15
@@ -231,7 +239,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 7,
+  "posted_30d": 8,
   "failed_30d": 0
  }
 }
