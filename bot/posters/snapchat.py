@@ -56,7 +56,7 @@ def keys() -> tuple[str, str]:
     words = [w for w in re.findall(r"[\w+/=.~-]{16,}", text.replace(app.group(), " "), re.ASCII)
              if "github.io" not in w and "snapchat.com" not in w] if app else []
     if not words:
-        raise Stopped("il faut le Client ID et la clé secrète dans SNAP_KEYS, l'un sous l'autre", "given")
+        raise Stopped("il faut l'identifiant client et la clé secrète dans SNAP_KEYS, l'un sous l'autre", "given")
     return app.group(), max(words, key=len)
 
 
@@ -72,7 +72,7 @@ def login(**form) -> dict:
         return j
     why = str(j.get("error") or r.status_code)
     if why in ("invalid_client", "unauthorized_client"):
-        raise Stopped("Snapchat refuse nos clés : recopie le Client ID et la clé secrète dans SNAP_KEYS", "given")
+        raise Stopped("Snapchat refuse nos clés : recopie l'identifiant client et la clé secrète dans SNAP_KEYS", "given")
     raise Refused(why, str(j.get("error_description") or "")[:200])
 
 

@@ -46,13 +46,13 @@ Thank you`;
 function stepsOf(id) {
   if (data.snap === undefined) return [];                                // not read yet
   const a = find(id), s = data.snap?.setup || {}, text = request(), open = s.approved || ticked("snap.approved");
-  const keys = giveKey("SNAP_KEYS", s.problem === "given", "Ensuite, appuie sur « Vérifier ».", "le Client ID, et la Client Secret Key juste en dessous. ");
+  const keys = giveKey("SNAP_KEYS", s.problem === "given", "Ensuite, appuie sur « Vérifier ».", "l'identifiant client Snap, et la clé secrète client Snap juste en dessous. ");
   return [
     { id: `snap.${id}.name`, sure: a.name, title: "Donne-moi le nom de ce compte", text: "Écris-le dans notre conversation, comme sur ton profil public." },
     { id: "snap.pro", yours: true, sure: s.pro, title: "Ouvre un compte pro Snapchat",
       text: "Gratuit, sans aucune publicité à acheter. Plus simple sur ordinateur. Connecte-toi avec ton Snapchat animé.", actions: [outLink("Ouvrir", "https://ads.snapchat.com/")] },
     { id: "snap.app", yours: true, sure: s.app, title: "Déclare notre outil",
-      text: "En haut à gauche : « Business Dashboard », « Business Details », puis « + OAuth App ». Colle ce nom et cette adresse. Garde la dernière page ouverte : la clé secrète ne s'affiche qu'une fois.",
+      text: "Dans le menu de Snapchat : « Entreprise », « Détails de l'entreprise », puis « + OAuth App ». La première fois, accepte les conditions, puis recommence. Colle le nom, et l'adresse dans « URI de redirection ». Garde la dernière page ouverte : la clé secrète ne s'affiche qu'une fois.",
       actions: [copyButton("Copier le nom", TOOL, "Nom copié"), copyButton("Copier l'adresse", PAGE, "Adresse copiée")] },
     { id: "snap.given", sure: s.given, ...keys, title: "Donne les deux clés au bot", actions: [...keys.actions, outLink("Vérifier", CHECK)] },
     { id: "snap.asked", yours: true, sure: s.asked, key: text, title: "Envoie la demande à Snapchat",
