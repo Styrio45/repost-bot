@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T00:54:52+00:00",
+ "updated": "2026-12-24T00:56:23+00:00",
  "slots": {
   "2026-12-18T22:00:00+01:00": {
    "state": "working",
@@ -180,10 +180,10 @@
   },
   "2026-12-25T22:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-22T21:03:44+00:00",
-   "title": "Tyranids edit",
+   "updated": "2026-12-24T00:56:23+00:00",
+   "title": "So jolly | Night Lords Christmas",
    "creator": "kinofanboy",
-   "detail": "programmé : part tout seul"
+   "detail": "prêt : partira tout seul"
   },
   "2026-12-26T13:00:00+01:00": {
    "state": "pending",
