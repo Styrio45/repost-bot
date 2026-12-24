@@ -13,7 +13,7 @@ Le bot prépare tout à l'avance sur GitHub, Buffer publie. Aucun ordinateur à 
    **Ta liste passe avant** : les clips que tu as mis de côté (`data/aside.json`, `bot/aside.py`) sortent
    d'abord, chacun une seule fois, avec la même légende et la même variété. Si une de tes vidéos disparaît
    de ton TikTok, l'application te prévient et une partie de la liste attend ton accord.
-3. **File d'attente** : une semaine de clips prêts (21) dans `docs/data/queue.json`, avec la légende
+3. **File d'attente** : huit jours de clips prêts (24) dans `docs/data/queue.json`, avec la légende
    finale : titre, crédit du créateur, ses hashtags, puis les tiens (5 au total, la limite de TikTok).
    Les vidéos attendent dans la version GitHub « queue » et sont effacées après publication.
 4. **Publication automatique** : le bot donne à [Buffer](https://buffer.com) (forfait gratuit) les clips

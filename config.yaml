@@ -337,7 +337,7 @@ targets:
     # themselves (bot/autopilot.py); without it, the Android app reminds you at each time and opens
     # TikTok with the video and the caption.
     account: astraquantinutum40k   # never post on another account
-    queue_size: 21                 # clips ready in advance: 21 = a week
+    queue_size: 24                 # clips ready in advance: 24 = eight days
     goal_days: 190                 # 3 posts a day for 190 days (progress shown in the app)
     max_hashtags: 5                # TikTok only makes 5 clickable
     keep_hashtags: ["#astraquantinutum40k", "#warhammer40k"]   # always; then the creator's
