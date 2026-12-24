@@ -8,6 +8,7 @@ const TOOL = "Astra Publisher";
 const PAGE = "https://styrio45.github.io/repost-bot/snapchat.html";       // the redirect URI of our app: Snapchat wants exactly this one
 const MAIL = "profile-api-dev-support@snapchat.com";                     // the team of this API (its "Announcements" page)
 const SUPPORT = "https://businesshelp.snapchat.com/s/contactsupport";
+const BUSINESS = "https://business.snapchat.com/";                       // its "Détails de l'entreprise" is where a tool is declared
 const SITE = "https://my.snapchat.com/";                                 // Snapchat's own page to schedule by hand
 const NAMES = { anime: "Animé", foot: "Football" };                      // before the data is there
 const find = id => data.snap?.accounts.find(a => a.id === id) || { id, name: "", title: NAMES[id] || id };
@@ -52,8 +53,8 @@ function stepsOf(id) {
     { id: "snap.pro", yours: true, sure: s.pro, title: "Ouvre un compte pro Snapchat",
       text: "Gratuit, sans aucune publicité à acheter. Plus simple sur ordinateur. Connecte-toi avec ton Snapchat animé.", actions: [outLink("Ouvrir", "https://ads.snapchat.com/")] },
     { id: "snap.app", yours: true, sure: s.app, title: "Déclare notre outil",
-      text: "Dans le menu de Snapchat : « Entreprise », « Tableau de bord professionnel », « Détails de l'entreprise », puis, plus bas sur la page, « + OAuth App ». La première fois, accepte les conditions, puis recommence. Colle le nom, et l'adresse dans « URI de redirection ». Garde la dernière page ouverte : la clé secrète ne s'affiche qu'une fois.",
-      actions: [copyButton("Copier le nom", TOOL, "Nom copié"), copyButton("Copier l'adresse", PAGE, "Adresse copiée")] },
+      text: "Plus simple sur ordinateur. Dans le menu de cette page : « Détails de l'entreprise » puis, plus bas, « + OAuth App ». La première fois, accepte les conditions, puis recommence. Colle le nom, et l'adresse dans « URI de redirection ». Garde la dernière page ouverte : la clé secrète ne s'affiche qu'une fois.",
+      actions: [outLink("Ouvrir", BUSINESS), copyButton("Copier le nom", TOOL, "Nom copié"), copyButton("Copier l'adresse", PAGE, "Adresse copiée")] },
     { id: "snap.given", sure: s.given, ...keys, title: "Donne les deux clés au bot", actions: [...keys.actions, outLink("Vérifier", CHECK)] },
     { id: "snap.asked", yours: true, sure: s.asked, key: text, title: "Envoie la demande à Snapchat",
       text: text ? "Un e-mail à leur équipe, déjà écrit : il ne reste qu'à l'envoyer. Pas de réponse après une semaine ? Copie le message dans leur aide."
