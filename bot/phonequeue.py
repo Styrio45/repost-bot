@@ -6,7 +6,8 @@ downloads the video in advance, reminds you at the exact time and opens TikTok w
 the caption. Each run here:
   1. looks at your TikTok profile, and at Buffer, to see what was really published;
   2. gives a later slot to clips that were not;
-  3. prepares new clips until every slot of the coming week has one;
+  3. prepares new clips until every slot of the coming week has one: first the ones you put aside
+     (bot/aside.py), then the best of the reserve;
   4. gives Buffer the next ones.
 
     python -m bot.phonequeue --check    # 1 and 2 only, without asking Buffer
@@ -24,7 +25,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from . import campaign, dedupe, incidents, manual, media, planned, status, variety
+from . import aside, campaign, dedupe, incidents, manual, media, planned, status, variety
 from .posters import buffer
 from .state import ROOT, load_config, load_history, save_history
 
@@ -250,6 +251,24 @@ def free_slots(cfg: dict, hist: dict, q: dict, now: datetime, days: int) -> list
             not any(abs((s - t).total_seconds()) < 45 * 60 for t in taken)]
 
 
+def in_the_way(q: dict, plan: list, now: datetime) -> set:
+    """The clips whose time is for one you planned."""
+    times = [planned.at(e).timestamp() for e in plan if not e.get("done") and now + timedelta(hours=1) < planned.at(e) < now + timedelta(days=8)]
+    return {i["key"] for i in waiting(q) if i.get("label") != "planned" and any(abs(i["ts"] - t) < 60 for t in times)}
+
+
+def another_time(cfg: dict, hist: dict, q: dict, plan: list, item: dict, now: datetime) -> datetime | None:
+    """A free slot for this clip, on a day where the feed stays varied when there is one."""
+    free, tz = free_slots(cfg, hist, q, now, days=60), ZoneInfo(cfg["timezone"])
+    me = as_history_entries({"items": [item]})[0]
+    others = hist["posted"] + planned.history_entries(plan) + as_history_entries({"items": [x for x in q["items"] if x is not item]})
+    for t in free:
+        day = t.astimezone(tz).date().isoformat()
+        if not variety.check(cfg, me, others, [p for p in others if str(p.get("posted_at", ""))[:10] == day], day=day, titles=False):
+            return t
+    return free[0] if free else None
+
+
 def make_room(cfg: dict, hist: dict, q: dict, plan: list, now: datetime) -> None:
     """A clip you planned yourself keeps its time: the bot's clip that has it goes to a later slot."""
     for e in plan:
@@ -257,7 +276,7 @@ def make_room(cfg: dict, hist: dict, q: dict, plan: list, now: datetime) -> None
             continue
         for i in waiting(q):
             if abs(i["ts"] - planned.at(e).timestamp()) < 60 and i.get("label") != "planned" and not i.get("auto"):
-                new = next(iter(free_slots(cfg, hist, q, now, days=60)), None)
+                new = another_time(cfg, hist, q, plan, i, now)
                 if new:
                     i.update(at=new.isoformat(timespec="seconds"), ts=int(new.timestamp()))
                     print(f"moved to {new:%d/%m %H:%M}, its time is for your planned clip: {i['key']}")
@@ -265,8 +284,8 @@ def make_room(cfg: dict, hist: dict, q: dict, plan: list, now: datetime) -> None
 
 def choose(cfg: dict, hist: dict, plan: list, slot: datetime, planned_ok: bool = True,
            extra: list | None = None, exclude: set | None = None, cands: list | None = None):
-    """The clip for one slot: the one you planned, else the best of the reserve that fits that
-    day. Returns (clip, planned entry or None), or (None, None)."""
+    """The clip for one slot: the one you planned, else the next one you put aside, else the best of
+    the reserve that fits that day. Returns (clip, planned entry or None), or (None, None)."""
     from .main import WORK, pick_clips
     extra = extra or []
     entry = planned.due(plan, slot) if planned_ok else None
@@ -288,9 +307,17 @@ def choose(cfg: dict, hist: dict, plan: list, slot: datetime, planned_ok: bool =
         entry.update(done=True, result="skipped", skipped=why)
         planned.save(plan)
         entry = None
-    picked = pick_clips(cfg, hist, 1, day=slot.astimezone(ZoneInfo(cfg["timezone"])).date().isoformat(),
-                        extra=manual.as_history_entries() + planned.history_entries(plan) + extra,
-                        exclude=exclude, cands=cands)
+    day, exclude = slot.astimezone(ZoneInfo(cfg["timezone"])).date().isoformat(), exclude or set()
+    extra = manual.as_history_entries() + planned.history_entries(plan) + extra
+    try:
+        yours = aside.pick(cfg, hist, day, extra, exclude)
+    except Exception as e:                                  # never an empty slot because of the list
+        print(f"::warning::your list was not read: {str(e)[:200]}")
+        incidents.record("queue", f"liste mise de côté : {str(e)[:150]}", "unresolved")
+        yours = None
+    if yours:
+        return yours, None
+    picked = pick_clips(cfg, hist, 1, day=day, extra=extra, exclude=exclude | aside.keys(), cands=cands)
     save_history(hist)
     return (picked[0], None) if picked else (None, None)
 
@@ -372,6 +399,20 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
     return failures
 
 
+def alarm(cfg: dict, q: dict, lost: list[dict], now: datetime) -> None:
+    """One of your videos is no longer on your TikTok: you are told, and a part of your list stops
+    going out until you decide (bot/aside.py)."""
+    title = lost[0]["title"]
+    print(f"::warning::no longer on your TikTok: {', '.join(str(p.get('link')) for p in lost)}")
+    held = aside.hold(title, now)
+    risky = aside.risky()
+    q["items"] = [i for i in q["items"] if i["state"] == "published" or i.get("auto") or i["key"] not in risky]
+    status.update(now.astimezone(ZoneInfo(cfg["timezone"])).replace(hour=0, minute=0, second=0, microsecond=0), "failed",
+                  "Une vidéo a disparu de ton TikTok", lost[0].get("uploader") or "",
+                  detail=f"« {title} » n'est plus en ligne." + (" Par prudence, une partie de ta liste attend ton accord." if held else ""),
+                  link=lost[0].get("link") or "")
+
+
 def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None:
     from . import appdata, autopilot
     now = datetime.now(timezone.utc).replace(microsecond=0)
@@ -379,11 +420,21 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
     profile = appdata.read_profile(cfg)
     print(f"TikTok profile: {len(profile['videos'])} videos" if profile else "TikTok profile not readable this time")
     confirm(cfg, hist, q, profile, now)
+    try:
+        lost = aside.lost_videos(hist, profile, now)
+        if lost:
+            alarm(cfg, q, lost, now)
+    except Exception as e:                                  # the clips go out all the same
+        print(f"::warning::your videos were not watched this time: {str(e)[:200]}")
     link, failures = None, 0
     if prepare and buffer.enabled():
         link = autopilot.connect(cfg, q, now)
         if link:
             autopilot.check(cfg, hist, q, now, link, bool(profile))
+            autopilot.take_back(q, link, aside.risky())
+            plan = planned.load()                           # a clip you planned takes its time
+            if autopilot.take_back(q, link, in_the_way(q, plan, now), keep=True):
+                make_room(cfg, hist, q, plan, now)
             autopilot.bring_forward(cfg, hist, q, now, now_count, most=99)      # "now": clips that are ready
             now_count = 0
     elif prepare:

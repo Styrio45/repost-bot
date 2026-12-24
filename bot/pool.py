@@ -15,7 +15,7 @@ import os
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
-from . import language, sources, variety
+from . import aside, language, sources, variety
 from .state import ROOT, load_config, load_history, save_history, seen_keys
 
 POOL = ROOT / "data" / "pool.json"
@@ -109,6 +109,8 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
             elif c["key"] in items:                    # fresher view counts
                 items[c["key"]]["views"] = c.get("views") or items[c["key"]].get("views")
         print(f"[pool] {len(cands)} clips seen, {new} new in the reserve")
+    for k in aside.keys():                              # your own list goes out by itself, before the reserve
+        items.pop(k, None)
     tz = cfg["timezone"]
     from zoneinfo import ZoneInfo
     today = datetime.now(ZoneInfo(tz)).date().isoformat()

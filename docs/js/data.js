@@ -51,7 +51,7 @@ function normTikTok(raw) {
 }
 
 function normBot(raw) {
-  const r = obj(raw.reserve), t = obj(raw.totals);
+  const r = obj(raw.reserve), t = obj(raw.totals), a = obj(raw.aside);
   return {
     updated: date(raw.updated),
     queue: list(raw.queue).map(q => ({ at: date(q.at), title: str(q.title), creator: str(q.creator) }))
@@ -61,6 +61,7 @@ function normBot(raw) {
       state: ["published", "scheduled", "failed"].includes(q.state) ? q.state : "scheduled",
     })).filter(q => q.at).sort((a, b) => b.at - a.at),
     reserve: { ready: num(r.ready), later: num(r.later), creators: num(r.creators) },
+    aside: num(a.total) ? { total: num(a.total), posted: num(a.posted) ?? 0, held: num(a.held) ?? 0 } : null,
     times: (Array.isArray(raw.times) ? raw.times : []).filter(x => /^\d{1,2}:\d{2}$/.test(x)),
     totals: { posted: num(t.posted_30d), failed: num(t.failed_30d) },
   };

@@ -41,11 +41,14 @@ export function createBot({ install }) {
     const ready = bot?.reserve.ready, perDay = data.queue?.times.length || 3;
     const posted = bot?.totals.posted, failed = bot?.totals.failed;
     const waiting = items.filter(c => c.state === "ready").length, given = items.filter(c => c.state === "ready" && c.auto).length;
-    if (!changed("tiles", [ready, bot?.reserve, bot?.totals, waiting, given])) return;
+    const aside = bot?.aside;
+    if (!changed("tiles", [ready, bot?.reserve, aside, bot?.totals, waiting, given])) return;
     const tile = (label, value, note) => h("div", { class: "tile" }, h("span", { class: "k" }, label), h("strong", { class: "v" }, value), note ? h("span", { class: "s" }, note) : null);
     const out = [];
     if (data.queue) out.push(tile("Dans la file", fmt(waiting), waiting ? `≈ ${fmt(Math.ceil(waiting / perDay))} jour(s) de posts` : null));
     if (given) out.push(tile("Déjà programmées", fmt(given), "partent même si le bot s'arrête"));
+    if (aside) out.push(tile("Mises de côté", `${fmt(aside.posted)} / ${fmt(aside.total)}`,
+      aside.held ? `${fmt(aside.held)} attendent ton accord` : "publiées · elles passent en premier"));
     out.push(tile("Réserve prête", fmt(ready), ready != null ? `≈ ${fmt(Math.floor(ready / perDay))} jour(s) à ${perDay} par jour` : null));
     out.push(tile("Pour plus tard", fmt(bot?.reserve.later), "clips gardés de côté"));
     out.push(tile("Créateurs", fmt(bot?.reserve.creators), "dans la réserve"));

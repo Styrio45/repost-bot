@@ -49,10 +49,13 @@ def off_topic(cfg: dict, clip: dict) -> bool:
 
 
 def blocked(cfg: dict, clip: dict) -> bool:
-    """Creators you never want reposted (config: blocked_creators), official content
-    (official_block) and off-topic clips (off_topic)."""
-    if official(cfg, clip) or off_topic(cfg, clip):
-        return True
+    """Creators you never want reposted, official content (official_block) and off-topic clips
+    (off_topic)."""
+    return official(cfg, clip) or off_topic(cfg, clip) or unwanted(cfg, clip)
+
+
+def unwanted(cfg: dict, clip: dict) -> bool:
+    """A creator you never want reposted (config: blocked_creators)."""
     bad = {creator(b) for b in cfg.get("blocked_creators") or []}
     who = {creator(clip.get("uploader")), creator(clip.get("uploader_handle")), creator(clip.get("credit"))}
     url = (clip.get("url") or "").lower()
@@ -73,16 +76,17 @@ def style(text: str) -> str:
     return "other"
 
 
-def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict], day: str | None = None) -> str | None:
+def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict], day: str | None = None,
+          titles: bool = True) -> str | None:
     """Return why this clip would make the feed repetitive, or None if it's fine.
-    day: the date it is chosen for (default: now)."""
+    day: the date it is chosen for (default: now). titles: a title already used is a repeat."""
     v = cfg.get("variety") or {}
     now = datetime.fromisoformat(f"{day}T12:00:00+00:00") if day else datetime.now(timezone.utc)
     recent = posted[-v.get("topic_window_posts", 10):]
 
     # 1. same (or almost same) title as something already posted = recycled content
     t = _norm(clip.get("description") or clip.get("title"))
-    if len(t) >= 10:
+    if titles and len(t) >= 10:
         for p in posted[-v.get("title_check_posts", 800):] + today_picks:
             old = _norm(p.get("title"))
             if t == old or (len(t) >= 15 and SequenceMatcher(None, t, old).ratio() >= 0.85):

@@ -157,6 +157,15 @@ def upload(path: str, org_id: str) -> str:
         raise RuntimeError(f"Buffer upload finished without a file id: {r.status_code} {r.text[:200]}")
 
 
+def delete(post_id: str) -> None:
+    """Takes back a post that has not gone out yet."""
+    res = gql("mutation DeletePost($input: DeletePostInput!) { deletePost(input: $input) { __typename "
+              "... on DeletePostSuccess { id } ... on VoidMutationError { message } } }",
+              {"input": {"id": post_id}})["deletePost"]
+    if res.get("__typename") != "DeletePostSuccess":
+        raise RuntimeError(f"Buffer kept the post: {res.get('message')}")
+
+
 def schedule(channel_id: str, asset_id: str, text: str, due: datetime) -> str:
     """Buffer publishes it itself at `due`, public. Returns the Buffer post id."""
     query = ("mutation CreatePost($input: CreatePostInput!) { createPost(input: $input) { __typename "

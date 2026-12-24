@@ -143,6 +143,29 @@ def check(cfg: dict, hist: dict, q: dict, now: datetime, link: dict, profile_rea
                           detail="Buffer ne l'a pas encore publié")
 
 
+def take_back(q: dict, link: dict, keys: set, keep: bool = False) -> int:
+    """These clips must not go out for now: Buffer deletes them, they leave the queue.
+    keep: they stay in the queue, for another time."""
+    n = 0
+    for i in [i for i in pq.waiting(q) if i.get("auto") and i["key"] in keys]:
+        x = link["posts"].get(i["buffer"])
+        if x and x["status"] != "scheduled":                # too late, it is on its way
+            continue
+        try:
+            buffer.delete(i["buffer"])
+        except Exception as e:                              # tried again at the next run
+            print(f"::warning::still in Buffer: {i['key']}: {str(e)[:200]}")
+            continue
+        link["posts"].pop(i["buffer"], None)
+        if keep:
+            back(i)
+        else:
+            q["items"].remove(i)
+        n += 1
+        print(f"taken back from Buffer: {i['key']}")
+    return n
+
+
 def bring_forward(cfg: dict, hist: dict, q: dict, now: datetime, count: int, most: int = REPLACED) -> list[datetime]:
     """The first `count` clips that Buffer does not have go out as soon as possible. Returns their times."""
     today, times = now.date().isoformat(), []

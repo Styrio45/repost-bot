@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from . import sources, variety
+from . import aside, sources, variety
 from .state import HISTORY, ROOT, load_config
 
 TIKTOK = ROOT / "docs" / "data" / "tiktok.json"
@@ -317,7 +317,16 @@ def reserve(old: dict) -> dict:
             "later": sum(i["status"] == "later" for i in items), "creators": len(creators)}
 
 
-def write_bot(cfg: dict, posts: list, queue: dict, now: datetime) -> bool:
+def put_aside(hist: dict, queue: dict, old: dict) -> dict:
+    """How far your own list is (bot/aside.py)."""
+    try:
+        return aside.counts(hist, queue)
+    except Exception as e:
+        warn(f"your list not read: {str(e)[:150]}")
+        return old.get("aside") or {}
+
+
+def write_bot(cfg: dict, hist: dict, posts: list, queue: dict, now: datetime) -> bool:
     tz = ZoneInfo(cfg["timezone"])
     old = load(BOT)
     # with a queue, the history only adds what was really published
@@ -339,7 +348,8 @@ def write_bot(cfg: dict, posts: list, queue: dict, now: datetime) -> bool:
         past = sorted(keep + rest, key=lambda p: p["at"], reverse=True)
     recent = [{**item(p), "state": p["state"], "link": p["link"], "error": p["error"]} for p in past]
     return save(BOT, {"mode": "buffer" if queue.get("mode") == "auto" else "phone",
-                      "queue": waiting, "recent": recent, "reserve": reserve(old), "times": cfg["post_times"],
+                      "queue": waiting, "recent": recent, "reserve": reserve(old),
+                      "aside": put_aside(hist, queue, old), "times": cfg["post_times"],
                       "totals": {"posted_30d": sum(p["state"] == "published" and p["at"] >= month for p in shown),
                                  "failed_30d": len(failed)}}, iso(now, tz))
 
@@ -367,7 +377,7 @@ def write(cfg: dict, hist: dict | None, profile: dict | None, queue: dict | None
             problem = e
     if hist is not None and not bad_queue:
         try:
-            changed = write_bot(cfg, posts, queue or {}, now) or changed
+            changed = write_bot(cfg, hist, posts, queue or {}, now) or changed
         except Exception as e:
             warn(f"bot.json not written: {str(e)[:150]}")
             problem = e
