@@ -10711,6 +10711,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722607919048494375",
       "buffer": "6b2a93292e1b306d3e2c35bd"
+    },
+    {
+      "key": "tiktok:7503623746826325294",
+      "url": "https://www.tiktok.com/@femboy_licker/video/7503623746826325294",
+      "title": "Lionel Heresy",
+      "uploader": "femboy_licker",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "ae29ecb691c12727",
+        "9292969a9bba9a9a",
+        "cfec1e0ceed9c082",
+        "a5c3c395b54a5c3c",
+        "ea8251670e5c9f1e"
+      ],
+      "posted_at": "2026-12-24T13:04:20+01:00",
+      "results": {
+        "tiktok": "7722840277634829607"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722840277634829607",
+      "buffer": "6b2a93302a13061f472d9d0f"
     }
   ],
   "rejected": {
@@ -10964,7 +10986,8 @@
     "2026-12-22T22:00:00+01:00",
     "2026-12-23T13:00:00+01:00",
     "2026-12-23T16:00:00+01:00",
-    "2026-12-23T22:00:00+01:00"
+    "2026-12-23T22:00:00+01:00",
+    "2026-12-24T13:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {

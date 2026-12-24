@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-24T03:25:46+01:00",
+ "updated": "2026-12-24T14:42:37+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-24T13:00:00+01:00",
-   "title": "Lionel Heresy",
-   "creator": "femboy_licker"
-  },
   {
    "at": "2026-12-24T16:00:00+01:00",
    "title": "Warhammer Emperor’s Children edit but flippin evil edition",
@@ -155,6 +150,14 @@
  ],
  "recent": [
   {
+   "at": "2026-12-24T13:04:20+01:00",
+   "title": "Lionel Heresy",
+   "creator": "femboy_licker",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722840277634829607",
+   "error": null
+  },
+  {
    "at": "2026-12-23T22:02:41+01:00",
    "title": "I need a hero 🗣🔥",
    "creator": "doodxyy",
@@ -199,7 +202,7 @@
    "title": "Imperial?, this?, imperial??",
    "creator": "aegonsdream",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722113953396018471",
+   "link": null,
    "error": null
   }
  ],
@@ -210,8 +213,8 @@
  },
  "aside": {
   "total": 336,
-  "posted": 5,
-  "waiting": 18,
+  "posted": 6,
+  "waiting": 17,
   "left": 313,
   "held": 0,
   "computer": 222,
@@ -223,7 +226,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 6,
+  "posted_30d": 7,
   "failed_30d": 0
  }
 }

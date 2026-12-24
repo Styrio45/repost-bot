@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T02:53:40+01:00",
+ "updated": "2026-12-24T14:42:37+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -11,39 +11,9 @@
   "start": "2026-12-22",
   "days": 190,
   "per_day": 3,
-  "done": 6
+  "done": 7
  },
  "items": [
-  {
-   "id": "t7694702859257990413",
-   "at": "2026-12-22T13:00:00+01:00",
-   "ts": 1797940800,
-   "state": "published",
-   "title": "Imperial?, this?, imperial??",
-   "creator": "aegonsdream",
-   "caption": "Imperial?, this?, imperial??\nAll credits to @aegonsdream\n#warhammer #40k #necrons #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7694702859257990413.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7694702859257990413.jpg",
-   "bytes": 5849304,
-   "sha256": "3684637f42558c7566b81222155f85a7b772f5446c70654ed2ccad5669c9d957",
-   "duration": 17.0,
-   "source": "https://www.tiktok.com/@aegonsdream/video/7694702859257990413",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722113953396018471",
-   "published_at": "2026-12-22T14:06:12+01:00",
-   "key": "tiktok:7694702859257990413",
-   "tags": "Imperial?, this?, imperial?? #warhammer #warhammer40k #40k #necrons #warhammer40kmeme ",
-   "hashes": [
-    "c48c6ac8e2e5b9bc",
-    "8d2d6db5c415257a",
-    "e52d65d5f452342a",
-    "cd2d6db5c415252b",
-    "e92d6d95e151358c"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T03:21:34+00:00",
-   "checked": "2026-12-22T12:36:54+00:00"
-  },
   {
    "id": "t7709552816229993749",
    "at": "2026-12-22T16:17:32+01:00",
@@ -202,6 +172,38 @@
    "added": "2026-12-22T03:26:54+00:00",
    "auto": true,
    "buffer": "6b2a93292e1b306d3e2c35bd",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7503623746826325294",
+   "at": "2026-12-24T13:00:00+01:00",
+   "ts": 1798113600,
+   "state": "published",
+   "title": "Lionel Heresy",
+   "creator": "femboy_licker",
+   "caption": "Lionel Heresy\nAll credits to @femboy_licker\n#warhammer #40kmemes #40kedit #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7503623746826325294.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7503623746826325294.jpg",
+   "bytes": 27398770,
+   "sha256": "ca5a38909167083e9644504999e62d7585e3a6155b60775e9d75ea887043ffae",
+   "duration": 26.2,
+   "source": "https://www.tiktok.com/@femboy_licker/video/7503623746826325294",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722840277634829607",
+   "published_at": "2026-12-24T13:04:20+01:00",
+   "key": "tiktok:7503623746826325294",
+   "tags": "Lionel Heresy #warhammer #warhammer40k #40kmemes #40kedit #40kfans #primarchs ",
+   "hashes": [
+    "ae29ecb691c12727",
+    "9292969a9bba9a9a",
+    "cfec1e0ceed9c082",
+    "a5c3c395b54a5c3c",
+    "ea8251670e5c9f1e"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-22T03:34:56+00:00",
+   "auto": true,
+   "buffer": "6b2a93302a13061f472d9d0f",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
@@ -786,38 +788,6 @@
   }
  ],
  "auto": [
-  {
-   "id": "t7503623746826325294",
-   "at": "2026-12-24T13:00:00+01:00",
-   "ts": 1798113600,
-   "state": "ready",
-   "title": "Lionel Heresy",
-   "creator": "femboy_licker",
-   "caption": "Lionel Heresy\nAll credits to @femboy_licker\n#warhammer #40kmemes #40kedit #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7503623746826325294.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7503623746826325294.jpg",
-   "bytes": 27398770,
-   "sha256": "ca5a38909167083e9644504999e62d7585e3a6155b60775e9d75ea887043ffae",
-   "duration": 26.2,
-   "source": "https://www.tiktok.com/@femboy_licker/video/7503623746826325294",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7503623746826325294",
-   "tags": "Lionel Heresy #warhammer #warhammer40k #40kmemes #40kedit #40kfans #primarchs ",
-   "hashes": [
-    "ae29ecb691c12727",
-    "9292969a9bba9a9a",
-    "cfec1e0ceed9c082",
-    "a5c3c395b54a5c3c",
-    "ea8251670e5c9f1e"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T03:34:56+00:00",
-   "auto": true,
-   "buffer": "6b2a93302a13061f472d9d0f",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7682056587766271262",
    "at": "2026-12-24T16:00:00+01:00",
