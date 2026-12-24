@@ -9,6 +9,7 @@ import requests
 from yt_dlp import YoutubeDL
 
 
+GIVEN = "files"      # branch of this repository with the videos you gave yourself
 LAST_ERROR = ""
 EMPTY: set = set()   # TikTok creators read this time that gave no video
 
@@ -252,9 +253,28 @@ def list_candidates(cfg: dict) -> list[dict]:
     return out
 
 
+def _given(cand: dict, workdir: Path) -> dict | None:
+    """A video you gave yourself ("file": its name in the branch GIVEN of this repository)."""
+    global LAST_ERROR
+    path, token = workdir / f"{cand['key'].replace(':', '_')}.mp4", os.environ.get("GITHUB_TOKEN")
+    try:
+        r = requests.get(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/contents/{cand['file']}",
+                         params={"ref": GIVEN}, timeout=300, headers={"Accept": "application/vnd.github.raw+json"} |
+                         ({"Authorization": f"Bearer {token}"} if token else {}))
+        r.raise_for_status()
+        path.write_bytes(r.content)
+    except Exception as e:
+        LAST_ERROR = f"file {cand['file']}: {e}"
+        print(f"[download] {LAST_ERROR[:200]}")
+        return None
+    return cand | {"path": str(path), "creator_tags": creator_tags(cand["title"], cand.get("description") or "")}
+
+
 def download(cand: dict, workdir: Path) -> dict | None:
     """Download one clip as mp4. Returns full metadata, or None on failure."""
     workdir.mkdir(parents=True, exist_ok=True)
+    if cand.get("file"):
+        return _given(cand, workdir)
     safe = cand["key"].replace(":", "_")
     opts = _base_opts() | {
         "format": "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/bv*[height<=1920]+ba/b",

@@ -1,6 +1,6 @@
 """Your own list (data/aside.json): each clip goes out once, before anything the bot finds.
 It holds the clips you put aside and the videos of your former account ("was": its id there,
-"hits": its views there).
+"hits": its views there). "file": a video you gave yourself, kept in the branch "files".
 
 You chose them as a whole, so the rules that sort the bot's own finds (style, pictures, length,
 language) do not apply to them. What stays true for them too: never a creator you do not want
@@ -57,8 +57,8 @@ def _state(c: dict, a: dict, posted: set, waiting: set, refused: dict) -> str:
         return "waiting"
     if c.get("gone") or FINAL.match(str(refused.get(k, ""))):
         return "gone"
-    if c["platform"] != "tiktok":
-        return "computer"                           # YouTube refuses GitHub's servers
+    if c["platform"] != "tiktok" and not c.get("file"):
+        return "computer"                           # YouTube refuses GitHub's servers: its file is needed
     return "held" if a.get("held") and c.get("rank") else "left"
 
 
