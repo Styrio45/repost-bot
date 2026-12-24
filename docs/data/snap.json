@@ -185,8 +185,9 @@
  "setup": {
   "pro": true,
   "app": true,
-  "given": true
+  "given": true,
+  "asked": true
  },
- "updated": "2026-12-24T22:01:24+00:00",
+ "updated": "2026-12-24T22:18:05+00:00",
  "client_id": "5af3ed85-92ed-42a7-af4a-d0d4b0d4679a"
 }
