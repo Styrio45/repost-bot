@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-24T00:56:27+00:00",
+ "updated": "2026-12-24T01:00:33+00:00",
  "slots": {
-  "2026-12-18T22:00:00+01:00": {
-   "state": "working",
-   "updated": "2026-12-18T21:00:00+00:00",
-   "title": "How to Tell the Assassin Temples Apart",
-   "creator": "curtisccoomber"
-  },
   "2026-12-19T22:07:49.571012+00:00": {
    "state": "failed",
    "updated": "2026-12-19T22:11:56+00:00",
@@ -281,6 +275,13 @@
    "updated": "2026-12-23T19:16:26+00:00",
    "title": "Konrad Curze Edit; the most innocent primarch",
    "creator": "divinehotdog",
+   "detail": "prêt : partira tout seul"
+  },
+  "2026-12-30T22:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-24T01:00:33+00:00",
+   "title": "The World Eaters, gladiators and berserkers",
+   "creator": "kharn.13.7",
    "detail": "prêt : partira tout seul"
   }
  }
