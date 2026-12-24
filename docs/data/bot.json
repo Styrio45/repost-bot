@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T14:42:37+01:00",
+ "updated": "2026-12-24T15:43:08+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -146,6 +146,11 @@
    "at": "2027-01-02T22:00:00+01:00",
    "title": "The Gene Seed no one wanted but got",
    "creator": "norths006"
+  },
+  {
+   "at": "2027-01-03T13:00:00+01:00",
+   "title": "The virgin Cyberpsycho vs the CHAD Techpriest",
+   "creator": "dreadanon"
   }
  ],
  "recent": [
@@ -207,15 +212,15 @@
   }
  ],
  "reserve": {
-  "ready": 139,
-  "later": 159,
-  "creators": 49
+  "ready": 144,
+  "later": 156,
+  "creators": 52
  },
  "aside": {
   "total": 336,
   "posted": 6,
-  "waiting": 17,
-  "left": 313,
+  "waiting": 18,
+  "left": 312,
   "held": 0,
   "computer": 222,
   "gone": 15

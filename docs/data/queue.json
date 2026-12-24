@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T14:42:37+01:00",
+ "updated": "2026-12-24T15:43:03+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -785,6 +785,35 @@
    "label": "aside",
    "fit_score": null,
    "added": "2026-12-24T01:53:40+00:00"
+  },
+  {
+   "id": "t7370107152364555552",
+   "at": "2027-01-03T13:00:00+01:00",
+   "ts": 1798977600,
+   "state": "ready",
+   "title": "The virgin Cyberpsycho vs the CHAD Techpriest",
+   "creator": "dreadanon",
+   "caption": "The virgin Cyberpsycho vs the CHAD Techpriest\nAll credits to @dreadanon\n#cyberpunk2077 #adeptusmechanicus #astraquantinutum40k #warhammer40k #warhammer40000",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7370107152364555552.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7370107152364555552.jpg",
+   "bytes": 8322538,
+   "sha256": "8e18a88c4b416e6450008842ac9ffd3eaeb4ee4ba6d44bd7b80d8643ad462e6c",
+   "duration": 14.8,
+   "source": "https://www.tiktok.com/@dreadanon/video/7370107152364555552",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7370107152364555552",
+   "tags": "the gonk Cyberpsycho vs the CHAD Techpriest #cyberpunk2077 #warhammer40k #adeptusmechanicus",
+   "hashes": [
+    "bf3dd2c3272cc02c",
+    "bf3bd02666c447d0",
+    "aa2ac4c5232bf5d5",
+    "ba7ac0c4372fa5c4",
+    "eb6b959562c4856c"
+   ],
+   "label": "aside",
+   "fit_score": null,
+   "added": "2026-12-24T14:43:03+00:00"
   }
  ],
  "auto": [
