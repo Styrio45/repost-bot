@@ -52,7 +52,7 @@ function stepsOf(id) {
     { id: "snap.pro", yours: true, sure: s.pro, title: "Ouvre un compte pro Snapchat",
       text: "Gratuit, sans aucune publicité à acheter. Plus simple sur ordinateur. Connecte-toi avec ton Snapchat animé.", actions: [outLink("Ouvrir", "https://ads.snapchat.com/")] },
     { id: "snap.app", yours: true, sure: s.app, title: "Déclare notre outil",
-      text: "Dans le menu de Snapchat : « Entreprise », « Détails de l'entreprise », puis « + OAuth App ». La première fois, accepte les conditions, puis recommence. Colle le nom, et l'adresse dans « URI de redirection ». Garde la dernière page ouverte : la clé secrète ne s'affiche qu'une fois.",
+      text: "Dans le menu de Snapchat : « Entreprise », « Tableau de bord professionnel », « Détails de l'entreprise », puis, plus bas sur la page, « + OAuth App ». La première fois, accepte les conditions, puis recommence. Colle le nom, et l'adresse dans « URI de redirection ». Garde la dernière page ouverte : la clé secrète ne s'affiche qu'une fois.",
       actions: [copyButton("Copier le nom", TOOL, "Nom copié"), copyButton("Copier l'adresse", PAGE, "Adresse copiée")] },
     { id: "snap.given", sure: s.given, ...keys, title: "Donne les deux clés au bot", actions: [...keys.actions, outLink("Vérifier", CHECK)] },
     { id: "snap.asked", yours: true, sure: s.asked, key: text, title: "Envoie la demande à Snapchat",
