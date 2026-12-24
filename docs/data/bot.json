@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:56:30+01:00",
+ "updated": "2026-12-24T02:02:01+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -103,6 +103,21 @@
    "creator": "divinehotdog"
   },
   {
+   "at": "2026-12-30T22:00:00+01:00",
+   "title": "The World Eaters, gladiators and berserkers",
+   "creator": "kharn.13.7"
+  },
+  {
+   "at": "2026-12-31T13:00:00+01:00",
+   "title": "Day in the Life of a True Ogryn",
+   "creator": "dreadanon"
+  },
+  {
+   "at": "2026-12-31T16:00:00+01:00",
+   "title": "The Hateful Eighth",
+   "creator": "primarchs.on.top"
+  },
+  {
    "at": "2027-01-02T13:00:00+01:00",
    "title": "Tyranids edit",
    "creator": "kinofanboy"
@@ -166,8 +181,8 @@
  "aside": {
   "total": 214,
   "posted": 5,
-  "waiting": 9,
-  "left": 200,
+  "waiting": 12,
+  "left": 197,
   "held": 0,
   "computer": 74,
   "gone": 15
