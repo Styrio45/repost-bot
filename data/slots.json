@@ -1,13 +1,6 @@
 {
- "updated": "2026-12-24T01:00:33+00:00",
+ "updated": "2026-12-24T01:01:12+00:00",
  "slots": {
-  "2026-12-19T22:07:49.571012+00:00": {
-   "state": "failed",
-   "updated": "2026-12-19T22:11:56+00:00",
-   "title": "Zoomer Primaris",
-   "creator": "curtisccoomber",
-   "detail": "problème inconnu"
-  },
   "2026-12-19T22:14:16.733081+00:00": {
    "state": "posted",
    "updated": "2026-12-19T22:14:44+00:00",
@@ -282,6 +275,13 @@
    "updated": "2026-12-24T01:00:33+00:00",
    "title": "The World Eaters, gladiators and berserkers",
    "creator": "kharn.13.7",
+   "detail": "prêt : partira tout seul"
+  },
+  "2026-12-31T13:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-24T01:01:12+00:00",
+   "title": "Day in the Life of a True Ogryn",
+   "creator": "dreadanon",
    "detail": "prêt : partira tout seul"
   }
  }
