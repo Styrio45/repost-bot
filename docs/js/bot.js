@@ -47,8 +47,8 @@ export function createBot({ install }) {
     const out = [];
     if (data.queue) out.push(tile("Dans la file", fmt(waiting), waiting ? `≈ ${fmt(Math.ceil(waiting / perDay))} jour(s) de posts` : null));
     if (given) out.push(tile("Déjà programmées", fmt(given), "partent même si le bot s'arrête"));
-    if (aside) out.push(tile("Mises de côté", `${fmt(aside.posted)} / ${fmt(aside.total)}`,
-      aside.held ? `${fmt(aside.held)} attendent ton accord` : "publiées · elles passent en premier"));
+    if (aside) out.push(tile("Liste d'attente", fmt(aside.total - aside.posted),
+      aside.held ? `${fmt(aside.held)} attendent ton accord` : `passent en premier · ${fmt(aside.posted)} déjà publiée(s)`));
     out.push(tile("Réserve prête", fmt(ready), ready != null ? `≈ ${fmt(Math.floor(ready / perDay))} jour(s) à ${perDay} par jour` : null));
     out.push(tile("Pour plus tard", fmt(bot?.reserve.later), "clips gardés de côté"));
     out.push(tile("Créateurs", fmt(bot?.reserve.creators), "dans la réserve"));

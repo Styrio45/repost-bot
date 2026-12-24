@@ -1,17 +1,19 @@
-"""Your clips put aside (data/aside.json): each goes out once, before anything the bot finds.
+"""Your own list (data/aside.json): each clip goes out once, before anything the bot finds.
+It holds the clips you put aside and the videos of your former account ("was": its id there,
+"hits": its views there).
 
 You chose them as a whole, so the rules that sort the bot's own finds (style, pictures, length,
 language) do not apply to them. What stays true for them too: never a creator you do not want
-(blocked_creators), never the same video twice on your TikTok, and a varied feed (a creator once a
-week, styles and topics mixed).
+(blocked_creators), never the same video twice on your TikTok, and a varied feed (styles and topics
+mixed; a creator once a week, more often only if they have more clips than there are weeks).
 
-rank: 0 goes first, then 1, then 2 (not about Warhammer).
+rank: 0 goes first, then 1, then 2 (not about Warhammer). In a rank, your biggest hits go first.
 If one of your videos disappears from your TikTok, ranks 1 and 2 wait until you decide ("held").
 """
 import json
 import re
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from . import dedupe, media, sources, variety
 from .state import ROOT
@@ -23,6 +25,8 @@ SILENT = 5          # failed downloads in a row: TikTok does not answer, the cli
 GONE = 3            # checks in a row without one of your videos, before the alarm
 WATCHED = 90        # days a video stays watched
 PINNED = 3          # videos you can pin at the top of your profile, whatever their age
+HIT = 100_000       # views on your former account: these go first
+CLOSEST = 3         # a creator with very many clips: one every 3 days at most
 # said by TikTok, Buffer or you about a clip of the queue; older reasons came from the bot's own rules
 FINAL = re.compile(r"TikTok refused it|deleted in Buffer|not published twice")
 ONLINE = re.compile(r"\d+|published|unverified")
@@ -75,9 +79,26 @@ def counts(hist: dict, queue: dict) -> dict:
 
 
 def in_order(clips: list[dict]) -> list[dict]:
-    """Rank by rank; in a rank, the creators with the most clips first: they need the most weeks."""
+    """Rank by rank. In a rank, the videos that did best on your former account first, then the
+    creators with the most clips: they need the most weeks."""
     n = Counter(variety.creator(c.get("uploader")) for c in clips)
-    return sorted(clips, key=lambda c: (c.get("rank", 0), -n[variety.creator(c.get("uploader"))], -(c.get("views") or 0)))
+
+    def place(c: dict) -> tuple:
+        hits = c.get("hits") or 0
+        return (c.get("rank", 0), -hits if hits >= HIT else 0, -n[variety.creator(c.get("uploader"))], -(c.get("views") or 0))
+    return sorted(clips, key=place)
+
+
+def spacing(cfg: dict, hist: dict, clips: list[dict], day: str) -> dict:
+    """{creator: full days between two of their clips}, only for those with more clips than there
+    are weeks before the end of the campaign (targets.tiktok.goal_days): one a week would not do."""
+    week = (cfg.get("variety") or {}).get("creator_cooldown_days", 7)
+    start = min((str(p["posted_at"])[:10] for p in on_tiktok(hist)), default=day)
+    end = date.fromisoformat(start) + timedelta(days=cfg["targets"].get("tiktok", {}).get("goal_days", 190))
+    rest = max((end - date.fromisoformat(day)).days, 30)
+    n = Counter(variety.creator(c.get("uploader")) for c in clips)
+    every = {who: max(CLOSEST, rest // k) - 1 for who, k in n.items() if who}
+    return {who: days for who, days in every.items() if days < week}
 
 
 def _unfit(cfg: dict, clip: dict, online: list[dict], work) -> str:
@@ -104,9 +125,12 @@ def pick(cfg: dict, hist: dict, day: str, extra: list[dict], skip: set) -> dict 
     todo = in_order([c for c in a["clips"] if state[c["key"]] == "left" and c["key"] not in skip
                      and c.get("tried") != today and not variety.unwanted(cfg, c)])
     same_day = [p for p in before if str(p.get("posted_at", ""))[:10] == day]
+    often = spacing(cfg, hist, [c for c in a["clips"] if state[c["key"]] == "left"], day)
     missed, changed, found = [], False, None
     for c in todo:
-        if variety.check(cfg, c, before, same_day, day=day, titles=False):
+        days = often.get(variety.creator(c.get("uploader")))
+        rules = cfg | {"variety": (cfg.get("variety") or {}) | {"creator_cooldown_days": days}} if days else cfg
+        if variety.check(rules, c, before, same_day, day=day, titles=False):
             continue                                # fits another day
         clip = sources.download(c, WORK)
         if not clip:
