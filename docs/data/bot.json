@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T14:35:09+01:00",
+ "updated": "2026-12-25T15:44:29+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -146,6 +146,11 @@
    "at": "2027-01-03T22:00:00+01:00",
    "title": "Night Lords edit",
    "creator": "doodxyy"
+  },
+  {
+   "at": "2027-01-04T13:00:00+01:00",
+   "title": "Chaos Invading Cadia/Catachan (With Doges!)",
+   "creator": "dogehammerfortykay"
   }
  ],
  "recent": [
@@ -231,15 +236,15 @@
   }
  ],
  "reserve": {
-  "ready": 144,
-  "later": 156,
-  "creators": 52
+  "ready": 143,
+  "later": 157,
+  "creators": 55
  },
  "aside": {
   "total": 336,
   "posted": 8,
-  "waiting": 18,
-  "left": 310,
+  "waiting": 19,
+  "left": 309,
   "held": 0,
   "computer": 222,
   "gone": 15

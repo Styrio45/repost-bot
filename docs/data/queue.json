@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T14:35:09+01:00",
+ "updated": "2026-12-25T15:44:25+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -205,35 +205,6 @@
    "auto": true,
    "buffer": "6b2a933e2a13061f472da0e8",
    "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
-  {
-   "id": "t7705560599945612566",
-   "at": "2026-12-28T13:00:00+01:00",
-   "ts": 1798459200,
-   "state": "ready",
-   "title": "Warhammer 40k Meme Dub: Tyranid Rippers Get A Surprise",
-   "creator": "idioticsynergy",
-   "caption": "Warhammer 40k Meme Dub: Tyranid Rippers Get A Surprise\nAll credits to @idioticsynergy\n#warhammer #gaming #comicdub #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7705560599945612566.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7705560599945612566.jpg",
-   "bytes": 268630,
-   "sha256": "0617d5e0aed9b312e5f154fe70d354b0b3379272c7ecdf3bf3277665f7a7184d",
-   "duration": 5.3,
-   "source": "https://www.tiktok.com/@idioticsynergy/video/7705560599945612566",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7705560599945612566",
-   "tags": "Warhammer 40k Meme Dub: Tyranid Rippers Get A Surprise #warhammer #gaming #comicdub #meme #voiceacting #memes #warhammer40k #tyranids",
-   "hashes": [
-    "de2931d4ce2b70d4",
-    "8b7f64819b7f2481",
-    "cd3832c7c9300f5f",
-    "8b70648f9b702d8f",
-    "8b70648f9b702d8f"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T03:44:43+00:00"
   },
   {
    "id": "t7607248257344998678",
@@ -814,6 +785,35 @@
    "label": "aside",
    "fit_score": null,
    "added": "2026-12-25T01:31:47+00:00"
+  },
+  {
+   "id": "t7225767097891130629",
+   "at": "2027-01-04T13:00:00+01:00",
+   "ts": 1799064000,
+   "state": "ready",
+   "title": "Chaos Invading Cadia/Catachan (With Doges!)",
+   "creator": "dogehammerfortykay",
+   "caption": "Chaos Invading Cadia/Catachan (With Doges!)\nAll credits to @dogehammerfortykay\n#dogehammerfortykay #dogehammer40000 #doge #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7225767097891130629.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7225767097891130629.jpg",
+   "bytes": 34301987,
+   "sha256": "607c9db81be7ba815fb864ff7e2d3df7e8582a1b576fd38c11e9ecac3a05aa88",
+   "duration": 54.8,
+   "source": "https://www.tiktok.com/@dogehammerfortykay/video/7225767097891130629",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7225767097891130629",
+   "tags": "Chaos Invading Cadia/Catachan (With Doges!) Music audio pitched down because Tiktok struck down my last attempt. Original audio on my youtube https://youtu.be/xIuUHJu6VrM #meme #dogehammerfortykay #do",
+   "hashes": [
+    "b73ffc74029159a0",
+    "979fceea681cd041",
+    "fed461e11e4a3239",
+    "c4c795b0b7986c4b",
+    "e6091e34b9e0e3f4"
+   ],
+   "label": "aside",
+   "fit_score": null,
+   "added": "2026-12-25T14:44:25+00:00"
   }
  ],
  "auto": [
@@ -1071,6 +1071,38 @@
    "added": "2026-12-22T05:16:10+00:00",
    "auto": true,
    "buffer": "6b2dc700b153ef714df9e826",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7705560599945612566",
+   "at": "2026-12-28T13:00:00+01:00",
+   "ts": 1798459200,
+   "state": "ready",
+   "title": "Warhammer 40k Meme Dub: Tyranid Rippers Get A Surprise",
+   "creator": "idioticsynergy",
+   "caption": "Warhammer 40k Meme Dub: Tyranid Rippers Get A Surprise\nAll credits to @idioticsynergy\n#warhammer #gaming #comicdub #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7705560599945612566.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7705560599945612566.jpg",
+   "bytes": 268630,
+   "sha256": "0617d5e0aed9b312e5f154fe70d354b0b3379272c7ecdf3bf3277665f7a7184d",
+   "duration": 5.3,
+   "source": "https://www.tiktok.com/@idioticsynergy/video/7705560599945612566",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7705560599945612566",
+   "tags": "Warhammer 40k Meme Dub: Tyranid Rippers Get A Surprise #warhammer #gaming #comicdub #meme #voiceacting #memes #warhammer40k #tyranids",
+   "hashes": [
+    "de2931d4ce2b70d4",
+    "8b7f64819b7f2481",
+    "cd3832c7c9300f5f",
+    "8b70648f9b702d8f",
+    "8b70648f9b702d8f"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-22T03:44:43+00:00",
+   "auto": true,
+   "buffer": "6b2e80941190b2fe849ed862",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   }
  ],
