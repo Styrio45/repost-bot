@@ -4,8 +4,9 @@
     python -m bot.quiz count                  how many questions are left in each game
 
 quiz/bank/*.txt is what we know: players, clubs, matches, heroes, series... Each function below makes
-questions out of it, every one with a key. data/quiz.json remembers the keys already used, so a question
-never comes back, and which games were played, so they take turns. The drawing is done by quiz/make.mjs.
+questions out of it, every one with a key. data/quiz.json remembers the keys already used, so a question does
+not come back, and which games were played, so they take turns. Four games are drawn at random: they never run
+out. The drawing is done by quiz/make.mjs.
 """
 import json
 import random
@@ -588,6 +589,127 @@ def orders_anime(rnd):
     yield from ordered(rnd, [(t["name"], int(t["year"]), t["pic"]) for t in ts if t["film"]], "rank-film", "FROM THE OLDEST FILM TO THE NEWEST", 2, high=False)
 
 
+# ---------- games for the eyes: drawn at random, so there is always a new one ----------
+SHOWN = {"1st-place-medal": "GOLD MEDAL", "2nd-place-medal": "SILVER MEDAL", "3rd-place-medal": "BRONZE MEDAL", "fish-cake-with-swirl": "FISH CAKE", "beaming-face-with-smiling-eyes": "HAPPY ONE",
+         "grinning-face": "BIG SMILE", "sun-with-face": "SUN", "hourglass-done": "EMPTY HOURGLASS", "hourglass-not-done": "RUNNING HOURGLASS", "t-rex": "T-REX", "t-shirt": "T-SHIRT"}
+COLOURS = [["#e5262b", "#ff7a6b", "#8e0d14"], ["#2268e8", "#7fb2ff", "#0d317c"], ["#8a3df0", "#c79bff", "#43158a"], ["#ff8a1e", "#ffc27a", "#a34a00"], ["#17a65a", "#74e0a5", "#075c34"], ["#f0408f", "#ff9dc8", "#8f1450"]]
+COVER = {"stripes": .55, "thin": .27, "hoops": .5, "band": .4, "wide": .55, "chest": .3, "half": .5, "checks": .5, "sleeves": .3, "sash": .33, "vee": .13}      # how much of a shirt its second colour takes
+
+
+def rgb(c: str) -> tuple:
+    c = c[1:] if len(c) == 7 else "".join(x * 2 for x in c[1:])
+    return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+
+
+@lru_cache(None)
+def apart(a: str, b: str) -> float:
+    """How different two shirts look: under 20 nobody sees it, over 130 everybody does."""
+    x, y = clubs()[a]["shirt"], clubs()[b]["shirt"]
+    far = lambda p, q: sum((i - j) ** 2 for i, j in zip(rgb(p), rgb(q))) ** .5
+    (p, p2, k), (q, q2, m) = ((s["base"], s.get("with") or s["trim"], COVER.get(s.get("mark"), 0)) for s in (x, y))
+    if x.get("mark") == y.get("mark"):
+        return (1 - k) * far(p, q) + k * far(p2, q2)
+    return (1 - k) * (1 - m) * far(p, q) + k * (1 - m) * far(p2, q) + (1 - k) * m * far(p, q2) + k * m * far(p2, q2)
+
+
+def different(theme):
+    """A crowd of the same picture, and one that is not like the others."""
+    size = {1: (5, 5), 2: (6, 6), 3: (8, 8)}
+    def make(rnd):
+        for level, (cols, rows_) in size.items():
+            pairs = [r[1:3] for r in rows("alike") if r[0] == theme and int(r[3]) == level]
+            some = [rnd.choice(pairs) for _ in range(10)]
+            if theme == "foot":                                    # one shirt among the shirts of a club
+                low, high = {1: (130, 260), 2: (80, 130), 3: (45, 72)}[level]
+                for a in rnd.sample(sorted(clubs()), 14):
+                    if near := [b for b in clubs() if b != a and low <= apart(a, b) < high]:
+                        some.append([f"kit:{a}", f"kit:{rnd.choice(near)}"])
+            for same, other in some:
+                if other != "<" and rnd.random() < .5:
+                    same, other = other, same
+                place, kind = rnd.randrange(cols * rows_), same.partition(":")[0]
+                name = lambda x: clubs()[x[4:]]["name"] if x[:4] == "kit:" else nations()[x[5:]]["name"] if x[:5] == "flag:" else SHOWN.get(x, x.removesuffix("-face").replace("-", " ").upper())
+                ask = "WHICH ONE LOOKS THE OTHER WAY?" if other == "<" else f"WHICH {dict(kit='SHIRT', flag='FLAG').get(kind, 'ONE')} IS DIFFERENT?"
+                fact = "IT LOOKED THE OTHER WAY" if other == "<" else f"IT WAS {name(other)}, NOT {name(same)}" if kind in ("kit", "flag") else f"THE {name(other)} WAS HIDING"
+                yield Q(f"odd:{same}:{other}:{place}", level, f"eyes {same}", lambda a=same, b=other, p=place, c=cols, r=rows_, ask=ask, fact=fact: {
+                    "ask": ask, "same": a, **({} if b == "<" else {"other": b}), "pics": [a] if b == "<" else [a, b], "cols": c, "rows": r, "at": p, "fact": fact}, also=f"eyes {other}" if other != "<" else f"eyes {same}")
+    return make
+
+
+def under(theme):
+    """Something under a cup, and the cups move: where is it now?"""
+    def make(rnd):
+        things = [r for r in rows("things") if r[0] == theme]
+        for level, (cups, moves) in {1: (3, 5), 2: (3, 8), 3: (4, 11)}.items():
+            for _ in range(8):
+                _, pic, one, *_ = things[0] if theme == "foot" and rnd.random() < .6 else rnd.choice(things)
+                start = place = rnd.randrange(cups)
+                swaps, still = [], 0
+                while len(swaps) < moves:
+                    a, b = rnd.sample(range(cups), 2)
+                    if swaps and {a, b} == set(swaps[-1]) or still and place not in (a, b):      # never twice the same move, never two moves without it
+                        continue
+                    still = 0 if place in (a, b) else 1
+                    place = b if place == a else a if place == b else place
+                    swaps.append([a, b])
+                yield Q(f"under:{pic}:{start}:{''.join(f'{a}{b}' for a, b in swaps)}", level, f"under {level}", lambda pic=pic, one=one, cups=cups, start=start, swaps=swaps, place=place, paint=rnd.choice(COLOURS): {
+                    "ask": f"WHERE IS THE {one}?", "watch": f"FOLLOW THE {one}", "pic": pic, "cups": cups, "start": start, "swaps": swaps, "right": place, "paint": paint, "fact": f"IT WAS UNDER {'ABCD'[place]}"})
+    return make
+
+
+def flying(theme):
+    """Things fly past: how many of them? Only some of them count."""
+    def make(rnd):
+        things, famous = [r for r in rows("things") if r[0] == theme], [c for c, _ in fame().most_common(60)]
+        for level, (low, high, traps, long, size) in {1: (5, 8, 0, 1.6, 200), 2: (8, 12, 5, 1.35, 176), 3: (13, 18, 9, 1.15, 156)}.items():
+            for _ in range(6):
+                _, pic, _, many, roll, others = rnd.choice(things)
+                others = [x.strip() for x in others.split(",")]
+                if theme == "foot" and rnd.random() < .5:          # the shirts of one club, among others
+                    club = rnd.choice(famous)
+                    pic, many, roll, others = f"kit:{club}", f"{clubs()[club]['name']} SHIRTS", "", [f"kit:{c}" for c in famous if 90 <= apart(club, c)]
+                    others = rnd.sample(others, 3)
+                n = rnd.randint(low, high)
+                step = 1.3 * size / (1080 + 2 * size) * long         # two of them on the same lane do not touch
+                spots = [(lane, 1.05 + i * step) for lane in range(4) for i in range(int((4.85 - long - 1.05) / step) + 1)]
+                flock = [[pic if i < n else rnd.choice(others), round(at, 3), lane, long, rnd.choice((1, 1.5, 2)) if roll and i < n else 0] for i, (lane, at) in enumerate(rnd.sample(spots, n + traps))]
+                rnd.shuffle(flock)
+                key = f"count:{pic}:{n}:{rnd.randrange(10 ** 6)}"
+                yield Q(key, level, f"count {pic}", lambda pic=pic, many=many, others=others, n=n, traps=traps, size=size, flock=flock: {
+                    "ask": "HOW MANY?", "watch": f"COUNT THE {many}", "pics": [pic, *sorted({f[0] for f in flock} - {pic})], "size": size, "flock": flock, "value": str(n), "fact": f"AND {traps} TRAPS" if traps else f"{n} {many}"})
+    return make
+
+
+def vanished(theme):
+    """Look well: then one of them is not there any more."""
+    def make(rnd):
+        every = {"clubs": [{"text": clubs()[c]["name"], "pic": f"kit:{c}"} for c, _ in fame().most_common(110)], "countries": [{"text": n["name"], "pic": f"flag:{f}"} for f, n in nations().items() if f not in ("su", "kp", "ru")]} if theme == "foot" else {
+            "anime": list({t["pic"]: {"text": t["name"], "pic": t["pic"]} for t in titles().values() if t["level"] < 3}.values())}
+        every = {k: [x for x in v if len(x["text"]) < 16] for k, v in every.items()}      # what can be read on a small card
+        for level, n in {1: 6, 2: 9, 3: 12}.items():
+            for _ in range(5):
+                what = rnd.choice(sorted(every))
+                things, gone, after = rnd.sample(every[what], n), rnd.randrange(n), list(range(n))
+                if level == 3:                                     # and all of them change places
+                    rnd.shuffle(after)
+                yield Q(f"gone:{things[gone]['text']}:{rnd.randrange(10 ** 6)}", level, f"gone {things[gone]['text']}", lambda what=what, things=things, gone=gone, after=after: {
+                    "ask": f"WHICH {dict(clubs='CLUB', countries='COUNTRY', anime='ANIME')[what]} IS GONE?", "watch": "REMEMBER THEM ALL", "things": things, "gone": gone, "after": after, "fact": f"IT WAS {things[gone]['text']}"})
+    return make
+
+
+EYES = {"odd", "under", "count", "gone"}
+
+
+def for_eyes(theme):
+    ball = "BALL" if theme == "foot" else "DRAGON"
+    return {
+        "odd": ("odd", 3, different(theme), "Trouve l'intrus", [["FIND THE", "DIFFERENT ONE", "3 LEVELS"], ["HOW GOOD ARE", "YOUR EYES?", "5 SECONDS EACH"], ["ONE OF THEM", "IS A FAKE", "CAN YOU SEE IT?"]], "Find the different one in 5 seconds", ["eyes"]),
+        "under": ("under", 3, under(theme), "Suis-le des yeux : où est-il ?", [["DO NOT", "BLINK", "WHERE IS IT NOW?"], ["FOLLOW", f"THE {ball}", "3 LEVELS"], ["NOBODY GETS", "LEVEL 3", "WHERE IS IT?"]], "Follow it with your eyes. Where is it now?", ["face-with-monocle"]),
+        "count": ("count", 3, flying(theme), "Combien en as-tu vu ?", [["HOW MANY", "DO YOU SEE?", "3 LEVELS"], ["COUNT", "THEM ALL", "WATCH OUT FOR THE TRAPS"], ["FAST EYES", "ONLY", "HOW MANY ARE THERE?"]], "How many did you count?", ["eyes"]),
+        "gone": ("gone", 3, vanished(theme), "Qui a disparu ?", [["MEMORY", "TEST", "3 SECONDS TO LOOK"], ["ONE OF THEM", "IS GONE", "WHICH ONE?"], ["HOW GOOD IS", "YOUR MEMORY?", "3 LEVELS"]], "Look for 3 seconds: which one is gone?", ["brain"]),
+    }
+
+
 # ---------- the videos ----------
 FAN = {"foot": "FAN", "anime": "OTAKU"}
 # kind: (game, rounds, where the questions come from, name in the app, hooks [line, BIG, line], description, pictures of the hook)
@@ -622,6 +744,7 @@ KINDS = {
         "score": ("score", 4, score, "Trouve le score", [["GUESS", "THE SCORE", "4 LEGENDARY MATCHES"], ["DO YOU", "REMEMBER?", "4 SCORES TO FIND"], ["WHAT WAS", "THE SCORE?", "4 LEVELS"]], "Do you remember the score?", ["stadium"]),
         "top": ("top", 1, top("top-foot", "top"), "Trouve les 5 premiers", [["CAN YOU NAME", "THE TOP 5?", "SAY THEM BEFORE THEY APPEAR"], ["5 NAMES", "20 SECONDS", "HOW MANY DO YOU GET?"]], "Can you name all 5 before they appear?", ["trophy"]),
         "rank": ("rank", 1, orders_foot, "Remets-les dans l'ordre", [["PUT THEM", "IN ORDER", "20 SECONDS"], ["WHO IS", "NUMBER 1?", "PUT THEM IN ORDER"]], "Can you put these 5 in the right order?", ["bar-chart"]),
+        **for_eyes("foot"),
     },
     "anime": {
         "emoji": ("emoji", 3, emoji, "Devine le héros avec 3 emojis", [["GUESS THE", "HERO", "WITH 3 EMOJIS"], ["3 EMOJIS", "1 HERO", "3 LEVELS"], ["WHICH HERO", "IS IT?", "ONLY EMOJIS"]], "Guess the anime hero with 3 emojis", ["own"]),
@@ -639,22 +762,26 @@ KINDS = {
         "number": ("number", 4, number("number-anime", "num", numbers_anime), "Trouve le nombre", [["GUESS", "THE NUMBER", "THE CLOSEST WINS"], ["HOW", "MANY?", "4 QUESTIONS"]], "Guess the number: the closest one wins", ["input-numbers"]),
         "top": ("top", 1, top("top-anime", "tops"), "Trouve les 5", [["CAN YOU NAME", "ALL 5?", "BEFORE THEY APPEAR"], ["5 NAMES", "20 SECONDS", "HOW MANY DO YOU GET?"]], "Can you name all 5 before they appear?", ["trophy"]),
         "rank": ("rank", 1, orders_anime, "Remets-les dans l'ordre", [["PUT THEM", "IN ORDER", "20 SECONDS"], ["OLD TO NEW", "OR NOT?", "PUT THEM IN ORDER"]], "Can you put these 5 in the right order?", ["bar-chart"]),
+        **for_eyes("anime"),
     },
 }
-LIKED = {"clubs": 2.2, "emoji": 2.2, "clues": 2, "letters": 1.8, "truth": 1.6, "score": 1.5, "rank": 1.5, "top": 1.2}      # the games you play from the first second come back sooner
+LIKED = {"clubs": 2.2, "emoji": 2.2, "under": 2.2, "clues": 2, "letters": 1.8, "odd": 1.8, "truth": 1.6, "count": 1.6, "gone": 1.6, "score": 1.5, "rank": 1.5, "top": 1.2}      # the games you play from the first second come back sooner
 LOOKS = {"foot": ["night", "gold", "ice", "flare", "street", "board", "beach", "arcade"], "anime": ["manga", "sakura", "neon", "paper", "ocean", "torii"]}
 STEPS = {1: [2], 3: [1, 2, 3], 4: [1, 1, 2, 3], 5: [1, 1, 2, 2, 3]}
 RANKS = {"foot": [["ON THE BENCH", "SUBSTITUTE", "STARTER", "CAPTAIN"], ["SUNDAY LEAGUE", "SECOND DIVISION", "FIRST DIVISION", "CHAMPIONS LEAGUE"], ["TOURIST", "SUPPORTER", "SCOUT", "COACH"], ["ROOKIE", "PRO", "STAR", "LEGEND"]],
          "anime": [["NPC", "SIDE CHARACTER", "RIVAL", "MAIN CHARACTER"], ["RANK E", "RANK C", "RANK A", "RANK S"], ["TOURIST", "FAN", "OTAKU", "SENSEI"], ["VILLAGER", "STUDENT", "MASTER", "FINAL BOSS"]]}
 POINTS = {"clues": ["0-2 PTS", "3-5 PTS", "6-8 PTS", "9 PTS"], 1: ["0-1/5", "2-3/5", "4/5", "5/5"], 3: ["0/3", "1/3", "2/3", "3/3"], 4: ["0-1/4", "2/4", "3/4", "4/4"], 5: ["0-2/5", "3/5", "4/5", "5/5"]}
-DARES = {3: ["LEVEL 3 IS EVIL", "BET YOU MISS LEVEL 3", "NO GOOGLE!", "ONLY FANS OF THE FANS GET 3/3"], 4: ["LEVEL 4 IS EVIL", "BET YOU MISS THE LAST ONE", "NO GOOGLE!", "CAN YOU GET 4/4?"], 5: ["THE LAST ONE IS EVIL", "5/5 OR NOTHING", "NO GOOGLE!", "ANSWER BEFORE THE CLOCK"], 1: ["SAY THEM OUT LOUD", "NO GOOGLE!", "NOBODY GETS ALL 5", "PLAY WITH A FRIEND"]}
+DARES = {3: ["LEVEL 3 IS EVIL", "BET YOU MISS LEVEL 3", "NO GOOGLE!", "ONLY FANS OF THE FANS GET 3/3"], 4: ["LEVEL 4 IS EVIL", "BET YOU MISS THE LAST ONE", "NO GOOGLE!", "CAN YOU GET 4/4?"], 5: ["THE LAST ONE IS EVIL", "5/5 OR NOTHING", "NO GOOGLE!", "ANSWER BEFORE THE CLOCK"], 1: ["SAY THEM OUT LOUD", "NO GOOGLE!", "NOBODY GETS ALL 5", "PLAY WITH A FRIEND"], "eyes": ["LEVEL 3 IS EVIL", "BET YOU MISS LEVEL 3", "NO PAUSE ALLOWED", "PLAY WITH A FRIEND"]}
 CALLS = ["COMMENT IT", "TELL ME BELOW", "SEND IT TO A FRIEND", "BE HONEST"]
 ENDS = [["WHAT'S", "YOUR SCORE?"], ["HOW MANY", "DID YOU GET?"], ["SO...", "WHO ARE YOU?"]]
 TAGS = {"foot": ["#football", "#soccer", "#footballquiz", "#quiz", "#ballknowledge", "#footballfans", "#footballtrivia", "#trivia"],
         "anime": ["#anime", "#manga", "#animequiz", "#quiz", "#otaku", "#animefan", "#animetrivia", "#trivia"]}
 MORE = {"foot": {"path": "#guesstheplayer", "clues": "#guesstheplayer", "letters": "#guesstheplayer", "wc": "#worldcup", "cl": "#championsleague"},
         "anime": {"emoji": "#guesstheanime", "clues": "#guesstheanime", "letters": "#guesstheanime"}}
+for more in MORE.values():
+    more.update(odd="#spotthedifference", under="#braintest", count="#braintest", gone="#memorytest")
 SAYS = ["The last one is evil 😈", "Comment your score!", "How many did you get?", "Send it to a friend who thinks they know everything", "No Google 👀"]
+SEES = ["The last one is evil 😈", "Comment your score!", "No pausing 👀", "Send it to a friend with good eyes"]
 
 
 def load() -> dict:
@@ -738,12 +865,14 @@ def video(mem: dict, theme: str, views: dict | None = None) -> dict:
     elif pics == ["own"]:
         pics = [c["pic"] for c in rnd.choice([h for h in heroes().values() if h["name"] not in {q.who for q in chosen}])["clues"]]
     look = oldest(rnd, LOOKS[theme], [v["look"] for v in done["videos"]])
-    show = {"theme": theme, "game": game, "look": look, "seed": rnd.randrange(1, 10 ** 6), "hook": hooks[len(before) % len(hooks)], "dare": rnd.choice(DARES[rounds]), "rounds": shows,
+    show = {"theme": theme, "game": game, "look": look, "seed": rnd.randrange(1, 10 ** 6), "hook": hooks[len(before) % len(hooks)], "dare": rnd.choice(DARES["eyes" if game in EYES else rounds]), "rounds": shows,
             "ranks": [list(r) for r in zip(POINTS["clues" if game == "clues" else rounds], rnd.choice(RANKS[theme]))], "end": rnd.choice(ENDS), "call": rnd.choice(CALLS)}
     if pics:
         show["pics"] = pics
     if game == "rank":
         show["badge"] = "IN ORDER"
+    if game in EYES:
+        show["levels"] = ["EASY", "MEDIUM", "EVIL"]
     if theme == "foot":
         show["kits"] = kits(show)
     if theme == "anime":
@@ -757,7 +886,7 @@ def video(mem: dict, theme: str, views: dict | None = None) -> dict:
 
 def caption(rnd, theme: str, kind: str, line: str, rounds: int) -> str:
     """At most 160 characters, hashtags included: what Snapchat accepts."""
-    text = f"{line} {'⚽' if theme == 'foot' else '🔥'} {rnd.choice(SAYS if rounds > 1 else SAYS[1:])}"
+    text = f"{line} {'⚽' if theme == 'foot' else '🔥'} {rnd.choice(SEES if kind in EYES else SAYS if rounds > 1 else SAYS[1:])}"
     for t in TAGS[theme][:4] + [MORE[theme].get(kind, "#challenge")] + rnd.sample(TAGS[theme][4:], 2):
         if len(text) + len(t) < 158:
             text += " " + t

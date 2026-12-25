@@ -33,5 +33,5 @@ export function page(show) {
     const css = readFileSync(need.resolve("@fontsource/dela-gothic-one/index.css"), "utf8"); for (const m of css.matchAll(/url\(\.\/files\/([^)]+\.woff2)\)[^}]*?unicode-range:\s*([^;}]+)/g)) faces.push(face("Dela Gothic One", "dela-gothic-one/files/" + m[1], m[2]));
   }
   const script = f => `<script>${readFileSync(here(f), "utf8")}</script>`, data = x => JSON.stringify(x).replaceAll("<", "\\u003c");
-  return `<!doctype html><meta charset="utf-8"><style>${faces.join("")}body{margin:0;background:#000}</style><canvas id="c" width="1080" height="1920"></canvas>${["engine.js", show.theme + ".js", "games.js"].map(script).join("")}<script>start(${data(show)},${data(pics)},${data(fonts)})</script>`;
+  return `<!doctype html><meta charset="utf-8"><style>${faces.join("")}body{margin:0;background:#000}</style><canvas id="c" width="1080" height="1920"></canvas>${["engine.js", show.theme + ".js", "games.js", "eyes.js"].map(script).join("")}<script>start(${data(show)},${data(pics)},${data(fonts)})</script>`;
 }

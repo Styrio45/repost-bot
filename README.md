@@ -40,8 +40,9 @@ workflow « Snapchat » en publie trois par jour au plus : deux reposts, puis un
 **Les reposts** : dès qu'un créateur a dit oui (bouton « Il a dit oui » de l'application), le bot reprend seul
 ses vidéos en plein écran, les plus vues d'abord, chacune une seule fois, avec son nom sur l'image et dans la
 description, et une phrase à nous (`quiz/bank/notes.txt`). Sans accord noté, rien de lui n'est pris.
-**Nos propres vidéos** : des quiz animés de 30 secondes, 11 jeux et 14 décors. `bot/quiz.py` choisit les
-questions dans `quiz/bank` : une question déjà posée ne revient pas avant au moins 600 vidéos. `quiz/` en fait
+**Nos propres vidéos** : des quiz animés de 30 secondes, 15 jeux et 14 décors. `bot/quiz.py` choisit les
+questions dans `quiz/bank` : une question déjà posée ne revient pas avant au moins 600 vidéos. Quatre jeux
+(l'intrus, les gobelets, compter, qui a disparu) sont tirés au hasard : ceux-là ne s'épuisent jamais. `quiz/` en fait
 une vidéo. Dessins, musique et bruitages sont faits par le code : aucune image de match ou d'anime, donc
 personne à qui demander. À la main : `python -m bot.quiz foot 3 work/quiz` écrit trois recettes, puis dans
 `quiz`, `npm ci` et `node make.mjs recette.json video.mp4`. Il faut ffmpeg, Chrome et Python avec numpy et

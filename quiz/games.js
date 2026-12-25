@@ -190,7 +190,8 @@ function note(show) {
 // ---------- the video: two seconds of hook, the rounds, the score ----------
 function play(show) {
   if (show.note) return note(show);
-  const S = SKINS[show.theme](show), G = GAMES[show.game], T0 = 2, END = 4, of = show.rounds.length, stop = T0 + G.long * of, starts = show.rounds.map((_, i) => T0 + i * G.long);
+  const S = SKINS[show.theme](show), G = GAMES[show.game]; if (show.levels) S.levels[show.levels.length] = show.levels; show.rounds.forEach(q => G.ready?.(q, S));
+  const T0 = 2, END = 4, of = show.rounds.length, stop = T0 + G.long * of, starts = show.rounds.map((_, i) => T0 + i * G.long);
   const beats = G.beats ? G.beats() : [[G.ask, G.show]], at = (t, k, n) => ({ t, k: S.sound[k] || k, ...(n === undefined ? {} : { n }) });
   const events = [at(0, "open"), at(.5, "pop"), ...starts.flatMap((s, i) => [at(s - .2, "cut"), ...(G.events?.(show.rounds[i]) || []).map(e => at(s + e.t, e.k, e.n)),
     ...beats.flatMap(([a, b]) => { const c = Math.round(b - a); return Array.from({ length: c }, (_, j) => [at(s + a + j, "tick", j + 3 - c), at(s + a + j + .5, "tock", j + 3 - c)]).flat(); }), at(s + G.show - 1.4, "riser"), at(s + G.show, "answer", i)]),

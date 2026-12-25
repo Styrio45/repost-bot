@@ -1,0 +1,26 @@
+# Things to follow or to count.   account | picture | one | many | roll = it turns when it flies | what flies with them and does not count
+foot | soccer-ball | BALL | BALLS | roll | volleyball, basketball, tennis, american-football
+foot | trophy | TROPHY | TROPHIES | | sports-medal, crown, 2nd-place-medal
+foot | running-shoe | SHOE | SHOES | | socks, gloves, running-shirt
+foot | goal-net | GOAL | GOALS | | trophy, stadium, running-shirt
+foot | 1st-place-medal | GOLD MEDAL | GOLD MEDALS | | 2nd-place-medal, trophy, crown
+foot | gloves | GLOVE | GLOVES | | running-shoe, socks, t-shirt
+anime | dragon-face | DRAGON | DRAGONS | | t-rex, crocodile, frog, turtle
+anime | ninja | NINJA | NINJAS | | ogre, robot, skull, alien
+anime | fox | FOX | FOXES | | wolf, cat-face, rabbit-face, panda
+anime | ghost | GHOST | GHOSTS | | skull, alien, jack-o-lantern, robot
+anime | rice-ball | RICE BALL | RICE BALLS | | sushi, dango, rice-cracker, steaming-bowl
+anime | cherry-blossom | PINK FLOWER | PINK FLOWERS | roll | hibiscus, rosette, white-flower
+anime | dagger | DAGGER | DAGGERS | roll | axe, hammer, bow-and-arrow
+anime | cat-face | CAT | CATS | | panda, fox, rabbit-face, mouse-face
+anime | glowing-star | STAR | STARS | roll | comet, cherry-blossom, gem-stone, high-voltage
+anime | gem-stone | GEM | GEMS | | ring, crystal-ball, crown, key
+anime | butterfly | BUTTERFLY | BUTTERFLIES | | honeybee, lady-beetle, dove, dragon
+anime | red-heart | RED HEART | RED HEARTS | | purple-heart, blue-heart, green-heart, yellow-heart
+anime | robot | ROBOT | ROBOTS | | alien, alien-monster, ghost, skull
+anime | fish-cake-with-swirl | FISH CAKE | FISH CAKES | roll | sushi, dango, rice-cracker, moon-cake
+anime | frog | FROG | FROGS | | turtle, crocodile, lizard, snake
+anime | wolf | WOLF | WOLVES | | fox, panda, tiger-face, rabbit-face
+anime | turtle | TURTLE | TURTLES | | frog, octopus, crab, snail
+anime | octopus | OCTOPUS | OCTOPUSES | | crab, blowfish, turtle, dolphin
+anime | crystal-ball | CRYSTAL BALL | CRYSTAL BALLS | | gem-stone, crown, candle, scroll
