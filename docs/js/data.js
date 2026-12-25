@@ -9,7 +9,7 @@ const FILES_EVERY = 5 * 60_000;
 
 /** undefined = not loaded yet, null = not available */
 export const data = {
-  tiktok: undefined, bot: undefined, insta: undefined, queue: undefined, app: undefined, snap: undefined,
+  tiktok: undefined, bot: undefined, insta: undefined, queue: undefined, app: undefined, snap: undefined, stock: undefined,
   live: null, liveAt: 0, liveError: null, liveNextAt: 0,
 };
 
@@ -104,12 +104,18 @@ function normStudy(raw) {
   return best.length ? { on: str(x.on), videos: num(x.videos), counted: num(x.counted), side: num(x.side), middle: num(x.middle), batch: num(x.batch), best, full: two(x.full), good: two(x.good), bad: two(x.bad) } : null;
 }
 
+/** The videos of the Snapchat accounts: those that wait (snapstock.json) and those that were used (snap.json). */
+const videos = raw => list(raw).map(x => ({
+  id: str(x.id), title: str(x.title), creator: str(x.creator), caption: str(x.caption), video: https(x.video), thumb: https(x.thumb),
+  duration: num(x.duration), state: str(x.state), at: date(x.at), link: https(x.link), views: num(x.views), why: str(x.why),
+})).filter(x => /^[\w-]{2,60}$/.test(x.id));
+const normStock = raw => Object.fromEntries(Object.entries(obj(raw.accounts)).map(([id, items]) => [id, videos(items)]));
 const normSnap = raw => ({
   setup: obj(raw.setup), stopped: str(raw.stopped), clientId: str(raw.client_id),
   accounts: list(raw.accounts).filter(a => /^[a-z][a-z0-9-]{0,19}$/.test(a.id)).map(a => ({
     id: a.id, title: str(a.title) || a.id, icon: str(a.icon) || "camera", name: str(a.name).replace(/^@/, ""),
     followers: num(a.followers), linked: a.linked === true, problem: str(a.problem),
-    study: normStudy(a.study),
+    study: normStudy(a.study), items: videos(a.items).filter(x => x.at),
     creators: list(a.creators).filter(c => /^[\w.]{2,24}$/.test(c.name) && c.state !== "no")
       .map(c => ({ name: c.name, about: str(c.about), link: https(c.link) || `https://www.tiktok.com/@${c.name}`, yes: c.state === "yes" })),
   })),
@@ -180,7 +186,8 @@ let filesAt = 0;
 export function refreshFiles() {
   filesAt = Date.now();
   const files = [loadFile("queue", "data/queue.json", normQueue), loadFile("bot", "data/bot.json", normBot),
-    loadFile("tiktok", "data/tiktok.json", normTikTok), loadFile("snap", "data/snap.json", normSnap)];
+    loadFile("tiktok", "data/tiktok.json", normTikTok), loadFile("snap", "data/snap.json", normSnap),
+    loadFile("stock", "data/snapstock.json", normStock)];
   // only the Android app cares about its own updates (avoids a 404 in browsers)
   if (native.available || native.inWebView) files.push(loadFile("app", "data/app.json", normApp));
   return Promise.all(files);

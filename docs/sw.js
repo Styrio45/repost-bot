@@ -10,7 +10,7 @@ const SHELL = [
   "app-icon-192.png", "app-icon-512.png", "app-icon-180.png",
 ];
 // may not exist yet: cached only when they do
-const DATA = ["data/queue.json", "data/bot.json", "data/tiktok.json", "data/snap.json", "stats.json"];
+const DATA = ["data/queue.json", "data/bot.json", "data/tiktok.json", "data/snap.json", "data/snapstock.json", "stats.json"];
 const TIMEOUT = 5000;
 
 self.addEventListener("install", event => {

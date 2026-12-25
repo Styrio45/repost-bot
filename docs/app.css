@@ -278,6 +278,12 @@ textarea.caption {
 .asks { display: flex; flex-direction: column; gap: 8px; }
 .asks li { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); }
 .asks li > div:first-child { flex: 1 1 170px; min-width: 0; overflow-wrap: anywhere; }
+/* the videos that wait: a row of posters to push with a finger */
+.reels { display: grid; grid-auto-flow: column; grid-auto-columns: 124px; gap: 12px; margin: 0 -16px; padding: 4px 16px 10px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 16px; scrollbar-width: thin; }
+.reels li { display: flex; flex-direction: column; gap: 4px; scroll-snap-align: start; font-size: 13px; line-height: 1.3; }
+.reel { width: 100%; transition: transform .25s ease; }
+.reel:hover { transform: perspective(600px) rotateY(-10deg) rotateX(4deg) scale(1.02); }
+.caption-text { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 14px; overflow-wrap: anywhere; }
 /* three numbered steps (browser) */
 .clip-actions { display: flex; flex-direction: column; gap: 8px; }
 .setup { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); display: flex; flex-direction: column; gap: 10px; }

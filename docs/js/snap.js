@@ -1,8 +1,11 @@
 // Snapchat: one page per account. The steps to publish there with our own tool, and what Snapchat accepts.
-import { h, $, fmt, fmtKeyLong, upperFirst } from "./util.js";
+import { h, $, fmt, fmtDayShort, fmtKeyLong, fmtTime, plural, toast, upperFirst } from "./util.js";
 import { icon } from "./icons.js";
 import { data } from "./data.js";
+import { copyText } from "./clips.js";
+import { openVideo } from "./sheet.js";
 import { copyButton, createSteps, giveKey, outLink, ticked } from "./steps.js";
+import { thumbnail } from "./ui.js";
 
 const TOOL = "Astra Publisher";
 const PAGE = "https://styrio45.github.io/repost-bot/snapchat.html";       // the redirect URI of our app: Snapchat wants exactly this one
@@ -20,8 +23,9 @@ const loginUrl = id => "https://accounts.snapchat.com/login/oauth2/authorize?" +
   response_type: "code", client_id: data.snap.clientId, redirect_uri: PAGE, scope: "snapchat-profile-api", state: id });
 
 /** The bot answers this GitHub issue in a minute (.github/workflows/snapchat.yml). */
-const CHECK = "https://github.com/Styrio45/repost-bot/issues/new?" + new URLSearchParams({
-  title: "Relier Snapchat : clés", body: "Ne change rien : appuie sur « Create ». Le bot essaie les deux clés et te répond ici en une minute." });
+const tell = (what, does) => "https://github.com/Styrio45/repost-bot/issues/new?" + new URLSearchParams({
+  title: "Relier Snapchat : " + what, body: `Ne change rien : appuie sur « Create ». ${does}` });
+const CHECK = tell("clés", "Le bot essaie les deux clés et te répond ici en une minute.");
 
 /** What you send to Snapchat, or null while something is missing. */
 function request() {
@@ -93,31 +97,73 @@ const KIND = { anime: "an anime page", foot: "a football page" };
 const ask = a => `Hi! I run ${KIND[a.id] || "a page"} on Snapchat (@${a.name}) and I love your videos. Can I post some of them there? ` +
   "I will write your name in the description, add a short comment of my own, and take a video down as soon as you ask. If that's OK, just answer yes. Thank you!";
 
-/** The bot notes it, and answers this GitHub issue in a minute. */
-const agreed = (id, name) => "https://github.com/Styrio45/repost-bot/issues/new?" + new URLSearchParams({
-  title: `Relier Snapchat : accord ${id} ${name}`, body: "Ne change rien : appuie sur « Create ». Le bot note cet accord." });
+const pill = (tone, ico, text) => h("span", { class: `pill tone-${tone}` }, icon(ico), h("span", null, text));
+
+/** In the order the bot takes them: two reposts, then a quiz (bot/snap.py, following). */
+function inOrder(wait, before) {
+  const theirs = wait.filter(v => v.creator), ours = wait.filter(v => !v.creator), last = before.map(v => !!v.creator).slice(-2), out = [];
+  while (theirs.length || ours.length) {
+    const quiz = ours.length && (!theirs.length || last.length > 1 && last.slice(-2).every(Boolean));
+    out.push((quiz ? ours : theirs).shift());
+    last.push(!!out.at(-1).creator);
+  }
+  return out;
+}
+
+const kindOf = v => (v.creator ? `Repost · @${v.creator}` : "Quiz");
+function play(a, v) {
+  openVideo(v, pill("blue", "queue", "Prête"),
+    h("p", { class: "meta" }, `${kindOf(v)} · pour @${a.name || a.title}`), h("p", { class: "caption-text" }, v.caption),
+    h("div", { class: "setup-actions" }, outLink("Télécharger", v.video, "primary"), copyButton("Copier le texte", v.caption, "Texte copié"),
+      outLink("Je l'ai postée", tell(`postée ${a.id} ${v.id}`, "Le bot note que cette vidéo est publiée, et en prépare une autre."))),
+    h("p", { class: "note" }, (a.linked ? "Elle part toute seule." : "Elle partira toute seule après l'accord de Snapchat.")
+      + " Si tu la postes toi-même, dis-le au bot avec le dernier bouton : il ne la publiera pas une deuxième fois."));
+}
+
+/** The videos that wait for this account. */
+function next({ a, wait }) {
+  return [
+    h("header", { class: "card-head" }, h("div", null, h("p", { class: "eyebrow" }, "Fabriquées par le bot"), h("h2", null, "Tes prochaines vidéos")),
+      pill("green", "check", plural(wait.length, "prête", "prêtes"))),
+    h("p", { class: "sub" }, (a.linked ? "Elles partent toutes seules, trois par jour." : "Elles partiront toutes seules, trois par jour, dès que Snapchat aura dit oui.")
+      + " Dès qu'une vidéo part, le bot en prépare une autre."),
+    h("ul", { class: "reels" }, wait.map(v => h("li", null, thumbnail(v, "reel", () => play(a, v)), h("strong", null, v.title), h("span", { class: "sub" }, kindOf(v)))))];
+}
+
+const DONE = { ready: ["blue", "queue", "Bientôt"], given: ["orange", "clock", "Programmée"], live: ["green", "check", "En ligne"],
+  posted: ["green", "check", "Postée par toi"], refused: ["red", "cross", "Refusée"] };
+/** What was published, or is about to be. */
+function sent(items) {
+  return [
+    h("header", { class: "card-head" }, h("div", null, h("p", { class: "eyebrow" }, "Sur Snapchat"), h("h2", null, "Tes publications"))),
+    h("ol", { class: "top-list" }, [...items].sort((x, y) => y.at - x.at).slice(0, 12).map(v => h("li", null,
+      h("div", { class: "top-main" }, h("p", null, v.link ? h("a", { href: v.link, target: "_blank", rel: "noopener" }, v.title) : v.title),
+        h("p", { class: "sub" }, `${upperFirst(fmtDayShort(v.at))}, ${fmtTime(v.at)} · ${kindOf(v)}${v.why ? " · " + v.why : ""}`)),
+      v.views != null ? h("div", { class: "top-value" }, h("strong", null, fmt(v.views)), h("span", { class: "sub" }, "vues")) : pill(...DONE[v.state] || DONE.ready))))];
+}
 
 /** The creators whose videos fit: nothing of theirs goes out before they said yes. */
 function creators(a) {
   const yes = a.creators.filter(c => c.yes).length;
   return [
     h("header", { class: "card-head" }, h("div", null, h("p", { class: "eyebrow" }, "Des vidéos dans ton style"), h("h2", null, "Demande-leur l'accord")),
-      yes ? h("span", { class: "pill tone-green" }, icon("check"), h("span", null, `${yes} d'accord`)) : null),
-    h("p", { class: "sub" }, "Snapchat veut l'accord du créateur, et un seul « oui » donne des dizaines de vidéos. Regarde leur vidéo : si elle te plaît, envoie-leur le message sur TikTok. Messages fermés ? Passe au suivant."),
-    copyButton("Copier le message", ask(a), "Message copié"),
+      yes ? pill("green", "check", `${yes} d'accord`) : null),
+    h("p", { class: "sub" }, "Un seul « oui », et le bot reposte ses vidéos tout seul, avec son nom. « Lui écrire » copie le message et ouvre son TikTok : appuie sur Message, puis colle. Messages fermés ? Passe au suivant."),
     h("ul", { class: "asks" }, a.creators.map(c => h("li", null,
       h("div", null, h("strong", null, "@" + c.name), h("p", { class: "sub" }, c.about)),
-      h("div", { class: "setup-actions" }, outLink("Voir", c.link),
-        c.yes ? h("span", { class: "pill tone-green" }, icon("check"), h("span", null, "D'accord")) : outLink("Il a dit oui", agreed(a.id, c.name))))))];
+      h("div", { class: "setup-actions" }, outLink("Voir", c.link), c.yes ? pill("green", "check", "D'accord") : [
+        h("a", { class: "btn small primary", href: `https://www.tiktok.com/@${c.name}`, target: "_blank", rel: "noopener",
+          onclick: () => { copyText(ask(a)); toast("Message copié : colle-le dans la conversation", 6000); } }, "Lui écrire"),
+        outLink("Il a dit oui", tell(`accord ${a.id} ${c.name}`, "Le bot note cet accord et prépare ses vidéos."))]))))];
 }
 
 function page(id) {
   const title = find(id).title;
   const box = h("article", { class: "card setup", hidden: true, "aria-label": `Étapes du compte ${title}` });
   const head = h("article", { class: "card snap-head" });
-  const seen = h("article", { class: "card snap-card", hidden: true }), asks = h("article", { class: "card snap-card", hidden: true });
+  const [reels, out, asks, seen] = Array.from({ length: 4 }, () => h("article", { class: "card snap-card", hidden: true }));
   $("#panel-" + id).append(
-    h("h1", { class: "sr-only" }, `Snapchat : ${title}`), head, box, seen, asks,
+    h("h1", { class: "sr-only" }, `Snapchat : ${title}`), head, reels, out, asks, box, seen,
     h("article", { class: "card" },
       h("header", { class: "card-head" }, h("div", null, h("p", { class: "eyebrow" }, "Pour garder ton compte"), h("h2", null, "Ce que Snapchat accepte"))),
       h("ul", { class: "rules" },
@@ -137,14 +183,18 @@ function page(id) {
     shown[draw.name] = key;
   }
   function render() {
-    const a = find(id), first = (data.snap?.accounts[0]?.id || "anime") === id;
-    const [tone, ico, text] = a.linked ? ["green", "check", "Relié"] : first ? ["blue", "bolt", "On commence par lui"] : ["grey", "later", "Ensuite"];
+    const a = find(id), s = data.snap?.setup || {}, first = (data.snap?.accounts[0]?.id || "anime") === id;
+    const [tone, ico, text] = a.linked ? ["green", "check", "Relié"] : s.approved ? ["blue", "bolt", "Prêt à relier"] : s.asked ? ["orange", "clock", "Snapchat réfléchit"]
+      : first ? ["blue", "bolt", "On commence par lui"] : ["grey", "later", "Ensuite"];
     head.replaceChildren(
       h("div", null, h("p", { class: "eyebrow" }, "Snapchat"), h("h2", null, a.title),
         h("p", { class: "sub" }, a.name ? `@${a.name}${a.followers ? ` · ${fmt(a.followers)} abonnés` : ""}` : "Pas encore relié")),
       h("span", { class: `pill tone-${tone}` }, icon(ico), h("span", null, text)));
+    const used = new Set(a.items?.map(v => v.id)), wait = inOrder((data.stock?.[id] || []).filter(v => !used.has(v.id)), a.items || []);
+    fill(reels, wait.length && { a: { id, name: a.name, title: a.title, linked: a.linked }, wait }, next);
+    fill(out, a.items?.length && a.items, sent);
+    fill(asks, a.creators?.length && { id, name: a.name, creators: a.creators }, creators);
     fill(seen, a.study, study);
-    fill(asks, a.creators?.length && a, creators);
     steps.render();
   }
   return { render };

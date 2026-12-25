@@ -73,7 +73,8 @@ function reminders() {
 subscribe(kind => {
   if (kind === "tiktok") feedTikTok();
   if (kind === "insta") feedArchive();
-  if (kind === "snap") { addAccounts(); update(); }
+  if (kind === "snap") addAccounts();
+  if (kind === "snap" || kind === "stock") update();
   if (["queue", "bot", "live", "app", "tiktok"].includes(kind)) {
     if (kind === "queue") prune();
     if (!native.available) { notify.check(data); reminders(); }   // the app notifies by itself

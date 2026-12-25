@@ -42,6 +42,24 @@ function media(clip) {
   return box;
 }
 
+const layout = (status, clip, title, ...below) => h("div", { class: "sheet-box" },
+  h("div", { class: "sheet-head" }, status,
+    h("button", { type: "button", class: "btn ghost icon-only", "aria-label": "Fermer", onclick: closeClip }, icon("close"))),
+  media(clip), h("h2", { id: "sheet-title" }, title), ...below);
+function show() {
+  if (dialog.open) return;
+  dialog.showModal();
+  history.pushState({ ...history.state, sheet: true }, "", location.href);
+}
+
+/** Any other video in the same dialog: `status` above it, and `below` what goes under its title. */
+export function openVideo(clip, status, ...below) {
+  ensure();
+  if (dialog.open) release();
+  dialog.append(layout(h("div", { class: "sheet-status" }, status), clip, clip.title, ...below));
+  show();
+}
+
 export function openClip(id) {
   const clip = findClip(id);
   if (!clip) return;
@@ -56,17 +74,9 @@ export function openClip(id) {
     actions: h("div"),
     main: h("div", { class: "sheet-main" }),
   };
-  dialog.append(h("div", { class: "sheet-box" },
-    h("div", { class: "sheet-head" }, parts.status,
-      h("button", { type: "button", class: "btn ghost icon-only", "aria-label": "Fermer", onclick: closeClip }, icon("close"))),
-    media(clip),
-    h("h2", { id: "sheet-title" }, titleOf(clip)),
-    parts.info, parts.file, editor.node, parts.main, parts.actions));
+  dialog.append(layout(parts.status, clip, titleOf(clip), parts.info, parts.file, editor.node, parts.main, parts.actions));
   update(clip);
-  if (!dialog.open) {
-    dialog.showModal();
-    history.pushState({ ...history.state, sheet: true }, "", location.href);
-  }
+  show();
 }
 
 export function closeClip() {
