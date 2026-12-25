@@ -90,6 +90,8 @@ export function ago(date, now = new Date()) {
 
 /* ---------- DOM (text is always inserted as text: titles come from strangers) ---------- */
 const SVGNS = "http://www.w3.org/2000/svg";
+/** French punctuation never starts a line: « ? », « ! », « : » stay with their word. */
+const held = text => text.replace(/ (?=[?!:;»])/g, "\u00a0").replace(/« /g, "«\u00a0");
 
 function apply(node, attrs, kids) {
   for (const [k, v] of Object.entries(attrs || {})) {
@@ -103,7 +105,7 @@ function apply(node, attrs, kids) {
   }
   for (const kid of kids.flat(Infinity)) {
     if (kid == null || kid === false) continue;
-    node.append(kid instanceof Node ? kid : String(kid));
+    node.append(kid instanceof Node ? kid : /^(code|pre|textarea)$/i.test(node.tagName) ? String(kid) : held(String(kid)));
   }
   return node;
 }
