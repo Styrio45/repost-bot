@@ -1,0 +1,165 @@
+{
+ "accounts": {
+  "anime": [
+   {
+    "id": "anime-quiz-0001",
+    "kind": "emoji",
+    "title": "Devine le héros avec 3 emojis",
+    "creator": "",
+    "caption": "Guess the anime hero with 3 emojis 🔥 No Google 👀 #anime #manga #animequiz #quiz #guesstheanime #animefan #animetrivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0001.mp4",
+    "sha256": "77545e76d3a422a3e5fd7346a3768023778c33072592febd2aa4083fb10c266b",
+    "bytes": 16274172,
+    "duration": 30,
+    "made": "2026-12-25T00:16:26+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0001.jpg"
+   },
+   {
+    "id": "anime-quiz-0002",
+    "kind": "letters",
+    "title": "Complète le nom du héros",
+    "creator": "",
+    "caption": "Can you complete the name of the hero? 🔥 The last one is evil 😈 #anime #manga #animequiz #quiz #guesstheanime #trivia #otaku",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0002.mp4",
+    "sha256": "2e4594284a841e626a97c7bb27a44f33364d857e2b4081d22fcfa79dc2fdf7b9",
+    "bytes": 21474875,
+    "duration": 30,
+    "made": "2026-12-25T00:17:07+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0002.jpg"
+   },
+   {
+    "id": "anime-quiz-0003",
+    "kind": "clues",
+    "title": "3 indices, un héros",
+    "creator": "",
+    "caption": "3 clues, 1 hero. How many points do you get? 🔥 No Google 👀 #anime #manga #animequiz #quiz #guesstheanime #animefan #animetrivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0003.mp4",
+    "sha256": "5a3481e253dc2f0552d0652ad3b76cac6c7d2529a1674670edc246ddde182c5e",
+    "bytes": 29513832,
+    "duration": 33,
+    "made": "2026-12-25T00:18:16+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0003.jpg"
+   },
+   {
+    "id": "anime-quiz-0004",
+    "kind": "truth",
+    "title": "Vrai ou faux",
+    "creator": "",
+    "caption": "True or false? 5 anime facts 🔥 The last one is evil 😈 #anime #manga #animequiz #quiz #challenge #animetrivia #animefan",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0004.mp4",
+    "sha256": "f60a437d19f52954b9b09b1114ab92bb1331ac76a18abb0eb8d850f3a3bb5209",
+    "bytes": 17753983,
+    "duration": 36,
+    "made": "2026-12-25T00:19:05+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0004.jpg"
+   },
+   {
+    "id": "anime-quiz-0005",
+    "kind": "top",
+    "title": "Trouve les 5",
+    "creator": "",
+    "caption": "Can you name all 5 before they appear? 🔥 How many did you get? #anime #manga #animequiz #quiz #challenge #trivia #animetrivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0005.mp4",
+    "sha256": "868006e4c05d04a2c1e3e6de14e3b8dfca49ef4bd222b7b018cd5df2c0e1826b",
+    "bytes": 11130451,
+    "duration": 28,
+    "made": "2026-12-25T00:19:47+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0005.jpg"
+   },
+   {
+    "id": "anime-quiz-0006",
+    "kind": "rank",
+    "title": "Remets-les dans l'ordre",
+    "creator": "",
+    "caption": "Can you put these 5 in the right order? 🔥 Send it to a friend who thinks they know everything #anime #manga #animequiz #quiz #challenge #trivia #animefan",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0006.mp4",
+    "sha256": "1e159282e845b6ba1abfb9669be0401c93110d158cbf65a91049c3ea7362f92c",
+    "bytes": 9974678,
+    "duration": 28,
+    "made": "2026-12-25T00:20:24+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0006.jpg"
+   }
+  ],
+  "foot": [
+   {
+    "id": "foot-quiz-0001",
+    "kind": "path",
+    "title": "Devine le joueur avec ses clubs",
+    "creator": "",
+    "caption": "Guess the player only by the clubs ⚽ How many did you get? #football #soccer #footballquiz #quiz #guesstheplayer #trivia #footballfans",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0001.mp4",
+    "sha256": "6135ea89d9dca0cc0250c01ecb181a0b5bcbfe71e754cd71f5acfdf4284c7031",
+    "bytes": 17620137,
+    "duration": 30,
+    "made": "2026-12-25T00:21:14+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0001.jpg"
+   },
+   {
+    "id": "foot-quiz-0002",
+    "kind": "clues",
+    "title": "3 indices, un joueur",
+    "creator": "",
+    "caption": "3 clues, 1 player. How many points do you get? ⚽ No Google 👀 #football #soccer #footballquiz #quiz #guesstheplayer #footballtrivia #trivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0002.mp4",
+    "sha256": "f8de5800c7578e570790bf3e956811c76d2bbab52c7f7b6fe86a14126edcb54f",
+    "bytes": 18735168,
+    "duration": 33,
+    "made": "2026-12-25T00:22:19+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0002.jpg"
+   },
+   {
+    "id": "foot-quiz-0003",
+    "kind": "truth",
+    "title": "Vrai ou faux",
+    "creator": "",
+    "caption": "True or false? 5 football facts ⚽ Comment your score! #football #soccer #footballquiz #quiz #challenge #footballfans #ballknowledge",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0003.mp4",
+    "sha256": "4d7c987780ea4f6c3c848e4e8042a3ae5756a79ba943a24dd9588c556b1a2d54",
+    "bytes": 18904437,
+    "duration": 36,
+    "made": "2026-12-25T00:23:16+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0003.jpg"
+   },
+   {
+    "id": "foot-quiz-0004",
+    "kind": "letters",
+    "title": "Complète le nom du joueur",
+    "creator": "",
+    "caption": "Can you complete the name of the player? ⚽ Send it to a friend who thinks they know everything #football #soccer #footballquiz #quiz #guesstheplayer #trivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0004.mp4",
+    "sha256": "c50c133f55ed29d6ca880c2cffb5770512f86ae63f1e1181ba3f4a49fc313362",
+    "bytes": 13885812,
+    "duration": 30,
+    "made": "2026-12-25T00:24:04+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0004.jpg"
+   },
+   {
+    "id": "foot-quiz-0005",
+    "kind": "rank",
+    "title": "Remets-les dans l'ordre",
+    "creator": "",
+    "caption": "Can you put these 5 in the right order? ⚽ How many did you get? #football #soccer #footballquiz #quiz #challenge #footballtrivia #ballknowledge",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0005.mp4",
+    "sha256": "d73be878b2f8544a126c9cda3647a4cbd8b1535073cdb6f2f4430709c23689c6",
+    "bytes": 7804331,
+    "duration": 28,
+    "made": "2026-12-25T00:24:35+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0005.jpg"
+   },
+   {
+    "id": "foot-quiz-0006",
+    "kind": "top",
+    "title": "Trouve les 5 premiers",
+    "creator": "",
+    "caption": "Can you name all 5 before they appear? ⚽ Comment your score! #football #soccer #footballquiz #quiz #challenge #ballknowledge #footballtrivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0006.mp4",
+    "sha256": "8bd7e1978933f1ae3a35658c35eb1d4537c939adbf0ad6d33240318735e21f8c",
+    "bytes": 9222509,
+    "duration": 28,
+    "made": "2026-12-25T00:25:10+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0006.jpg"
+   }
+  ]
+ },
+ "updated": "2026-12-25T00:25:10+00:00"
+}

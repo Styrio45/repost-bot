@@ -1,0 +1,164 @@
+{
+"foot": {
+"used": {
+"path:ALVARO MORATA": 1,
+"path:PATRIK SCHICK": 1,
+"path:DIDA": 1,
+"clues:ARJEN ROBBEN": 2,
+"clues:SOL CAMPBELL": 2,
+"clues:AHN JUNG-HWAN": 2,
+"truth:MARADONA AND MESSI BOTH PLAYED FOR BARCELONA": 3,
+"truth:GUARDIOLA WON THE CHAMPIONS LEAGUE WITH BAYERN": 3,
+"truth:A GOALKEEPER ONCE WON THE BALLON D'OR": 3,
+"says:THIERRY HENRY": 3,
+"says:FABIEN BARTHEZ": 3,
+"letters:VIRGIL VAN DIJK": 4,
+"letters:DIEGO MILITO": 4,
+"letters:ANDY COLE": 4,
+"rank-born:ANTOINE GRIEZMANN+DIEGO COSTA+JI-SUNG PARK+OLIVER KAHN+RIO FERDINAND": 5,
+"top:wc-germany": 6
+},
+"videos": [
+{
+"id": "foot-quiz-0001",
+"kind": "path",
+"look": "ice",
+"who": [
+"ALVARO MORATA",
+"DIDA",
+"PATRIK SCHICK"
+]
+},
+{
+"id": "foot-quiz-0002",
+"kind": "clues",
+"look": "gold",
+"who": [
+"AHN JUNG-HWAN",
+"ARJEN ROBBEN",
+"SOL CAMPBELL"
+]
+},
+{
+"id": "foot-quiz-0003",
+"kind": "truth",
+"look": "flare",
+"who": [
+"A GOALKEEPER ONCE WON THE BALLON D'OR",
+"FABIEN BARTHEZ",
+"GUARDIOLA WON THE CHAMPIONS LEAGUE WITH BAYERN",
+"MARADONA AND MESSI BOTH PLAYED FOR BARCELONA",
+"THIERRY HENRY"
+]
+},
+{
+"id": "foot-quiz-0004",
+"kind": "letters",
+"look": "night",
+"who": [
+"ANDY COLE",
+"DIEGO MILITO",
+"VIRGIL VAN DIJK"
+]
+},
+{
+"id": "foot-quiz-0005",
+"kind": "rank",
+"look": "board",
+"who": [
+"OLIVER KAHN"
+]
+},
+{
+"id": "foot-quiz-0006",
+"kind": "top",
+"look": "street",
+"who": [
+"wc-germany"
+]
+}
+],
+"clips": {}
+},
+"anime": {
+"used": {
+"emoji:JIRAIYA": 1,
+"emoji:MIGHT GUY": 1,
+"emoji:TOUKA KIRISHIMA": 1,
+"letters:KAKASHI HATAKE": 2,
+"letters:TATSUMAKI": 2,
+"letters:SHINICHI IZUMI": 2,
+"clues:TRUNKS": 3,
+"clues:YOH ASAKURA": 3,
+"clues:KAMINA": 3,
+"truth:THE EYES OF THE UCHIHA CLAN TURN BLUE": 4,
+"truth:KIKI'S CAT IS WHITE": 4,
+"truth:TSUKISHIMA LIKES DINOSAURS": 4,
+"truth:PIKACHU WAS THE FIRST POKEMON EVER DRAWN": 4,
+"truth:ASTRO BOY IS OLDER THAN DORAEMON": 4,
+"tops:miyazaki": 5,
+"rank-eps:DRAGON BALL+NARUTO+SLAM DUNK+THE PROMISED NEVERLAND+VIOLET EVERGARDEN": 6
+},
+"videos": [
+{
+"id": "anime-quiz-0001",
+"kind": "emoji",
+"look": "sakura",
+"who": [
+"JIRAIYA",
+"MIGHT GUY",
+"TOUKA KIRISHIMA"
+]
+},
+{
+"id": "anime-quiz-0002",
+"kind": "letters",
+"look": "paper",
+"who": [
+"KAKASHI HATAKE",
+"SHINICHI IZUMI",
+"TATSUMAKI"
+]
+},
+{
+"id": "anime-quiz-0003",
+"kind": "clues",
+"look": "manga",
+"who": [
+"KAMINA",
+"TRUNKS",
+"YOH ASAKURA"
+]
+},
+{
+"id": "anime-quiz-0004",
+"kind": "truth",
+"look": "neon",
+"who": [
+"ASTRO BOY IS OLDER THAN DORAEMON",
+"KIKI'S CAT IS WHITE",
+"PIKACHU WAS THE FIRST POKEMON EVER DRAWN",
+"THE EYES OF THE UCHIHA CLAN TURN BLUE",
+"TSUKISHIMA LIKES DINOSAURS"
+]
+},
+{
+"id": "anime-quiz-0005",
+"kind": "top",
+"look": "sakura",
+"who": [
+"miyazaki"
+]
+},
+{
+"id": "anime-quiz-0006",
+"kind": "rank",
+"look": "ocean",
+"who": [
+"NARUTO"
+]
+}
+],
+"clips": {}
+}
+}
