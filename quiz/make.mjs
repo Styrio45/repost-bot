@@ -35,7 +35,7 @@ try {
   const drawn = since(), { stderr } = await run("ffmpeg", ["-hide_banner", "-i", wav, "-af", "ebur128", "-f", "null", "-"], { maxBuffer: 1 << 26 }), loud = Number([...stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop()?.[1]);
   if (!Number.isFinite(loud)) throw Error("the sound could not be measured");
   await run("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", join(dir, "f%05d.jpg"), "-i", wav,
-    "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-af", `volume=${(LOUD - loud).toFixed(2)}dB,alimiter=limit=0.84:attack=3:release=60:level=false`,
+    "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-af", `volume=${(LOUD - loud).toFixed(2)}dB,alimiter=limit=0.72:attack=3:release=60:level=false`,
     "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-maxrate", "7M", "-bufsize", "14M", "-profile:v", "high", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
     "-c:a", "aac", "-b:a", "192k", "-t", String(plan.length), "-movflags", "+faststart", out]);
   await run("ffmpeg", ["-y", "-loglevel", "error", "-i", picture(Math.round(1.25 * FPS)), "-vf", "scale=360:-2", "-q:v", "4", out.replace(/\.mp4$/, "") + ".jpg"]);
