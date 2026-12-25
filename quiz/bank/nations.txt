@@ -1,0 +1,71 @@
+# flag | name | shirt: base trim [mark with] [ink=] [edge=]
+fr | FRANCE | #1b3fb5 #fff
+br | BRAZIL | #ffdc1c #0b8f47 ink=#0a7a3d
+ar | ARGENTINA | #f7fafc #111 stripes #75bde8 ink=#111
+pt | PORTUGAL | #c8102e #046a38
+es | SPAIN | #c60b1e #ffc400 ink=#ffc400
+it | ITALY | #1a5fd0 #fff
+de | GERMANY | #f7f7f7 #111 ink=#111
+gb-eng | ENGLAND | #f8f9fb #16255c ink=#16255c
+nl | NETHERLANDS | #ff6a13 #111
+be | BELGIUM | #d4142a #f7d117 ink=#f7d117
+hr | CROATIA | #f7f7f7 #14429c checks #e3202c ink=#14284c
+pl | POLAND | #f7f7f7 #dc143c ink=#dc143c
+se | SWEDEN | #ffd200 #1a4fa3 ink=#1a4fa3
+no | NORWAY | #d0142c #16255c
+dk | DENMARK | #d0142c #fff
+ch | SWITZERLAND | #e3001b #fff
+at | AUSTRIA | #d8132a #fff
+cz | CZECH REPUBLIC | #d7182a #11457e
+ua | UKRAINE | #ffd900 #1a63c0 ink=#1a63c0
+rs | SERBIA | #c5182f #fff
+ba | BOSNIA | #14349c #f7d117
+si | SLOVENIA | #f5f7f9 #1a9ad6 ink=#1a7fb8
+sk | SLOVAKIA | #1b55b5 #fff
+ro | ROMANIA | #ffd31a #1a3f9c ink=#c5182f
+bg | BULGARIA | #f7f7f7 #00966e ink=#00966e
+hu | HUNGARY | #ce2939 #fff
+tr | TURKEY | #e30a17 #fff
+gr | GREECE | #f7f9fb #1a5fd0 ink=#1a5fd0
+ru | RUSSIA | #c5182f #fff
+gb-wls | WALES | #d0142c #0a8f4a
+gb-sct | SCOTLAND | #16255c #fff
+gb-nir | NORTHERN IRELAND | #0a8f43 #fff
+ie | IRELAND | #169b4b #fff
+is | ICELAND | #14429c #fff
+fi | FINLAND | #f7f9fb #14429c ink=#14429c
+ma | MOROCCO | #c1272d #0a6a37
+dz | ALGERIA | #f7f9fb #0a7a3d ink=#0a7a3d
+eg | EGYPT | #ce1126 #fff
+sn | SENEGAL | #f7f9fb #0a8f4a ink=#0a8f4a
+ci | IVORY COAST | #ff7a1a #fff
+cm | CAMEROON | #0a7a3d #ce1126 ink=#fcd116
+ng | NIGERIA | #0a9b57 #fff
+gh | GHANA | #f7f7f7 #111 ink=#111
+tg | TOGO | #ffd31a #0a7a4a ink=#0a7a4a
+ga | GABON | #ffd31a #1a63c0 ink=#1a63c0
+gn | GUINEA | #d7182a #ffd31a
+lr | LIBERIA | #d0142c #fff
+uy | URUGUAY | #62b0e3 #111 ink=#111
+cl | CHILE | #d0142c #14349c
+co | COLOMBIA | #ffd600 #14349c ink=#14349c
+py | PARAGUAY | #f7f7f7 #14349c stripes #d7182a
+pe | PERU | #f7f7f7 #d7182a sash #d7182a ink=#111
+ec | ECUADOR | #ffd600 #14349c ink=#14349c
+mx | MEXICO | #0a7a4a #fff
+us | UNITED STATES | #f7f9fb #16255c ink=#16255c
+ca | CANADA | #d0142c #fff
+cr | COSTA RICA | #d0142c #14349c
+tt | TRINIDAD AND TOBAGO | #d0142c #111
+jp | JAPAN | #16349c #fff
+kr | SOUTH KOREA | #e3162c #fff
+au | AUSTRALIA | #ffcd00 #0a7a4a ink=#0a7a4a
+ir | IRAN | #f7f7f7 #d7182a ink=#d7182a
+am | ARMENIA | #d90012 #f2a800
+ge | GEORGIA | #f7f9fb #d0142c ink=#d0142c
+za | SOUTH AFRICA | #ffd31a #0a7a4a ink=#0a7a4a
+qa | QATAR | #7a1736 #fff
+sa | SAUDI ARABIA | #0a8f4a #fff
+kp | NORTH KOREA | #d8152a #fff
+pa | PANAMA | #d8152a #fff
+su | SOVIET UNION | #c8102e #f6c945

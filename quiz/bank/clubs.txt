@@ -1,0 +1,258 @@
+# code | name | flag | shirt: base trim [mark with] [ink=] [edge=] | city | founded | stadium | nickname      (the last four only where a question uses them)
+arsenal | ARSENAL | gb-eng | #e30613 #fff sleeves #fff | LONDON | 1886 | EMIRATES STADIUM | THE GUNNERS
+chelsea | CHELSEA | gb-eng | #0a3fc4 #fff | LONDON | 1905 | STAMFORD BRIDGE | THE BLUES
+liverpool | LIVERPOOL | gb-eng | #c8102e #f2c230 | LIVERPOOL | 1892 | ANFIELD | THE REDS
+manutd | MAN UNITED | gb-eng | #da1a20 #111 | MANCHESTER | 1878 | OLD TRAFFORD | THE RED DEVILS
+mancity | MAN CITY | gb-eng | #6cb8ea #fff ink=#12284c | MANCHESTER | 1880 | ETIHAD STADIUM | THE CITIZENS
+spurs | TOTTENHAM | gb-eng | #f7f9fb #132257 ink=#132257 | LONDON | 1882 | | SPURS
+everton | EVERTON | gb-eng | #0b3fa8 #fff | LIVERPOOL | 1878 | | THE TOFFEES
+villa | ASTON VILLA | gb-eng | #7a1736 #95c6ec sleeves #95c6ec | BIRMINGHAM | 1874 | VILLA PARK | THE VILLANS
+newcastle | NEWCASTLE | gb-eng | #f5f5f5 #111 stripes #141414 | NEWCASTLE | 1892 | ST JAMES' PARK | THE MAGPIES
+westham | WEST HAM | gb-eng | #7a263a #7ac0ea sleeves #7ac0ea | LONDON | 1895 | LONDON STADIUM | THE HAMMERS
+leicester | LEICESTER | gb-eng | #1450b8 #f2c230 | LEICESTER | 1884 | KING POWER STADIUM | THE FOXES
+leeds | LEEDS | gb-eng | #f9f9f9 #ffd31a ink=#1d428a | LEEDS | 1919 | ELLAND ROAD |
+southampton | SOUTHAMPTON | gb-eng | #f7f7f7 #111 stripes #d71a28 | SOUTHAMPTON | 1885 | ST MARY'S | THE SAINTS
+portsmouth | PORTSMOUTH | gb-eng | #0b47b8 #fff | PORTSMOUTH | 1898 | FRATTON PARK | POMPEY
+blackburn | BLACKBURN | gb-eng | #1450b8 #fff half #f7f7f7 | BLACKBURN | 1875 | EWOOD PARK |
+fulham | FULHAM | gb-eng | #f7f7f7 #111 ink=#111 | LONDON | 1879 | CRAVEN COTTAGE | THE COTTAGERS
+palace | CRYSTAL PALACE | gb-eng | #1b458f #fff stripes #c4122e | LONDON | | SELHURST PARK | THE EAGLES
+wolves | WOLVES | gb-eng | #fdb913 #111 ink=#111 | WOLVERHAMPTON | 1877 | MOLINEUX |
+forest | NOTTINGHAM FOREST | gb-eng | #dd1019 #fff | NOTTINGHAM | 1865 | CITY GROUND |
+sunderland | SUNDERLAND | gb-eng | #f7f7f7 #111 stripes #e3162c | SUNDERLAND | 1879 | STADIUM OF LIGHT | THE BLACK CATS
+stoke | STOKE CITY | gb-eng | #f7f7f7 #1b449c stripes #e03a3e | STOKE | 1863 | | THE POTTERS
+bolton | BOLTON | gb-eng | #f7f7f7 #16255c ink=#16255c | BOLTON | 1874 | | THE TROTTERS
+westbrom | WEST BROM | gb-eng | #f7f7f7 #14284c stripes #14284c | WEST BROMWICH | 1878 | THE HAWTHORNS | THE BAGGIES
+qpr | QPR | gb-eng | #f7f9fb #1d5ba4 hoops #1d5ba4 | LONDON | 1882 | LOFTUS ROAD |
+middlesbrough | MIDDLESBROUGH | gb-eng | #d71a28 #fff chest #fff | MIDDLESBROUGH | 1876 | RIVERSIDE STADIUM | BORO
+brighton | BRIGHTON | gb-eng | #f7f9fb #14429c stripes #0a57b8 | BRIGHTON | 1901 | AMEX STADIUM | THE SEAGULLS
+burnley | BURNLEY | gb-eng | #6c1d45 #99d6ea sleeves #99d6ea | BURNLEY | 1882 | TURF MOOR | THE CLARETS
+derby | DERBY COUNTY | gb-eng | #f7f7f7 #111 ink=#111 | DERBY | 1884 | PRIDE PARK | THE RAMS
+watford | WATFORD | gb-eng | #fbee23 #111 ink=#111 | WATFORD | 1881 | VICARAGE ROAD | THE HORNETS
+birmingham | BIRMINGHAM CITY | gb-eng | #0a3fa8 #fff | BIRMINGHAM | 1875 | ST ANDREW'S |
+coventry | COVENTRY | gb-eng | #6cb8ea #fff ink=#16255c
+brentford | BRENTFORD | gb-eng | #f7f7f7 #111 stripes #d71a28 | LONDON | 1889 | | THE BEES
+hull | HULL CITY | gb-eng | #f5971d #111 stripes #141414 | HULL | 1904 | | THE TIGERS
+cardiff | CARDIFF | gb-wls | #0a4fa8 #fff | CARDIFF | 1899 | | THE BLUEBIRDS
+swansea | SWANSEA | gb-wls | #f9f9f9 #111 ink=#111 | SWANSEA | 1912 | | THE SWANS
+norwich | NORWICH | gb-eng | #fff200 #0a8f43 ink=#0a8f43 | NORWICH | 1902 | CARROW ROAD | THE CANARIES
+sheffutd | SHEFFIELD UNITED | gb-eng | #f7f7f7 #111 stripes #e3162c | SHEFFIELD | 1889 | BRAMALL LANE | THE BLADES
+bournemouth | BOURNEMOUTH | gb-eng | #c8102e #111 stripes #141414 | BOURNEMOUTH | 1899 | | THE CHERRIES
+reading | READING | gb-eng | #f7f9fb #1450b8 hoops #1450b8 ink=#14284c
+millwall | MILLWALL | gb-eng | #14429c #fff
+fleetwood | FLEETWOOD TOWN | gb-eng | #d7182a #fff sleeves #fff
+celtic | CELTIC | gb-sct | #f7f9fb #0a8f4a hoops #0a8f4a ink=#0a5f33 | GLASGOW | 1887 | CELTIC PARK | THE BHOYS
+rangers | RANGERS | gb-sct | #1450b8 #d7182a | GLASGOW | 1872 | IBROX |
+real | REAL MADRID | es | #fbfbfd #8f7ad1 ink=#1b1b3a | MADRID | 1902 | SANTIAGO BERNABEU | LOS BLANCOS
+barca | BARCELONA | es | #16387f #f2c230 stripes #a3123f | BARCELONA | 1899 | CAMP NOU | BLAUGRANA
+atleti | ATLETICO MADRID | es | #f7f7f7 #16349c stripes #d7182a | MADRID | 1903 | METROPOLITANO | LOS COLCHONEROS
+valencia | VALENCIA | es | #f9f9f9 #f5822a ink=#111 | VALENCIA | 1919 | MESTALLA | THE BATS
+sevilla | SEVILLA | es | #f9f9f9 #d7182a ink=#d7182a | SEVILLE | 1890 | SANCHEZ PIZJUAN |
+villarreal | VILLARREAL | es | #ffe014 #14429c ink=#14429c | VILLARREAL | 1923 | | THE YELLOW SUBMARINE
+sociedad | REAL SOCIEDAD | es | #f7f9fb #14284c stripes #1450b8 | SAN SEBASTIAN | 1909 | ANOETA |
+athletic | ATHLETIC BILBAO | es | #f7f7f7 #111 stripes #e3162c | BILBAO | 1898 | SAN MAMES | THE LIONS
+zaragoza | REAL ZARAGOZA | es | #f9f9f9 #1450b8 ink=#1450b8 | ZARAGOZA | 1932 | LA ROMAREDA |
+depor | DEPORTIVO LA CORUNA | es | #f7f9fb #14429c stripes #1a63c8 | LA CORUNA | 1906 | RIAZOR |
+celta | CELTA VIGO | es | #8ac6ea #fff ink=#14284c | VIGO | 1923 | BALAIDOS |
+betis | REAL BETIS | es | #f7f9fb #0a7a3d stripes #0a9b4f | SEVILLE | 1907 | BENITO VILLAMARIN |
+malaga | MALAGA | es | #f7f9fb #14429c stripes #3a9fe0 | MALAGA | | LA ROSALEDA |
+mallorca | MALLORCA | es | #d7182a #111 | PALMA | 1916 | |
+levante | LEVANTE | es | #1a3f9c #fff stripes #b0162f | VALENCIA | 1909 | | THE FROGS
+espanyol | ESPANYOL | es | #f7f9fb #14429c stripes #1a7fd0 | BARCELONA | 1900 | | THE PARAKEETS
+laspalmas | LAS PALMAS | es | #ffe014 #1450b8 ink=#1450b8 | LAS PALMAS | 1949 | |
+rayo | RAYO VALLECANO | es | #f9f9f9 #e3162c sash #e3162c ink=#111 | MADRID | 1924 | VALLECAS |
+getafe | GETAFE | es | #0a4fa8 #fff
+albacete | ALBACETE | es | #f9f9f9 #111 ink=#111
+tenerife | TENERIFE | es | #f9f9f9 #1450b8 ink=#1450b8
+gijon | SPORTING GIJON | es | #f7f7f7 #14429c stripes #e3162c | GIJON | 1905 | EL MOLINON |
+oviedo | REAL OVIEDO | es | #14429c #fff
+girona | GIRONA | es | #f7f7f7 #d7182a stripes #d7182a | GIRONA | 1930 | MONTILIVI |
+almeria | ALMERIA | es | #f7f7f7 #d7182a stripes #d7182a
+granada | GRANADA | es | #f7f7f7 #d7182a hoops #d7182a
+milan | AC MILAN | it | #c8102e #111 stripes #141414 | MILAN | 1899 | SAN SIRO | THE DEVILS
+inter | INTER MILAN | it | #0a53b8 #111 stripes #111 | MILAN | 1908 | SAN SIRO | NERAZZURRI
+juve | JUVENTUS | it | #f5f5f5 #111 stripes #141414 | TURIN | 1897 | ALLIANZ STADIUM | THE OLD LADY
+roma | AS ROMA | it | #8e1f2f #f0bc42 ink=#f0bc42 | ROME | 1927 | STADIO OLIMPICO | THE WOLVES
+lazio | LAZIO | it | #87c5ee #fff ink=#14284c | ROME | 1900 | STADIO OLIMPICO | THE EAGLES
+napoli | NAPOLI | it | #12a0d7 #fff | NAPLES | 1926 | DIEGO MARADONA STADIUM | THE LITTLE DONKEYS
+fiorentina | FIORENTINA | it | #4d2f91 #fff | FLORENCE | 1926 | ARTEMIO FRANCHI | LA VIOLA
+parma | PARMA | it | #ffd31a #1a3f9c hoops #1a3f9c | PARMA | 1913 | ENNIO TARDINI |
+sampdoria | SAMPDORIA | it | #1a4fa8 #fff chest #f7f7f7 edge=#d7182a | GENOA | 1946 | LUIGI FERRARIS |
+genoa | GENOA | it | #a3162c #14284c half #14284c | GENOA | 1893 | LUIGI FERRARIS | THE GRIFFINS
+udinese | UDINESE | it | #f7f7f7 #111 stripes #141414 | UDINE | 1896 | |
+torino | TORINO | it | #8a1e2e #fff | TURIN | 1906 | | THE BULL
+atalanta | ATALANTA | it | #1a63c0 #111 stripes #111 | BERGAMO | 1907 | | THE GODDESS
+brescia | BRESCIA | it | #1a4fb0 #fff vee #fff | BRESCIA | 1911 | |
+palermo | PALERMO | it | #f5a6c8 #111 ink=#111 | PALERMO | 1900 | RENZO BARBERA |
+bologna | BOLOGNA | it | #a3162c #14284c stripes #14284c | BOLOGNA | 1909 | RENATO DALL'ARA |
+cagliari | CAGLIARI | it | #a3162c #14284c half #14284c | CAGLIARI | 1920 | |
+verona | HELLAS VERONA | it | #14429c #ffd31a ink=#ffd31a | VERONA | 1903 | |
+como | COMO | it | #1450b8 #fff | COMO | 1907 | |
+sassuolo | SASSUOLO | it | #0a9b4f #111 stripes #141414
+salernitana | SALERNITANA | it | #7a1736 #fff
+pescara | PESCARA | it | #f7f9fb #14429c stripes #3a9fe0
+perugia | PERUGIA | it | #d7182a #fff
+piacenza | PIACENZA | it | #d7182a #fff
+venezia | VENEZIA | it | #141414 #f5822a | VENICE | 1907 | |
+bari | BARI | it | #f9f9f9 #d7182a ink=#d7182a
+modena | MODENA | it | #ffe014 #14429c ink=#14429c
+reggina | REGGINA | it | #7a1736 #fff
+padova | PADOVA | it | #f9f9f9 #d7182a ink=#d7182a
+pisa | PISA | it | #14284c #111 stripes #1a63c0
+vicenza | VICENZA | it | #f7f7f7 #d7182a stripes #d7182a
+lecce | LECCE | it | #ffd31a #14429c stripes #d7182a
+cremonese | CREMONESE | it | #b9bcc4 #c8102e stripes #c8102e
+bayern | BAYERN MUNICH | de | #dc052d #fff | MUNICH | 1900 | ALLIANZ ARENA |
+dortmund | DORTMUND | de | #fde100 #111 ink=#111 | DORTMUND | 1909 | SIGNAL IDUNA PARK |
+leverkusen | LEVERKUSEN | de | #e32221 #111 | LEVERKUSEN | 1904 | BAYARENA |
+schalke | SCHALKE 04 | de | #0a4fa8 #fff | GELSENKIRCHEN | 1904 | VELTINS-ARENA | THE MINERS
+bremen | WERDER BREMEN | de | #1d9053 #fff | BREMEN | 1899 | WESERSTADION |
+hamburg | HAMBURG | de | #f7f7f7 #d7182a ink=#0a4fa8 | HAMBURG | 1887 | VOLKSPARKSTADION | THE DINOSAUR
+wolfsburg | WOLFSBURG | de | #65b32e #fff | WOLFSBURG | 1945 | | THE WOLVES
+stuttgart | STUTTGART | de | #f9f9f9 #e32219 chest #e32219 ink=#111 | STUTTGART | 1893 | |
+gladbach | GLADBACH | de | #f9f9f9 #0a7a3d ink=#111 | MONCHENGLADBACH | 1900 | BORUSSIA-PARK | THE FOALS
+koln | COLOGNE | de | #f9f9f9 #ed1c24 ink=#ed1c24 | COLOGNE | 1948 | | THE BILLY GOATS
+frankfurt | FRANKFURT | de | #1a1a1a #e1000f thin #e1000f | FRANKFURT | 1899 | | THE EAGLES
+hertha | HERTHA BERLIN | de | #f7f9fb #0a4fa8 stripes #0a4fa8 | BERLIN | 1892 | OLYMPIASTADION | THE OLD LADY
+leipzig | RB LEIPZIG | de | #f7f7f7 #dd0741 ink=#dd0741 | LEIPZIG | 2009 | RED BULL ARENA |
+hoffenheim | HOFFENHEIM | de | #1a63b7 #fff | SINSHEIM | 1899 | |
+kaiserslautern | KAISERSLAUTERN | de | #c8102e #fff | KAISERSLAUTERN | 1900 | FRITZ-WALTER-STADION | THE RED DEVILS
+karlsruhe | KARLSRUHE | de | #0a4fa8 #fff
+union | UNION BERLIN | de | #d4011d #fff | BERLIN | 1966 | AN DER ALTEN FORSTEREI |
+nuremberg | NUREMBERG | de | #8a1e2e #fff | NUREMBERG | 1900 | |
+hannover | HANNOVER 96 | de | #d7182a #111 | HANNOVER | 1896 | |
+mainz | MAINZ | de | #d7182a #fff
+psg | PARIS SG | fr | #14284c #fff band #d7182a | PARIS | 1970 | PARC DES PRINCES |
+om | MARSEILLE | fr | #f9fbfd #2faee0 ink=#2faee0 | MARSEILLE | 1899 | VELODROME | THE OLYMPIANS
+monaco | MONACO | fr | #f7f7f7 #e3162c half #e3162c ink=#111 | MONACO | 1924 | LOUIS II |
+lyon | LYON | fr | #f9f9f9 #14429c band #d7182a edge=#14429c ink=#14429c | LYON | | |
+lille | LILLE | fr | #d7182a #14284c | LILLE | 1944 | | THE MASTIFFS
+bordeaux | BORDEAUX | fr | #14213d #fff vee #fff | BORDEAUX | 1881 | |
+nantes | NANTES | fr | #ffe014 #0a8f43 ink=#0a8f43 | NANTES | 1943 | LA BEAUJOIRE | THE CANARIES
+rennes | RENNES | fr | #d7182a #111 | RENNES | 1901 | |
+saintetienne | SAINT-ETIENNE | fr | #0a8f43 #fff | SAINT-ETIENNE | | GEOFFROY-GUICHARD | THE GREENS
+nice | NICE | fr | #c8102e #111 stripes #141414 | NICE | 1904 | ALLIANZ RIVIERA | THE EAGLETS
+lens | LENS | fr | #ffd31a #111 stripes #d7182a | LENS | 1906 | BOLLAERT |
+metz | METZ | fr | #6c1d35 #fff
+cannes | CANNES | fr | #d7263d #fff
+auxerre | AUXERRE | fr | #f9f9f9 #0a5fb8 ink=#0a5fb8
+montpellier | MONTPELLIER | fr | #14284c #f5822a ink=#f5822a
+toulouse | TOULOUSE | fr | #5a2d91 #fff
+guingamp | GUINGAMP | fr | #d7182a #111
+caen | CAEN | fr | #14429c #fff stripes #d7182a
+strasbourg | STRASBOURG | fr | #1a7fd0 #fff | STRASBOURG | 1906 | LA MEINAU |
+reims | REIMS | fr | #d7182a #fff sleeves #fff | REIMS | | AUGUSTE-DELAUNE |
+nancy | NANCY | fr | #d7182a #fff
+nimes | NIMES | fr | #d7182a #fff
+bastia | BASTIA | fr | #14429c #fff
+lehavre | LE HAVRE | fr | #6cb8ea #14284c half #14284c
+ajaccio | AJACCIO | fr | #f7f7f7 #d7182a stripes #d7182a
+amiens | AMIENS | fr | #f9f9f9 #14429c ink=#14429c
+ajax | AJAX | nl | #f9f9f9 #d2122e wide #d2122e | AMSTERDAM | 1900 | JOHAN CRUYFF ARENA |
+psv | PSV EINDHOVEN | nl | #f7f7f7 #111 stripes #e3162c | EINDHOVEN | 1913 | PHILIPS STADION | THE FARMERS
+feyenoord | FEYENOORD | nl | #e3162c #111 half #f7f7f7 | ROTTERDAM | 1908 | DE KUIP |
+groningen | GRONINGEN | nl | #f9f9f9 #0a9b4f ink=#0a9b4f
+twente | FC TWENTE | nl | #e3162c #fff
+heerenveen | HEERENVEEN | nl | #1450b8 #fff stripes #f7f7f7
+vitesse | VITESSE | nl | #ffd31a #111 stripes #141414
+utrecht | UTRECHT | nl | #e3162c #fff sash #fff
+benfica | BENFICA | pt | #e3162c #fff | LISBON | 1904 | ESTADIO DA LUZ | THE EAGLES
+porto | FC PORTO | pt | #f7f9fb #1450b8 stripes #1450b8 | PORTO | 1893 | ESTADIO DO DRAGAO | THE DRAGONS
+sporting | SPORTING CP | pt | #0a7a43 #111 hoops #f7f7f7 | LISBON | 1906 | JOSE ALVALADE | THE LIONS
+braga | BRAGA | pt | #d7182a #fff sleeves #fff
+maritimo | MARITIMO | pt | #0a8f43 #fff stripes #d7182a
+anderlecht | ANDERLECHT | be | #5a2d82 #fff | BRUSSELS | 1908 | |
+genk | GENK | be | #14429c #fff
+brugge | CLUB BRUGGE | be | #0a6fc0 #111 stripes #141414 | BRUGES | 1891 | JAN BREYDEL |
+standard | STANDARD LIEGE | be | #d7182a #fff | LIEGE | 1898 | |
+charleroi | CHARLEROI | be | #f7f7f7 #111 stripes #141414
+unionsg | UNION SG | be | #ffd31a #14429c ink=#14429c
+galatasaray | GALATASARAY | tr | #b3162c #111 half #fdb913 | ISTANBUL | 1905 | | THE LIONS
+fenerbahce | FENERBAHCE | tr | #14284c #ffed00 stripes #ffed00 | ISTANBUL | 1907 | | THE YELLOW CANARIES
+besiktas | BESIKTAS | tr | #f7f7f7 #111 stripes #141414 | ISTANBUL | 1903 | | THE BLACK EAGLES
+basaksehir | BASAKSEHIR | tr | #f5822a #14284c
+trabzonspor | TRABZONSPOR | tr | #7a1736 #fff stripes #5ab4e5 | TRABZON | 1967 | |
+antalyaspor | ANTALYASPOR | tr | #d7182a #fff
+olympiacos | OLYMPIACOS | gr | #f7f7f7 #d7182a stripes #d7182a | PIRAEUS | 1925 | |
+aek | AEK ATHENS | gr | #ffd31a #111 ink=#111 | ATHENS | 1924 | |
+paok | PAOK | gr | #f7f7f7 #111 stripes #141414 | THESSALONIKI | 1926 | |
+panathinaikos | PANATHINAIKOS | gr | #0a7a43 #fff | ATHENS | 1908 | |
+salzburg | RB SALZBURG | at | #f7f7f7 #d7182a ink=#d7182a
+basel | FC BASEL | ch | #d7182a #111 half #1a3f9c | BASEL | 1893 | |
+dinamozagreb | DINAMO ZAGREB | hr | #14429c #fff | ZAGREB | | |
+hajduk | HAJDUK SPLIT | hr | #f9f9f9 #14429c ink=#14429c | SPLIT | 1911 | |
+redstar | RED STAR BELGRADE | rs | #f7f7f7 #d7182a stripes #d7182a | BELGRADE | 1945 | |
+partizan | PARTIZAN | rs | #f7f7f7 #111 stripes #141414 | BELGRADE | 1945 | |
+dynamokyiv | DYNAMO KYIV | ua | #f9f9f9 #1450b8 ink=#1450b8 | KYIV | 1927 | |
+shakhtar | SHAKHTAR DONETSK | ua | #f5822a #111 stripes #141414 | DONETSK | 1936 | |
+zenit | ZENIT | ru | #1aa0d8 #fff
+spartak | SPARTAK MOSCOW | ru | #d7182a #fff chest #fff
+cska | CSKA MOSCOW | ru | #d7182a #fff half #14429c
+rubin | RUBIN KAZAN | ru | #7a1736 #0a7a43
+anzhi | ANZHI | ru | #ffd31a #0a7a3d ink=#0a7a3d
+sparta | SPARTA PRAGUE | cz | #7a1736 #fff | PRAGUE | 1893 | |
+malmo | MALMO | se | #6cb8ea #fff ink=#14284c
+helsingborg | HELSINGBORG | se | #d7182a #14429c
+molde | MOLDE | no | #14429c #fff
+brondby | BRONDBY | dk | #ffe014 #14429c ink=#14429c
+copenhagen | COPENHAGEN | dk | #f9f9f9 #14429c ink=#14429c | COPENHAGEN | 1992 | |
+lech | LECH POZNAN | pl | #14429c #fff
+steaua | STEAUA BUCHAREST | ro | #14429c #ffd31a stripes #d7182a
+cskasofia | CSKA SOFIA | bg | #d7182a #fff
+santos | SANTOS | br | #f9f9f9 #111 ink=#111 | SANTOS | 1912 | VILA BELMIRO |
+flamengo | FLAMENGO | br | #d7182a #111 hoops #141414 | RIO DE JANEIRO | 1895 | MARACANA |
+corinthians | CORINTHIANS | br | #f9f9f9 #111 ink=#111 | SAO PAULO | 1910 | |
+saopaulo | SAO PAULO | br | #f9f9f9 #111 chest #141414 edge=#d7182a ink=#111 | SAO PAULO | 1930 | MORUMBI |
+palmeiras | PALMEIRAS | br | #0a6a3f #fff | SAO PAULO | 1914 | |
+vasco | VASCO DA GAMA | br | #141414 #fff sash #fff | RIO DE JANEIRO | 1898 | SAO JANUARIO |
+fluminense | FLUMINENSE | br | #7a1736 #fff stripes #0a7a43 | RIO DE JANEIRO | 1902 | MARACANA |
+cruzeiro | CRUZEIRO | br | #1a3fb0 #fff | BELO HORIZONTE | 1921 | MINEIRAO | THE FOXES
+gremio | GREMIO | br | #1a9ad6 #111 stripes #141414 | PORTO ALEGRE | 1903 | |
+internacional | INTERNACIONAL | br | #d7182a #fff | PORTO ALEGRE | 1909 | BEIRA-RIO |
+atleticomg | ATLETICO MINEIRO | br | #f7f7f7 #111 stripes #141414 | BELO HORIZONTE | 1908 | |
+botafogo | BOTAFOGO | br | #f7f7f7 #111 stripes #141414 | RIO DE JANEIRO | | |
+boca | BOCA JUNIORS | ar | #14429c #fdb913 chest #fdb913 | BUENOS AIRES | 1905 | LA BOMBONERA |
+river | RIVER PLATE | ar | #f9f9f9 #e3162c sash #e3162c ink=#111 | BUENOS AIRES | 1901 | EL MONUMENTAL | THE MILLIONAIRES
+racing | RACING CLUB | ar | #f7fafc #111 stripes #75bde8 ink=#111 | AVELLANEDA | 1903 | |
+independiente | INDEPENDIENTE | ar | #d7182a #fff | AVELLANEDA | 1905 | | THE RED DEVILS
+rosario | ROSARIO CENTRAL | ar | #1a3f9c #ffd31a stripes #ffd31a | ROSARIO | 1889 | |
+newells | NEWELL'S OLD BOYS | ar | #d7182a #111 half #141414 | ROSARIO | 1903 | |
+sanlorenzo | SAN LORENZO | ar | #14429c #fff stripes #d7182a | BUENOS AIRES | 1908 | |
+velez | VELEZ SARSFIELD | ar | #f9fbfd #1450b8 vee #1450b8 ink=#1450b8 | BUENOS AIRES | 1910 | |
+argentinos | ARGENTINOS JUNIORS | ar | #d7182a #fff | BUENOS AIRES | 1904 | DIEGO MARADONA STADIUM |
+estudiantes | ESTUDIANTES | ar | #f7f7f7 #111 stripes #d7182a | LA PLATA | 1905 | |
+penarol | PENAROL | uy | #ffd31a #111 stripes #141414 | MONTEVIDEO | | |
+nacional | NACIONAL | uy | #f9f9f9 #14429c ink=#14429c | MONTEVIDEO | 1899 | |
+colocolo | COLO-COLO | cl | #f9f9f9 #111 ink=#111 | SANTIAGO | 1925 | |
+junior | JUNIOR | co | #f7f7f7 #14429c stripes #d7182a
+lagalaxy | LA GALAXY | us | #f9f9f9 #ffd31a sash #14284c ink=#14284c | LOS ANGELES | | |
+miami | INTER MIAMI | us | #f7b5cd #111 ink=#111 | MIAMI | | | THE HERONS
+nycfc | NEW YORK CITY | us | #6cb8ea #14284c ink=#14284c
+redbulls | NEW YORK RED BULLS | us | #f7f7f7 #d7182a ink=#d7182a
+seattle | SEATTLE SOUNDERS | us | #5d9732 #1a63a8
+chicago | CHICAGO FIRE | us | #d7182a #fff chest #fff
+orlando | ORLANDO CITY | us | #633492 #fff
+lafc | LOS ANGELES FC | us | #141414 #c39e6d ink=#c39e6d
+dcunited | DC UNITED | us | #141414 #d7182a
+newengland | NEW ENGLAND | us | #14284c #d7182a
+sanjose | SAN JOSE | us | #1450b8 #111
+montreal | MONTREAL | ca | #1450b8 #111 stripes #141414
+toronto | TORONTO FC | ca | #b81137 #fff
+vancouver | VANCOUVER | ca | #f7f9fb #14284c chest #14284c ink=#14284c
+pumas | PUMAS | mx | #14284c #d8b365 ink=#d8b365
+pachuca | PACHUCA | mx | #14429c #fff stripes #f7f7f7
+chivas | CHIVAS | mx | #f7f7f7 #14284c stripes #d7182a
+america | CLUB AMERICA | mx | #ffe97a #14284c vee #14284c ink=#14284c
+atlas | ATLAS | mx | #d7182a #111 half #141414
+leon | CLUB LEON | mx | #0a7a3d #fff
+alnassr | AL-NASSR | sa | #ffd31a #1450b8 ink=#1450b8 | RIYADH | 1955 | |
+alhilal | AL-HILAL | sa | #1450c8 #fff | RIYADH | 1957 | |
+alittihad | AL-ITTIHAD | sa | #ffd31a #111 stripes #141414 | JEDDAH | 1927 | | THE TIGERS
+alahli | AL-AHLI | sa | #0a8f4a #fff | JEDDAH | 1937 | |
+alsadd | AL-SADD | qa | #f9f9f9 #111 ink=#111
+vissel | VISSEL KOBE | jp | #8a1030 #fff
+cerezo | CEREZO OSAKA | jp | #e0528a #14284c
+kashima | KASHIMA ANTLERS | jp | #b5162c #14284c
+kawasaki | KAWASAKI FRONTALE | jp | #3a9fe0 #111
+shenhua | SHANGHAI SHENHUA | cn | #1450c8 #fff
+sipg | SHANGHAI PORT | cn | #c8102e #fff
+sydney | SYDNEY FC | au | #6cc3ea #14284c ink=#14284c

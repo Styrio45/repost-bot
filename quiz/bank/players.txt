@@ -1,0 +1,454 @@
+# name | on the shirt | number | flag[:club whose shirt is shown] | position | born | clubs in order (-club: also played there, not shown) | shown with the answer | a hint | level 1-3 (* still playing, ~ list of clubs not complete)
+ZINEDINE ZIDANE | ZIDANE | 10 | fr | MF | 1972 | cannes bordeaux juve real | 2 GOALS IN THE 1998 WORLD CUP FINAL | SENT OFF IN THE LAST MATCH OF A CAREER | 1
+THIERRY HENRY | HENRY | 12 | fr | FW | 1977 | monaco juve arsenal barca redbulls | ARSENAL'S ALL-TIME TOP SCORER | 228 GOALS FOR ONE CLUB | 1
+PATRICK VIEIRA | VIEIRA | 4 | fr | MF | 1976 | cannes milan arsenal juve inter mancity | CAPTAIN OF THE INVINCIBLES | A WHOLE LEAGUE SEASON UNBEATEN | 2
+CLAUDE MAKELELE | MAKELELE | 6 | fr | MF | 1973 | nantes om celta real chelsea psg | A POSITION ON THE PITCH HAS THIS NAME | LEFT MADRID FOR CHELSEA IN 2003 | 2
+ROBERT PIRES | PIRES | 7 | fr:arsenal | MF | 1973 | -reims metz om arsenal villarreal villa | WORLD CUP 1998 AND EURO 2000 | THE PASS FOR THE EURO 2000 GOLDEN GOAL | 2~
+DAVID TREZEGUET | TREZEGUET | 20 | fr | FW | 1977 | monaco juve river newells | GOLDEN GOAL IN THE EURO 2000 FINAL | HIT THE BAR IN THE 2006 SHOOT-OUT | 2~
+NICOLAS ANELKA | ANELKA | 39 | fr:chelsea | FW | 1979 | -psg arsenal real -liverpool mancity fenerbahce bolton chelsea shenhua -juve -westbrom | 12 CLUBS IN 7 COUNTRIES | CHAMPIONS LEAGUE WINNER AT 21 | 2~
+FRANCK RIBERY | RIBERY | 7 | fr | MF | 1983 | metz galatasaray om bayern fiorentina salernitana | 9 GERMAN TITLES WITH BAYERN | 3RD IN THE 2013 BALLON D'OR | 1~
+KARIM BENZEMA | BENZEMA | 9 | fr:real | FW | 1987 | lyon real alittihad | BALLON D'OR 2022 | 5 CHAMPIONS LEAGUES WITH ONE CLUB | 1*
+ANTOINE GRIEZMANN | GRIEZMANN | 7 | fr | FW | 1991 | sociedad atleti barca atleti | BEST PLAYER OF EURO 2016 | NEVER PLAYED IN THE FRENCH LEAGUE | 1*
+PAUL POGBA | POGBA | 6 | fr | MF | 1993 | manutd juve manutd juve monaco | SCORED IN THE 2018 WORLD CUP FINAL | LEFT UNITED, CAME BACK FOR £89M | 1*
+OLIVIER GIROUD | GIROUD | 9 | fr | FW | 1986 | montpellier arsenal chelsea milan lafc lille | WORLD CUP WINNER IN 2018 | A SCORPION KICK FOR ARSENAL IN 2017 | 1*~
+KYLIAN MBAPPE | MBAPPE | 10 | fr | FW | 1998 | monaco psg real | HAT-TRICK IN THE 2022 WORLD CUP FINAL | WORLD CHAMPION AT 19 | 1*
+N'GOLO KANTE | KANTE | 13 | fr | MF | 1991 | caen leicester chelsea alittihad | 2 ENGLISH TITLES IN A ROW WITH 2 CLUBS | THIRD DIVISION AT 21, CHAMPION AT 25 | 1*
+OUSMANE DEMBELE | DEMBELE | 11 | fr | FW | 1997 | rennes dortmund barca psg | BALLON D'OR 2025 | COST BARCELONA 105 MILLION IN 2017 | 1*
+HUGO LLORIS | LLORIS | 1 | fr | GK | 1986 | nice lyon spurs lafc | CAPTAIN OF THE 2018 WORLD CHAMPIONS | 145 MATCHES FOR FRANCE, A RECORD | 1*
+RAPHAEL VARANE | VARANE | 4 | fr | DF | 1993 | lens real manutd como | 4 CHAMPIONS LEAGUES AND A WORLD CUP | LEFT LENS FOR REAL MADRID AT 18 | 1
+SAMIR NASRI | NASRI | 11 | fr | MF | 1987 | om arsenal mancity sevilla antalyaspor westham anderlecht | 2 PREMIER LEAGUES WITH MAN CITY | LEFT ARSENAL FOR MANCHESTER IN 2011 | 2
+MARCEL DESAILLY | DESAILLY | 8 | fr | DF | 1968 | nantes om milan chelsea | CHAMPIONS LEAGUE IN 1993 AND 1994, 2 CLUBS | SENT OFF IN THE 1998 WORLD CUP FINAL | 2~
+LILIAN THURAM | THURAM | 15 | fr | DF | 1972 | monaco parma juve barca | 2 GOALS IN THE 1998 SEMI-FINAL | ONLY 2 GOALS FOR FRANCE, THE SAME NIGHT | 2
+LAURENT BLANC | BLANC | 5 | fr | DF | 1965 | montpellier napoli -nimes saintetienne auxerre barca om inter manutd | FIRST GOLDEN GOAL AT A WORLD CUP | KISSED BARTHEZ'S HEAD BEFORE EACH MATCH | 3
+DIDIER DESCHAMPS | DESCHAMPS | 7 | fr | MF | 1968 | nantes om bordeaux om juve chelsea valencia | WORLD CHAMPION AS PLAYER AND AS COACH | CAPTAIN OF THE 1998 WORLD CHAMPIONS | 2
+FABIEN BARTHEZ | BARTHEZ | 16 | fr | GK | 1971 | toulouse om monaco manutd om nantes | 2 GOALS CONCEDED AT THE 1998 WORLD CUP | THE MOST KISSED HEAD IN FOOTBALL | 2
+ERIC ABIDAL | ABIDAL | 22 | fr:barca | DF | 1979 | monaco lille lyon barca monaco olympiacos | LIFTED THE 2011 CHAMPIONS LEAGUE TROPHY | PUYOL GAVE UP THE ARMBAND THAT NIGHT | 2
+PATRICE EVRA | EVRA | 3 | fr:manutd | DF | 1981 | nice monaco manutd juve om westham | 5 PREMIER LEAGUES WITH MAN UNITED | "I LOVE THIS GAME!" | 1~
+WILLIAM SALIBA | SALIBA | 17 | fr | DF | 2001 | saintetienne nice om arsenal | 3 LOANS BEFORE PLAYING FOR ARSENAL | GREW UP IN BONDY, LIKE MBAPPE | 2*
+AURELIEN TCHOUAMENI | TCHOUAMENI | 8 | fr | MF | 2000 | bordeaux monaco real | LONG-RANGE GOAL V ENGLAND IN 2022 | COST REAL MADRID 80 MILLION IN 2022 | 2*
+EDUARDO CAMAVINGA | CAMAVINGA | 12 | fr:real | MF | 2002 | rennes real | CHAMPIONS LEAGUE WINNER AT 19 | YOUNGEST FRANCE SCORER SINCE 1914 | 2*
+THEO HERNANDEZ | THEO | 22 | fr | DF | 1997 | real sociedad milan alhilal | GOAL IN THE 2022 WORLD CUP SEMI-FINAL | A BROTHER WAS WORLD CHAMPION IN 2018 | 2*
+KINGSLEY COMAN | COMAN | 11 | fr:bayern | FW | 1996 | psg juve bayern alnassr | WINNING GOAL IN THE 2020 EUROPEAN FINAL | BEAT A FORMER CLUB IN A FINAL | 1*
+DIMITRI PAYET | PAYET | 8 | fr | MF | 1987 | nantes saintetienne lille om westham om vasco | LAST-MINUTE WINNER AT EURO 2016 | BORN ON REUNION ISLAND | 2*
+DESIRE DOUE | DOUE | 14 | fr:psg | FW | 2005 | rennes psg | 2 GOALS IN THE 2025 EUROPEAN FINAL | MAN OF THE MATCH IN A FINAL AT 19 | 1*
+MICHEL PLATINI | PLATINI | 10 | fr | MF | 1955 | nancy saintetienne juve | 9 GOALS AT EURO 1984 | 3 BALLONS D'OR IN A ROW | 1
+ERIC CANTONA | CANTONA | 7 | fr:manutd | FW | 1966 | auxerre om bordeaux montpellier nimes leeds manutd | 4 PREMIER LEAGUES WITH MAN UNITED | THE COLLAR WAS ALWAYS UP | 1~
+JEAN-PIERRE PAPIN | PAPIN | 9 | fr:om | FW | 1963 | brugge om milan bayern bordeaux guingamp | BALLON D'OR 1991 | A VOLLEY IS CALLED A "PAPINADE" | 3~
+BIXENTE LIZARAZU | LIZARAZU | 3 | fr | DF | 1969 | bordeaux athletic bayern om bayern | WORLD CUP, EURO, CHAMPIONS LEAGUE | WORE NUMBER 69 AT BAYERN | 3
+YOURI DJORKAEFF | DJORKAEFF | 6 | fr | MF | 1968 | strasbourg monaco psg inter kaiserslautern bolton blackburn | WORLD CHAMPION IN 1998 | NICKNAMED THE SNAKE | 3~
+EMMANUEL PETIT | PETIT | 17 | fr | MF | 1970 | monaco arsenal barca chelsea | LAST GOAL OF THE 1998 WORLD CUP | THE PONYTAIL OF 1998 | 2
+BLAISE MATUIDI | MATUIDI | 14 | fr | MF | 1987 | saintetienne psg juve miami | WORLD CUP WINNER IN 2018 | THE "CHARO" CELEBRATION | 2~
+LUCAS HERNANDEZ | HERNANDEZ | 21 | fr | DF | 1996 | atleti bayern psg | WORLD CUP WINNER IN 2018 | COST BAYERN 80 MILLION IN 2019 | 2*
+MARCUS THURAM | THURAM | 9 | fr:inter | FW | 1997 | guingamp gladbach inter | CHAMPION OF ITALY IN 2024 | A FATHER WHO WON THE 1998 WORLD CUP | 2*~
+RONALDO NAZARIO | RONALDO | 9 | br | FW | 1976 | cruzeiro psv barca inter real milan corinthians | 8 GOALS AT THE 2002 WORLD CUP | THE STRANGEST HAIRCUT OF 2002 | 1~
+RONALDINHO | RONALDINHO | 10 | br | FW | 1980 | gremio psg barca milan flamengo atleticomg -fluminense | BALLON D'OR 2005 | APPLAUDED BY THE BERNABEU IN 2005 | 1~
+ROBERTO CARLOS | R. CARLOS | 6 | br | DF | 1973 | palmeiras inter real fenerbahce corinthians anzhi | THE IMPOSSIBLE FREE KICK OF 1997 | THE MOST FAMOUS LEFT FOOT OF THE 90S | 1~
+CAFU | CAFU | 2 | br | DF | 1970 | saopaulo zaragoza palmeiras roma milan | 3 WORLD CUP FINALS IN A ROW | CAPTAIN OF THE 2002 WORLD CHAMPIONS | 1~
+KAKA | KAKA | 22 | br:milan | MF | 1982 | saopaulo milan real milan orlando | BALLON D'OR 2007 | LAST ONE BEFORE MESSI AND RONALDO | 1
+RIVALDO | RIVALDO | 10 | br | FW | 1972 | palmeiras depor barca milan olympiacos aek | BALLON D'OR 1999 | HAT-TRICK WITH A BICYCLE KICK IN 2001 | 2~
+ROMARIO | ROMARIO | 11 | br | FW | 1966 | vasco psv barca flamengo valencia -fluminense | BEST PLAYER OF THE 1994 WORLD CUP | CLAIMED MORE THAN 1,000 GOALS | 2~
+BEBETO | BEBETO | 7 | br | FW | 1964 | flamengo vasco depor sevilla | WORLD CHAMPION IN 1994 | INVENTED THE BABY CELEBRATION | 2~
+ADRIANO | ADRIANO | 10 | br:inter | FW | 1982 | flamengo inter fiorentina parma inter roma corinthians | THE EMPEROR OF MILAN | 99 SHOT POWER IN PES 6 | 1~
+MARCELO | MARCELO | 12 | br | DF | 1988 | fluminense real olympiacos | 25 TROPHIES WITH REAL MADRID | 5 CHAMPIONS LEAGUES AS A LEFT-BACK | 1
+THIAGO SILVA | T. SILVA | 3 | br | DF | 1984 | fluminense milan psg chelsea fluminense | CHAMPIONS LEAGUE WINNER AT 36 | STILL PLAYING AFTER 40 | 1*~
+DAVID LUIZ | D. LUIZ | 4 | br | DF | 1987 | benfica chelsea psg chelsea arsenal flamengo | CHAMPIONS LEAGUE WITH CHELSEA IN 2012 | A HUGE FREE KICK V COLOMBIA IN 2014 | 1*~
+CASEMIRO | CASEMIRO | 5 | br | MF | 1992 | saopaulo real porto real manutd | 5 CHAMPIONS LEAGUES WITH REAL MADRID | KROOS, MODRIC AND... | 1*
+PHILIPPE COUTINHO | COUTINHO | 11 | br | MF | 1992 | vasco inter -espanyol liverpool barca bayern villa | SCORED TWICE IN BAYERN'S 8-2 | COST BARCELONA OVER 120 MILLION | 1*~
+VINICIUS JUNIOR | VINI JR | 7 | br:real | FW | 2000 | flamengo real | WINNING GOAL IN THE 2022 EUROPEAN FINAL | LEFT FLAMENGO FOR MADRID AT 18 | 1*
+RODRYGO | RODRYGO | 11 | br:real | FW | 2001 | santos real | 2 GOALS IN 90 SECONDS V MAN CITY | 90TH AND 91ST MINUTE, MAY 2022 | 1*
+GABRIEL JESUS | G. JESUS | 9 | br | FW | 1997 | palmeiras mancity arsenal | 4 PREMIER LEAGUES WITH MAN CITY | PAINTED THE STREETS FOR THE 2014 WORLD CUP | 2*
+ROBERTO FIRMINO | FIRMINO | 9 | br:liverpool | FW | 1991 | hoffenheim liverpool alahli alsadd | PREMIER LEAGUE AND CHAMPIONS LEAGUE | THE KING OF THE NO-LOOK GOAL | 1*~
+ALISSON | ALISSON | 1 | br | GK | 1992 | internacional roma liverpool | A HEADER IN THE 95TH MINUTE IN 2021 | A GOALKEEPER WHO SCORED A WINNER | 1*
+EDERSON | EDERSON | 31 | br:mancity | GK | 1993 | benfica mancity fenerbahce | 6 PREMIER LEAGUES WITH MAN CITY | A GOALKEEPER WHO PASSES LIKE A NUMBER 10 | 1*~
+RAPHINHA | RAPHINHA | 11 | br | FW | 1996 | sporting rennes leeds barca | 13 GOALS IN ONE CHAMPIONS LEAGUE | CROSSED THE PITCH ON BOTH KNEES IN 2022 | 1*~
+RICHARLISON | RICHARLISON | 9 | br | FW | 1997 | fluminense watford everton spurs | BEST GOAL OF THE 2022 WORLD CUP | THE PIGEON DANCE | 1*~
+HULK | HULK | 7 | br | FW | 1986 | kawasaki porto zenit sipg atleticomg | REAL NAME: GIVANILDO | NAMED LIKE A GREEN SUPERHERO | 2*~
+WILLIAN | WILLIAN | 22 | br:chelsea | MF | 1988 | corinthians shakhtar anzhi chelsea arsenal corinthians fulham -olympiacos -gremio | 2 PREMIER LEAGUES WITH CHELSEA | MEDICAL AT SPURS, SIGNED FOR CHELSEA | 1*
+OSCAR | OSCAR | 11 | br | MF | 1991 | internacional chelsea sipg saopaulo | BRAZIL'S ONLY GOAL IN THE 1-7 | LEFT LONDON FOR CHINA AT 25 | 2
+LUCAS MOURA | LUCAS | 27 | br:spurs | FW | 1992 | saopaulo psg spurs saopaulo | HAT-TRICK IN AMSTERDAM IN 2019 | LAST-SECOND GOAL TO REACH A FINAL | 1*
+NEYMAR | NEYMAR | 10 | br | FW | 1992 | santos barca psg alhilal santos | THE RECORD TRANSFER: 222 MILLION | OLYMPIC CHAMPION IN RIO IN 2016 | 1*
+PELE | PELE | 10 | br | FW | 1940 | santos | THE ONLY PLAYER WITH 3 WORLD CUPS | WORLD CHAMPION AT 17 | 1~
+ZICO | ZICO | 10 | br | MF | 1953 | flamengo udinese kashima | CALLED THE WHITE PELE | A LEGEND IN RIO AND IN JAPAN | 2~
+SOCRATES | SOCRATES | 8 | br | MF | 1954 | corinthians fiorentina flamengo santos | CAPTAIN OF BRAZIL 1982 | A FOOTBALLER AND A DOCTOR | 2~
+LUCIO | LUCIO | 3 | br | DF | 1978 | internacional leverkusen bayern inter juve saopaulo | TREBLE WITH INTER IN 2010 | WORLD CHAMPION IN 2002 | 3~
+MAICON | MAICON | 2 | br | DF | 1981 | cruzeiro monaco inter mancity roma | TREBLE WITH INTER IN 2010 | A GOAL FROM NO ANGLE V NORTH KOREA | 2~
+DIDA | DIDA | 1 | br:milan | GK | 1973 | cruzeiro corinthians milan gremio internacional | 3 PENALTIES SAVED IN THE 2003 FINAL | 2 CHAMPIONS LEAGUES WITH MILAN | 3~
+JUNINHO | JUNINHO | 8 | br:lyon | MF | 1975 | vasco lyon vasco redbulls | 7 FRENCH TITLES IN A ROW | THE KING OF FREE KICKS | 2~
+GILBERTO SILVA | GILBERTO | 19 | br:arsenal | MF | 1976 | atleticomg arsenal panathinaikos gremio | WORLD CHAMPION AND INVINCIBLE | NICKNAMED THE INVISIBLE WALL | 3~
+LIONEL MESSI | MESSI | 10 | ar | FW | 1987 | barca psg miami | 8 BALLONS D'OR | A FIRST CONTRACT ON A PAPER NAPKIN | 1*
+DIEGO MARADONA | MARADONA | 10 | ar | MF | 1960 | argentinos boca barca napoli sevilla newells boca | THE HAND OF GOD, 1986 | SCORED THE GOAL OF THE CENTURY | 1
+GABRIEL BATISTUTA | BATISTUTA | 9 | ar | FW | 1969 | newells river boca fiorentina roma inter | A HAT-TRICK AT 2 WORLD CUPS IN A ROW | THE KING OF FLORENCE | 1~
+HERNAN CRESPO | CRESPO | 9 | ar | FW | 1975 | river parma lazio inter chelsea milan genoa | 2 GOALS IN THE 2005 ISTANBUL FINAL | MOST EXPENSIVE PLAYER IN THE WORLD IN 2000 | 2
+JUAN ROMAN RIQUELME | RIQUELME | 10 | ar | MF | 1978 | boca barca villarreal boca argentinos | 3 COPAS LIBERTADORES WITH BOCA | MISSED A PENALTY IN THE 2006 SEMI-FINAL | 2
+JUAN SEBASTIAN VERON | VERON | 11 | ar | MF | 1975 | estudiantes boca sampdoria parma lazio manutd chelsea -inter | NICKNAMED THE LITTLE WITCH | COST MAN UNITED £28M IN 2001 | 2
+JAVIER ZANETTI | ZANETTI | 4 | ar:inter | DF | 1973 | inter | 858 MATCHES FOR INTER | CAPTAIN OF THE 2010 TREBLE | 1~
+CARLOS TEVEZ | TEVEZ | 11 | ar | FW | 1984 | boca corinthians westham manutd mancity juve shenhua | PLAYED FOR BOTH MANCHESTER CLUBS | "WELCOME TO MANCHESTER" | 1
+SERGIO AGUERO | AGUERO | 10 | ar:mancity | FW | 1988 | independiente atleti mancity barca | THE 93:20 GOAL | WON THE LEAGUE WITH THE LAST KICK | 1
+GONZALO HIGUAIN | HIGUAIN | 9 | ar | FW | 1987 | river real napoli juve milan chelsea miami | 36 SERIE A GOALS IN ONE SEASON | A HUGE CHANCE MISSED IN THE 2014 FINAL | 1
+ANGEL DI MARIA | DI MARIA | 11 | ar | FW | 1988 | rosario benfica real manutd psg juve benfica | SCORED IN THE 2022 WORLD CUP FINAL | A HEART WITH BOTH HANDS AFTER A GOAL | 1*
+JAVIER MASCHERANO | MASCHERANO | 14 | ar | MF | 1984 | river corinthians westham liverpool barca estudiantes | 2 CHAMPIONS LEAGUES WITH BARCELONA | "TODAY YOU BECOME A HERO" | 1~
+DIEGO MILITO | MILITO | 22 | ar:inter | FW | 1979 | racing genoa zaragoza genoa inter racing | 2 GOALS IN THE 2010 EUROPEAN FINAL | SCORED THE GOALS OF A TREBLE | 2
+ESTEBAN CAMBIASSO | CAMBIASSO | 19 | ar:inter | MF | 1980 | independiente river real inter leicester olympiacos | TREBLE WITH INTER IN 2010 | FINISHED THE BEST TEAM GOAL OF 2006 | 2
+PABLO AIMAR | AIMAR | 10 | ar:benfica | MF | 1979 | river valencia zaragoza benfica river | 2 SPANISH TITLES WITH VALENCIA | MESSI'S CHILDHOOD IDOL | 2~
+JAVIER SAVIOLA | SAVIOLA | 7 | ar | FW | 1981 | river barca monaco sevilla real benfica malaga -olympiacos -verona | PLAYED FOR BARCELONA AND REAL MADRID | NICKNAMED THE RABBIT | 2
+EZEQUIEL LAVEZZI | LAVEZZI | 22 | ar | FW | 1985 | sanlorenzo napoli psg | WORLD CUP FINALIST IN 2014 | THE WING OF NAPLES, THEN OF PARIS | 3~
+PAULO DYBALA | DYBALA | 21 | ar | FW | 1993 | palermo juve roma | 5 ITALIAN TITLES WITH JUVENTUS | THE MASK CELEBRATION | 1*~
+LAUTARO MARTINEZ | LAUTARO | 22 | ar | FW | 1997 | racing inter | TOP SCORER IN ITALY IN 2024 | NICKNAMED THE BULL | 1*
+JULIAN ALVAREZ | J. ALVAREZ | 9 | ar | FW | 2000 | river mancity atleti | WORLD CUP AND TREBLE IN ONE SEASON | NICKNAMED THE SPIDER | 1*
+EMILIANO MARTINEZ | E. MARTINEZ | 23 | ar | GK | 1992 | arsenal getafe reading villa | THE SAVE OF THE 2022 WORLD CUP FINAL | DANCES IN PENALTY SHOOT-OUTS | 1*~
+ENZO FERNANDEZ | ENZO | 24 | ar | MF | 2001 | river benfica chelsea | BEST YOUNG PLAYER OF THE 2022 WORLD CUP | COST CHELSEA £107M | 1*~
+ALEXIS MAC ALLISTER | MAC ALLISTER | 20 | ar | MF | 1998 | argentinos boca brighton liverpool | ASSIST IN THE 2022 WORLD CUP FINAL | A FATHER WHO PLAYED WITH MARADONA | 1*
+RODRIGO DE PAUL | DE PAUL | 7 | ar | MF | 1994 | racing valencia udinese atleti miami | WORLD CHAMPION IN 2022 | CALLED MESSI'S BODYGUARD | 2*
+MAURO ICARDI | ICARDI | 9 | ar:inter | FW | 1993 | sampdoria inter psg galatasaray | TWICE TOP SCORER OF SERIE A | FROM ROSARIO TO ISTANBUL | 2*
+MARTIN PALERMO | PALERMO | 18 | ar | FW | 1973 | estudiantes boca villarreal betis boca | BOCA'S ALL-TIME TOP SCORER | MISSED 3 PENALTIES IN ONE MATCH | 3~
+DIEGO SIMEONE | SIMEONE | 8 | ar | MF | 1970 | velez pisa sevilla atleti inter lazio racing | COACHED ATLETICO FOR MORE THAN 10 YEARS | INVOLVED IN BECKHAM'S RED CARD IN 1998 | 2
+JAVIER PASTORE | PASTORE | 27 | ar:psg | MF | 1989 | palermo psg roma | A MAGIC GOAL V CHELSEA IN 2014 | PSG'S FIRST BIG SIGNING IN 2011 | 3~
+FERNANDO REDONDO | REDONDO | 6 | ar:real | MF | 1969 | argentinos tenerife real milan | 2 CHAMPIONS LEAGUES WITH REAL MADRID | THE BACKHEEL OF OLD TRAFFORD | 3
+NICOLAS OTAMENDI | OTAMENDI | 19 | ar | DF | 1988 | velez porto atleticomg valencia mancity benfica | WORLD CHAMPION AT 34 | NICKNAMED THE GENERAL | 2*
+CRISTIANO RONALDO | RONALDO | 7 | pt | FW | 1985 | sporting manutd real juve manutd alnassr | 5 BALLONS D'OR | "SIUUU!" | 1*
+LUIS FIGO | FIGO | 7 | pt | MF | 1972 | sporting barca real inter | BALLON D'OR 2000 | THE MOST HATED TRANSFER IN SPAIN | 1
+RUI COSTA | RUI COSTA | 10 | pt | MF | 1972 | benfica fiorentina milan benfica | CHAMPIONS LEAGUE WITH MILAN IN 2003 | BECAME PRESIDENT OF BENFICA | 2~
+DECO | DECO | 20 | pt | MF | 1977 | porto barca chelsea fluminense | CHAMPIONS LEAGUE WITH PORTO AND BARCA | BORN IN BRAZIL, PLAYED FOR PORTUGAL | 2~
+PEPE | PEPE | 3 | pt | DF | 1983 | maritimo porto real besiktas porto | THE OLDEST PLAYER AT A EURO: 41 | A DEFENDER BORN IN BRAZIL | 1
+RICARDO QUARESMA | QUARESMA | 20 | pt | FW | 1983 | sporting barca porto inter chelsea besiktas | EUROPEAN CHAMPION IN 2016 | THE KING OF THE TRIVELA | 1~
+NANI | NANI | 17 | pt | FW | 1986 | sporting manutd fenerbahce valencia lazio orlando venezia | EUROPEAN CHAMPION IN 2016 | A BACKFLIP AFTER EACH GOAL | 1~
+BRUNO FERNANDES | B. FERNANDES | 8 | pt | MF | 1994 | udinese sampdoria sporting manutd | 2 GOALS V URUGUAY AT THE 2022 WORLD CUP | A LITTLE JUMP BEFORE EACH PENALTY | 1*~
+BERNARDO SILVA | BERNARDO | 20 | pt:mancity | MF | 1994 | benfica monaco mancity | 6 PREMIER LEAGUES WITH MAN CITY | FROM MONACO TO MANCHESTER IN 2017 | 1*
+RUBEN DIAS | R. DIAS | 4 | pt | DF | 1997 | benfica mancity | BEST PLAYER IN ENGLAND IN 2021 | TREBLE IN 2023 | 1*
+JOAO FELIX | JOAO FELIX | 11 | pt | FW | 1999 | benfica atleti chelsea barca milan alnassr | SOLD FOR 126 MILLION | THE MOST EXPENSIVE 19-YEAR-OLD OF 2019 | 1*
+RAFAEL LEAO | R. LEAO | 10 | pt:milan | FW | 1999 | sporting lille milan | BEST PLAYER OF SERIE A IN 2022 | SCORED AFTER 6 SECONDS IN SERIE A | 1*
+JOAO CANCELO | CANCELO | 20 | pt | DF | 1994 | benfica valencia inter juve mancity bayern barca -alhilal | CHAMPION IN ITALY, ENGLAND AND GERMANY | A FULL-BACK WITH MORE THAN 7 CLUBS | 2*
+VITINHA | VITINHA | 17 | pt:psg | MF | 2000 | porto wolves psg | 3RD IN THE 2025 BALLON D'OR | A LOAN AT WOLVES BEFORE THE GLORY | 1*
+JOAO NEVES | J. NEVES | 87 | pt:psg | MF | 2004 | benfica psg | CHAMPIONS LEAGUE WINNER IN 2025 | WEARS NUMBER 87 | 2*
+RICARDO CARVALHO | CARVALHO | 6 | pt:chelsea | DF | 1978 | porto chelsea real monaco | EUROPEAN CHAMPION AT 38 | FOLLOWED MOURINHO TO 3 CLUBS | 2~
+EUSEBIO | EUSEBIO | 13 | pt | FW | 1942 | benfica | 9 GOALS AT THE 1966 WORLD CUP | NICKNAMED THE BLACK PANTHER | 2~
+PAULETA | PAULETA | 9 | pt | FW | 1973 | depor bordeaux psg | NEVER PLAYED IN PORTUGAL'S TOP LEAGUE | CELEBRATED LIKE AN EAGLE | 3~
+XAVI | XAVI | 8 | es | MF | 1980 | barca alsadd | 4 CHAMPIONS LEAGUES WITH BARCELONA | THE BRAIN OF TIKI-TAKA | 1
+ANDRES INIESTA | INIESTA | 6 | es | MF | 1984 | barca vissel | WINNING GOAL IN THE 2010 WORLD CUP FINAL | A 116TH-MINUTE GOAL IN JOHANNESBURG | 1~
+CARLES PUYOL | PUYOL | 5 | es | DF | 1978 | barca | ONE CLUB FOR A WHOLE CAREER | THE HEADER THAT BEAT GERMANY IN 2010 | 1
+IKER CASILLAS | CASILLAS | 1 | es | GK | 1981 | real porto | CAPTAIN OF THE 2010 WORLD CHAMPIONS | STOPPED ROBBEN WITH ONE FOOT | 1
+RAUL | RAUL | 7 | es:real | FW | 1977 | real schalke alsadd | 3 CHAMPIONS LEAGUES WITH REAL MADRID | KISSED A RING AFTER EACH GOAL | 1~
+FERNANDO TORRES | TORRES | 9 | es | FW | 1984 | atleti liverpool chelsea milan atleti | WINNING GOAL IN THE EURO 2008 FINAL | NICKNAMED THE KID | 1~
+DAVID VILLA | VILLA | 7 | es | FW | 1981 | gijon zaragoza valencia barca atleti nycfc vissel | SPAIN'S RECORD SCORER: 59 GOALS | 5 GOALS AT THE 2010 WORLD CUP | 1~
+CESC FABREGAS | FABREGAS | 10 | es | MF | 1987 | arsenal barca chelsea monaco como | THE PASS BEFORE THE 2010 WINNING GOAL | THREW A PIZZA IN A TUNNEL IN 2004 | 1
+XABI ALONSO | X. ALONSO | 14 | es | MF | 1981 | sociedad liverpool real bayern | SCORED IN THE MIRACLE OF ISTANBUL | CHAMPION OF GERMANY AS A COACH IN 2024 | 1~
+SERGIO RAMOS | RAMOS | 4 | es:real | DF | 1986 | sevilla real psg sevilla | THE 92:48 HEADER | A DEFENDER WITH MORE THAN 100 GOALS | 1*~
+GERARD PIQUE | PIQUE | 3 | es | DF | 1987 | manutd zaragoza barca | CHAMPIONS LEAGUE 2008 AND 2009, 2 CLUBS | FOUNDED THE KINGS LEAGUE | 1
+DAVID SILVA | SILVA | 21 | es | MF | 1986 | celta valencia mancity sociedad | 4 PREMIER LEAGUES WITH MAN CITY | NICKNAMED MERLIN | 1~
+JUAN MATA | MATA | 13 | es | MF | 1988 | valencia chelsea manutd galatasaray vissel | WORLD CUP, EURO, CHAMPIONS LEAGUE | FROM CHELSEA TO UNITED IN 2014 | 2~
+SANTI CAZORLA | CAZORLA | 19 | es:arsenal | MF | 1984 | villarreal malaga arsenal villarreal alsadd oviedo | BACK AT OVIEDO AT 38 | CORNERS WITH BOTH FEET | 2*~
+THIAGO ALCANTARA | THIAGO | 6 | es:bayern | MF | 1991 | barca bayern liverpool | 7 GERMAN TITLES IN A ROW | THE CHILD OF A BRAZILIAN WORLD CHAMPION | 2
+ISCO | ISCO | 22 | es | MF | 1992 | valencia malaga real sevilla betis | 5 CHAMPIONS LEAGUES WITH REAL MADRID | FROM MALAGA TO MADRID IN 2013 | 2*
+MARCO ASENSIO | ASENSIO | 10 | es | MF | 1996 | mallorca espanyol real psg villa fenerbahce | SCORED IN THE 2017 EUROPEAN FINAL | NAMED AFTER MARCO VAN BASTEN | 2*
+JORDI ALBA | JORDI ALBA | 18 | es | DF | 1989 | valencia barca miami | SCORED IN THE EURO 2012 FINAL | THE BEST PARTNER OF MESSI ON THE LEFT | 1~
+SERGIO BUSQUETS | BUSQUETS | 5 | es | MF | 1988 | barca miami | WORLD CUP, EURO, 3 CHAMPIONS LEAGUES | XAVI, INIESTA AND... | 1
+PEDRO | PEDRO | 7 | es:barca | FW | 1987 | barca chelsea roma lazio | SCORED IN THE ROME DERBY FOR BOTH SIDES | SCORED IN 6 COMPETITIONS IN 2009 | 2*
+PEPE REINA | REINA | 23 | es | GK | 1982 | barca villarreal liverpool napoli bayern milan lazio -villa -como | WORLD CHAMPION IN 2010 | THE KING OF SPAIN'S TITLE PARTIES | 2
+DAVID DE GEA | DE GEA | 1 | es:manutd | GK | 1990 | atleti manutd fiorentina | 12 YEARS AT MANCHESTER UNITED | A SLOW FAX STOPPED A MOVE TO MADRID | 1*
+VICTOR VALDES | VALDES | 1 | es:barca | GK | 1982 | barca manutd standard middlesbrough | 3 CHAMPIONS LEAGUES WITH BARCELONA | 5 ZAMORA TROPHIES | 2
+NICO WILLIAMS | WILLIAMS JR | 10 | es:athletic | FW | 2002 | athletic | SCORED IN THE EURO 2024 FINAL | A BROTHER PLAYS FOR GHANA | 1*
+DANI OLMO | OLMO | 20 | es:barca | MF | 1998 | dinamozagreb leipzig barca | JOINT TOP SCORER OF EURO 2024 | LEFT BARCELONA AT 16, CAME BACK AT 26 | 2*
+FERRAN TORRES | F. TORRES | 7 | es:barca | FW | 2000 | valencia mancity barca | HAT-TRICK V GERMANY IN 2020 | FROM MANCHESTER TO BARCELONA IN 2022 | 2*
+FERNANDO MORIENTES | MORIENTES | 9 | es | FW | 1976 | zaragoza real monaco liverpool valencia om | TOP SCORER OF THE 2004 CHAMPIONS LEAGUE | KNOCKED OUT REAL MADRID WHILE ON LOAN | 2~
+GAIZKA MENDIETA | MENDIETA | 6 | es:valencia | MF | 1974 | valencia lazio barca middlesbrough | 2 EUROPEAN FINALS IN A ROW | CAPTAIN OF THE GREAT VALENCIA | 3~
+LUIS ENRIQUE | LUIS ENRIQUE | 21 | es:barca | MF | 1970 | gijon real barca | TREBLES AS A COACH IN 2015 AND 2025 | FROM REAL MADRID TO BARCELONA | 1
+PEP GUARDIOLA | GUARDIOLA | 4 | es:barca | MF | 1971 | barca brescia roma | TREBLES AS A COACH IN 2009 AND 2023 | PLAYED WITH ROBERTO BAGGIO AT BRESCIA | 1~
+LAMINE YAMAL | LAMINE YAMAL | 10 | es:barca | FW | 2007 | barca | THE YOUNGEST SCORER AT A EURO | EUROPEAN CHAMPION THE DAY AFTER TURNING 17 | 1*
+PEDRI | PEDRI | 8 | es:barca | MF | 2002 | laspalmas barca | BEST YOUNG PLAYER OF EURO 2020 | FROM THE CANARY ISLANDS TO BARCELONA | 1*
+GAVI | GAVI | 6 | es:barca | MF | 2004 | barca | SCORED AT A WORLD CUP AT 18 | PLAYS WITH UNTIED LACES | 1*
+RODRI | RODRI | 16 | es:mancity | MF | 1996 | villarreal atleti mancity | BALLON D'OR 2024 | WINNING GOAL IN THE 2023 EUROPEAN FINAL | 1*
+ALVARO MORATA | MORATA | 7 | es | FW | 1992 | real juve chelsea atleti milan galatasaray como | CAPTAIN OF THE EURO 2024 WINNERS | TRANSFERS WORTH MORE THAN 200 MILLION | 1*
+DIEGO COSTA | DIEGO COSTA | 19 | es | FW | 1988 | rayo atleti chelsea atleti atleticomg wolves botafogo -celta -albacete -braga -gremio | 2 PREMIER LEAGUES WITH CHELSEA | PLAYED FOR BRAZIL, THEN FOR SPAIN | 1~
+DANI CARVAJAL | CARVAJAL | 2 | es:real | DF | 1992 | leverkusen real | 6 CHAMPIONS LEAGUES | A HEADER IN THE 2024 EUROPEAN FINAL | 1*
+EMILIO BUTRAGUENO | BUTRAGUENO | 9 | es | FW | 1963 | real | 4 GOALS V DENMARK AT THE 1986 WORLD CUP | NICKNAMED THE VULTURE | 3~
+MIKEL MERINO | MERINO | 23 | es:arsenal | MF | 1996 | dortmund newcastle sociedad arsenal | 119TH-MINUTE WINNER V GERMANY IN 2024 | A MIDFIELDER USED AS A STRIKER | 2*~
+MARC CUCURELLA | CUCURELLA | 3 | es:chelsea | DF | 1998 | getafe brighton chelsea | ASSIST FOR THE EURO 2024 WINNING GOAL | THE BIGGEST HAIR IN THE PREMIER LEAGUE | 1*~
+PAOLO MALDINI | MALDINI | 3 | it | DF | 1968 | milan | 5 CHAMPIONS LEAGUES, ONE CLUB | 25 SEASONS IN THE SAME SHIRT | 1
+ANDREA PIRLO | PIRLO | 21 | it | MF | 1979 | brescia inter milan juve nycfc | WORLD CHAMPION IN 2006 | A PANENKA V ENGLAND AT EURO 2012 | 1~
+FRANCESCO TOTTI | TOTTI | 10 | it | FW | 1976 | roma | 25 SEASONS WITH ROMA | A SELFIE AFTER A DERBY GOAL | 1
+ALESSANDRO DEL PIERO | DEL PIERO | 10 | it:juve | FW | 1974 | padova juve sydney | JUVENTUS' ALL-TIME TOP SCORER | LAST GOAL OF THE 2006 SEMI-FINAL | 1~
+GIANLUIGI BUFFON | BUFFON | 1 | it | GK | 1978 | parma juve psg juve parma | 2 GOALS CONCEDED AT THE 2006 WORLD CUP | NEVER WON THE CHAMPIONS LEAGUE | 1
+ROBERTO BAGGIO | BAGGIO | 10 | it | FW | 1967 | vicenza fiorentina juve milan bologna inter brescia | BALLON D'OR 1993 | THE LAST PENALTY OF THE 1994 FINAL | 1
+FILIPPO INZAGHI | INZAGHI | 9 | it:milan | FW | 1973 | piacenza parma atalanta juve milan | 2 GOALS IN THE 2007 EUROPEAN FINAL | "BORN OFFSIDE" | 1~
+CHRISTIAN VIERI | VIERI | 21 | it | FW | 1973 | -torino atalanta juve atleti lazio inter milan monaco -sampdoria -fiorentina | 9 GOALS IN 2 WORLD CUPS | GREW UP IN AUSTRALIA | 2~
+FABIO CANNAVARO | CANNAVARO | 5 | it | DF | 1973 | napoli parma inter juve real juve | BALLON D'OR 2006 | A DEFENDER WHO WON THE BALLON D'OR | 1~
+ALESSANDRO NESTA | NESTA | 13 | it | DF | 1976 | lazio milan montreal | 2 CHAMPIONS LEAGUES WITH MILAN | LEFT LAZIO FOR MILAN IN 2002 | 2~
+GENNARO GATTUSO | GATTUSO | 8 | it | MF | 1978 | perugia rangers salernitana milan | WORLD CHAMPION IN 2006 | "SOMETIMES MAYBE GOOD..." | 1~
+DANIELE DE ROSSI | DE ROSSI | 16 | it:roma | MF | 1983 | roma boca | WORLD CHAMPION IN 2006 | LEFT ROME FOR BUENOS AIRES | 2
+MARIO BALOTELLI | BALOTELLI | 9 | it | FW | 1990 | inter mancity milan liverpool nice om brescia | 2 GOALS V GERMANY AT EURO 2012 | "WHY ALWAYS ME?" | 1*~
+ANTONIO CASSANO | CASSANO | 99 | it:milan | FW | 1982 | bari roma real sampdoria milan inter parma | LEFT ROMA FOR REAL MADRID IN 2006 | THE GENIUS OF BARI | 2~
+LUCA TONI | TONI | 9 | it | FW | 1977 | palermo fiorentina bayern roma genoa juve verona | TOP SCORER OF SERIE A AT 38 | TURNS A HAND NEXT TO THE EAR | 2~
+GIORGIO CHIELLINI | CHIELLINI | 3 | it | DF | 1984 | fiorentina juve lafc | 9 ITALIAN TITLES IN A ROW | BITTEN AT THE 2014 WORLD CUP | 1~
+LEONARDO BONUCCI | BONUCCI | 19 | it | DF | 1987 | -inter bari juve milan juve union fenerbahce | SCORED IN THE EURO 2020 FINAL | LEFT JUVENTUS AND CAME BACK A YEAR LATER | 2~
+MARCO VERRATTI | VERRATTI | 6 | it:psg | MF | 1992 | pescara psg | 9 FRENCH TITLES WITH PSG | NEVER PLAYED IN SERIE A | 2*~
+CIRO IMMOBILE | IMMOBILE | 17 | it:lazio | FW | 1990 | pescara genoa torino dortmund sevilla lazio besiktas -bologna -juve | 36 SERIE A GOALS IN ONE SEASON | LAZIO'S ALL-TIME TOP SCORER | 2*~
+GIANLUIGI DONNARUMMA | DONNARUMMA | 99 | it:milan | GK | 1999 | milan psg mancity | BEST PLAYER OF EURO 2020 | SERIE A DEBUT AT 16 | 1*
+FEDERICO CHIESA | CHIESA | 14 | it | FW | 1997 | fiorentina juve liverpool | EUROPEAN CHAMPION IN 2021 | A FATHER WHO ALSO SCORED FOR ITALY | 2*
+SANDRO TONALI | TONALI | 8 | it:newcastle | MF | 2000 | brescia milan newcastle | CHAMPION OF ITALY IN 2022 | COMPARED TO PIRLO AT 18 | 2*
+JORGINHO | JORGINHO | 5 | it:chelsea | MF | 1991 | verona napoli chelsea arsenal flamengo | CHAMPIONS LEAGUE AND EURO IN 2021 | A HOP BEFORE EACH PENALTY | 1*~
+LORENZO INSIGNE | INSIGNE | 24 | it:napoli | FW | 1991 | pescara napoli toronto | EUROPEAN CHAMPION IN 2021 | THE CURLING SHOT CALLED TIRAGGIRO | 2*~
+MARCO MATERAZZI | MATERAZZI | 23 | it | DF | 1973 | perugia everton perugia inter | SCORED IN THE 2006 WORLD CUP FINAL | TOOK A FAMOUS HEADBUTT | 1~
+FABIO QUAGLIARELLA | QUAGLIARELLA | 27 | it:sampdoria | FW | 1983 | udinese napoli juve torino sampdoria | TOP SCORER OF SERIE A AT 36 | ONLY SCORED BEAUTIFUL GOALS | 3~
+ANTONIO DI NATALE | DI NATALE | 10 | it:udinese | FW | 1977 | udinese | TWICE TOP SCORER OF SERIE A | SAID NO TO JUVENTUS IN 2010 | 3~
+FRANCO BARESI | BARESI | 6 | it:milan | DF | 1960 | milan | MILAN RETIRED THE NUMBER 6 | 20 SEASONS WITH MILAN | 3
+DINO ZOFF | ZOFF | 1 | it | GK | 1942 | udinese napoli juve | WORLD CHAMPION AT 40 | CAPTAIN OF ITALY IN 1982 | 2~
+PAOLO ROSSI | ROSSI | 20 | it | FW | 1956 | vicenza perugia juve milan verona | TOP SCORER OF THE 1982 WORLD CUP | HAT-TRICK V BRAZIL IN 1982 | 3~
+GIANFRANCO ZOLA | ZOLA | 25 | it:chelsea | FW | 1966 | napoli parma chelsea cagliari | CHELSEA'S MAGIC NUMBER 25 | LEARNED FREE KICKS NEXT TO MARADONA | 2~
+GIANLUCA ZAMBROTTA | ZAMBROTTA | 19 | it | DF | 1977 | como bari juve barca milan | WORLD CHAMPION IN 2006 | LONG-RANGE GOAL V UKRAINE IN 2006 | 3~
+FABIO GROSSO | GROSSO | 3 | it | DF | 1977 | perugia palermo inter lyon juve | THE LAST PENALTY OF THE 2006 FINAL | A 119TH-MINUTE GOAL V GERMANY | 2~
+NICOLO BARELLA | BARELLA | 23 | it:inter | MF | 1997 | cagliari como inter | EUROPEAN CHAMPION IN 2021 | FROM SARDINIA TO THE SAN SIRO | 2*
+OLIVER KAHN | KAHN | 1 | de | GK | 1969 | karlsruhe bayern | BEST PLAYER OF THE 2002 WORLD CUP | NICKNAMED THE TITAN | 1
+MICHAEL BALLACK | BALLACK | 13 | de | MF | 1976 | kaiserslautern leverkusen bayern chelsea leverkusen | 2ND IN 4 COMPETITIONS IN 2002 | SUSPENDED FOR THE 2002 WORLD CUP FINAL | 1~
+MIROSLAV KLOSE | KLOSE | 11 | de | FW | 1978 | kaiserslautern bremen bayern lazio | 16 WORLD CUP GOALS | A SOMERSAULT AFTER EACH GOAL | 1~
+BASTIAN SCHWEINSTEIGER | SCHWEINSTEIGER | 7 | de | MF | 1984 | bayern manutd chicago | 8 GERMAN TITLES | PLAYED THE 2014 FINAL WITH A CUT FACE | 1
+PHILIPP LAHM | LAHM | 16 | de | DF | 1983 | bayern stuttgart bayern | CAPTAIN OF THE 2014 WORLD CHAMPIONS | FIRST GOAL OF THE 2006 WORLD CUP | 1
+MESUT OZIL | OZIL | 8 | de | MF | 1988 | schalke bremen real arsenal fenerbahce basaksehir | WORLD CHAMPION IN 2014 | THE KING OF ASSISTS | 1
+TONI KROOS | KROOS | 8 | de:real | MF | 1990 | bayern leverkusen bayern real | 6 CHAMPIONS LEAGUES | WHITE BOOTS UNTIL THE LAST MATCH | 1
+THOMAS MULLER | MULLER | 13 | de | FW | 1989 | bayern vancouver | 13 GERMAN TITLES | CALLS IT "RAUMDEUTER" | 1*
+MANUEL NEUER | NEUER | 1 | de | GK | 1986 | schalke bayern | BEST GOALKEEPER OF THE 2014 WORLD CUP | THE SWEEPER-KEEPER | 1*
+LUKAS PODOLSKI | PODOLSKI | 10 | de | FW | 1985 | koln bayern koln arsenal inter galatasaray vissel -antalyaspor | 130 MATCHES FOR GERMANY | OWNS KEBAB SHOPS IN COLOGNE | 1*~
+MARCO REUS | REUS | 11 | de:dortmund | FW | 1989 | gladbach dortmund lagalaxy | 12 SEASONS AT DORTMUND | INJURED DAYS BEFORE THE 2014 WORLD CUP | 1*~
+MARIO GOTZE | GOTZE | 19 | de | MF | 1992 | dortmund bayern dortmund psv frankfurt | THE GOAL THAT WON THE 2014 WORLD CUP | "SHOW THEM YOU ARE BETTER THAN MESSI" | 1*
+MATS HUMMELS | HUMMELS | 5 | de | DF | 1988 | bayern dortmund bayern dortmund roma | WORLD CHAMPION IN 2014 | THE HEADER THAT BEAT FRANCE IN 2014 | 2
+ILKAY GUNDOGAN | GUNDOGAN | 8 | de:mancity | MF | 1990 | nuremberg dortmund mancity barca mancity galatasaray | CAPTAIN OF THE 2023 TREBLE | A CUP FINAL GOAL AFTER 12 SECONDS | 1*
+JOSHUA KIMMICH | KIMMICH | 6 | de | MF | 1995 | leipzig -stuttgart bayern | THE WINNING CROSS IN THE 2020 FINAL | RIGHT-BACK, THEN MIDFIELD BOSS | 1*
+JAMAL MUSIALA | MUSIALA | 10 | de | MF | 2003 | bayern | JOINT TOP SCORER OF EURO 2024 | PLAYED FOR ENGLAND'S YOUTH TEAMS | 1*
+FLORIAN WIRTZ | WIRTZ | 10 | de:leverkusen | MF | 2003 | leverkusen liverpool | UNBEATEN CHAMPION OF GERMANY IN 2024 | COST LIVERPOOL OVER £100M | 1*
+KAI HAVERTZ | HAVERTZ | 7 | de | FW | 1999 | leverkusen chelsea arsenal | WINNING GOAL IN THE 2021 EUROPEAN FINAL | FROM CHELSEA TO ARSENAL IN 2023 | 1*
+ANTONIO RUDIGER | RUDIGER | 2 | de | DF | 1993 | stuttgart roma chelsea real | CHAMPIONS LEAGUE WITH 2 CLUBS | RUNS WITH HIGH KNEES | 1*
+MARC-ANDRE TER STEGEN | TER STEGEN | 1 | de:barca | GK | 1992 | gladbach barca | TREBLE WITH BARCELONA IN 2015 | WAITED YEARS BEHIND NEUER | 1*~
+SAMI KHEDIRA | KHEDIRA | 6 | de | MF | 1987 | stuttgart real juve hertha | SCORED IN THE 7-1 V BRAZIL | WORLD CHAMPION IN 2014 | 2
+JENS LEHMANN | LEHMANN | 1 | de | GK | 1969 | schalke milan dortmund arsenal stuttgart | GOALKEEPER OF THE INVINCIBLES | A NOTE HIDDEN IN A SOCK IN 2006 | 2
+JURGEN KLINSMANN | KLINSMANN | 18 | de | FW | 1964 | stuttgart inter monaco spurs bayern sampdoria | WORLD CHAMPION IN 1990 | DIVED ON THE GRASS TO CELEBRATE | 2~
+LOTHAR MATTHAUS | MATTHAUS | 10 | de | MF | 1961 | gladbach bayern inter bayern redbulls | BALLON D'OR 1990 | PLAYED AT 5 WORLD CUPS | 2
+GERD MULLER | G. MULLER | 13 | de | FW | 1945 | bayern | 14 GOALS IN 2 WORLD CUPS | NICKNAMED THE BOMBER | 2~
+FRANZ BECKENBAUER | BECKENBAUER | 5 | de | DF | 1945 | bayern hamburg | WORLD CHAMPION AS PLAYER AND AS COACH | NICKNAMED THE KAISER | 1~
+LEROY SANE | SANE | 10 | de:bayern | FW | 1996 | schalke mancity bayern galatasaray | CHAMPION IN ENGLAND AND GERMANY | A FATHER WHO PLAYED FOR SENEGAL | 1*
+PER MERTESACKER | MERTESACKER | 17 | de | DF | 1984 | hannover bremen arsenal | WORLD CHAMPION IN 2014 | "I WILL LIE IN AN ICE BATH FOR 3 DAYS" | 2
+EMRE CAN | CAN | 23 | de:dortmund | MF | 1994 | bayern leverkusen liverpool juve dortmund | OVERHEAD KICK AT WATFORD IN 2017 | FROM ANFIELD TO TURIN FOR FREE | 2*
+MARIO GOMEZ | GOMEZ | 33 | de:bayern | FW | 1985 | stuttgart bayern fiorentina besiktas wolfsburg stuttgart | TREBLE WITH BAYERN IN 2013 | 4 GOALS IN ONE CHAMPIONS LEAGUE MATCH | 2
+RUDI VOLLER | VOLLER | 9 | de | FW | 1960 | bremen roma om leverkusen | WORLD CHAMPION IN 1990 | CHAMPIONS LEAGUE WITH MARSEILLE IN 1993 | 3~
+ANDREAS BREHME | BREHME | 3 | de | DF | 1960 | kaiserslautern bayern inter zaragoza kaiserslautern | THE PENALTY THAT WON THE 1990 WORLD CUP | A LEFT-BACK WITH TWO GOOD FEET | 3~
+ANDRE SCHURRLE | SCHURRLE | 9 | de | FW | 1990 | mainz leverkusen chelsea wolfsburg dortmund fulham | THE PASS FOR THE 2014 WINNING GOAL | RETIRED AT 29 | 2~
+DAVID BECKHAM | BECKHAM | 7 | gb-eng | MF | 1975 | manutd real lagalaxy milan psg | THE LAST-MINUTE FREE KICK V GREECE | CO-OWNER OF INTER MIAMI | 1~
+WAYNE ROONEY | ROONEY | 10 | gb-eng:manutd | FW | 1985 | everton manutd everton dcunited derby | 253 GOALS FOR MANCHESTER UNITED | A BICYCLE KICK IN THE 2011 DERBY | 1
+STEVEN GERRARD | GERRARD | 4 | gb-eng | MF | 1980 | liverpool lagalaxy | CAPTAIN OF THE ISTANBUL MIRACLE | NEVER WON THE PREMIER LEAGUE | 1
+FRANK LAMPARD | LAMPARD | 8 | gb-eng | MF | 1978 | westham swansea chelsea mancity nycfc | 211 GOALS FOR CHELSEA | THE GHOST GOAL OF 2010 | 1
+JOHN TERRY | TERRY | 26 | gb-eng:chelsea | DF | 1980 | chelsea villa | 5 PREMIER LEAGUES WITH CHELSEA | SLIPPED IN THE 2008 SHOOT-OUT | 1~
+RIO FERDINAND | FERDINAND | 5 | gb-eng:manutd | DF | 1978 | westham leeds manutd qpr | 6 PREMIER LEAGUES WITH MAN UNITED | A RECORD MOVE FROM LEEDS IN 2002 | 1~
+PAUL SCHOLES | SCHOLES | 18 | gb-eng:manutd | MF | 1974 | manutd | 11 PREMIER LEAGUES | CAME BACK FROM RETIREMENT IN 2012 | 1
+MICHAEL OWEN | OWEN | 10 | gb-eng | FW | 1979 | liverpool real newcastle manutd stoke | BALLON D'OR 2001 | WONDER GOAL V ARGENTINA AT 18 | 1
+ALAN SHEARER | SHEARER | 9 | gb-eng | FW | 1970 | southampton blackburn newcastle | 260 PREMIER LEAGUE GOALS | ONE ARM UP AFTER EACH GOAL | 1
+ASHLEY COLE | A. COLE | 3 | gb-eng | DF | 1980 | arsenal palace chelsea roma lagalaxy derby | 7 FA CUPS, A RECORD | LEFT ARSENAL FOR CHELSEA IN 2006 | 2
+JOE COLE | J. COLE | 11 | gb-eng | MF | 1981 | westham chelsea liverpool lille westham villa coventry | THE VOLLEY V SWEDEN IN 2006 | CAPTAIN OF WEST HAM AT 21 | 2~
+HARRY KANE | KANE | 9 | gb-eng | FW | 1993 | spurs leicester norwich millwall bayern | ENGLAND'S ALL-TIME TOP SCORER | A FIRST TROPHY AT 31 | 1*~
+RAHEEM STERLING | STERLING | 7 | gb-eng:mancity | FW | 1994 | liverpool mancity chelsea arsenal | 4 PREMIER LEAGUES WITH MAN CITY | GREW UP NEXT TO WEMBLEY | 1*
+JUDE BELLINGHAM | BELLINGHAM | 5 | gb-eng:real | MF | 2003 | birmingham dortmund real | THE FIRST CLUB RETIRED THE NUMBER 22 | OVERHEAD KICK V SLOVAKIA IN 2024 | 1*
+PHIL FODEN | FODEN | 47 | gb-eng:mancity | MF | 2000 | mancity | BEST PLAYER IN ENGLAND IN 2024 | THE STOCKPORT INIESTA | 1*
+BUKAYO SAKA | SAKA | 7 | gb-eng:arsenal | FW | 2001 | arsenal | ENGLAND PLAYER OF THE YEAR TWICE | NICKNAMED STARBOY | 1*
+DECLAN RICE | RICE | 41 | gb-eng:arsenal | MF | 1999 | westham arsenal | 2 FREE KICKS V REAL MADRID IN 2025 | PLAYED FOR IRELAND BEFORE ENGLAND | 1*
+MARCUS RASHFORD | RASHFORD | 10 | gb-eng:manutd | FW | 1997 | manutd villa barca | 2 GOALS ON DEBUT AT 18 | FROM MANCHESTER TO BARCELONA IN 2025 | 1*
+JACK GREALISH | GREALISH | 10 | gb-eng:villa | MF | 1995 | villa mancity everton | THE FIRST £100M ENGLISH PLAYER | SOCKS ALWAYS DOWN | 1*~
+JADON SANCHO | SANCHO | 7 | gb-eng:dortmund | FW | 2000 | dortmund manutd dortmund chelsea villa | COST MAN UNITED £73M IN 2021 | LEFT MAN CITY'S ACADEMY AT 17 | 1*
+JAMIE VARDY | VARDY | 9 | gb-eng:leicester | FW | 1987 | fleetwood leicester cremonese | SCORED IN 11 PREMIER LEAGUE GAMES IN A ROW | FROM NON-LEAGUE TO CHAMPION | 1*~
+KYLE WALKER | WALKER | 2 | gb-eng | DF | 1990 | sheffutd spurs mancity milan burnley | 6 PREMIER LEAGUES WITH MAN CITY | PLAYED IN GOAL IN MILAN IN 2019 | 1*~
+TRENT ALEXANDER-ARNOLD | TRENT | 66 | gb-eng:liverpool | DF | 1998 | liverpool real | THE QUICK CORNER V BARCELONA | A RIGHT-BACK WITH NUMBER 66 | 1*
+COLE PALMER | PALMER | 20 | gb-eng:chelsea | MF | 2002 | mancity chelsea | SCORED IN THE EURO 2024 FINAL | ALWAYS COLD | 1*
+PETER CROUCH | CROUCH | 21 | gb-eng | FW | 1981 | qpr portsmouth villa southampton liverpool spurs stoke -norwich -burnley | 2.01 METRES TALL | THE ROBOT DANCE | 1~
+THEO WALCOTT | WALCOTT | 14 | gb-eng:arsenal | FW | 1989 | southampton arsenal everton southampton | HAT-TRICK IN ZAGREB IN 2008 | IN THE 2006 WORLD CUP SQUAD AT 17 | 1
+GARY LINEKER | LINEKER | 10 | gb-eng | FW | 1960 | leicester everton barca spurs | TOP SCORER OF THE 1986 WORLD CUP | NEVER GOT A YELLOW CARD | 2~
+PAUL GASCOIGNE | GASCOIGNE | 8 | gb-eng | MF | 1967 | newcastle spurs lazio rangers middlesbrough everton burnley | WONDER GOAL V SCOTLAND AT EURO 96 | THE TEARS OF TURIN IN 1990 | 2~
+BOBBY CHARLTON | CHARLTON | 9 | gb-eng | MF | 1937 | manutd | WORLD CUP AND BALLON D'OR IN 1966 | 249 GOALS FOR MANCHESTER UNITED | 2~
+GEOFF HURST | HURST | 10 | gb-eng | FW | 1941 | westham stoke westbrom | HAT-TRICK IN THE 1966 WORLD CUP FINAL | WAS IT IN? ASK WEMBLEY | 3~
+KEVIN KEEGAN | KEEGAN | 7 | gb-eng | FW | 1951 | liverpool hamburg southampton newcastle | BALLON D'OR IN 1978 AND 1979 | "I WOULD LOVE IT IF WE BEAT THEM!" | 3~
+SOL CAMPBELL | CAMPBELL | 23 | gb-eng:arsenal | DF | 1974 | spurs arsenal portsmouth arsenal newcastle | SCORED IN THE 2006 EUROPEAN FINAL | LEFT SPURS FOR ARSENAL ON A FREE | 2~
+JAMES MILNER | MILNER | 7 | gb-eng:liverpool | MF | 1986 | leeds newcastle villa mancity liverpool brighton | CHAMPION WITH MAN CITY AND LIVERPOOL | IN THE PREMIER LEAGUE AT 16 AND AT 39 | 1*~
+DANIEL STURRIDGE | STURRIDGE | 15 | gb-eng:liverpool | FW | 1989 | mancity chelsea bolton liverpool westbrom trabzonspor | SCORED IN THE 2016 EUROPA LEAGUE FINAL | THE WAVY ARMS DANCE | 2~
+JERMAIN DEFOE | DEFOE | 18 | gb-eng:spurs | FW | 1982 | westham spurs portsmouth toronto sunderland bournemouth rangers | 5 GOALS IN ONE MATCH IN 2009 | 162 PREMIER LEAGUE GOALS | 2~
+ANDY COLE | COLE | 9 | gb-eng:manutd | FW | 1971 | arsenal newcastle manutd blackburn fulham mancity portsmouth | TREBLE WITH MAN UNITED IN 1999 | 5 GOALS IN ONE MATCH IN 1995 | 3~
+DENNIS BERGKAMP | BERGKAMP | 10 | nl:arsenal | FW | 1969 | ajax inter arsenal | LAST-MINUTE GOAL V ARGENTINA IN 1998 | NEVER TOOK THE PLANE | 1
+CLARENCE SEEDORF | SEEDORF | 10 | nl:milan | MF | 1976 | ajax sampdoria real inter milan botafogo | CHAMPIONS LEAGUE WITH 3 CLUBS | BORN IN SURINAME, KING IN 3 COUNTRIES | 1
+EDGAR DAVIDS | DAVIDS | 26 | nl:juve | MF | 1973 | ajax milan juve barca inter spurs ajax -palace | NICKNAMED THE PITBULL | PLAYED WITH PROTECTIVE GLASSES | 1~
+PATRICK KLUIVERT | KLUIVERT | 9 | nl | FW | 1976 | ajax milan barca newcastle valencia psv lille | WINNING GOAL IN A FINAL AT 18 | JOINT TOP SCORER OF EURO 2000 | 2
+RUUD VAN NISTELROOY | VAN NISTELROOY | 10 | nl:manutd | FW | 1976 | heerenveen psv manutd real hamburg malaga | 150 GOALS FOR MANCHESTER UNITED | TOP SCORER IN 3 COUNTRIES | 1~
+EDWIN VAN DER SAR | VAN DER SAR | 1 | nl | GK | 1970 | ajax juve fulham manutd | 1,311 MINUTES WITHOUT CONCEDING | THE LAST SAVE OF THE 2008 FINAL | 1~
+WESLEY SNEIJDER | SNEIJDER | 10 | nl | MF | 1984 | ajax real inter galatasaray nice | 5 GOALS AT THE 2010 WORLD CUP | TREBLE WITH INTER IN 2010 | 1~
+ARJEN ROBBEN | ROBBEN | 11 | nl | FW | 1984 | groningen psv chelsea real bayern groningen | WINNING GOAL IN THE 2013 EUROPEAN FINAL | ALWAYS CUTS INSIDE ON THE LEFT FOOT | 1
+ROBIN VAN PERSIE | VAN PERSIE | 20 | nl:manutd | FW | 1983 | feyenoord arsenal manutd fenerbahce feyenoord | THE FLYING HEADER V SPAIN IN 2014 | FROM ARSENAL TO UNITED IN 2012 | 1
+RAFAEL VAN DER VAART | VAN DER VAART | 23 | nl | MF | 1983 | ajax hamburg real spurs hamburg betis | WORLD CUP FINALIST IN 2010 | GREW UP IN A CARAVAN PARK | 2~
+KLAAS-JAN HUNTELAAR | HUNTELAAR | 25 | nl:schalke | FW | 1983 | psv heerenveen ajax real milan schalke | TOP SCORER IN GERMANY IN 2012 | NICKNAMED THE HUNTER | 2~
+DIRK KUYT | KUYT | 18 | nl:liverpool | FW | 1980 | utrecht feyenoord liverpool fenerbahce feyenoord | CHAMPION WITH A HAT-TRICK IN 2017 | RAN MORE THAN EVERYBODY AT ANFIELD | 2~
+VIRGIL VAN DIJK | VIRGIL | 4 | nl | DF | 1991 | groningen celtic southampton liverpool | 2ND IN THE 2019 BALLON D'OR | WASHED DISHES IN A RESTAURANT AS A TEEN | 1*
+FRENKIE DE JONG | F. DE JONG | 21 | nl:barca | MF | 1997 | ajax barca | SEMI-FINALIST WITH AJAX IN 2019 | FROM AMSTERDAM TO BARCELONA IN 2019 | 1*~
+MATTHIJS DE LIGT | DE LIGT | 4 | nl:juve | DF | 1999 | ajax juve bayern manutd | GOLDEN BOY 2018 | CAPTAIN OF AJAX AT 18 | 1*
+MEMPHIS DEPAY | MEMPHIS | 10 | nl | FW | 1994 | psv manutd lyon barca atleti corinthians | THE NETHERLANDS' ALL-TIME TOP SCORER | FINGERS IN BOTH EARS | 1*
+CODY GAKPO | GAKPO | 8 | nl | FW | 1999 | psv liverpool | SCORED IN ALL 3 GROUP GAMES IN 2022 | BORN IN EINDHOVEN, SOLD TO ANFIELD | 1*
+JAAP STAM | STAM | 6 | nl:manutd | DF | 1972 | psv manutd lazio milan ajax | TREBLE WITH MAN UNITED IN 1999 | SOLD TO LAZIO AFTER A BOOK | 2~
+ROY MAKAAY | MAKAAY | 10 | nl:bayern | FW | 1975 | vitesse tenerife depor bayern feyenoord | A CHAMPIONS LEAGUE GOAL AFTER 10 SECONDS | GOLDEN SHOE WITH LA CORUNA IN 2003 | 2
+JOHAN CRUYFF | CRUYFF | 14 | nl | FW | 1947 | ajax barca levante ajax feyenoord | 3 BALLONS D'OR | A FAMOUS TURN HAS THIS NAME | 1~
+MARCO VAN BASTEN | VAN BASTEN | 12 | nl | FW | 1964 | ajax milan | THE IMPOSSIBLE VOLLEY OF EURO 88 | 3 BALLONS D'OR, RETIRED AT 30 | 1
+RUUD GULLIT | GULLIT | 10 | nl | MF | 1962 | feyenoord psv milan sampdoria chelsea | BALLON D'OR 1987 | THE DREADLOCKS OF EURO 88 | 1~
+FRANK RIJKAARD | RIJKAARD | 17 | nl | MF | 1962 | ajax zaragoza milan ajax | EUROPEAN CHAMPION AS PLAYER AND COACH | THE THIRD DUTCHMAN OF THE GREAT MILAN | 2
+GIOVANNI VAN BRONCKHORST | VAN BRONCKHORST | 5 | nl | DF | 1975 | feyenoord rangers arsenal barca feyenoord | A ROCKET V URUGUAY IN 2010 | CAPTAIN IN THE 2010 WORLD CUP FINAL | 2~
+NIGEL DE JONG | DE JONG | 8 | nl | MF | 1984 | ajax hamburg mancity milan lagalaxy galatasaray | CHAMPION OF ENGLAND IN 2012 | THE KUNG-FU KICK OF THE 2010 FINAL | 2~
+GEORGINIO WIJNALDUM | WIJNALDUM | 5 | nl:liverpool | MF | 1990 | feyenoord psv newcastle liverpool psg roma | 2 GOALS IN 2 MINUTES V BARCELONA | THE HERO FROM THE BENCH IN MAY 2019 | 1*~
+EDEN HAZARD | HAZARD | 10 | be | FW | 1991 | lille chelsea real | 2 PREMIER LEAGUES WITH CHELSEA | RETIRED AT 32 | 1
+KEVIN DE BRUYNE | DE BRUYNE | 7 | be | MF | 1991 | genk chelsea bremen wolfsburg mancity napoli | 6 PREMIER LEAGUES WITH MAN CITY | "LET ME TALK!" | 1*
+ROMELU LUKAKU | LUKAKU | 9 | be | FW | 1993 | anderlecht -chelsea -westbrom everton manutd inter chelsea roma napoli | BELGIUM'S ALL-TIME TOP SCORER | SPEAKS 8 LANGUAGES | 1*
+THIBAUT COURTOIS | COURTOIS | 1 | be | GK | 1992 | genk atleti chelsea real | 9 SAVES IN THE 2022 EUROPEAN FINAL | BEST GOALKEEPER OF THE 2018 WORLD CUP | 1*
+VINCENT KOMPANY | KOMPANY | 4 | be:mancity | DF | 1986 | anderlecht hamburg mancity anderlecht | A ROCKET V LEICESTER IN 2019 | BECAME COACH OF BAYERN IN 2024 | 1
+DRIES MERTENS | MERTENS | 14 | be | FW | 1987 | utrecht psv napoli galatasaray | NAPOLI'S ALL-TIME TOP SCORER | CALLED "CIRO" IN NAPLES | 1~
+MAROUANE FELLAINI | FELLAINI | 8 | be | MF | 1987 | standard everton manutd | EUROPA LEAGUE WINNER IN 2017 | THE MOST FAMOUS AFRO IN ENGLAND | 1~
+DIVOCK ORIGI | ORIGI | 27 | be:liverpool | FW | 1995 | lille liverpool wolfsburg milan forest | SCORED IN THE 2019 EUROPEAN FINAL | 2 GOALS IN THE 4-0 V BARCELONA | 1*
+THOMAS VERMAELEN | VERMAELEN | 5 | be:arsenal | DF | 1985 | ajax arsenal barca roma vissel | CAPTAIN OF ARSENAL IN 2012 | A CENTRE-BACK WITH A HUGE LEFT FOOT | 3~
+LUKA MODRIC | MODRIC | 10 | hr | MF | 1985 | dinamozagreb spurs real milan | BALLON D'OR 2018 | 6 CHAMPIONS LEAGUES IN MIDFIELD | 1*~
+IVAN RAKITIC | RAKITIC | 7 | hr | MF | 1988 | basel schalke sevilla barca sevilla hajduk | 2 WINNING PENALTIES AT THE 2018 WORLD CUP | FIRST GOAL OF THE 2015 EUROPEAN FINAL | 2~
+MARIO MANDZUKIC | MANDZUKIC | 17 | hr | FW | 1986 | dinamozagreb wolfsburg bayern atleti juve milan | A GOAL AT BOTH ENDS OF A WORLD CUP FINAL | FELL ON A PHOTOGRAPHER IN 2018 | 1~
+DAVOR SUKER | SUKER | 9 | hr | FW | 1968 | dinamozagreb sevilla real arsenal westham | TOP SCORER OF THE 1998 WORLD CUP | A LOB OVER SCHMEICHEL AT EURO 96 | 2~
+IVAN PERISIC | PERISIC | 4 | hr | FW | 1989 | brugge dortmund wolfsburg inter bayern -inter spurs -hajduk psv | SCORED IN THE 2018 WORLD CUP FINAL | TREBLE WITH BAYERN IN 2020 | 1*~
+JOSKO GVARDIOL | GVARDIOL | 20 | hr | DF | 2002 | dinamozagreb leipzig mancity | 3RD AT THE 2022 WORLD CUP | THE BLACK MASK OF THE 2022 WORLD CUP | 1*
+ZVONIMIR BOBAN | BOBAN | 10 | hr | MF | 1968 | dinamozagreb bari milan celta | 4 ITALIAN TITLES WITH MILAN | 3RD AT THE 1998 WORLD CUP | 3
+MATEO KOVACIC | KOVACIC | 8 | hr | MF | 1994 | dinamozagreb inter real chelsea mancity | 4 CHAMPIONS LEAGUES WITH 2 CLUBS | BORN IN AUSTRIA, PLAYS FOR CROATIA | 2*
+ROBERT LEWANDOWSKI | LEWANDOWSKI | 9 | pl | FW | 1988 | lech dortmund bayern barca | 41 LEAGUE GOALS IN ONE SEASON | 5 GOALS IN 9 MINUTES | 1*~
+WOJCIECH SZCZESNY | SZCZESNY | 1 | pl | GK | 1990 | brentford arsenal roma juve barca | SAVED A MESSI PENALTY IN 2022 | CAME OUT OF RETIREMENT FOR BARCELONA | 1*
+ANDRIY SHEVCHENKO | SHEVCHENKO | 7 | ua:milan | FW | 1976 | dynamokyiv milan chelsea milan dynamokyiv | BALLON D'OR 2004 | WINNING PENALTY OF THE 2003 FINAL | 1
+PAVEL NEDVED | NEDVED | 11 | cz | MF | 1972 | sparta lazio juve | BALLON D'OR 2003 | SUSPENDED FOR THE 2003 EUROPEAN FINAL | 1~
+PETR CECH | CECH | 1 | cz | GK | 1982 | sparta rennes chelsea arsenal | 202 PREMIER LEAGUE CLEAN SHEETS | PLAYED WITH A HELMET | 1~
+TOMAS ROSICKY | ROSICKY | 10 | cz | MF | 1980 | sparta dortmund arsenal sparta | CHAMPION OF GERMANY IN 2002 | NICKNAMED THE LITTLE MOZART | 2
+PATRIK SCHICK | SCHICK | 14 | cz:leverkusen | FW | 1996 | sparta sampdoria roma leipzig leverkusen | UNBEATEN CHAMPION OF GERMANY IN 2024 | A GOAL FROM THE HALFWAY LINE AT EURO 2020 | 2*~
+JAN KOLLER | KOLLER | 9 | cz | FW | 1973 | sparta anderlecht dortmund monaco nuremberg | 55 GOALS, A CZECH RECORD | A 2.02 M STRIKER WHO PLAYED IN GOAL | 2~
+NEMANJA VIDIC | VIDIC | 15 | rs:manutd | DF | 1981 | redstar spartak manutd inter | 5 PREMIER LEAGUES WITH MAN UNITED | THE WALL NEXT TO RIO FERDINAND | 1
+DEJAN STANKOVIC | STANKOVIC | 5 | rs:inter | MF | 1978 | redstar lazio inter | A VOLLEY FROM THE HALFWAY LINE IN 2011 | 3 WORLD CUPS FOR 3 DIFFERENT COUNTRIES | 2
+BRANISLAV IVANOVIC | IVANOVIC | 2 | rs:chelsea | DF | 1984 | chelsea zenit westbrom | WINNING GOAL IN THE 2013 EUROPA FINAL | BITTEN AT ANFIELD IN 2013 | 2~
+ALEKSANDAR KOLAROV | KOLAROV | 11 | rs | DF | 1985 | lazio mancity roma inter | FREE KICK AT THE 2018 WORLD CUP | PLAYED FOR LAZIO AND FOR ROMA | 2~
+DUSAN VLAHOVIC | VLAHOVIC | 9 | rs:juve | FW | 2000 | partizan fiorentina juve | ITALIAN CUP FINAL WINNER IN 2024 | FROM FLORENCE TO TURIN FOR 80 MILLION | 2*
+EDIN DZEKO | DZEKO | 11 | ba | FW | 1986 | wolfsburg mancity roma inter fenerbahce fiorentina | 50 LEAGUE GOALS IN 3 BIG LEAGUES | THE 92ND-MINUTE EQUALISER OF 2012 | 1*~
+MIRALEM PJANIC | PJANIC | 5 | ba:juve | MF | 1990 | metz lyon roma juve barca besiktas -cska | 4 ITALIAN TITLES WITH JUVENTUS | SWAPPED FOR ARTHUR IN 2020 | 2*~
+JAN OBLAK | OBLAK | 13 | si:atleti | GK | 1993 | benfica atleti | 6 ZAMORA TROPHIES | THE WALL OF MADRID SINCE 2014 | 1*~
+SAMIR HANDANOVIC | HANDANOVIC | 1 | si:inter | GK | 1984 | udinese inter | CHAMPION OF ITALY IN 2021 | A PENALTY SPECIALIST | 3~
+MAREK HAMSIK | HAMSIK | 17 | sk | MF | 1987 | brescia napoli trabzonspor | 520 MATCHES FOR NAPOLI | THE MOHAWK OF NAPLES | 2~
+MILAN SKRINIAR | SKRINIAR | 37 | sk:inter | DF | 1995 | sampdoria inter psg fenerbahce | CHAMPION OF ITALY IN 2021 | FROM MILAN TO PARIS FOR FREE | 3*~
+HRISTO STOICHKOV | STOICHKOV | 8 | bg | FW | 1966 | cskasofia barca parma chicago dcunited | BALLON D'OR 1994 | JOINT TOP SCORER OF THE 1994 WORLD CUP | 1~
+DIMITAR BERBATOV | BERBATOV | 9 | bg | FW | 1981 | cskasofia leverkusen spurs manutd fulham monaco paok | 5 GOALS IN ONE MATCH IN 2010 | LEARNED ENGLISH WITH THE GODFATHER | 1~
+GHEORGHE HAGI | HAGI | 10 | ro | MF | 1965 | steaua real brescia barca galatasaray | THE MARADONA OF THE CARPATHIANS | REAL MADRID, THEN BARCELONA | 2~
+CRISTIAN CHIVU | CHIVU | 26 | ro:inter | DF | 1980 | ajax roma inter | TREBLE WITH INTER IN 2010 | CAPTAIN OF AJAX AT 21 | 3~
+HENRIKH MKHITARYAN | MKHITARYAN | 22 | am:inter | MF | 1989 | shakhtar dortmund manutd arsenal roma inter | EUROPA LEAGUE FINAL GOAL IN 2017 | THE SCORPION KICK OF BOXING DAY 2016 | 2*~
+KHVICHA KVARATSKHELIA | KVARATSKHELIA | 7 | ge | FW | 2001 | rubin napoli psg | BEST PLAYER OF SERIE A IN 2023 | NICKNAMED KVARADONA | 1*~
+KAKHA KALADZE | KALADZE | 4 | ge:milan | DF | 1978 | dynamokyiv milan genoa | 2 CHAMPIONS LEAGUES WITH MILAN | FOOTBALLER, THEN MAYOR OF TBILISI | 3~
+ANDREY ARSHAVIN | ARSHAVIN | 23 | ru:arsenal | FW | 1981 | zenit arsenal zenit | 4 GOALS AT ANFIELD IN 2009 | SEMI-FINALIST OF EURO 2008 | 1~
+OLEG SALENKO | SALENKO | 9 | ru | FW | 1969 | dynamokyiv valencia rangers | JOINT TOP SCORER OF THE 1994 WORLD CUP | 5 GOALS IN ONE WORLD CUP MATCH | 3~
+DOMINIK SZOBOSZLAI | SZOBOSZLAI | 8 | hu:liverpool | MF | 2000 | salzburg leipzig liverpool | CHAMPION OF ENGLAND IN 2025 | CAPTAIN OF HUNGARY AT 22 | 1*~
+FERENC PUSKAS | PUSKAS | 10 | hu | FW | 1927 | real | 4 GOALS IN THE 1960 EUROPEAN CUP FINAL | THE AWARD FOR THE BEST GOAL HAS THIS NAME | 1~
+XHERDAN SHAQIRI | SHAQIRI | 23 | ch | FW | 1991 | basel bayern inter stoke liverpool lyon chicago | A BICYCLE KICK V POLAND AT EURO 2016 | NICKNAMED THE ALPINE MESSI | 1*
+GRANIT XHAKA | XHAKA | 10 | ch | MF | 1992 | basel gladbach arsenal leverkusen sunderland | UNBEATEN CHAMPION OF GERMANY IN 2024 | A BROTHER PLAYED FOR ALBANIA | 1*
+YANN SOMMER | SOMMER | 1 | ch:inter | GK | 1988 | basel gladbach bayern inter | CHAMPION IN GERMANY AND IN ITALY | SAVED MBAPPE'S PENALTY AT EURO 2020 | 2*~
+DAVID ALABA | ALABA | 4 | at:real | DF | 1992 | bayern hoffenheim real | 10 GERMAN TITLES | LIFTED A CHAIR TO CELEBRATE | 1*
+MARKO ARNAUTOVIC | ARNAUTOVIC | 7 | at | FW | 1989 | twente bremen stoke westham bologna inter redstar -sipg | AUSTRIA'S ALL-TIME TOP SCORER | WANTED A MOVE, WENT TO CHINA | 2*
+ZLATAN IBRAHIMOVIC | IBRAHIMOVIC | 10 | se | FW | 1981 | -malmo ajax juve inter barca milan psg manutd -lagalaxy | A 30-METRE BICYCLE KICK V ENGLAND | "LIONS DON'T COMPARE THEMSELVES" | 1
+HENRIK LARSSON | LARSSON | 7 | se:celtic | FW | 1971 | helsingborg feyenoord celtic barca helsingborg manutd | 242 GOALS FOR CELTIC | TURNED THE 2006 FINAL FROM THE BENCH | 1~
+FREDDIE LJUNGBERG | LJUNGBERG | 8 | se:arsenal | MF | 1977 | arsenal westham seattle chicago celtic | ONE OF THE INVINCIBLES | RED HAIR AND UNDERWEAR ADVERTS | 2~
+PETER SCHMEICHEL | SCHMEICHEL | 1 | dk | GK | 1963 | brondby manutd sporting villa mancity | CAPTAIN IN THE 1999 EUROPEAN FINAL | EUROPEAN CHAMPION IN 1992 | 1~
+KASPER SCHMEICHEL | SCHMEICHEL | 1 | dk:leicester | GK | 1986 | mancity leeds leicester nice anderlecht celtic -coventry -cardiff | CHAMPION WITH LEICESTER IN 2016 | ENGLISH CHAMPION, LIKE A FAMOUS FATHER | 1*~
+MICHAEL LAUDRUP | M. LAUDRUP | 10 | dk | MF | 1964 | brondby lazio juve barca real vissel ajax | WON THE CLASICO 5-0 WITH BOTH SIDES | THE NO-LOOK PASS | 2~
+BRIAN LAUDRUP | B. LAUDRUP | 11 | dk | FW | 1969 | brondby bayern fiorentina milan rangers chelsea copenhagen -ajax | EUROPEAN CHAMPION IN 1992 | A BROTHER WHO PLAYED FOR BARCELONA | 3~
+CHRISTIAN ERIKSEN | ERIKSEN | 10 | dk | MF | 1992 | ajax spurs inter brentford manutd wolfsburg | MORE THAN 100 MATCHES FOR DENMARK | YOUNGEST PLAYER OF THE 2010 WORLD CUP | 1*
+RASMUS HOJLUND | HOJLUND | 11 | dk:manutd | FW | 2003 | copenhagen atalanta manutd napoli | 5 GOALS IN 2 MATCHES FOR DENMARK | TWIN BROTHERS WHO ALSO PLAY | 1*~
+MARTIN ODEGAARD | ODEGAARD | 8 | no:arsenal | MF | 1998 | real heerenveen vitesse sociedad arsenal | CAPTAIN OF NORWAY AT 22 | SIGNED BY REAL MADRID AT 16 | 1*~
+ERLING HAALAND | HAALAND | 9 | no | FW | 2000 | molde salzburg dortmund mancity | 36 GOALS IN ONE PREMIER LEAGUE SEASON | 9 GOALS IN ONE U20 WORLD CUP MATCH | 1*~
+OLE GUNNAR SOLSKJAER | SOLSKJAER | 20 | no:manutd | FW | 1973 | molde manutd | THE LAST-MINUTE GOAL OF THE 1999 FINAL | THE BABY-FACED ASSASSIN | 1~
+JOHN ARNE RIISE | RIISE | 6 | no:liverpool | DF | 1980 | monaco liverpool roma fulham | CHAMPIONS LEAGUE WINNER IN 2005 | A THUNDER FREE KICK V UNITED IN 2001 | 2~
+EIDUR GUDJOHNSEN | GUDJOHNSEN | 22 | is:chelsea | FW | 1978 | bolton chelsea barca monaco spurs stoke fulham | CHAMPIONS LEAGUE WITH BARCELONA IN 2009 | CAME ON FOR A FATHER IN 1996 | 2~
+JARI LITMANEN | LITMANEN | 10 | fi:ajax | FW | 1971 | ajax barca liverpool ajax | CHAMPIONS LEAGUE WITH AJAX IN 1995 | TOP SCORER OF THE 1996 CHAMPIONS LEAGUE | 3~
+GARETH BALE | BALE | 11 | gb-wls | FW | 1989 | southampton spurs real spurs lafc | THE BICYCLE KICK OF THE 2018 FINAL | WALES. GOLF. MADRID. IN THAT ORDER. | 1
+RYAN GIGGS | GIGGS | 11 | gb-wls:manutd | MF | 1973 | manutd | 13 PREMIER LEAGUES | A SOLO GOAL V ARSENAL IN 1999 | 1
+AARON RAMSEY | RAMSEY | 16 | gb-wls:arsenal | MF | 1990 | cardiff arsenal juve rangers nice cardiff | WINNING GOAL IN 2 FA CUP FINALS | THE BLOND MIDFIELDER OF EURO 2016 | 1*~
+ROY KEANE | KEANE | 16 | ie:manutd | MF | 1971 | forest manutd celtic | 7 PREMIER LEAGUES WITH MAN UNITED | LEFT THE 2002 WORLD CUP BEFORE IT BEGAN | 1~
+ROBBIE KEANE | R. KEANE | 10 | ie | FW | 1980 | wolves coventry inter leeds spurs liverpool lagalaxy -celtic -westham -villa | IRELAND'S ALL-TIME TOP SCORER | A CARTWHEEL AFTER EACH GOAL | 2~
+KENNY DALGLISH | DALGLISH | 7 | gb-sct:liverpool | FW | 1951 | celtic liverpool | 3 EUROPEAN CUPS WITH LIVERPOOL | NICKNAMED KING KENNY | 3
+GEORGE BEST | BEST | 7 | gb-nir:manutd | FW | 1946 | manutd fulham | BALLON D'OR 1968 | CALLED THE FIFTH BEATLE | 2~
+ANDREW ROBERTSON | ROBERTSON | 26 | gb-sct:liverpool | DF | 1994 | hull liverpool | CAPTAIN OF SCOTLAND | RELEASED BY CELTIC AS A KID | 1*~
+SCOTT MCTOMINAY | MCTOMINAY | 8 | gb-sct:napoli | MF | 1996 | manutd napoli | BEST PLAYER OF SERIE A IN 2025 | FROM MANCHESTER TO NAPLES IN 2024 | 1*
+GEORGE WEAH | WEAH | 9 | lr:milan | FW | 1966 | monaco psg milan chelsea mancity om | BALLON D'OR 1995 | FOOTBALLER, THEN PRESIDENT | 1~
+SAMUEL ETO'O | ETO'O | 9 | cm | FW | 1981 | mallorca barca inter anzhi chelsea everton sampdoria -real | A TREBLE IN 2009, A TREBLE IN 2010 | SCORED IN 2 CHAMPIONS LEAGUE FINALS | 1~
+DIDIER DROGBA | DROGBA | 11 | ci | FW | 1978 | guingamp om chelsea shenhua galatasaray chelsea montreal | THE HERO OF THE 2012 EUROPEAN FINAL | SCORED IN 4 FA CUP FINALS | 1~
+YAYA TOURE | Y. TOURE | 19 | ci | MF | 1983 | olympiacos monaco barca mancity olympiacos | 20 LEAGUE GOALS FROM MIDFIELD IN 2014 | PLAYED A EUROPEAN FINAL IN DEFENCE | 1~
+KOLO TOURE | K. TOURE | 4 | ci | DF | 1981 | arsenal mancity liverpool celtic | ONE OF THE INVINCIBLES | AN OLDER BROTHER OF A MAN CITY LEGEND | 2~
+GERVINHO | GERVINHO | 10 | ci | FW | 1987 | lille arsenal roma parma trabzonspor | CHAMPION OF FRANCE IN 2011 | THE HEADBAND OF ARSENAL AND ROMA | 1~
+SALOMON KALOU | KALOU | 21 | ci:chelsea | FW | 1985 | feyenoord chelsea lille hertha botafogo | CHAMPIONS LEAGUE WITH CHELSEA IN 2012 | AFRICAN CHAMPION IN 2015 | 2~
+EMMANUEL ADEBAYOR | ADEBAYOR | 4 | tg | FW | 1984 | metz monaco arsenal mancity real spurs palace -basaksehir | AFRICAN PLAYER OF THE YEAR 2008 | RAN THE WHOLE PITCH TO CELEBRATE | 1~
+JAY-JAY OKOCHA | OKOCHA | 10 | ng | MF | 1973 | frankfurt fenerbahce psg bolton hull | DRIBBLED OLIVER KAHN AGAIN AND AGAIN | SO GOOD, NAMED TWICE | 1~
+NWANKWO KANU | KANU | 4 | ng | FW | 1976 | ajax inter arsenal westbrom portsmouth | HAT-TRICK IN 15 MINUTES AT CHELSEA | OLYMPIC CHAMPION IN 1996 | 1~
+OBAFEMI MARTINS | MARTINS | 9 | ng:newcastle | FW | 1984 | inter newcastle wolfsburg rubin birmingham levante seattle -shenhua | WON THE LEAGUE CUP WITH BIRMINGHAM | BACKFLIP AFTER BACKFLIP | 2~
+JOHN OBI MIKEL | MIKEL | 12 | ng:chelsea | MF | 1987 | chelsea middlesbrough trabzonspor stoke | CHAMPIONS LEAGUE WITH CHELSEA IN 2012 | 372 MATCHES, 6 GOALS FOR ONE CLUB | 1~
+VICTOR OSIMHEN | OSIMHEN | 9 | ng:napoli | FW | 1998 | wolfsburg charleroi lille napoli galatasaray | AFRICAN PLAYER OF THE YEAR 2023 | PLAYS WITH A BLACK MASK | 1*
+ADEMOLA LOOKMAN | LOOKMAN | 11 | ng:atalanta | FW | 1997 | everton leipzig fulham leicester atalanta | HAT-TRICK IN THE 2024 EUROPA FINAL | THE NIGHT LEVERKUSEN FINALLY LOST | 1*~
+MICHAEL ESSIEN | ESSIEN | 8 | gh | MF | 1982 | bastia lyon chelsea real milan panathinaikos | 2 PREMIER LEAGUES WITH CHELSEA | NICKNAMED THE BISON | 1~
+ASAMOAH GYAN | GYAN | 3 | gh | FW | 1985 | udinese modena rennes sunderland | 6 WORLD CUP GOALS, AN AFRICAN RECORD | HIT THE BAR IN THE 120TH MINUTE IN 2010 | 2~
+KEVIN-PRINCE BOATENG | BOATENG | 23 | gh | MF | 1987 | hertha spurs portsmouth milan schalke frankfurt barca -dortmund -laspalmas -sassuolo -fiorentina -besiktas | CHAMPION OF ITALY IN 2011 | THE MOONWALK OF THE SAN SIRO | 2~
+SADIO MANE | MANE | 10 | sn | FW | 1992 | metz salzburg southampton liverpool bayern alnassr | HAT-TRICK IN 2 MINUTES 56 SECONDS | WINNING PENALTY OF THE 2022 AFRICAN CUP | 1*
+KALIDOU KOULIBALY | KOULIBALY | 3 | sn | DF | 1991 | metz genk napoli chelsea alhilal | AFRICAN CHAMPION IN 2022 | BORN IN FRANCE, CAPTAIN OF SENEGAL | 1*
+EDOUARD MENDY | E. MENDY | 16 | sn | GK | 1992 | reims rennes chelsea alahli | CHAMPIONS LEAGUE WINNER IN 2021 | WITHOUT A CLUB AT 22 | 1*~
+MOHAMED SALAH | SALAH | 11 | eg:liverpool | FW | 1992 | basel chelsea fiorentina roma liverpool | 4 PREMIER LEAGUE GOLDEN BOOTS | THE EGYPTIAN KING | 1*~
+RIYAD MAHREZ | MAHREZ | 7 | dz | FW | 1991 | lehavre leicester mancity alahli | CHAMPION WITH LEICESTER IN 2016 | THE BEST FIRST TOUCH IN ENGLAND | 1*~
+HAKIM ZIYECH | ZIYECH | 7 | ma | MF | 1993 | heerenveen twente ajax chelsea galatasaray | WORLD CUP SEMI-FINALIST IN 2022 | NICKNAMED THE WIZARD | 1*~
+YASSINE BOUNOU | BONO | 1 | ma | GK | 1991 | zaragoza girona sevilla alhilal | THE WALL OF THE SHOOT-OUT V SPAIN | BORN IN CANADA, PLAYS FOR MOROCCO | 1*~
+PIERRE-EMERICK AUBAMEYANG | AUBAMEYANG | 14 | ga:arsenal | FW | 1989 | saintetienne dortmund arsenal barca chelsea om -lille -monaco | PREMIER LEAGUE GOLDEN BOOT IN 2019 | CELEBRATED WITH A SUPERHERO MASK | 1*~
+MOHAMMED KUDUS | KUDUS | 20 | gh | MF | 2000 | ajax westham spurs | 2 GOALS V SOUTH KOREA IN 2022 | SITS ON A STOOL TO CELEBRATE | 1*~
+SERHOU GUIRASSY | GUIRASSY | 9 | gn:stuttgart | FW | 1996 | lille koln amiens rennes stuttgart dortmund | 13 GOALS IN ONE CHAMPIONS LEAGUE | 28 BUNDESLIGA GOALS IN 28 GAMES | 2*~
+INAKI WILLIAMS | WILLIAMS | 9 | gh:athletic | FW | 1994 | athletic | 251 LEAGUE GAMES IN A ROW | A BROTHER PLAYS FOR SPAIN | 1*~
+ROGER MILLA | MILLA | 9 | cm | FW | 1952 | monaco bastia saintetienne montpellier | WORLD CUP SCORER AT 42 | DANCED AROUND THE CORNER FLAG IN 1990 | 2~
+MEDHI BENATIA | BENATIA | 5 | ma | DF | 1987 | udinese roma bayern juve | CHAMPION IN GERMANY AND IN ITALY | FROM ROME TO MUNICH IN 2014 | 3~
+SOFYAN AMRABAT | AMRABAT | 4 | ma | MF | 1996 | utrecht feyenoord brugge verona fiorentina manutd fenerbahce | WORLD CUP SEMI-FINALIST IN 2022 | THE MOTOR OF MOROCCO IN 2022 | 2*~
+LUIS SUAREZ | SUAREZ | 9 | uy | FW | 1987 | groningen ajax liverpool barca atleti gremio miami -nacional | 2 EUROPEAN GOLDEN SHOES | THE HAND ON THE LINE V GHANA | 1*
+EDINSON CAVANI | CAVANI | 21 | uy | FW | 1987 | palermo napoli psg manutd valencia boca | 200 GOALS FOR PSG | THE BOW AND ARROW CELEBRATION | 1*~
+DIEGO FORLAN | FORLAN | 10 | uy | FW | 1979 | independiente manutd villarreal atleti inter internacional cerezo -penarol | BEST PLAYER OF THE 2010 WORLD CUP | GOLDEN SHOE WITH 2 SPANISH CLUBS | 1~
+FEDERICO VALVERDE | VALVERDE | 8 | uy:real | MF | 1998 | penarol depor real | 2 CHAMPIONS LEAGUES WITH REAL MADRID | FROM MONTEVIDEO TO MADRID AT 18 | 1*
+DIEGO GODIN | GODIN | 3 | uy | DF | 1986 | nacional villarreal atleti inter cagliari atleticomg velez | THE HEADER THAT WON THE 2014 TITLE | SCORED IN A EUROPEAN FINAL IN LISBON | 2~
+ENZO FRANCESCOLI | FRANCESCOLI | 10 | uy | FW | 1961 | river om cagliari torino river | 3 COPA AMERICAS WITH URUGUAY | ZIDANE NAMED A SON AFTER THIS PLAYER | 3~
+DARWIN NUNEZ | NUNEZ | 9 | uy:liverpool | FW | 1999 | penarol almeria benfica liverpool alhilal | CHAMPION OF ENGLAND IN 2025 | FROM LISBON TO LIVERPOOL IN 2022 | 1*
+ALVARO RECOBA | RECOBA | 20 | uy:inter | FW | 1976 | nacional inter venezia torino | 2 ROCKETS ON THE INTER DEBUT | SCORED DIRECTLY FROM CORNERS | 3~
+RADAMEL FALCAO | FALCAO | 9 | co | FW | 1986 | river porto atleti monaco manutd chelsea galatasaray -rayo | 2 EUROPA LEAGUES IN A ROW, 2 CLUBS | NICKNAMED THE TIGER | 1*~
+JAMES RODRIGUEZ | JAMES | 10 | co | MF | 1991 | porto monaco real bayern everton olympiacos saopaulo -rayo -leon | TOP SCORER OF THE 2014 WORLD CUP | CHEST, TURN, VOLLEY V URUGUAY | 1*~
+JUAN CUADRADO | CUADRADO | 11 | co | FW | 1988 | udinese lecce fiorentina chelsea juve inter atalanta -pisa | 5 ITALIAN TITLES WITH JUVENTUS | DANCED AFTER EACH GOAL IN 2014 | 1*~
+LUIS DIAZ | L. DIAZ | 7 | co | FW | 1997 | junior porto liverpool bayern | CHAMPION OF ENGLAND IN 2025 | FROM ANFIELD TO MUNICH IN 2025 | 1*~
+CARLOS VALDERRAMA | VALDERRAMA | 10 | co | MF | 1961 | montpellier | CAPTAIN OF COLOMBIA AT 3 WORLD CUPS | THE MOST FAMOUS HAIR OF THE 90S | 1~
+RENE HIGUITA | HIGUITA | 1 | co | GK | 1966 | | THE GOALKEEPER WHO TOOK FREE KICKS | THE SCORPION KICK AT WEMBLEY | 1~
+ALEXIS SANCHEZ | ALEXIS | 7 | cl | FW | 1988 | -colocolo river udinese barca arsenal manutd inter om -sevilla | 2 COPA AMERICAS WITH CHILE | WASHED CARS AS A CHILD IN TOCOPILLA | 1*~
+ARTURO VIDAL | VIDAL | 8 | cl | MF | 1987 | colocolo leverkusen juve bayern barca inter flamengo | CHAMPION IN ITALY, GERMANY AND SPAIN | THE MOHAWK CALLED KING ARTHUR | 1*~
+CLAUDIO BRAVO | BRAVO | 1 | cl | GK | 1983 | colocolo sociedad barca mancity betis | 2 COPA AMERICAS WITH CHILE | 3 PENALTIES SAVED V PORTUGAL IN 2017 | 2
+IVAN ZAMORANO | ZAMORANO | 1+8 | cl:inter | FW | 1967 | sevilla real inter colocolo | TOP SCORER IN SPAIN IN 1995 | WORE "1+8" ON THE BACK | 2~
+MARCELO SALAS | SALAS | 11 | cl | FW | 1974 | river lazio juve river | 4 GOALS AT THE 1998 WORLD CUP | THE MATADOR, ONE KNEE ON THE GRASS | 3~
+KEYLOR NAVAS | NAVAS | 1 | cr | GK | 1986 | albacete levante real psg forest newells -pumas | 3 CHAMPIONS LEAGUES IN A ROW | QUARTER-FINALIST WITH COSTA RICA IN 2014 | 1*~
+JAVIER HERNANDEZ | CHICHARITO | 14 | mx | FW | 1988 | chivas manutd real leverkusen westham sevilla lagalaxy | 52 GOALS FOR MEXICO | NICKNAMED THE LITTLE PEA | 1*~
+RAFAEL MARQUEZ | R. MARQUEZ | 4 | mx | DF | 1979 | atlas monaco barca redbulls leon verona atlas | PLAYED AT 5 WORLD CUPS | 2 CHAMPIONS LEAGUES WITH BARCELONA | 2~
+RAUL JIMENEZ | RAUL | 9 | mx:wolves | FW | 1991 | america atleti benfica wolves fulham | OLYMPIC CHAMPION IN 2012 | A KING IN WOLVERHAMPTON | 1*
+HIRVING LOZANO | H. LOZANO | 22 | mx | FW | 1995 | pachuca psv napoli psv | THE GOAL THAT BEAT GERMANY IN 2018 | NICKNAMED CHUCKY | 1*~
+HUGO SANCHEZ | HUGO | 9 | mx:real | FW | 1958 | pumas atleti real rayo | 5 TIMES TOP SCORER IN SPAIN | A SOMERSAULT AFTER EACH GOAL | 3~
+GUILLERMO OCHOA | OCHOA | 13 | mx | GK | 1985 | america ajaccio malaga granada standard salernitana | THE WALL V BRAZIL IN 2014 | A HEADBAND, CURLS AND BIG SAVES | 1*~
+CHRISTIAN PULISIC | PULISIC | 10 | us | FW | 1998 | dortmund chelsea milan | THE GOAL THAT BEAT IRAN IN 2022 | NICKNAMED CAPTAIN AMERICA | 1*
+CLINT DEMPSEY | DEMPSEY | 8 | us | FW | 1983 | newengland fulham spurs seattle | SCORED AT 3 WORLD CUPS | A CHIP V JUVENTUS IN 2010 | 2
+LANDON DONOVAN | DONOVAN | 10 | us | FW | 1982 | leverkusen sanjose lagalaxy bayern everton | 57 GOALS FOR THE UNITED STATES | A LAST-MINUTE GOAL V ALGERIA IN 2010 | 2~
+TIM HOWARD | HOWARD | 24 | us:everton | GK | 1979 | redbulls manutd everton | A GOALKEEPER WHO SCORED FROM 90 METRES | A RECORD NIGHT V BELGIUM IN 2014 | 2~
+ALPHONSO DAVIES | DAVIES | 19 | ca | DF | 2000 | vancouver bayern | CHAMPIONS LEAGUE WINNER AT 19 | BORN IN A REFUGEE CAMP | 1*
+HEUNG-MIN SON | H M SON | 7 | kr | FW | 1992 | hamburg leverkusen spurs lafc | PREMIER LEAGUE GOLDEN BOOT IN 2022 | TAKES A PHOTO AFTER EACH GOAL | 1*
+JI-SUNG PARK | J S PARK | 13 | kr:manutd | MF | 1981 | psv manutd qpr psv | SCORED AT 3 WORLD CUPS | NICKNAMED THREE-LUNG | 1~
+KANG-IN LEE | LEE KANG IN | 19 | kr:psg | MF | 2001 | valencia mallorca psg | BEST PLAYER OF THE 2019 U20 WORLD CUP | FROM MALLORCA TO PARIS IN 2023 | 2*
+MIN-JAE KIM | MIN-JAE | 3 | kr:bayern | DF | 1996 | fenerbahce napoli bayern | CHAMPION IN ITALY AND IN GERMANY | NICKNAMED THE MONSTER | 2*~
+SHINJI KAGAWA | KAGAWA | 10 | jp | MF | 1989 | cerezo dortmund manutd dortmund besiktas zaragoza paok | CHAMPION WITH DORTMUND AND UNITED | HAT-TRICK AT OLD TRAFFORD IN 2013 | 1*~
+HIDETOSHI NAKATA | NAKATA | 7 | jp | MF | 1977 | perugia roma parma bologna fiorentina bolton | CHAMPION OF ITALY IN 2001 | RETIRED AT 29 TO TRAVEL THE WORLD | 2~
+KEISUKE HONDA | HONDA | 4 | jp | MF | 1986 | cska milan pachuca botafogo -vitesse | SCORED AT 3 WORLD CUPS | A KNUCKLEBALL FREE KICK V DENMARK | 2~
+TAKUMI MINAMINO | MINAMINO | 10 | jp | FW | 1995 | cerezo salzburg liverpool southampton monaco | CHAMPION OF ENGLAND IN 2020 | SCORED AT ANFIELD, THEN SIGNED THERE | 2*
+TAKEFUSA KUBO | KUBO | 14 | jp:sociedad | FW | 2001 | mallorca villarreal getafe sociedad -real | SIGNED BY REAL MADRID AT 18 | CALLED THE JAPANESE MESSI | 2*~
+KAORU MITOMA | MITOMA | 22 | jp:brighton | FW | 1997 | kawasaki unionsg brighton | THE 1.88 MM CROSS V SPAIN IN 2022 | A UNIVERSITY THESIS ABOUT DRIBBLING | 1*
+SHUNSUKE NAKAMURA | NAKAMURA | 25 | jp:celtic | MF | 1978 | reggina celtic espanyol | 2 FREE KICKS V MAN UNITED IN 2006 | THE LEFT FOOT OF GLASGOW | 2~
+TIM CAHILL | CAHILL | 4 | au | MF | 1979 | millwall everton redbulls shenhua millwall | THE VOLLEY V THE NETHERLANDS IN 2014 | BOXED THE CORNER FLAG | 1~
+HARRY KEWELL | KEWELL | 10 | au | FW | 1978 | leeds liverpool galatasaray | CHAMPIONS LEAGUE WINNER IN 2005 | THE EQUALISER V CROATIA IN 2006 | 2~
+MARK VIDUKA | VIDUKA | 9 | au | FW | 1975 | dinamozagreb celtic leeds middlesbrough newcastle | CAPTAIN OF AUSTRALIA IN 2006 | 4 GOALS V LIVERPOOL IN 2000 | 3~
+DWIGHT YORKE | YORKE | 19 | tt:manutd | FW | 1971 | villa manutd blackburn birmingham sydney sunderland | TREBLE WITH MAN UNITED IN 1999 | THE BIGGEST SMILE OF OLD TRAFFORD | 2
+HAKAN SUKUR | HAKAN S. | 9 | tr | FW | 1971 | galatasaray torino inter parma blackburn galatasaray | FASTEST GOAL IN WORLD CUP HISTORY | A WORLD CUP GOAL AFTER 11 SECONDS | 2~
+ARDA GULER | GULER | 15 | tr:real | MF | 2005 | fenerbahce real | A CURLING GOAL V GEORGIA AT EURO 2024 | FROM ISTANBUL TO MADRID AT 18 | 1*
+HAKAN CALHANOGLU | CALHANOGLU | 20 | tr:inter | MF | 1994 | karlsruhe hamburg leverkusen milan inter | CHAMPION OF ITALY IN 2024 | FROM MILAN TO INTER FOR FREE | 1*
+KENAN YILDIZ | YILDIZ | 10 | tr:juve | FW | 2005 | juve | WEARS THE NUMBER 10 OF JUVENTUS | CELEBRATES LIKE DEL PIERO | 1*
+ANGELOS CHARISTEAS | CHARISTEAS | 9 | gr | FW | 1980 | bremen ajax feyenoord nuremberg leverkusen | THE GOAL THAT WON EURO 2004 | A HEADER IN LISBON, JULY 2004 | 3~
+ALI DAEI | DAEI | 10 | ir | FW | 1969 | bayern hertha | OVER 100 GOALS FOR IRAN | THE FIRST WITH 100 INTERNATIONAL GOALS | 2~
+AHN JUNG-HWAN | AHN JUNG-HWAN | 19 | kr | FW | 1976 | perugia metz | GOLDEN GOAL V ITALY IN 2002 | THE GOAL THAT SENT ITALY HOME | 3~

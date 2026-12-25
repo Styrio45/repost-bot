@@ -1,7 +1,7 @@
 """Music and noises of a quiz, all computed here: nothing is taken from a song or a sound bank."""
-import json, sys, numpy as np
+import json, sys, wave, numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
-SR = 48000; rng = np.random.default_rng(40); theme, plan, out = sys.argv[1], json.loads(sys.argv[2]), sys.argv[3]; N = int((plan["length"] + .05) * SR)
+SR = 48000; rng = np.random.default_rng(40); theme, plan, out, seed = sys.argv[1], json.loads(sys.argv[2]), sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 0; N = int((plan["length"] + .05) * SR)
 t_ = lambda s: np.arange(int(s * SR)) / SR
 def cut(x, lo=None, hi=None, order=2):
     if lo: x = sosfilt(butter(order, lo, "high", fs=SR, output="sos"), x)
@@ -37,50 +37,90 @@ FX = {
     "whistle": lambda e: whistle() * .8, "gong": lambda e: ring([98, 147.5, 233, 311, 418, 560, 742], 1.1, 2.4) * .36 + np.pad(taiko(.8), (0, int(1.7 * SR)))[:int(2.4 * SR)] * .8, "pop": lambda e: pop() * .6, "whoosh": lambda e: hiss(), "slash": lambda e: blade(),
     "card": lambda e: np.pad(pop(1 + .1 * e["n"]) * .55, (0, int(.28 * SR)))[:int(.42 * SR)] + kick() * .5, "slam": lambda e: taiko(1 + .12 * e["n"]) * .95 + np.pad(cut(noise(.2), 1200) * fall(.2, .02) * .5, (0, int(.5 * SR))),
     "tick": lambda e: (tone(1900, .09, .016) + .6 * tone(950, .09, .022)) * (.62 + .16 * e["n"]), "tock": lambda e: (tone(1350, .08, .012) + .5 * tone(675, .08, .02)) * (.4 + .1 * e["n"]), "riser": lambda e: riser() * .62,
+    "flip": lambda e: cut(noise(.12), 1400, 6000) * fall(.12, .018) * .8 + tone(740 * 2 ** (e["n"] / 6), .12, .03) * .6, "ding": lambda e: ring([880 * 2 ** (e["n"] / 6), 1760 * 2 ** (e["n"] / 6), 2637], .3, .9) * .4 + np.pad(kick(), (0, int(.9 * SR) - int(.42 * SR))) * .5,
     "answer": lambda e: boom() * 1.0, "stamp": lambda e: taiko(1.5) * .8 + np.pad(tone(300, .1, .02), (0, int(.6 * SR))) * .5,
 }
 def heard(x, step=.05):   # how loud the ear finds the loudest moment (A curve), in dB
     n = len(x); f = np.fft.rfftfreq(n, 1 / SR) + 1e-9; a = 1.2589 * 12194 ** 2 * f ** 4 / ((f ** 2 + 20.6 ** 2) * np.sqrt((f ** 2 + 107.7 ** 2) * (f ** 2 + 737.9 ** 2)) * (f ** 2 + 12194 ** 2))
     y = np.fft.irfft(np.fft.rfft(x) * a, n) ** 2; w = int(step * SR); c = np.concatenate([[0], np.cumsum(y)]); return 10 * np.log10(max(1e-12, (c[w:] - c[:-w]).max() / w if n > w else y.mean()))
 def at_level(x, db): return x * 10 ** ((db - heard(x)) / 20)
-LOUD = {"whistle": -17, "gong": -14, "pop": -21, "whoosh": -23, "slash": -22, "card": -17, "slam": -13, "tick": -17, "tock": -21, "riser": -19, "answer": -11, "stamp": -14}   # the music sits around -20
+LOUD = {"whistle": -17, "gong": -14, "pop": -21, "whoosh": -23, "slash": -22, "card": -17, "slam": -13, "tick": -17, "tock": -21, "riser": -19, "answer": -11, "stamp": -14, "flip": -20, "ding": -15}   # the music sits around -20
 music, fx = np.zeros((N, 2)), np.zeros((N, 2))
 def add(bus, x, at, gain=1., pan=0.):
     i = int(at * SR); j = 0
     if i < 0: j = -i; i = 0
     m = min(len(x) - j, N - i)
     if m > 0: bus[i:i + m, 0] += x[j:j + m] * gain * min(1, 1 - pan); bus[i:i + m, 1] += x[j:j + m] * gain * min(1, 1 + pan)
-note = lambda k: 440 * 2 ** ((k - 69) / 12); M = plan["marks"]; calm = lambda t: any(M["first"] + i * M["round"] + M["ask"] <= t < M["first"] + i * M["round"] + M["show"] - .01 for i in range(M["rounds"]))
-kit = dict(k=kick(), c=clap(), h=hat(), o=hat(.09), T=taiko(), t=taiko(1.45))
+note = lambda k: 440 * 2 ** ((k - 69) / 12); quiet = lambda t: any(a <= t < b for a, b in plan["marks"]["calm"])
+
+# ---------- the tune: written by the seed, two seconds a bar, never the same twice ----------
+saw = lambda f, s: 2 * ((f * t_(s)) % 1) - 1
+def chip(f, s=.32): x = np.sign(np.sin(2 * np.pi * f * t_(s) + .25 * np.sin(2 * np.pi * 6 * t_(s)))); return cut(x, 200, 6500) * fall(s, .12) * .34                       # an old console
+def brass(f, s=.4): x = sum(saw(f * d, s) for d in (.995, 1, 1.006)); return cut(x, 120, 900 + 2600 * .5) * np.minimum(1, t_(s) / .02) * fall(s, .22) * .3
+def wood(f, s=.35): return (np.sin(2 * np.pi * f * t_(s)) + .4 * np.sin(2 * np.pi * 3.93 * f * t_(s)) * fall(s, .03)) * fall(s, .1) * .8                                  # a marimba
+def flute(f, s=.5): v = 1 + .006 * np.sin(2 * np.pi * 5.5 * t_(s)) * np.minimum(1, t_(s) / .15); return (np.sin(2 * np.pi * np.cumsum(f * v) / SR) + .1 * cut(noise(s), f, min(f * 4, 9000))) * np.minimum(1, t_(s) / .03) * np.clip((s - t_(s)) / .1, 0, 1) * .55
+def lead(f, s=.36): x = saw(f, s) + saw(f * 1.007, s) + .6 * np.sign(np.sin(np.pi * f * t_(s))); return cut(x, 160, 5200) * np.minimum(1, t_(s) / .006) * fall(s, .17) * .24
+snare = lambda: cut(noise(.26), 700, 9000) * fall(.26, .06) * .55 + tone(190, .26, .05) * .6
+shake_ = lambda d=.02: cut(noise(.1), 5000) * fall(.1, d) * .5
+stomp = lambda: warm(slide(110, 52, .5, .05) * fall(.5, .12) + .5 * cut(noise(.5), 200, 1400) * fall(.5, .05), 1.9)
+# (time, sound, strength) over one bar of two seconds
+E = lambda n, name, on, off=None, d=0.: [(d + i * 2 / n, name, on if i % 2 == 0 else (on if off is None else off)) for i in range(n)]
+BEATS = {
+    "foot": [
+        [(0, "k", .8), (.75, "k", .8), (1.25, "k", .8), (.5, "c", .5), (1.5, "c", .5)] + E(16, "h", .24, .13),
+        [(0, "S", .9), (.25, "S", .8), (.5, "c", .75), (1, "S", .9), (1.25, "S", .8), (1.5, "c", .75)] + E(8, "s", .3, .16),          # feet and hands of a whole stand
+        [(0, "k", .85), (.875, "k", .6), (1.25, "k", .8), (1, "n", .6)] + E(16, "h", .2, .12) + [(1.5 + i / 24, "h", .1 + i * .012) for i in range(12)],
+        [(x, "k", g) for x, g in ((0, .8), (.375, .4), (.5, .7), (.875, .4), (1, .8), (1.375, .4), (1.5, .7), (1.875, .4))] + E(16, "s", .34, .2) + [(x, "w", .3) for x in (0, .25, .625, .875, 1.125, 1.5, 1.75)],
+        [(x, "k", .85) for x in (0, .5, 1, 1.5)] + [(.5, "c", .5), (1.5, "c", .5)] + [(x, "o", .3) for x in (.25, .75, 1.25, 1.75)],
+        [(0, "k", .85), (.625, "k", .5), (1.25, "k", .8), (.5, "n", .6), (1.5, "n", .6), (.875, "n", .2)] + E(8, "h", .24, .2)],
+    "anime": [
+        [(0, "T", .62), (.75, "t", .4), (1, "T", .62), (1.5, "t", .4), (1.75, "t", .4), (.5, "c", .42), (1.5, "c", .42)] + E(16, "h", .2, .11),
+        [(x, "k", .8) for x in (0, .5, 1, 1.5)] + [(.5, "n", .5), (1.5, "n", .5)] + [(x, "o", .28) for x in (.25, .75, 1.25, 1.75)] + E(16, "h", .12, .08),
+        [(0, "T", .7), (.375, "t", .35), (.875, "T", .5), (1.25, "T", .6), (1, "n", .55)] + E(16, "h", .18, .1) + [(1.5 + i / 24, "h", .08 + i * .012) for i in range(12)],
+        [(0, "k", .8), (.25, "k", .45), (1.125, "k", .7), (.5, "n", .6), (1.5, "n", .6), (.875, "n", .22), (1.75, "n", .25)] + E(8, "h", .24, .18),
+        [(0, "T", .75), (.25, "t", .4), (.5, "t", .4), (.75, "T", .6), (1, "T", .75), (1.25, "t", .4), (1.5, "c", .5), (1.625, "t", .35), (1.75, "t", .45), (1.875, "t", .5)] + E(8, "s", .26, .14)]}
+# the notes of a key, and the basses that go with it, bar after bar
+MINOR, MAJOR, DORIAN, FIVE = ((0, 2, 3, 5, 7, 8, 10), [(0, 0, -4, -2), (0, -4, 3, -2), (0, 5, -4, -2), (0, 3, -2, 5), (0, -2, -4, -5)]), ((0, 2, 4, 7, 9), [(0, -5, -3, 5), (0, -3, 5, -5), (0, 0, 5, -5)]), ((0, 2, 3, 5, 7, 9, 10), [(0, 5, 0, -2), (0, 3, 5, -2)]), ((0, 3, 5, 7, 10), [(0, 3, 5, -2), (0, -2, 5, 3), (0, 0, 3, -2)])
+KOTO, NIGHT, DRAMA = ((0, 2, 3, 7, 8), [(0, -4, 0, -5), (0, 0, -4, -5)]), ((0, 1, 5, 7, 8), [(0, 1, 0, -4), (0, 5, 0, 1)]), ((0, 2, 3, 5, 7, 8, 11), [(0, -4, 5, -5), (0, 5, -4, -5)])
+KEYS = {"foot": [MINOR, MAJOR, DORIAN, FIVE], "anime": [KOTO, MINOR, NIGHT, FIVE, DRAMA, MAJOR]}
+BASS = [(0, .375, .75, 1.25, 1.625), (0, .75, 1, 1.5), (0, .5, 1, 1.5), (0, .25, .75, 1, 1.25, 1.75), (0, .875, 1.25), (.25, .75, 1.25, 1.75)]
+VOICES = {"foot": [bell, brass, wood, chip, lead], "anime": [string, flute, chip, lead, wood]}
+own = np.random.default_rng(1000 + seed); pick = lambda l: l[int(own.integers(len(l)))]
+drums, (scale, roads), line, voice, root = pick(BEATS[theme]), pick(KEYS[theme]), pick(BASS), pick(VOICES[theme]), int(own.integers(28, 35)); road = pick(roads)
+steps = [root + 36 + 12 * o + d for o in range(2) for d in scale]
+def phrase():   # walks up and down the scale, and comes back to where it started
+    at, out = int(own.integers(1, len(steps) - 2)), []
+    for i in range(8): out.append(None if i % 2 and own.random() < .3 else at); at = int(np.clip(at + pick([-2, -1, -1, 1, 1, 2, 3, -3]), 0, len(steps) - 1))
+    return out
+A, B = phrase(), phrase(); song = [A, A[:6] + B[6:], A, B]
+if seed == 0:   # the tune of the very first videos
+    drums, voice, root = BEATS[theme][0], (bell if theme == "foot" else string), 28
+kit = dict(k=kick(), c=clap(), h=hat(), o=hat(.09), T=taiko(), t=taiko(1.45), n=snare(), s=shake_(), w=wood(900, .12), S=stomp()); keep = {}
+def played(make, f): return keep.setdefault((make.__name__, round(f, 2)), make(f))
+soft = {"k": .62, "S": .5, "T": .55, "t": .55, "c": 0, "n": 0, "h": .6, "o": .5, "s": .7, "w": .5}
 for bar in range(int(np.ceil(plan["length"] / 2))):
-    b0 = bar * 2.; low = calm
-    if theme == "foot":
-        for s in (0, .75, 1.25): add(music, kit["k"], b0 + s, .8 if not low(b0 + s) else .5)
-        for s in (.5, 1.5): add(music, kit["c"], b0 + s, .0 if low(b0 + s) else .5)
-        for i in range(16): add(music, kit["o"] if i % 8 == 6 else kit["h"], b0 + i * .125, (.24 if i % 2 == 0 else .13) * (.6 if low(b0 + i * .125) else 1), .35 if i % 2 else -.2)
-        for s, k in ((0, 28), (.375, 28), (.75, 31), (1.25, 28), (1.625, 26)): add(music, deep(note(k + 12)), b0 + s, .42 if not low(b0 + s) else .24)
-        for i, k in enumerate([(76, 0, 79, 76, 0, 74, 71, 0), (76, 0, 79, 81, 0, 79, 76, 74)][bar % 2]):
-            if k: add(music, bell(note(k - 12)), b0 + i * .25, .3 if not low(b0 + i * .25) else .1, .15 * (-1) ** i)
-    else:
-        for s, w in ((0, "T"), (.75, "t"), (1., "T"), (1.5, "t"), (1.75, "t")): add(music, kit[w], b0 + s, (.62 if w == "T" else .4) * (.55 if low(b0 + s) else 1))
-        for s in (.5, 1.5): add(music, kit["c"], b0 + s, 0 if low(b0 + s) else .42)
-        for i in range(16): add(music, kit["h"], b0 + i * .125, (.2 if i % 2 == 0 else .11) * (.6 if low(b0 + i * .125) else 1), .3 if i % 2 else -.3)
-        for s, k in ((0, 33), (.75, 33), (1., 29), (1.5, 28)): add(music, deep(note(k + 12), .5), b0 + s, .36 if not low(b0 + s) else .2)
-        for i, k in enumerate([(69, 76, 77, 76, 72, 71, 69, 64), (69, 72, 76, 81, 77, 76, 72, 71)][bar % 2]): add(music, string(note(k)), b0 + i * .25, .5 if not low(b0 + i * .25) else .24, .3 * (-1) ** i)
+    b0, up = bar * 2., road[bar % 4]
+    for s, name, power in drums: add(music, kit[name], b0 + s, power * (soft[name] if quiet(b0 + s) else 1), {"h": .3, "s": -.3, "w": .35, "o": -.25}.get(name, 0) * (-1) ** int(s * 8))
+    for j, s in enumerate(line): add(music, played(deep, note(root + 12 + up + (7 if j == len(line) - 1 and bar % 2 else 0))), b0 + s, .4 if not quiet(b0 + s) else .22)
+    for i, k in enumerate(song[bar % 4]):
+        if k is None: continue
+        if i % 4 == 0: k = min((x for x in range(len(steps)) if (steps[x] - root - up) % 12 in (0, 3, 4, 7)), key=lambda x: abs(x - k), default=k)      # on the beat, a note of the chord
+        add(music, played(voice, note(steps[k])), b0 + i * .25, .42 if not quiet(b0 + i * .25) else .17, .24 * (-1) ** i)
+    if bar % 2 == 0:   # long chords under everything
+        pad = sum(cut(saw(note(root + 24 + up + k), 2.) + saw(note(root + 24 + up + k) * 1.005, 2.), 150, 1100) for k in (0, 7, 12)) * np.minimum(1, t_(2.) / .3) * np.clip((2 - t_(2.)) / .4, 0, 1); add(music, pad, b0, .035)
 for e in plan["events"]:
     add(fx, at_level(FX[e["k"]](e), LOUD[e["k"]] + (1.2 * e["n"] if e["k"] in ("tick", "tock") else 0)), e["t"])
     if e["k"] == "answer":
-        if theme == "foot": add(fx, at_level(crowd(), -21), e["t"] + .02, 1, -.35); add(fx, at_level(crowd(), -21), e["t"] + .05, 1, .35); chord = (64, 67, 71, 76)
-        else: add(fx, at_level(ring([98, 147.5, 233, 311, 418, 560], .8, 1.8), -20), e["t"]); chord = (69, 72, 76, 81)
-        for i, k in enumerate(chord): add(fx, at_level((bell if theme == "foot" else string)(note(k), .9), -19), e["t"] + .03 + i * .055, 1, -.3 + .2 * i)
+        if theme == "foot": add(fx, at_level(crowd(), -21), e["t"] + .02, 1, -.35); add(fx, at_level(crowd(), -21), e["t"] + .05, 1, .35)
+        else: add(fx, at_level(ring([98, 147.5, 233, 311, 418, 560], .8, 1.8), -20), e["t"])
+        for i, k in enumerate((0, 4 if 4 in scale else 3, 7, 12)): add(fx, at_level((bell if theme == "foot" else string)(note(root + 36 + k), .9), -19), e["t"] + .03 + i * .055, 1, -.3 + .2 * i)
 duck = np.ones(N)   # the music makes room for the hits
 for e in plan["events"]:
-    if e["k"] in ("answer", "slam", "card", "gong", "stamp"):
+    if e["k"] in ("answer", "slam", "card", "gong", "stamp", "ding"):
         i = int(e["t"] * SR); n = int((.6 if e["k"] == "answer" else .22) * SR); m = min(n, N - i); duck[i:i + m] = np.minimum(duck[i:i + m], np.linspace(.35 if e["k"] == "answer" else .6, 1, n)[:m])
 room = noise(.9) * fall(.9, .16); room = cut(room, 300, 6000) / np.sqrt(np.sum(room ** 2)); music = np.stack([cut(music[:, c], 38) for c in (0, 1)], 1); music *= 10 ** ((-18 - heard(music.mean(1), 2.)) / 20); mix = music * duck[:, None] + fx
 mix += .16 * np.stack([fftconvolve(mix[:, c], np.roll(room, 37 * c))[:N] for c in (0, 1)], 1)
 mix *= .17 / np.sqrt((mix ** 2).mean()); raw = mix.copy(); mix = np.where(np.abs(mix) < .6, mix, np.sign(mix) * (.6 + .36 * np.tanh((np.abs(mix) - .6) / .36))); end = int(.25 * SR); mix[-end:] *= np.linspace(1, 0, end)[:, None]; mix *= .92 / np.abs(mix).max()
-import wave
 with wave.open(out, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype("<i2").tobytes())
 for k in sorted({e["k"] for e in plan["events"]}) if "-v" in sys.argv else []:
     e = next(e for e in plan["events"] if e["k"] == k); i = int(e["t"] * SR) if e["t"] > 0 else 0; print(f"  {k:8} {heard(fx[i:i + int(.45 * SR)].mean(1)):6.1f} dB over music {heard((music * duck[:, None])[i:i + int(.45 * SR)].mean(1), .2):6.1f}")

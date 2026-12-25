@@ -1,0 +1,36 @@
+# flag | nickname of the team | not together with
+ar | LA ALBICELESTE |
+fr | LES BLEUS |
+gb-eng | THE THREE LIONS |
+nl | ORANJE |
+au | THE SOCCEROOS |
+ng | THE SUPER EAGLES |
+gh | THE BLACK STARS |
+cm | THE INDOMITABLE LIONS | ma sn
+ma | THE ATLAS LIONS | cm sn
+eg | THE PHARAOHS |
+sn | THE LIONS OF TERANGA | cm ma
+ci | THE ELEPHANTS |
+dz | THE DESERT FOXES |
+uy | LA CELESTE | ar
+jp | SAMURAI BLUE |
+be | THE RED DEVILS |
+mx | EL TRI | ec
+gb-wls | THE DRAGONS |
+kr | THE TAEGUK WARRIORS |
+co | LOS CAFETEROS |
+sa | THE GREEN FALCONS |
+py | LA ALBIRROJA |
+za | BAFANA BAFANA |
+hr | VATRENI, THE BLAZERS |
+it | GLI AZZURRI |
+es | LA ROJA | cl
+de | DIE MANNSCHAFT |
+dk | DANISH DYNAMITE |
+cr | LOS TICOS |
+ir | TEAM MELLI |
+pe | LA BLANQUIRROJA |
+tt | THE SOCA WARRIORS |
+gn | SYLI NATIONAL |
+tg | THE SPARROW HAWKS |
+ga | THE PANTHERS |

@@ -1,0 +1,212 @@
+# name | title code | colour | drawing: hardest clue ; drawing: second clue ; drawing: easiest clue | what to say with the answer | level
+NARUTO UZUMAKI | naruto | #ff8a1e | steaming-bowl: I LIVE ON RAMEN ; fox: A FOX LIVES INSIDE ME ; cyclone: BELIEVE IT! | THE NINJA OF THE LEAF VILLAGE | 1
+SASUKE UCHIHA | naruto | #4b5bff | snake: I LEFT WITH A SNAKE ; high-voltage: LIGHTNING IN MY HAND ; eye: RED EYES RUN IN MY FAMILY | NARUTO'S RIVAL | 1
+KAKASHI HATAKE | naruto | #8fa3b5 | open-book: I READ EVEN IN A FIGHT ; alarm-clock: I AM ALWAYS LATE ; face-with-medical-mask: NOBODY SEES MY FACE | THE COPY NINJA | 1
+SAKURA HARUNO | naruto | #ff7ac0 | hospital: I HEAL MY FRIENDS ; oncoming-fist: ONE PUNCH BREAKS THE GROUND ; cherry-blossom: MY NAME IS A FLOWER | TEAM 7 | 1
+ITACHI UCHIHA | naruto | #d9303c | feather: CROWS FOLLOW ME ; cloud: RED CLOUDS ON MY COAT ; crossed-swords: MY BROTHER WANTS REVENGE | THE PRODIGY OF THE UCHIHA | 1
+GAARA | naruto | #d98a3c | raccoon: A TAILED BEAST KEEPS ME AWAKE ; desert: SAND PROTECTS ME ; red-heart: LOVE, WRITTEN ON MY FOREHEAD | GAARA OF THE SAND | 1
+ROCK LEE | naruto | #38c172 | leg: I WEAR WEIGHTS ON MY LEGS ; sake: ONE DROP AND I GO CRAZY ; flexed-biceps: NO MAGIC, ONLY HARD WORK | THE HANDSOME DEVIL OF THE LEAF | 1
+HINATA HYUGA | naruto | #9aa0ff | lion: MY FISTS BECOME LIONS ; eyes: MY WHITE EYES SEE EVERYTHING ; face-with-peeking-eye: I FAINT NEAR NARUTO | THE BYAKUGAN | 1
+SHIKAMARU NARA | naruto | #7fa86b | cloud: I LOVE WATCHING CLOUDS ; chess-pawn: NOBODY BEATS ME AT SHOGI ; busts-in-silhouette: MY SHADOW HOLDS YOU | WHAT A DRAG... | 1
+JIRAIYA | naruto | #ff5d3c | writing-hand: I WRITE ROMANCE NOVELS ; frog: I RIDE GIANT TOADS ; graduation-cap: I TAUGHT NARUTO THE RASENGAN | THE TOAD SAGE | 1
+TSUNADE | naruto | #6fcf8f | slot-machine: I ALWAYS LOSE AT GAMBLING ; snail: I CALL A GIANT SLUG ; hospital: THE BEST HEALER OF THE LEAF | THE FIFTH HOKAGE | 2
+OROCHIMARU | naruto | #8a5cff | test-tube: I WANT TO LIVE FOREVER ; tongue: MY TONGUE HAS NO LIMIT ; snake: SNAKES OBEY ME | ONE OF THE 3 LEGENDARY NINJAS | 1
+PAIN | shippuden | #ff7a1e | cloud-with-rain: I COME FROM A VILLAGE OF RAIN ; busts-in-silhouette: 6 BODIES, 1 MIND ; collision: I FLATTENED A WHOLE VILLAGE | SHINRA TENSEI! | 1
+MADARA UCHIHA | shippuden | #c0283c | folding-hand-fan: A WAR FAN ON MY BACK ; comet: I DROP METEORS ON ARMIES ; ghost: A LEGEND BACK FROM THE DEAD | FOUNDER OF THE LEAF VILLAGE | 1
+DEIDARA | shippuden | #ffd21e | open-hands: MY HANDS HAVE MOUTHS ; bird: I RIDE A CLAY BIRD ; bomb: ART IS AN EXPLOSION | A BOMBER OF THE AKATSUKI | 1
+MIGHT GUY | naruto | #2fbf5b | turtle: MY PARTNER IS A TURTLE ; thumbs-up: MY SMILE SPARKLES ; flexed-biceps: THE POWER OF YOUTH! | ROCK LEE'S TEACHER | 2
+MONKEY D. LUFFY | onepiece | #ff3b30 | water-wave: I CANNOT SWIM ; meat-on-bone: I ALWAYS WANT MEAT ; womans-hat: I WEAR A STRAW HAT | THE FUTURE KING OF THE PIRATES | 1
+RORONOA ZORO | onepiece | #2fa85b | compass: I GET LOST ALL THE TIME ; sleeping-face: I SLEEP ANYWHERE ; crossed-swords: I FIGHT WITH 3 SWORDS | THE FIRST TO JOIN LUFFY | 1
+NAMI | onepiece | #ff9a1e | tangerine: I GREW UP IN AN ORCHARD ; world-map: I DRAW THE MAPS ; money-bag: MONEY MAKES MY EYES SHINE | THE NAVIGATOR | 1
+SANJI | onepiece | #ffcf3c | raised-hand: MY HANDS ARE ONLY FOR COOKING ; fire: MY LEG CATCHES FIRE ; cooking: I FEED THE STRAW HATS | THE COOK OF THE CREW | 1
+USOPP | onepiece | #c98a3c | bullseye: I NEVER MISS A TARGET ; lying-face: I TELL BIG LIES ; nose: MY NOSE IS VERY LONG | THE SNIPER | 1
+TONY TONY CHOPPER | onepiece | #ff7ab0 | candy: COTTON CANDY IS MY WEAKNESS ; stethoscope: I AM A DOCTOR ; deer: I AM A REINDEER | THE DOCTOR OF THE SHIP | 1
+NICO ROBIN | onepiece | #8a5cff | classical-building: I READ THE OLD STONES ; open-book: I ALWAYS HAVE A BOOK ; raised-hand: MY HANDS GROW EVERYWHERE | THE ARCHAEOLOGIST | 1
+FRANKY | onepiece | #38b6ff | hammer: I BUILT THE SHIP ; cup-with-straw: I RUN ON COLA ; robot: I REBUILT MY OWN BODY. SUPER! | THE SHIPWRIGHT | 1
+BROOK | onepiece | #b9a7ff | top-hat: I AM A GENTLEMAN ; violin: I PLAY THE VIOLIN ; skull: ONLY BONES ARE LEFT. YO-HO-HO! | THE MUSICIAN | 1
+SHANKS | onepiece | #e0303c | water-wave: A SEA MONSTER TOOK MY ARM ; crown: I AM ONE OF THE 4 EMPERORS ; womans-hat: I GAVE MY HAT TO A KID | THE RED-HAIRED CAPTAIN | 1
+PORTGAS D. ACE | onepiece | #ff6a1e | sleeping-face: I FALL ASLEEP WHILE EATING ; cowboy-hat-face: MY HAT HAS 2 LITTLE FACES ; fire: MY FIST IS FIRE | LUFFY'S BROTHER | 1
+TRAFALGAR LAW | onepiece | #ffd23c | leopard: SPOTS ON MY HAT ; anatomical-heart: I CAN TAKE YOUR HEART OUT ; stethoscope: THEY CALL ME SURGEON OF DEATH | CAPTAIN OF THE HEART PIRATES | 1
+BOA HANCOCK | onepiece | #ff4b8a | snake: MY THRONE IS A SNAKE ; desert-island: MEN ARE FORBIDDEN ON MY ISLAND ; red-heart: LOVE ME, YOU TURN TO STONE | THE PIRATE EMPRESS | 1
+DOFLAMINGO | onepiece | #ff5da2 | thread: MY STRINGS CONTROL PEOPLE ; sunglasses: MY GLASSES NEVER COME OFF ; flamingo: PINK FEATHERS ON MY BACK | THE KING OF DRESSROSA | 1
+BUGGY | onepiece | #38a5ff | kitchen-knife: BLADES CANNOT HURT ME ; bomb: MY CANNONBALLS ARE HUGE ; clown-face: DON'T TALK ABOUT MY NOSE! | THE CLOWN | 1
+CROCODILE | onepiece | #c9a13c | desert: I TURN INTO SAND ; droplet: WATER BEATS ME ; hook: A GOLDEN HOOK FOR A HAND | THE BOSS OF BAROQUE WORKS | 1
+MIHAWK | onepiece | #c9a13c | monkey: BABOONS LIVE AROUND MY CASTLE ; dagger: THE BLACK BLADE ; eagle: HAWK EYES | THE GREATEST SWORDSMAN | 1
+SON GOKU | db | #ff8a1e | monkey: I WAS BORN WITH A TAIL ; cloud: I RIDE A YELLOW CLOUD ; dragon-face: 7 BALLS, 1 DRAGON | THE SAIYAN RAISED ON EARTH | 1
+VEGETA | dbz | #3d6bff | crown: I AM A PRINCE ; boxing-glove: I TRAIN TO BEAT ONE FIGHTER ; collision: IT'S OVER 9000! | THE PRINCE OF THE SAIYANS | 1
+PICCOLO | dbz | #38b84b | droplet: WATER IS ENOUGH FOR ME ; ear: BIG EARS, 2 ANTENNAS ; green-circle: I AM GREEN, I TRAINED GOHAN | FROM THE PLANET NAMEK | 1
+FRIEZA | dbz | #b77aff | snowflake: MY NAME SOUNDS LIKE THE COLD ; index-pointing-up: ONE FINGER IS ENOUGH ; collision: I BLEW UP A PLANET | THE EMPEROR OF THE UNIVERSE | 1
+BULMA | db | #38b6e0 | pill: MY FAMILY MAKES CAPSULES ; motorcycle: I MET GOKU ON THE ROAD ; satellite-antenna: I BUILT THE DRAGON RADAR | THE BRAIN OF THE TEAM | 1
+KRILLIN | db | #ffa53c | nose: LOOK CLOSELY: I HAVE NO NOSE ; flying-disc: MY DISC CUTS EVERYTHING ; handshake: GOKU'S BEST FRIEND | A MONK AND A FIGHTER | 1
+GOHAN | dbz | #8a5cff | books: STUDY FIRST, FIGHT LATER ; dragon: A DRAGON WAS MY FRIEND ; cooked-rice: MY NAME MEANS RICE | GOKU'S SON | 1
+TRUNKS | dbz | #9a7aff | dagger: A SWORD ON MY BACK ; purple-heart: PURPLE HAIR ; hourglass-not-done: I CAME FROM THE FUTURE | THE SON OF VEGETA AND BULMA | 1
+CELL | dbz | #7fbf3c | test-tube: MADE IN A LABORATORY ; trophy: I HOLD MY OWN TOURNAMENT ; cricket: I LOOK LIKE A GIANT INSECT | THE PERFECT FIGHTER | 1
+MAJIN BUU | dbz | #ff7ac0 | candy: I TURN PEOPLE INTO SWEETS ; balloon: ROUND AND PINK ; shortcake: I AM ALWAYS HUNGRY | A MONSTER FROM A MAGIC BALL | 1
+MASTER ROSHI | db | #ff8a4b | desert-island: MY ISLAND IS TINY ; turtle: THEY CALL ME TURTLE HERMIT ; water-wave: I INVENTED THE KAMEHAMEHA | GOKU'S FIRST TEACHER | 1
+BEERUS | dbs | #a86bff | custard: EARTH IS SAFE IF THE FOOD IS GOOD ; sleeping-face: I SLEEP FOR YEARS ; cat-face: A CAT WHO DESTROYS PLANETS | THE GOD OF DESTRUCTION | 1
+YAMCHA | db | #ff7a3c | desert: I WAS A DESERT BANDIT ; baseball: I PLAY BASEBALL TOO ; wolf: MY ATTACK IS A WOLF | WOLF FANG FIST! | 2
+ICHIGO KUROSAKI | bleach | #ff7a1e | ghost: I SEE GHOSTS ; strawberry: MY NAME SOUNDS LIKE A FRUIT ; crescent-moon: GETSUGA TENSHO! | THE SUBSTITUTE SOUL REAPER | 1
+RUKIA KUCHIKI | bleach | #7fd0ff | rabbit-face: MY DRAWINGS ARE ALL RABBITS ; door: I SLEPT IN A CLOSET ; snowflake: MY SWORD IS WHITE AS SNOW | THE SOUL REAPER OF KARAKURA | 1
+SOSUKE AIZEN | bleach | #a03cff | glasses: MY GLASSES WERE A LIE ; hot-beverage: I DRINK TEA ON A THRONE ; mirror: ALL OF IT WAS AN ILLUSION | THE TRAITOR OF THE SOUL SOCIETY | 1
+KENPACHI ZARAKI | bleach | #ffd21e | bell: BELLS IN MY HAIR ; eye: AN EYEPATCH EATS MY POWER ; crossed-swords: I FIGHT FOR FUN | CAPTAIN OF THE 11TH DIVISION | 1
+BYAKUYA KUCHIKI | bleach | #ff9ad0 | scarf: MY SCARF IS WORTH 10 HOUSES ; crown: HEAD OF A NOBLE FAMILY ; cherry-blossom: MY BLADE BECOMES PETALS | SCATTER, SENBONZAKURA | 1
+KISUKE URAHARA | bleach | #5fbf7a | candy: I RUN A CANDY SHOP ; thong-sandal: WOODEN SANDALS ALL YEAR ; top-hat: GREEN AND WHITE STRIPES ON MY HAT | A CAPTAIN IN EXILE | 1
+TOSHIRO HITSUGAYA | bleach | #7fdcff | watermelon: I LOVE WATERMELON ; child: THE YOUNGEST CAPTAIN ; ice: MY DRAGON IS MADE OF ICE | CAPTAIN OF THE 10TH DIVISION | 1
+GON FREECSS | hxh | #38c172 | nose: MY NOSE TRACKS PEOPLE ; fishing-pole: MY WEAPON IS A FISHING ROD ; raised-fist: ROCK, PAPER, SCISSORS! | LOOKING FOR GING | 1
+KILLUA ZOLDYCK | hxh | #7fb7ff | yo-yo: MY YO-YOS WEIGH 50 KILOS ; chocolate-bar: ALL MY MONEY GOES ON CHOCOLATE ; high-voltage: BORN AN ASSASSIN, FAST AS LIGHTNING | GON'S BEST FRIEND | 1
+KURAPIKA | hxh | #ffd23c | eyes: MY EYES TURN SCARLET ; spider: I HUNT THE SPIDER ; chains: CHAINS ON MY FINGERS | THE LAST OF THE KURTA | 1
+LEORIO | hxh | #3d6bff | glasses: SMALL GLASSES, BIG VOICE ; briefcase: I HIT WITH MY BRIEFCASE ; stethoscope: I WANT TO BE A DOCTOR | THE OLDEST... BY A LITTLE | 1
+HISOKA | hxh | #ff5da2 | bubbles: MY AURA IS LIKE CHEWING GUM ; clown-face: I LOOK LIKE A JESTER ; joker: CARDS ARE MY WEAPON | THE MAGICIAN | 1
+MERUEM | hxh | #5fbf5b | chess-pawn: A BOARD GAME CHANGED ME ; crown: BORN TO BE KING ; ant: MY MOTHER IS AN ANT QUEEN | THE KING OF THE ANTS | 1
+CHROLLO LUCILFER | hxh | #7a5cff | latin-cross: A CROSS ON MY FOREHEAD ; closed-book: I KEEP STOLEN POWERS IN A BOOK ; spider: HEAD OF THE SPIDER | THE LEADER OF THE PHANTOM TROUPE | 1
+EDWARD ELRIC | fma | #e0303c | glass-of-milk: I HATE MILK ; straight-ruler: DON'T CALL ME SMALL! ; mechanical-arm: MY RIGHT ARM IS STEEL | THE FULLMETAL ALCHEMIST | 1
+ALPHONSE ELRIC | fma | #8fa3b5 | cat-face: I HIDE STRAY CATS ; footprints: I TRAVEL WITH MY BIG BROTHER ; shield: MY ARMOUR IS EMPTY | A SOUL IN A SUIT OF ARMOUR | 1
+ROY MUSTANG | fma | #ff6a1e | cloud-with-rain: USELESS IN THE RAIN ; gloves: MY GLOVES MAKE SPARKS ; fire: ONE SNAP, ONE FLAME | THE FLAME ALCHEMIST | 1
+WINRY ROCKBELL | fma | #ffcf5d | wrench: I THROW WRENCHES ; mechanical-arm: I BUILD METAL ARMS ; oil-drum: I LOVE THE SMELL OF OIL | THE MECHANIC OF THE ELRICS | 2
+LIGHT YAGAMI | deathnote | #b0182b | potato: I'LL TAKE A CHIP... AND EAT IT! ; graduation-cap: THE BEST STUDENT IN JAPAN ; notebook: A NAME, 40 SECONDS | KIRA | 1
+L | deathnote | #b9c4d0 | foot: I HATE SHOES ; chair: I SIT IN A STRANGE WAY ; shortcake: I EAT ONLY SWEETS | THE GREATEST DETECTIVE | 1
+RYUK | deathnote | #7a5cff | wing: BLACK WINGS ; red-apple: I LOVE APPLES ; notebook: I DROPPED MY NOTEBOOK ON EARTH | A BORED GOD OF DEATH | 1
+EREN YEAGER | aot | #5f8f5b | key: A KEY AROUND MY NECK ; drop-of-blood: I BITE MY HAND ; person-running: I KEEP MOVING FORWARD | THE BOY FROM SHIGANSHINA | 1
+MIKASA ACKERMAN | aot | #d9303c | flexed-biceps: STRONGER THAN 100 SOLDIERS ; shield: I PROTECT EREN ; scarf: MY RED SCARF | FIRST OF THE 104TH | 1
+LEVI ACKERMAN | aot | #6b8fa3 | hot-beverage: I HOLD MY CUP BY THE TOP ; broom: I HATE DIRT ; straight-ruler: 1 M 60, HUMANITY'S STRONGEST | THE CAPTAIN | 1
+ARMIN ARLERT | aot | #7fb7e6 | open-book: MY GRANDFATHER'S BOOK ; brain: MY PLANS SAVE US ; water-wave: I DREAM OF THE SEA | EREN'S CHILDHOOD FRIEND | 1
+SASHA BRAUS | aot | #c98a4b | bow-and-arrow: A HUNTER'S DAUGHTER ; meat-on-bone: I STOLE THE OFFICERS' MEAT ; potato: I STOLE A HOT POTATO | THE POTATO GIRL | 1
+HANGE ZOE | aot | #b07a3c | goggles: GOGGLES ON MY EYES ; test-tube: I DO EXPERIMENTS ON GIANTS ; red-heart: TITANS ARE SO CUTE! | THE SCIENTIST OF THE CORPS | 1
+ERWIN SMITH | aot | #d9b13c | horse: I CHARGE FIRST ; anatomical-heart: DEDICATE YOUR HEARTS! ; eyes: MY EYEBROWS ARE FAMOUS | THE COMMANDER | 1
+IZUKU MIDORIYA | mha | #2fd07c | notebook: I TAKE NOTES ABOUT EVERY HERO ; loudly-crying-face: I CRY A LOT ; flexed-biceps: MY POWER WAS A GIFT | DEKU | 1
+KATSUKI BAKUGO | mha | #ff8a1e | musical-notes: I PLAY THE DRUMS ; pouting-face: I AM ALWAYS ANGRY ; bomb: MY SWEAT EXPLODES | GREAT EXPLOSION MURDER GOD! | 1
+SHOTO TODOROKI | mha | #ff4b4b | steaming-bowl: COLD SOBA IS MY FAVOURITE ; snowflake: COLD ON THE RIGHT ; fire: HOT ON THE LEFT | HALF ICE, HALF FIRE | 1
+OCHACO URARAKA | mha | #ff9ac0 | nauseated-face: TOO MUCH POWER MAKES ME SICK ; coin: I COUNT EVERY COIN ; balloon: I TOUCH IT, IT FLOATS | URAVITY | 1
+ALL MIGHT | mha | #ffcf1e | adhesive-bandage: AN OLD WOUND I HIDE ; dove: THE SYMBOL OF PEACE ; flexed-biceps: I AM HERE! | THE NUMBER 1 HERO | 1
+SHOTA AIZAWA | mha | #8fa3b5 | cat-face: I LOVE CATS ; sleeping-face: I TEACH FROM A SLEEPING BAG ; eye: MY EYES ERASE POWERS | ERASER HEAD | 1
+TSUYU ASUI | mha | #38b86b | person-swimming: UNDERWATER, I AM AT HOME ; tongue: MY TONGUE IS 20 METRES LONG ; frog: I JUMP LIKE A FROG | CALL ME TSU | 1
+TENYA IIDA | mha | #3d8bff | beverage-box: I RUN ON ORANGE JUICE ; raised-hand: MY HANDS MOVE LIKE A ROBOT ; leg: ENGINES IN MY LEGS | INGENIUM | 1
+HAWKS | mha | #e0403c | poultry-leg: I EAT CHICKEN... ; goggles: THE FASTEST HERO ; feather: EVERY FEATHER OBEYS ME | THE WINGED HERO | 1
+TANJIRO KAMADO | kny | #1fa58a | nose: MY NOSE FINDS DEMONS ; flower-playing-cards: CARDS HANG FROM MY EARS ; basket: I CARRY MY SISTER ON MY BACK | THE KINDEST SLAYER | 1
+NEZUKO KAMADO | kny | #ff7ab0 | package: I SLEEP IN A BOX ; sun: THE SUN IS MY ENEMY ; tanabata-tree: BAMBOO IN MY MOUTH | TANJIRO'S SISTER | 1
+ZENITSU AGATSUMA | kny | #ffd21e | bird: MY CROW IS A SPARROW ; sleeping-face: I FIGHT ASLEEP ; high-voltage: I KNOW ONE MOVE: THUNDER | THUNDERCLAP AND FLASH | 1
+INOSUKE HASHIBIRA | kny | #5f8fd9 | mountain: THE MOUNTAIN RAISED ME ; crossed-swords: 2 BROKEN BLADES ; boar: I WEAR A BOAR'S HEAD | KING OF THE MOUNTAIN | 1
+GIYU TOMIOKA | kny | #3d7bff | coat: HALF OF MY COAT WAS A FRIEND'S ; zipper-mouth-face: I DON'T TALK MUCH ; water-wave: THE WATER PILLAR | THE FIRST SLAYER TANJIRO MET | 1
+KYOJURO RENGOKU | kny | #ff5a1e | bento-box: DELICIOUS! DELICIOUS! ; locomotive: THE NIGHT OF THE TRAIN ; fire: SET YOUR HEART ABLAZE | THE FLAME PILLAR | 1
+SHINOBU KOCHO | kny | #a86bff | test-tube: I CANNOT CUT, SO I POISON ; smiling-face-with-smiling-eyes: I SMILE WHEN I AM ANGRY ; butterfly: MY CAPE HAS WINGS | THE INSECT PILLAR | 1
+TENGEN UZUI | kny | #ff5da2 | mouse-face: MY MICE CARRY MY SWORDS ; ring: I HAVE 3 WIVES ; gem-stone: FLASHY! FLASHY! | THE SOUND PILLAR | 1
+MUZAN KIBUTSUJI | kny | #c0182b | top-hat: A WHITE HAT IN THE CITY ; hibiscus: I LOOK FOR A BLUE FLOWER ; sun: ONLY THE SUN SCARES ME | THE FIRST DEMON | 1
+YUJI ITADORI | jjk | #ff5d6a | popcorn: I LOVE HORROR FILMS ; person-running: 50 METRES IN 3 SECONDS ; index-pointing-up: I SWALLOWED A FINGER | THE VESSEL OF SUKUNA | 1
+SATORU GOJO | jjk | #5fb0ff | dango: I LOVE SWEETS ; see-no-evil-monkey: MY EYES ARE COVERED ; infinity: NOTHING CAN TOUCH ME | THE STRONGEST | 1
+MEGUMI FUSHIGURO | jjk | #5b6bff | open-hands: MY HANDS MAKE ANIMALS ; new-moon: I WORK WITH SHADOWS ; dog-face: MY DOGS ARE DIVINE | THE 10 SHADOWS | 1
+NOBARA KUGISAKI | jjk | #ff8a3c | shopping-bags: I CAME TO TOKYO FOR THE SHOPS ; teddy-bear: I USE A STRAW DOLL ; hammer: A HAMMER AND NAILS | THE ONLY GIRL OF THE TRIO | 1
+RYOMEN SUKUNA | jjk | #e0303c | shinto-shrine: MY SHRINE CUTS EVERYTHING ; crown: THE KING OF CURSES ; hand-with-fingers-splayed: MY 20 FINGERS ARE HIDDEN | 1000 YEARS OF TERROR | 1
+KENTO NANAMI | jjk | #ffd23c | baguette-bread: I LOVE GOOD BREAD ; triangular-ruler: I CUT YOU IN 7 AND 3 ; necktie: OVERTIME? I HATE OVERTIME | THE SALARYMAN SORCERER | 1
+TOGE INUMAKI | jjk | #b9a7ff | zipper-mouth-face: MY COLLAR HIDES MY MOUTH ; speaking-head: MY WORDS ARE ORDERS ; rice-ball: I ONLY SAY RICE BALL FILLINGS | SALMON! | 1
+AOI TODO | jjk | #c98a4b | microphone: I NEVER MISS AN IDOL SHOW ; red-heart: WHAT IS YOUR TYPE? ; clapping-hands: I CLAP, WE SWAP PLACES | BOOGIE WOOGIE | 1
+DENJI | csm | #ff6a1e | bread: JAM ON BREAD IS A DREAM ; dog-face: MY DOG IS NOW MY HEART ; carpentry-saw: PULL THE CORD | CHAINSAW MAN | 1
+POWER | csm | #ff4b6a | leafy-green: I THROW VEGETABLES AWAY ; cat-face: MY CAT IS CALLED MEOWY ; drop-of-blood: MY WEAPONS ARE BLOOD | THE BLOOD FIEND | 1
+MAKIMA | csm | #ff7a7a | clapper-board: I WATCH 10 FILMS IN A DAY ; dog-face: BE A GOOD DOG ; backhand-index-pointing-right: BANG. | THE BOSS OF DENJI | 1
+AKI HAYAKAWA | csm | #4b6bff | cooking: I COOK FOR 2 WILD FLATMATES ; snowflake: THE SNOW TOOK MY FAMILY ; fox: KON! | THE DEVIL HUNTER WITH A TOPKNOT | 1
+SAITAMA | opm | #ffd21e | shopping-cart: I NEVER MISS THE SALES ; egg: TRAINING TOOK MY HAIR ; oncoming-fist: ONE HIT, IT IS OVER | A HERO FOR FUN | 1
+GENOS | opm | #ff9a3c | notebook: I WRITE DOWN WHAT MY MASTER SAYS ; fire: MY HANDS BURN EVERYTHING ; robot: I AM A CYBORG | SAITAMA'S STUDENT | 1
+TATSUMAKI | opm | #38d07c | child: DON'T CALL ME A CHILD! ; rock: I MOVE BUILDINGS WITH MY MIND ; tornado: MY NAME MEANS TORNADO | HERO NUMBER 2, CLASS S | 2
+SHIGEO KAGEYAMA | mob | #7a5cff | glass-of-milk: I DRINK MILK ; spoon: I BEND SPOONS ; hundred-points: WATCH OUT WHEN I REACH 100 | EVERYBODY CALLS ME MOB | 2
+REIGEN ARATAKA | mob | #ffcf5d | person-getting-massage: MY MASSAGES CHASE GHOSTS ; salt: I THROW SALT ; necktie: I HAVE NO POWERS AT ALL | THE GREATEST FAKE PSYCHIC | 2
+KEN KANEKI | ghoul | #c0182b | open-book: I LOVE BOOKS ; hot-beverage: COFFEE IS ALL I CAN DRINK ; input-numbers: 1000 MINUS 7... | HALF HUMAN, HALF GHOUL | 1
+TOUKA KIRISHIMA | ghoul | #7a7aff | sandwich: HUMAN FOOD MAKES ME SICK ; hot-beverage: I WORK IN A CAFE ; rabbit-face: THEY CALL ME RABBIT | THE WAITRESS OF ANTEIKU | 2
+NATSU DRAGNEEL | fairytail | #ff6a3c | nauseated-face: TRAINS MAKE ME SICK ; scarf: MY SCARF WAS A GIFT ; fire: I EAT FIRE | RAISED BY A DRAGON | 1
+ERZA SCARLET | fairytail | #e0304b | strawberry: STRAWBERRY CAKE, PLEASE ; shield: I CHANGE ARMOUR IN A SECOND ; red-heart: MY NAME IS A SHADE OF RED | TITANIA | 1
+LUCY HEARTFILIA | fairytail | #ffcf3c | writing-hand: I AM WRITING A NOVEL ; money-bag: I NEVER HAVE THE RENT ; key: MY KEYS OPEN THE STARS | THE CELESTIAL WIZARD | 1
+GRAY FULLBUSTER | fairytail | #5fb8ff | fire: I ALWAYS FIGHT WITH NATSU ; t-shirt: I LOSE MY CLOTHES ; snowflake: I SHAPE ICE | ICE MAKE! | 1
+HAPPY | fairytail | #3d9bff | wing: I CAN FLY ; fish: FISH, FISH, FISH ; cat-face: I AM BLUE. AYE! | NATSU'S BEST FRIEND | 1
+ASTA | blackclover | #9aa3ad | church: LEFT IN FRONT OF A CHURCH ; loudspeaker: I SHOUT ALL THE TIME ; magic-wand: NO MAGIC AT ALL | THE BOY WITH THE 5-LEAF CLOVER | 1
+YUNO | blackclover | #38c17a | gem-stone: A BLUE STONE AROUND MY NECK ; leaf-fluttering-in-wind: MY MAGIC IS THE WIND ; four-leaf-clover: ASTA'S CALM RIVAL | THE GOLDEN DAWN | 1
+YAMI SUKEHIRO | blackclover | #6b5cff | toilet: I THINK ON THE TOILET ; new-moon: DARK MAGIC ; ox: CAPTAIN OF THE BLACK BULLS | GO BEYOND YOUR LIMITS! | 1
+SHOYO HINATA | haikyu | #ff8a1e | bicycle: I CROSS A MOUNTAIN BY BIKE ; sun: MY NAME IS FULL OF SUN ; volleyball: 1 M 62, BUT I CAN FLY | NUMBER 10 OF KARASUNO | 1
+TOBIO KAGEYAMA | haikyu | #3d5bff | beverage-box: MILK OR YOGURT DRINK? ; crown: THEY CALLED ME KING ; volleyball: HINATA HITS, I SET | NUMBER 9 OF KARASUNO | 1
+KEI TSUKISHIMA | haikyu | #ffd23c | t-rex: I LIKE DINOSAURS ; headphone: MUSIC ON, WORLD OFF ; glasses: THE TALL ONE WITH GLASSES | NUMBER 11 OF KARASUNO | 2
+YU NISHINOYA | haikyu | #ffb51e | straight-ruler: 1 M 59, NOT ONE MORE ; high-voltage: ROLLING THUNDER! ; shield: THE SMALLEST, THE GUARDIAN | THE LIBERO OF KARASUNO | 2
+TETSUYA KUROKO | kuroko | #7fd0ff | cup-with-straw: VANILLA SHAKES ONLY ; dog-face: MY DOG HAS MY EYES ; ghost: NOBODY NOTICES ME | THE SHADOW OF THE TEAM | 1
+TAIGA KAGAMI | kuroko | #e0403c | dog-face: I AM AFRAID OF DOGS ; hamburger: 10 BURGERS, PLEASE ; basketball: I JUMP HIGHER AND HIGHER | THE LIGHT OF THE TEAM | 2
+SHINTARO MIDORIMA | kuroko | #38a85b | teddy-bear: A LUCKY OBJECT EVERY DAY ; glasses: TAPE ON MY FINGERS ; basketball: I SCORE FROM ANYWHERE | THE BEST SHOOTER OF THE MIRACLES | 2
+HANAMICHI SAKURAGI | slamdunk | #e0303c | broken-heart: REJECTED 50 TIMES ; glowing-star: I AM A GENIUS! ; basketball: THE KING OF THE REBOUND | NUMBER 10 OF SHOHOKU | 1
+KAEDE RUKAWA | slamdunk | #4b5b8a | bicycle: I SLEEP ON MY BIKE ; headphone: I LEAVE WITH MY MUSIC ; basketball: SAKURAGI CANNOT STAND ME | NUMBER 11 OF SHOHOKU | 2
+YOICHI ISAGI | bluelock | #2f6bff | eye: I SEE THE WHOLE PITCH ; puzzle-piece: I FIND THE MISSING PIECE ; soccer-ball: 300 STRIKERS, I STAY | THE EGOIST | 1
+MEGURU BACHIRA | bluelock | #ffd21e | honeybee: YELLOW IN MY BLACK HAIR ; alien-monster: A MONSTER PLAYS WITH ME ; soccer-ball: MY DRIBBLES ARE A DANCE | ISAGI'S FIRST PARTNER | 1
+SEISHIRO NAGI | bluelock | #b9c4d0 | cactus: MY FRIEND IS A CACTUS ; video-game: I WOULD RATHER PLAY ON MY PHONE ; soccer-ball: 6 MONTHS OF FOOTBALL, A GENIUS | WHAT A PAIN... | 1
+SPIKE SPIEGEL | bebop | #ffb53c | bell-pepper: BEEF WITH PEPPERS... NO BEEF ; martial-arts-uniform: I FIGHT LIKE WATER ; rocket: A HUNTER AMONG THE PLANETS | SEE YOU, SPACE COWBOY | 1
+FAYE VALENTINE | bebop | #a86bff | video-camera: A TAPE FROM MY PAST ; ice: I SLEPT FOR 54 YEARS ; slot-machine: I GAMBLE, I LOSE | THE BOUNTY HUNTER OF THE BEBOP | 2
+SHINJI IKARI | eva | #7a3cff | violin: I PLAY THE CELLO ; person-running: I MUSTN'T RUN AWAY ; robot: MY FATHER MADE ME A PILOT | THE PILOT OF UNIT-01 | 1
+ASUKA LANGLEY | eva | #e0303c | flag:de: I COME FROM GERMANY ; graduation-cap: UNIVERSITY AT 14 ; robot: MY ROBOT IS RED | THE PILOT OF UNIT-02 | 1
+REI AYANAMI | eva | #7fb7ff | meat-on-bone: I DON'T EAT MEAT ; adhesive-bandage: BANDAGES IN EPISODE 1 ; robot: BLUE HAIR, WHITE SUIT | THE PILOT OF UNIT-00 | 1
+LELOUCH | geass | #8a2be2 | chess-pawn: THE KING MUST MOVE FIRST ; performing-arts: ZERO IS BEHIND THIS MASK ; eye: MY LEFT EYE GIVES ORDERS | THE REBEL PRINCE | 1
+RINTARO OKABE | steins | #8a6b3f | banana: MY MICROWAVE MAKES GREEN BANANAS ; telephone-receiver: I TALK TO NOBODY ON THE PHONE ; hourglass-not-done: I SEND MESSAGES TO THE PAST | THE MAD SCIENTIST | 1
+GINTOKI SAKATA | gintama | #7fb7e6 | motor-scooter: A SAMURAI ON A SCOOTER ; strawberry: STRAWBERRY MILK, PLEASE ; man-curly-hair: MY HAIR CURLS BY ITSELF | THE BOSS OF YOROZUYA | 1
+KAGURA | gintama | #ff6a4b | cooked-rice: I EMPTY THE RICE COOKER ; umbrella: MY UMBRELLA IS A GUN ; dog-face: MY DOG IS BIGGER THAN A CAR | THE GIRL OF THE YATO CLAN | 2
+YUSUKE URAMESHI | yyh | #2f9e5b | school: THE WORST STUDENT OF THE SCHOOL ; ghost: I DIED IN EPISODE 1 ; backhand-index-pointing-right: I SHOOT WITH ONE FINGER | THE SPIRIT DETECTIVE | 1
+KURAMA | yyh | #e0305b | books: THE BEST STUDENT OF THE SCHOOL ; fox: I WAS A FOX SPIRIT ; rose: MY WHIP IS A ROSE | THE RED-HAIRED THIEF | 2
+HIEI | yyh | #6b5cff | straight-ruler: SMALL AND VERY FAST ; eye: A THIRD EYE ON MY FOREHEAD ; dragon: MY DRAGON IS BLACK FIRE | THE JAGAN EYE | 2
+INUYASHA | inuyasha | #e0403c | bow-and-arrow: AN ARROW KEPT ME ASLEEP ; dagger: MY SWORD WAS MY FATHER'S FANG ; dog-face: SIT, BOY! | HALF HUMAN, HALF DEMON | 1
+KAGOME HIGURASHI | inuyasha | #38b86b | hole: I FELL INTO A WELL ; bow-and-arrow: MY ARROWS ARE SACRED ; school: A SCHOOL UNIFORM IN THE PAST | THE GIRL WHO CROSSED TIME | 2
+USAGI TSUKINO | sailor | #ff5da2 | loudly-crying-face: I CRY, I EAT, I SLEEP ; black-cat: MY CAT TALKS ; crescent-moon: IN THE NAME OF THE MOON! | SAILOR MOON | 1
+ASH KETCHUM | pokemon | #e0303c | birthday-cake: I STAYED 10 FOR 25 YEARS ; billed-cap: I TURN MY CAP AROUND ; high-voltage: MY FRIEND IS YELLOW | FROM PALLET TOWN | 1
+PIKACHU | pokemon | #ffcf1e | tomato: I LOVE KETCHUP ; mouse-face: I AM A KIND OF MOUSE ; high-voltage: MY RED CHEEKS ARE ELECTRIC | NUMBER 25 | 1
+MEOWTH | pokemon | #ffcf8a | speaking-head: I LEARNED TO TALK ; coin: A COIN ON MY FOREHEAD ; rocket: WE'RE BLASTING OFF AGAIN! | THE TALKING CAT OF TEAM ROCKET | 1
+JOTARO KUJO | jojo | #5b3cff | dolphin: I STUDY THE SEA ; billed-cap: IS IT MY HAT OR MY HAIR? ; glowing-star: ORA ORA ORA! | STAR PLATINUM | 1
+DIO BRANDO | jojo | #ffcf1e | bread: HOW MANY BREADS HAVE YOU EATEN? ; coffin: I SLEPT 100 YEARS IN THE SEA ; stopwatch: I STOP TIME. MUDA MUDA! | THE WORLD | 1
+GIORNO GIOVANNA | jojo | #ff7ac0 | lady-beetle: I GIVE LIFE TO THINGS ; flag:it: MY DREAM STARTS IN NAPLES ; musical-keyboard: THE PIANO STARTS, YOU LOSE | GOLD EXPERIENCE | 1
+JOSUKE HIGASHIKATA | jojo | #ff6ac0 | turtle: I AM AFRAID OF TURTLES ; wrench: I REPAIR WHAT I BREAK ; pouting-face: NEVER INSULT MY HAIR | CRAZY DIAMOND | 2
+JOSEPH JOESTAR | jojo | #38b86b | airplane: EVERY PLANE I TAKE CRASHES ; speech-balloon: YOUR NEXT LINE IS... ; person-running: MY SECRET TECHNIQUE: RUN! | OH MY GOD! | 1
+GUTS | berserk | #8a929c | mechanical-arm: AN IRON HAND ; bat: DEMONS HUNT ME AT NIGHT ; dagger: A SWORD TOO BIG TO BE A SWORD | THE BLACK SWORDSMAN | 1
+THORFINN | vinland | #b08a4b | sailboat: BORN IN ICELAND ; dagger: 2 SHORT BLADES ; dove: I HAVE NO ENEMIES | INSPIRED BY A REAL EXPLORER | 1
+ANYA FORGER | spyfamily | #ff8ab8 | school: I NEED 8 STARS AT SCHOOL ; brain: I READ MINDS ; peanuts: I LOVE PEANUTS. WAKU WAKU! | THE DAUGHTER OF A SPY | 1
+LOID FORGER | spyfamily | #38a07c | performing-arts: 1000 FACES, 1 AGENT ; house: MY FAMILY IS A MISSION ; detective: MY CODE NAME IS TWILIGHT | THE BEST SPY OF WESTALIS | 1
+YOR FORGER | spyfamily | #e0304b | cooking: MY COOKING IS DANGEROUS ; office-building: AN OFFICE JOB BY DAY ; rose: AT NIGHT, THORN PRINCESS | THE STRONGEST MUM | 1
+FRIEREN | frieren | #7fd0c8 | package: TREASURE CHESTS BITE ME ; open-book: I COLLECT USELESS SPELLS ; person-elf: 10 YEARS? THAT IS NOTHING | THE MAGE OF THE HERO'S PARTY | 1
+FERN | frieren | #9a7aff | butterfly: PURPLE HAIR, SMALL BUTTERFLIES ; alarm-clock: I WAKE MY TEACHER UP ; magic-wand: FAST SPELLS, NO MERCY | FRIEREN'S STUDENT | 1
+SUNG JINWOO | solo | #5b4bff | hospital: I PAY MY MOTHER'S HOSPITAL ; chart-increasing: I LEVEL UP ALONE ; ghost: ARISE! | FROM RANK E TO THE TOP | 1
+SENKU ISHIGAMI | drstone | #7fd04b | steaming-bowl: I MADE RAMEN IN THE STONE AGE ; rock: I COUNTED FOR 3700 YEARS ; test-tube: 10 BILLION PERCENT! | THE SCIENTIST OF THE STONE WORLD | 1
+SHINRA KUSAKABE | fireforce | #ff5a1e | grinning-face: I SMILE WHEN I AM NERVOUS ; fire-engine: COMPANY 8 ; fire: MY FEET CATCH FIRE | THE DEVIL'S FOOTPRINTS | 1
+MAKA ALBARN | souleater | #d9b13c | glowing-star: I SEE SOULS ; books: I HIT PEOPLE WITH BOOKS ; crescent-moon: MY WEAPON IS A SCYTHE | THE PARTNER OF SOUL | 1
+DEATH THE KID | souleater | #b9c4d0 | skull: MY FATHER IS DEATH ; water-pistol: 2 TWIN GUNS ; balance-scale: SYMMETRY! SYMMETRY! | 8 IS THE PERFECT NUMBER | 1
+SUBARU NATSUKI | rezero | #ff9a3c | shopping-bags: I ARRIVED WITH SNACKS ; person-elf: I FELL FOR A HALF-ELF ; counterclockwise-arrows-button: IF I DIE, I START AGAIN | RETURN BY DEATH | 1
+REM | rezero | #5fb0ff | pink-heart: MY SISTER'S HAIR IS PINK ; broom: I WORK IN A MANSION ; ogre: ONE HORN WHEN I AM ANGRY | THE BLUE MAID | 1
+KIRITO | sao | #8a929c | heart-suit: ONE LIFE, REALLY ONE ; crossed-swords: 2 SWORDS, ALL IN BLACK ; video-game: LOCKED IN A GAME | THE BLACK SWORDSMAN OF AINCRAD | 1
+ASUNA | sao | #ff8a5d | sandwich: I COOK INSIDE A GAME ; high-voltage: THEY CALL ME THE FLASH ; video-game: KIRITO'S PARTNER | THE FASTEST SWORD OF AINCRAD | 1
+MELIODAS | sins | #ffcf3c | pig-face: MY PIG CARRIES MY TAVERN ; child: I LOOK YOUNG, I AM NOT ; dragon: THE SIN OF WRATH | CAPTAIN OF THE SEVEN SINS | 1
+ESCANOR | sins | #ffb51e | glasses: AT NIGHT I AM SHY AND THIN ; lion: THE SIN OF PRIDE ; sun: AT NOON I AM THE STRONGEST | WHO DECIDED THAT? | 1
+CONAN EDOGAWA | conan | #2f6bff | skateboard: MY SKATEBOARD HAS A MOTOR ; ribbon: MY BOW TIE CHANGES MY VOICE ; magnifying-glass-tilted-left: A GREAT DETECTIVE IN A SMALL BODY | SHINICHI KUDO | 1
+KAFKA HIBINO | kaiju | #38b6c8 | birthday-cake: 32, AND STILL A ROOKIE ; broom: I CLEANED UP AFTER THE FIGHTS ; t-rex: I BECAME WHAT I FIGHT | KAIJU NO. 8 | 1
+MOMO AYASE | dandadan | #ff5da2 | old-woman: MY GRANDMA IS A MEDIUM ; palms-up-together: MY POWER CATCHES AURAS ; ghost: GHOSTS EXIST, ALIENS DON'T! | OKARUN'S FRIEND | 1
+OKARUN | dandadan | #7a5cff | glasses: NOBODY TALKED TO ME AT SCHOOL ; old-woman: A TURBO GRANNY CURSED ME ; flying-saucer: ALIENS EXIST, GHOSTS DON'T! | MOMO'S FRIEND | 1
+TARO SAKAMOTO | sakamoto | #ffb51e | red-heart: I STOPPED FOR LOVE ; steaming-bowl: I PUT ON SOME WEIGHT ; convenience-store: A KILLER WHO RUNS A SHOP | THE LEGEND IN AN APRON | 1
+VIOLET EVERGARDEN | violet | #6b8fff | military-medal: I WAS A SOLDIER ; mechanical-arm: MY HANDS ARE METAL ; envelope: I WRITE LETTERS FOR OTHERS | THE AUTO MEMORY DOLL | 1
+SEIYA | seiya | #3d8bff | house: AN ORPHAN SENT TO GREECE ; shield: MY ARMOUR IS BRONZE ; horse: PEGASUS METEOR FIST! | THE KNIGHT OF ATHENA | 1
+KENSHIRO | hokuto | #d9412b | desert: I WALK IN A RUINED WORLD ; glowing-star: 7 SCARS ON MY CHEST ; skull: YOU ARE ALREADY DEAD | THE FIST OF THE NORTH STAR | 1
+VASH THE STAMPEDE | trigun | #e0403c | doughnut: I LOVE DOUGHNUTS ; money-bag: 60 BILLION ON MY HEAD ; dove: LOVE AND PEACE! | THE HUMANOID TYPHOON | 1
+KAMINA | gurren | #ff5a3c | tent: I WAS BORN UNDER THE GROUND ; sunglasses: POINTED GLASSES ; robot: WHO THE HELL DO YOU THINK I AM? | SIMON'S BIG BROTHER AT HEART | 2
+SHINICHI IZUMI | parasyte | #8fb03a | headphone: MY HEADPHONES SAVED ME ; brain: I GET COLDER EVERY DAY ; raised-hand: MY RIGHT HAND TALKS | THE FRIEND OF MIGI | 2
+EMMA | neverland | #ff9a5d | input-numbers: 63194 ON MY NECK ; house: MANY CHILDREN, 1 MOTHER ; person-running: WE WILL ALL ESCAPE | THE GIRL OF GRACE FIELD | 1
+IPPO MAKUNOUCHI | ippo | #e0403c | fish: MY FAMILY RENTS FISHING BOATS ; school: THEY BULLIED ME AT SCHOOL ; boxing-glove: DEMPSEY ROLL! | THE FEATHERWEIGHT CHAMPION | 2
+KOROSENSEI | assassination | #ffd21e | first-quarter-moon: I SAY I BROKE THE MOON ; high-voltage: MACH 20 ; octopus: A TEACHER WITH TENTACLES | THE TEACHER OF CLASS 3-E | 1
+RIN OKUMURA | blueexorcist | #2f6bff | cooking: I AM A VERY GOOD COOK ; teacher: MY TWIN IS MY TEACHER ; fire: MY FLAMES ARE BLUE | THE SON OF SATAN | 1
+YUGI MUTO | yugioh | #ffcf1e | puzzle-piece: I FINISHED AN EGYPTIAN PUZZLE ; ghost: A PHARAOH LIVES WITH ME ; joker: IT'S TIME TO DUEL! | THE KING OF GAMES | 1
+SETO KAIBA | yugioh | #3d8bff | roller-coaster: I BUILD THEME PARKS ; coat: MY COAT IGNORES GRAVITY ; dragon: BLUE EYES, WHITE DRAGON | THE RIVAL OF YUGI | 1
+TAI KAMIYA | digimon | #ff8a1e | soccer-ball: I PLAY FOOTBALL ; goggles: GOGGLES IN MY HAIR ; t-rex: MY PARTNER IS AGUMON | COURAGE | 1
+TSUBASA OZORA | tsubasa | #2f6bff | delivery-truck: A BALL SAVED ME FROM A TRUCK ; flag:br: I DREAM OF BRAZIL ; soccer-ball: THE BALL IS MY FRIEND | THE CAPTAIN | 1
+KENZO TENMA | monster | #8a929c | flag:de: A JAPANESE DOCTOR IN GERMANY ; brain: A BRAIN SURGEON ; stethoscope: I SAVED THE LIFE OF A MONSTER | LOOKING FOR JOHAN | 2
+MASH BURNEDEAD | mashle | #38c172 | door: PUSH? PULL? I BREAK THE DOOR ; cupcake: I LOVE CREAM PUFFS ; flexed-biceps: NO MAGIC, ONLY MUSCLES | THE STUDENT OF EASTON | 1
+GABIMARU | hells | #ff5d8f | hibiscus: I LOOK FOR AN ELIXIR ; fire: MY BODY BURNS ; ring: I WANT TO SEE MY WIFE AGAIN | GABIMARU THE HOLLOW | 1
+SAKURA KINOMOTO | cardcaptor | #ff7ac0 | roller-skate: I SKATE TO SCHOOL ; lion: MY GUARDIAN LOOKS LIKE A TOY ; joker: I CATCH MAGIC CARDS | THE CARDCAPTOR | 1
+YOH ASAKURA | shaman | #ff8a1e | tangerine: ORANGES AND NAPS ; headphone: ALWAYS MY HEADPHONES ; ghost: MY SAMURAI IS A GHOST | THE FUTURE SHAMAN KING? | 2
+LUPIN THE THIRD | lupin | #e0403c | automobile: A TINY YELLOW FIAT ; police-car-light: INSPECTOR ZENIGATA CHASES ME ; gem-stone: I ANNOUNCE WHAT I STEAL | THE GENTLEMAN THIEF | 1
+ASTRO BOY | astro | #3d8bff | circus-tent: I WAS SOLD TO A CIRCUS ; rocket: ROCKETS IN MY FEET ; robot: A ROBOT WITH A HEART | THE GRANDFATHER OF THEM ALL | 2
+MAOMAO | apothecary | #38a07c | sparkles: MY FRECKLES ARE FAKE ; cat-face: MY NAME SOUNDS LIKE A CAT ; pill: POISON? LET ME TASTE! | THE APOTHECARY OF THE PALACE | 1
+TAKUMI FUJIWARA | initiald | #e6e9ee | cup-with-straw: A FULL CUP, NOT A DROP SPILLED ; package: I DELIVER TOFU ; racing-car: DRIFTING DOWN THE MOUNTAIN | THE GHOST OF AKINA | 1
+EIKICHI ONIZUKA | gto | #ffcf3c | hammer: I BREAK WALLS TO HELP ; motorcycle: I WAS A BIKER ; teacher: THE GREATEST TEACHER | 22 YEARS OLD AND FREE | 1
+TOTORO | totoro | #7f9f8f | chestnut: I GIVE ACORNS ; bus: MY BUS IS A CAT ; umbrella-with-rain-drops: AN UMBRELLA IN THE RAIN | THE SPIRIT OF THE FOREST | 1
+CHIHIRO | spirited | #e0504b | pig-face: MY PARENTS BECAME PIGS ; hot-springs: I WORK IN A BATH HOUSE ; dragon: I RODE A WHITE DRAGON | THEY CHANGED MY NAME TO SEN | 1
+SAN | mononoke | #e0403c | dagger: A MASK AND A KNIFE ; person-gesturing-no: I HATE HUMANS ; wolf: RAISED BY WOLVES | PRINCESS MONONOKE | 1
+ASHITAKA | mononoke | #c0503c | bow-and-arrow: MY ARROWS ARE TOO STRONG ; deer: I RIDE A RED ELK ; raised-fist: MY ARM IS CURSED | THE PRINCE WHO LEFT HOME | 2
+HOWL | howl | #5fb0ff | lotion-bottle: A WRONG HAIR COLOUR IS A DRAMA ; bird: I TURN INTO A BIRD ; castle: MY HOUSE CAN WALK | THE WIZARD | 1
+KIKI | kiki | #e0405b | baguette-bread: I LIVE ABOVE A BAKERY ; black-cat: MY CAT IS CALLED JIJI ; broom: I DELIVER BY AIR | THE YOUNG WITCH | 1
+PONYO | ponyo | #ff5d5d | bacon: I LOVE HAM ; water-wave: I RUN ON THE WAVES ; tropical-fish: I WAS A GOLDFISH | THE GIRL FROM THE SEA | 1
+MITSUHA MIYAMIZU | yourname | #ff5d5d | shinto-shrine: I LIVE NEXT TO A SHRINE ; ribbon: A RED CORD IN MY HAIR ; comet: THE NIGHT OF THE COMET | THE GIRL FROM ITOMORI | 1
+SHOTARO KANEDA | akira | #e23b3b | pill: A PILL ON MY JACKET ; speaking-head: TETSUOOO! ; motorcycle: THE RED BIKE | THE BIKER OF NEO-TOKYO | 1
+MOTOKO KUSANAGI | gits | #38c1a8 | police-car-light: SECTION 9 ; robot: MY BODY IS A MACHINE ; brain: MY BRAIN CAN BE HACKED | THE MAJOR | 1

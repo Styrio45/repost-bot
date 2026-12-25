@@ -1,0 +1,93 @@
+# code | title | first shown (series or film) | episodes, all seasons (finished only) | drawing | colour | who created it (manga or story) | studio | level | film?
+naruto | NARUTO | 2002 | 220 | cyclone | #ff8a1e | MASASHI KISHIMOTO | PIERROT | 1
+shippuden | NARUTO SHIPPUDEN | 2007 | 500 | fox | #ff8a1e | | | 1
+onepiece | ONE PIECE | 1999 | | pirate-flag | #e23b3b | EIICHIRO ODA | TOEI | 1
+db | DRAGON BALL | 1986 | 153 | dragon-face | #ff9a1e | AKIRA TORIYAMA | TOEI | 1
+dbz | DRAGON BALL Z | 1989 | 291 | high-voltage | #ffb51e | | | 1
+dbs | DRAGON BALL SUPER | 2015 | | ringed-planet | #3d8bff | | | 1
+bleach | BLEACH | 2004 | | ghost | #ff7a1e | TITE KUBO | PIERROT | 1
+hxh | HUNTER X HUNTER | 1999 | | fishing-pole | #38c172 | YOSHIHIRO TOGASHI | | 1
+fma | FULLMETAL ALCHEMIST | 2003 | | mechanical-arm | #d9412b | HIROMU ARAKAWA | BONES | 1
+deathnote | DEATH NOTE | 2006 | 37 | notebook | #b0182b | TSUGUMI OHBA | MADHOUSE | 1
+aot | ATTACK ON TITAN | 2013 | | castle | #9c6b3f | HAJIME ISAYAMA | | 1
+mha | MY HERO ACADEMIA | 2016 | | flexed-biceps | #2fd07c | KOHEI HORIKOSHI | BONES | 1
+kny | DEMON SLAYER | 2019 | | ogre | #1fa58a | KOYOHARU GOTOUGE | UFOTABLE | 1
+jjk | JUJUTSU KAISEN | 2020 | | index-pointing-up | #7a5cff | GEGE AKUTAMI | MAPPA | 1
+csm | CHAINSAW MAN | 2022 | | carpentry-saw | #ff5a1e | TATSUKI FUJIMOTO | MAPPA | 1
+opm | ONE PUNCH MAN | 2015 | | oncoming-fist | #ffd21e | ONE | | 1
+mob | MOB PSYCHO 100 | 2016 | 37 | hundred-points | #7a5cff | | BONES | 2
+ghoul | TOKYO GHOUL | 2014 | 48 | hot-beverage | #b0182b | SUI ISHIDA | PIERROT | 1
+fairytail | FAIRY TAIL | 2009 | 328 | person-fairy | #ff5d5d | HIRO MASHIMA | | 1
+blackclover | BLACK CLOVER | 2017 | | four-leaf-clover | #2f9e5b | YUKI TABATA | PIERROT | 1
+haikyu | HAIKYU!! | 2014 | 85 | volleyball | #ff8a1e | HARUICHI FURUDATE | PRODUCTION I.G | 1
+kuroko | KUROKO'S BASKETBALL | 2012 | 75 | basketball | #38b6ff | TADATOSHI FUJIMAKI | PRODUCTION I.G | 2
+slamdunk | SLAM DUNK | 1993 | 101 | basketball | #d9412b | TAKEHIKO INOUE | TOEI | 1
+bluelock | BLUE LOCK | 2022 | | soccer-ball | #2f6bff | | | 1
+bebop | COWBOY BEBOP | 1998 | 26 | rocket | #3d5bff | | SUNRISE | 1
+eva | EVANGELION | 1995 | 26 | robot | #7a3cff | HIDEAKI ANNO | GAINAX | 1
+geass | CODE GEASS | 2006 | 50 | chess-pawn | #8a2be2 | | SUNRISE | 1
+steins | STEINS;GATE | 2011 | 24 | hourglass-not-done | #8a6b3f | | WHITE FOX | 1
+gintama | GINTAMA | 2006 | 367 | motor-scooter | #7fb7e6 | HIDEAKI SORACHI | | 1
+yyh | YU YU HAKUSHO | 1992 | 112 | ghost | #2f9e5b | | PIERROT | 2
+inuyasha | INUYASHA | 2000 | 193 | dog-face | #d9412b | RUMIKO TAKAHASHI | SUNRISE | 1
+sailor | SAILOR MOON | 1992 | 200 | crescent-moon | #ff5da2 | NAOKO TAKEUCHI | TOEI | 1
+pokemon | POKEMON | 1997 | | high-voltage | #ffcf1e | | OLM | 1
+jojo | JOJO'S BIZARRE ADVENTURE | 2012 | | glowing-star | #a03cff | HIROHIKO ARAKI | DAVID PRODUCTION | 1
+berserk | BERSERK | 1997 | | dagger | #6b7280 | KENTARO MIURA | | 2
+vinland | VINLAND SAGA | 2019 | | sailboat | #3f8f6b | MAKOTO YUKIMURA | | 1
+spyfamily | SPY X FAMILY | 2022 | | peanuts | #ff7aa8 | TATSUYA ENDO | | 1
+frieren | FRIEREN | 2023 | | person-elf | #7fd0c8 | KANEHITO YAMADA | MADHOUSE | 1
+solo | SOLO LEVELING | 2024 | | door | #4b3cff | CHUGONG | A-1 PICTURES | 1
+drstone | DR. STONE | 2019 | | test-tube | #38c172 | RIICHIRO INAGAKI | TMS | 1
+fireforce | FIRE FORCE | 2019 | | fire-engine | #ff5a1e | ATSUSHI OHKUBO | DAVID PRODUCTION | 1
+souleater | SOUL EATER | 2008 | 51 | skull | #d9a01e | ATSUSHI OHKUBO | BONES | 1
+rezero | RE:ZERO | 2016 | | counterclockwise-arrows-button | #6b5cff | TAPPEI NAGATSUKI | WHITE FOX | 1
+sao | SWORD ART ONLINE | 2012 | | video-game | #3d8bff | REKI KAWAHARA | A-1 PICTURES | 1
+sins | THE SEVEN DEADLY SINS | 2014 | | pig-face | #38c172 | NAKABA SUZUKI | | 1
+conan | DETECTIVE CONAN | 1996 | | magnifying-glass-tilted-left | #2f6bff | GOSHO AOYAMA | TMS | 1
+kaiju | KAIJU NO. 8 | 2024 | | t-rex | #38b6c8 | NAOYA MATSUMOTO | PRODUCTION I.G | 1
+dandadan | DAN DA DAN | 2024 | | flying-saucer | #ff4b7a | YUKINOBU TATSU | SCIENCE SARU | 1
+sakamoto | SAKAMOTO DAYS | 2025 | | convenience-store | #ffb51e | YUTO SUZUKI | TMS | 1
+violet | VIOLET EVERGARDEN | 2018 | 13 | envelope | #7f8cff | | KYOTO ANIMATION | 2
+seiya | SAINT SEIYA | 1986 | 114 | comet | #3d8bff | MASAMI KURUMADA | TOEI | 2
+hokuto | FIST OF THE NORTH STAR | 1984 | | skull | #d9412b | | TOEI | 2
+trigun | TRIGUN | 1998 | 26 | doughnut | #d9412b | YASUHIRO NIGHTOW | MADHOUSE | 2
+gurren | GURREN LAGANN | 2007 | 27 | sunglasses | #d9412b | | GAINAX | 2
+parasyte | PARASYTE | 2014 | 24 | raised-hand | #8fb03a | HITOSHI IWAAKI | MADHOUSE | 2
+neverland | THE PROMISED NEVERLAND | 2019 | 23 | house | #ff9a5d | KAIU SHIRAI | CLOVERWORKS | 1
+ippo | HAJIME NO IPPO | 2000 | | boxing-glove | #d9412b | GEORGE MORIKAWA | MADHOUSE | 2
+assassination | ASSASSINATION CLASSROOM | 2015 | 47 | octopus | #ffd21e | YUSEI MATSUI | LERCHE | 1
+blueexorcist | BLUE EXORCIST | 2011 | | fire | #2f6bff | KAZUE KATO | | 2
+yugioh | YU-GI-OH! | 1998 | | joker | #a03cff | KAZUKI TAKAHASHI | | 1
+digimon | DIGIMON ADVENTURE | 1999 | 54 | goggles | #ff8a1e | | TOEI | 1
+tsubasa | CAPTAIN TSUBASA | 1983 | 128 | soccer-ball | #2f6bff | YOICHI TAKAHASHI | | 1
+monster | MONSTER | 2004 | 74 | stethoscope | #6b7280 | NAOKI URASAWA | MADHOUSE | 2
+mashle | MASHLE | 2023 | | magic-wand | #38c172 | HAJIME KOMOTO | A-1 PICTURES | 1
+hells | HELL'S PARADISE | 2023 | | hibiscus | #ff5d8f | YUJI KAKU | MAPPA | 1
+madoka | MADOKA MAGICA | 2011 | 12 | ribbon | #ff7ac0 | | SHAFT | 2
+cardcaptor | CARDCAPTOR SAKURA | 1998 | 70 | cherry-blossom | #ff7ac0 | CLAMP | MADHOUSE | 1
+shaman | SHAMAN KING | 2001 | | headphone | #ff8a1e | HIROYUKI TAKEI | | 2
+yourlie | YOUR LIE IN APRIL | 2014 | 22 | musical-keyboard | #ff9ac0 | NAOSHI ARAKAWA | A-1 PICTURES | 2
+overlord | OVERLORD | 2015 | | skull | #7a1fa2 | | MADHOUSE | 2
+slime | REINCARNATED AS A SLIME | 2018 | | droplet | #38b6ff | | 8BIT | 1
+konosuba | KONOSUBA | 2016 | | collision | #ff4b4b | | | 1
+lupin | LUPIN THE THIRD | 1971 | | gem-stone | #d9412b | MONKEY PUNCH | TMS | 2
+astro | ASTRO BOY | 1963 | 193 | robot | #3d8bff | OSAMU TEZUKA | MUSHI | 2
+apothecary | THE APOTHECARY DIARIES | 2023 | | pill | #38a07c | | | 1
+initiald | INITIAL D | 1998 | | racing-car | #e6e9ee | SHUICHI SHIGENO | | 2
+gto | GTO | 1999 | 43 | teacher | #ffb51e | TORU FUJISAWA | PIERROT | 2
+totoro | MY NEIGHBOR TOTORO | 1988 | | umbrella-with-rain-drops | #5d8f6b | HAYAO MIYAZAKI | GHIBLI | 1 | film
+spirited | SPIRITED AWAY | 2001 | | hot-springs | #d9412b | HAYAO MIYAZAKI | GHIBLI | 1 | film
+mononoke | PRINCESS MONONOKE | 1997 | | wolf | #2f9e5b | HAYAO MIYAZAKI | GHIBLI | 1 | film
+howl | HOWL'S MOVING CASTLE | 2004 | | castle | #3d8bff | HAYAO MIYAZAKI | GHIBLI | 1 | film
+kiki | KIKI'S DELIVERY SERVICE | 1989 | | broom | #d9412b | HAYAO MIYAZAKI | GHIBLI | 1 | film
+ponyo | PONYO | 2008 | | tropical-fish | #ff5d5d | HAYAO MIYAZAKI | GHIBLI | 1 | film
+laputa | CASTLE IN THE SKY | 1986 | | cloud | #38b6ff | HAYAO MIYAZAKI | GHIBLI | 2 | film
+nausicaa | NAUSICAA | 1984 | | leaf-fluttering-in-wind | #3d8bff | HAYAO MIYAZAKI | | 2 | film
+heron | THE BOY AND THE HERON | 2023 | | bird | #7fb7e6 | HAYAO MIYAZAKI | GHIBLI | 1 | film
+yourname | YOUR NAME | 2016 | | comet | #ff7a5d | MAKOTO SHINKAI | COMIX WAVE | 1 | film
+weathering | WEATHERING WITH YOU | 2019 | | cloud-with-rain | #38b6ff | MAKOTO SHINKAI | COMIX WAVE | 1 | film
+suzume | SUZUME | 2022 | | chair | #7a5cff | MAKOTO SHINKAI | COMIX WAVE | 1 | film
+akira | AKIRA | 1988 | | motorcycle | #e23b3b | KATSUHIRO OTOMO | TMS | 1 | film
+gits | GHOST IN THE SHELL | 1995 | | brain | #38c1a8 | MASAMUNE SHIROW | PRODUCTION I.G | 2 | film
+silent | A SILENT VOICE | 2016 | | ear | #7fb7e6 | YOSHITOKI OIMA | KYOTO ANIMATION | 1 | film

@@ -1,0 +1,102 @@
+# competition | year | where | winner | beaten | what to say with the answer | level
+wc | 1930 | uy URUGUAY | uy | ar | URUGUAY WON THE FIRST WORLD CUP, AT HOME | 2
+wc | 1934 | it ITALY | it | cz | ITALY WON IT AT HOME | 3
+wc | 1938 | fr FRANCE | it | hu | 2 WORLD CUPS IN A ROW FOR ITALY | 3
+wc | 1950 | br BRAZIL | uy | br | URUGUAY SILENCED THE MARACANA | 2
+wc | 1954 | ch SWITZERLAND | de | hu | THE MIRACLE OF BERN | 3
+wc | 1958 | se SWEDEN | br | se | PELE WAS ONLY 17 | 2
+wc | 1962 | cl CHILE | br | cz | BRAZIL WON IT AGAIN | 3
+wc | 1966 | gb-eng ENGLAND | gb-eng | de | ENGLAND WON IT AT WEMBLEY | 1
+wc | 1970 | mx MEXICO | br | it | PELE'S THIRD WORLD CUP | 1
+wc | 1974 | de GERMANY | de | nl | GERMANY BEAT CRUYFF'S TEAM | 2
+wc | 1978 | ar ARGENTINA | ar | nl | ARGENTINA'S FIRST WORLD CUP | 2
+wc | 1982 | es SPAIN | it | de | ITALY WON 3-1 IN MADRID | 2
+wc | 1986 | mx MEXICO | ar | de | THE WORLD CUP OF MARADONA | 1
+wc | 1990 | it ITALY | de | ar | ONE LATE PENALTY IN ROME | 1
+wc | 1994 | us UNITED STATES | br | it | THE FIRST FINAL WON ON PENALTIES | 1
+wc | 1998 | fr FRANCE | fr | br | FRANCE BEAT BRAZIL 3-0 | 1
+wc | 2002 | jp JAPAN AND KOREA | br | de | 2 GOALS BY RONALDO IN THE FINAL | 1
+wc | 2006 | de GERMANY | it | fr | ITALY WON ON PENALTIES | 1
+wc | 2010 | za SOUTH AFRICA | es | nl | INIESTA IN THE 116TH MINUTE | 1
+wc | 2014 | br BRAZIL | de | ar | GOTZE IN THE 113TH MINUTE | 1
+wc | 2018 | ru RUSSIA | fr | hr | FRANCE BEAT CROATIA 4-2 | 1
+wc | 2022 | qa QATAR | ar | fr | 3-3, THEN PENALTIES | 1
+wc | 2026 | us NORTH AMERICA | es | ar | FERRAN TORRES IN THE 106TH MINUTE | 1
+euro | 1984 | fr FRANCE | fr | es | 9 GOALS BY PLATINI | 2
+euro | 1988 | de GERMANY | nl | su | THE VOLLEY OF VAN BASTEN | 2
+euro | 1992 | se SWEDEN | dk | de | DENMARK WAS INVITED AT THE LAST MINUTE | 2
+euro | 1996 | gb-eng ENGLAND | de | cz | A GOLDEN GOAL BY BIERHOFF | 2
+euro | 2000 | be BELGIUM AND HOLLAND | fr | it | A GOLDEN GOAL BY TREZEGUET | 1
+euro | 2004 | pt PORTUGAL | gr | pt | THE BIGGEST SURPRISE OF THE EUROS | 1
+euro | 2008 | at AUSTRIA AND SWISS | es | de | TORRES SCORED THE WINNER | 1
+euro | 2012 | pl POLAND AND UKRAINE | es | it | 4-0 IN THE FINAL | 1
+euro | 2016 | fr FRANCE | pt | fr | EDER IN THE 109TH MINUTE | 1
+euro | 2020 | gb-eng ALL OVER EUROPE | it | gb-eng | ITALY WON AT WEMBLEY | 1
+euro | 2024 | de GERMANY | es | gb-eng | A RECORD 4TH EURO FOR SPAIN | 1
+copa | 2007 | ve VENEZUELA | br | ar | 3-0 IN THE FINAL | 3
+copa | 2011 | ar ARGENTINA | uy | py | FORLAN AND SUAREZ SCORED | 2
+copa | 2015 | cl CHILE | cl | ar | CHILE'S FIRST TITLE EVER | 2
+copa | 2016 | us UNITED STATES | cl | ar | MESSI MISSED A PENALTY | 1
+copa | 2019 | br BRAZIL | br | pe | BRAZIL WON IT AT HOME | 2
+copa | 2021 | br BRAZIL | ar | br | MESSI'S FIRST TITLE WITH ARGENTINA | 1
+copa | 2024 | us UNITED STATES | ar | co | LAUTARO IN THE 112TH MINUTE | 2
+cl | 1960 | | real | frankfurt | 7-3, THE CRAZIEST FINAL EVER | 3
+cl | 1967 | | celtic | inter | THE FIRST BRITISH CLUB TO WIN IT | 3
+cl | 1968 | | manutd | benfica | BEST AND CHARLTON SCORED | 3
+cl | 1984 | | liverpool | roma | LIVERPOOL WON IT IN ROME | 3
+cl | 1986 | | steaua | barca | 4 PENALTIES SAVED BY DUCKADAM | 3
+cl | 1987 | | porto | bayern | THE BACKHEEL OF MADJER | 3
+cl | 1989 | | milan | steaua | GULLIT AND VAN BASTEN, 2 EACH | 3
+cl | 1991 | | redstar | om | A PENALTY SHOOT-OUT IN BARI | 3
+cl | 1992 | | barca | sampdoria | KOEMAN'S FREE KICK AT WEMBLEY | 2
+cl | 1993 | | om | milan | THE HEADER OF BASILE BOLI | 2
+cl | 1994 | | milan | barca | 4-0 IN ATHENS | 2
+cl | 1995 | | ajax | milan | KLUIVERT SCORED AT 18 | 2
+cl | 1996 | | juve | ajax | JUVENTUS WON ON PENALTIES | 2
+cl | 1997 | | dortmund | juve | 3-1 IN MUNICH | 2
+cl | 1998 | | real | juve | MIJATOVIC SCORED | 2
+cl | 1999 | | manutd | bayern | 2 GOALS IN STOPPAGE TIME | 1
+cl | 2000 | | real | valencia | 3-0 IN PARIS | 2
+cl | 2001 | | bayern | valencia | KAHN SAVED 3 PENALTIES | 2
+cl | 2002 | | real | leverkusen | THE VOLLEY OF ZIDANE | 1
+cl | 2003 | | milan | juve | AN ALL-ITALIAN FINAL | 1
+cl | 2004 | | porto | monaco | MOURINHO'S FIRST ONE | 1
+cl | 2005 | | liverpool | milan | THE MIRACLE OF ISTANBUL | 1
+cl | 2006 | | barca | arsenal | ETO'O AND BELLETTI SCORED | 1
+cl | 2007 | | milan | liverpool | 2 GOALS BY INZAGHI | 1
+cl | 2008 | | manutd | chelsea | TERRY SLIPPED IN MOSCOW | 1
+cl | 2009 | | barca | manutd | A HEADER BY MESSI | 1
+cl | 2010 | | inter | bayern | 2 GOALS BY MILITO | 1
+cl | 2011 | | barca | manutd | 3-1 AT WEMBLEY | 1
+cl | 2012 | | chelsea | bayern | DROGBA'S LAST PENALTY | 1
+cl | 2013 | | bayern | dortmund | ROBBEN IN THE 89TH MINUTE | 1
+cl | 2014 | | real | atleti | RAMOS AT 92:48 | 1
+cl | 2015 | | barca | juve | THE YEAR OF MESSI, SUAREZ, NEYMAR | 1
+cl | 2016 | | real | atleti | RONALDO SCORED THE LAST PENALTY | 1
+cl | 2017 | | real | juve | 4-1 IN CARDIFF | 1
+cl | 2018 | | real | liverpool | THE BICYCLE KICK OF BALE | 1
+cl | 2019 | | liverpool | spurs | SALAH AND ORIGI SCORED | 1
+cl | 2020 | | bayern | psg | THE HEADER OF COMAN | 1
+cl | 2021 | | chelsea | mancity | HAVERTZ SCORED | 1
+cl | 2022 | | real | liverpool | 9 SAVES BY COURTOIS | 1
+cl | 2023 | | mancity | inter | RODRI SCORED | 1
+cl | 2024 | | real | dortmund | THE 15TH ONE FOR MADRID | 1
+cl | 2025 | | psg | inter | 5-0, THE BIGGEST WIN IN A FINAL | 1
+cl | 2026 | | psg | arsenal | PARIS WON ON PENALTIES | 1
+el | 2005 | | cska | sporting | IN THE STADIUM OF SPORTING! | 3
+el | 2008 | | zenit | rangers | ARSHAVIN'S ZENIT | 3
+el | 2010 | | atleti | fulham | 2 GOALS BY FORLAN | 2
+el | 2011 | | porto | braga | FALCAO SCORED | 2
+el | 2012 | | atleti | athletic | FALCAO AGAIN: 2 GOALS | 2
+el | 2013 | | chelsea | benfica | IVANOVIC IN THE LAST MINUTE | 2
+el | 2014 | | sevilla | benfica | SEVILLA WON ON PENALTIES | 2
+el | 2016 | | sevilla | liverpool | 3 IN A ROW FOR SEVILLA | 2
+el | 2017 | | manutd | ajax | POGBA AND MKHITARYAN SCORED | 2
+el | 2018 | | atleti | om | 2 GOALS BY GRIEZMANN | 2
+el | 2019 | | chelsea | arsenal | 2 GOALS BY HAZARD | 1
+el | 2020 | | sevilla | inter | THE OVERHEAD KICK OF DIEGO CARLOS | 2
+el | 2021 | | villarreal | manutd | 11-10 ON PENALTIES | 2
+el | 2022 | | frankfurt | rangers | KOSTIC AND TRAPP, THE HEROES | 2
+el | 2023 | | sevilla | roma | THE 7TH ONE FOR SEVILLA | 2
+el | 2024 | | atalanta | leverkusen | A HAT-TRICK BY LOOKMAN | 1
+el | 2025 | | spurs | manutd | BRENNAN JOHNSON SCORED | 1

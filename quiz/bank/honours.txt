@@ -1,0 +1,65 @@
+# club | European Cups (summer 2026) | titles of champion of the country (until summer 2025; empty = not used)
+real | 15 | 36
+milan | 7 | 19
+bayern | 6 | 34
+liverpool | 6 | 20
+barca | 5 | 28
+ajax | 4 | 36
+inter | 3 | 20
+manutd | 3 | 20
+juve | 2 | 36
+benfica | 2 | 38
+chelsea | 2 | 6
+forest | 2 | 1
+porto | 2 | 30
+psg | 2 | 13
+celtic | 1 | 55
+hamburg | 1 | 6
+steaua | 1 |
+om | 1 | 9
+dortmund | 1 | 8
+mancity | 1 | 10
+feyenoord | 1 | 16
+villa | 1 | 7
+psv | 1 | 26
+redstar | 1 |
+arsenal | 0 | 13
+spurs | 0 | 2
+atleti | 0 | 11
+roma | 0 | 3
+napoli | 0 | 4
+valencia | 0 | 6
+lyon | 0 | 7
+monaco | 0 | 8
+leverkusen | 0 | 1
+everton | | 9
+newcastle | | 4
+leicester | | 1
+leeds | | 3
+sunderland | | 6
+athletic | | 8
+sociedad | | 2
+depor | | 1
+sevilla | | 1
+genoa | | 9
+torino | | 7
+bologna | | 7
+lazio | | 2
+fiorentina | | 2
+nuremberg | | 9
+schalke | | 7
+stuttgart | | 5
+gladbach | | 5
+bremen | | 4
+kaiserslautern | | 4
+koln | | 3
+saintetienne | | 10
+nantes | | 8
+bordeaux | | 6
+reims | | 6
+lille | | 4
+nice | | 4
+sporting | | 21
+rangers | | 55
+galatasaray | | 25
+fenerbahce | | 19
