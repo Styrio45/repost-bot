@@ -10821,6 +10821,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723257916878294311",
       "buffer": "6b2a934373c50221fe6b5098"
+    },
+    {
+      "key": "tiktok:7713797149670018318",
+      "url": "https://www.tiktok.com/@kinofanboy/video/7713797149670018318",
+      "title": "So jolly | Night Lords Christmas",
+      "uploader": "kinofanboy",
+      "label": "planned",
+      "fit_score": null,
+      "hashes": [
+        "dcbc9ac019f9ca8c",
+        "84b68e9783636b33",
+        "8c9ec36137b0ca9b",
+        "ebefc7574f04040c",
+        "84b49c1e5ececc4e"
+      ],
+      "posted_at": "2026-12-25T22:02:16+01:00",
+      "results": {
+        "tiktok": "7723349991279856935"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723349991279856935",
+      "buffer": "6b2c6dbb3bd26f9f130c84ae"
     }
   ],
   "rejected": {
@@ -11079,7 +11101,8 @@
     "2026-12-24T16:00:00+01:00",
     "2026-12-24T22:00:00+01:00",
     "2026-12-25T13:00:00+01:00",
-    "2026-12-25T16:00:00+01:00"
+    "2026-12-25T16:00:00+01:00",
+    "2026-12-25T22:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {

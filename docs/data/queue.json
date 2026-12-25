@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T16:15:20+01:00",
+ "updated": "2026-12-26T00:33:30+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -11,41 +11,9 @@
   "start": "2026-12-22",
   "days": 190,
   "per_day": 3,
-  "done": 11
+  "done": 12
  },
  "items": [
-  {
-   "id": "t7689760237607193878",
-   "at": "2026-12-23T22:00:00+01:00",
-   "ts": 1798059600,
-   "state": "published",
-   "title": "I need a hero 🗣🔥",
-   "creator": "doodxyy",
-   "caption": "I need a hero 🗣🔥\nAll credits to @doodxyy\n#warhammer #warhammeredit #spacemarines #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7689760237607193878.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7689760237607193878.jpg",
-   "bytes": 14783740,
-   "sha256": "b6a034845e479d2eebf283131cf79fe9d1550d7dc0821846d3732fbe5084989d",
-   "duration": 20.1,
-   "source": "https://www.tiktok.com/@doodxyy/video/7689760237607193878",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722607919048494375",
-   "published_at": "2026-12-23T22:02:41+01:00",
-   "key": "tiktok:7689760237607193878",
-   "tags": "I need a hero 🗣🔥 (special 400 followers)  . ultramarines edit (nightlords  today ?👀)  . #warhammer #warhammeredit #warhammer40k #spacemarines #ultramarine ",
-   "hashes": [
-    "bab398e6db24c6c0",
-    "92b1f8d8e625ccc3",
-    "d8e6935b73996094",
-    "ccd61290d9bb23e5",
-    "a5ad0256c2eabea5"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T03:26:54+00:00",
-   "auto": true,
-   "buffer": "6b2a93292e1b306d3e2c35bd",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7503623746826325294",
    "at": "2026-12-24T13:00:00+01:00",
@@ -204,6 +172,38 @@
    "added": "2026-12-22T03:38:56+00:00",
    "auto": true,
    "buffer": "6b2a934373c50221fe6b5098",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7713797149670018318",
+   "at": "2026-12-25T22:00:00+01:00",
+   "ts": 1798232400,
+   "state": "published",
+   "title": "So jolly | Night Lords Christmas",
+   "creator": "kinofanboy",
+   "caption": "So jolly | Night Lords Christmas\nAll credits to @kinofanboy\n#warhammer #40k #nightlords #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7713797149670018318.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7713797149670018318.jpg",
+   "bytes": 11338449,
+   "sha256": "06cdc8da091f0a17621b813844d324b39e5a8fc96acd213968cd02202f655a5f",
+   "duration": 18.1,
+   "source": "https://www.tiktok.com/@kinofanboy/video/7713797149670018318",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723349991279856935",
+   "published_at": "2026-12-25T22:02:16+01:00",
+   "key": "tiktok:7713797149670018318",
+   "tags": "so jolly // #warhammer #40k #nightlords #spacemarines #edit",
+   "hashes": [
+    "dcbc9ac019f9ca8c",
+    "84b68e9783636b33",
+    "8c9ec36137b0ca9b",
+    "ebefc7574f04040c",
+    "84b49c1e5ececc4e"
+   ],
+   "label": "planned",
+   "fit_score": null,
+   "added": "2026-12-24T00:56:22+00:00",
+   "auto": true,
+   "buffer": "6b2c6dbb3bd26f9f130c84ae",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
@@ -817,38 +817,6 @@
   }
  ],
  "auto": [
-  {
-   "id": "t7713797149670018318",
-   "at": "2026-12-25T22:00:00+01:00",
-   "ts": 1798232400,
-   "state": "ready",
-   "title": "So jolly | Night Lords Christmas",
-   "creator": "kinofanboy",
-   "caption": "So jolly | Night Lords Christmas\nAll credits to @kinofanboy\n#warhammer #40k #nightlords #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7713797149670018318.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7713797149670018318.jpg",
-   "bytes": 11338449,
-   "sha256": "06cdc8da091f0a17621b813844d324b39e5a8fc96acd213968cd02202f655a5f",
-   "duration": 18.1,
-   "source": "https://www.tiktok.com/@kinofanboy/video/7713797149670018318",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7713797149670018318",
-   "tags": "so jolly // #warhammer #40k #nightlords #spacemarines #edit",
-   "hashes": [
-    "dcbc9ac019f9ca8c",
-    "84b68e9783636b33",
-    "8c9ec36137b0ca9b",
-    "ebefc7574f04040c",
-    "84b49c1e5ececc4e"
-   ],
-   "label": "planned",
-   "fit_score": null,
-   "added": "2026-12-24T00:56:22+00:00",
-   "auto": true,
-   "buffer": "6b2c6dbb3bd26f9f130c84ae",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7639204116312476960",
    "at": "2026-12-26T13:00:00+01:00",
