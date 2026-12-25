@@ -1,13 +1,6 @@
 {
- "updated": "2026-12-25T01:29:37+00:00",
+ "updated": "2026-12-25T01:31:48+00:00",
  "slots": {
-  "2026-12-21T16:00:00+01:00": {
-   "state": "posted",
-   "updated": "2026-12-21T15:02:06+00:00",
-   "title": "Space Sharks the Outer Dank Full version: https://youtu.be/Frx1KsfvWHg?si=t0kBIbYrInWRSYP0",
-   "creator": "dogehammerfortykay",
-   "detail": "dans tes brouillons TikTok : touche Publier"
-  },
   "2026-12-21T22:00:00+01:00": {
    "state": "posted",
    "updated": "2026-12-21T21:01:26+00:00",
@@ -288,6 +281,13 @@
    "updated": "2026-12-24T19:03:38+00:00",
    "title": "Why did the Emperor choose the Grey Knights over the Custodes?",
    "creator": "fanaticalvarez",
+   "detail": "prêt : partira tout seul"
+  },
+  "2027-01-03T22:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-25T01:31:48+00:00",
+   "title": "Night Lords edit",
+   "creator": "doodxyy",
    "detail": "prêt : partira tout seul"
   }
  }
