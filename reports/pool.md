@@ -1,38 +1,36 @@
-# Réserve de clips (24/12 19:03 UTC)
+# Réserve de clips (25/12 01:30 UTC)
 
-- **99 prêts** à poster, 201 pour plus tard, 1000 écartés, 0 postés
+- **144 prêts** à poster, 156 pour plus tard, 1000 écartés, 0 postés
 
 ## Les 20 prochains (meilleur score d'abord)
 
-- Hello Fellow Guardsmen #shorts #funnyvideo #funny #funnytiktok #memes. — lordbepismaximus (tiktok, 112400 vues)
+- World Eaters edit (making this hurt my ears) #edit #warhammer #worlde. — tannen.the.candybar (tiktok, 398900 vues)
 - Fulgrim VS Ferrus #warhammer40k #warhammer #warhammercommunity #warha. — deadliftsforthedarkgods (tiktok, 5884 vues)
-- Garviel Loken, Ullis Temeter, Tarik Torgaddon, Saul Tarvitz, Captain . — the_barberik2.0 (tiktok, 34600 vues)
-- Terminus Decree be like: #warhammer #warhammer40k #edit #spacewolves . — adwordx (tiktok, 242000 vues)
-- Imperial Guard vs Solar Auxilia (soon I will release an edit about th. — berserk9700 (tiktok, 2832 vues)
-- Two Necrons WITH SOULS? #warhammer40k #warhammer #warhammercommunity . — deadliftsforthedarkgods (tiktok, 7178 vues)
-- Random aaaah edit #fyp #warhammer40k #meme #warhammertok #warhammer40. — boris40k (tiktok, 9326 vues)
-- T'au 1v1's Space Marine In CLOSE COMBAT #warhammer40k #warhammer #war. — deadliftsforthedarkgods (tiktok, 7980 vues)
+- Currently working on a new edit so here is another meme I made  #warh. — ultra.megamilk (tiktok, 39200 vues)
+- Hello Fellow Guardsmen #shorts #funnyvideo #funny #funnytiktok #memes. — lordbepismaximus (tiktok, 112500 vues)
+- Are you one of the Emperor's angels ? #warhammer40k #warhammer40000 #. — mightywesker (tiktok, 857900 vues)
+- #warhammer #40k #spacemarines #darkangels #ultramarines #bloodangels . — kinofanboy (tiktok, 40800 vues)
+- •| IMPERIUM OF MAN |•  // song : @xpominki - oculus (slowed) //      . — hell5cream (tiktok, 146800 vues)
+- Imperial Guard vs Solar Auxilia (soon I will release an edit about th. — berserk9700 (tiktok, 2840 vues)
+- Garviel Loken, Ullis Temeter, Tarik Torgaddon, Saul Tarvitz, Captain . — the_barberik2.0 (tiktok, 35400 vues)
 - Corvus that means… you dawg 😂 || IB: @😡 2𝓪𝓶𝓻𝓮𝓭 😡 || #warhammer40k #sl. — divinehotdog (tiktok, 27200 vues)
-- Born to die 💀 Death Korps of Krieg  "In life, war. In death, peace. I. — adwordx (tiktok, 19900 vues)
-- A Necron's Lesson About Honour #warhammer40k #warhammer #warhammercom. — deadliftsforthedarkgods (tiktok, 2831 vues)
-- Mechanicus Keep OUT!  #warhammer40k #voiceacting #voiceover #comicdub. — oruzekuvo (tiktok, 859 vues)
-- No edit this week. Just wanted to post a meme #warhammer #horusheresy. — ultra.megamilk (tiktok, 39600 vues)
-- No edit this weekend just meme and WHEN DID THIS HAPPEN?!? #warhammer. — ultra.megamilk (tiktok, 10600 vues)
-- Rat attack#warhammer40k #warhammercommunity #40kfans #warhammer40kmem. — berserk9700 (tiktok, 12600 vues)
-- Khârn obliterates, argue to the wall.  #warhammer #warhammer40k #warh. — frdrc04 (tiktok, 357600 vues)
-- #warhammertiktok #warhammer40kmeme #warhammer #warhamer40000 #warhamm. — ultramarine_emperor (tiktok, 5177 vues)
-- Very clean animation but that ending might’ve been lol … #warhammer40. — yotsunami_ (tiktok, 5320 vues)
-- Especially when there are battles in the lore#warhammer40k #warhammer. — berserk9700 (tiktok, 128200 vues)
-- Warhammer 40k Meme Dub: A Salamander Dreadnought Demands Uppies From . — idioticsynergy (tiktok, 30800 vues)
+- The Legendary Grey KNIGHTS ! @sons of perturabo @Carl_ @Twitch | Nxbl. — mightywesker (tiktok, 153800 vues)
+- Necrons edit #warhammercommunity #necrons #edit #warhammer40000  — tannen.the.candybar (tiktok, 37800 vues)
+- Terminus Decree be like: #warhammer #warhammer40k #edit #spacewolves . — adwordx (tiktok, 242200 vues)
+- Warhammer 40k Meme Dub: Tyranid Rippers Get A Surprise #warhammer #ga. — idioticsynergy (tiktok, 26500 vues)
+- The Angels of blood serve only the EMPEROR ! 🔴 @𝐀𝐧𝐚𝐭𝐡𝐞𝐦𝐚 @<Raime, The. — mightywesker (tiktok, 241100 vues)
+- #warhammer40k #warhammercommunity #warhammer #edit #edits  — moahammer11 (tiktok, 117100 vues)
+- •| IN BLOOD, WE SHALL BE REBORN |• // song : STAKILLAZ, DISGRACEMODE . — hell5cream (tiktok, 77700 vues)
+- Magnus the goat edit || #warhammer40k #edit #magnus #magnusthered #ps. — kenji.wr (tiktok, 71300 vues)
+- World eaters are running the gauntlet, iron warriors and now imperial. — yotsunami_ (tiktok, 2619 vues)
+- Random aaaah edit #fyp #warhammer40k #meme #warhammertok #warhammer40. — boris40k (tiktok, 9327 vues)
 
 ## Pourquoi pas encore postés
 
-- 892 × hors Warhammer / pas dans ton style
-- 101 × style déjà pris aujourd'hui / trop souvent
-- 73 × contenu officiel
-- 53 × trop de clips du même créateur (diversité)
+- 939 × hors Warhammer / pas dans ton style
+- 110 × trop de clips du même créateur (diversité)
 - 46 × créateur déjà posté récemment
-- 19 × pas en anglais
-- 10 × durée hors limites
-- 6 × déjà sur ton compte
-- 1 × sujet déjà traité récemment
+- 38 × contenu officiel
+- 13 × pas en anglais
+- 7 × durée hors limites
+- 3 × déjà sur ton compte

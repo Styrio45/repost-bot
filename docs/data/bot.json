@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T00:46:14+01:00",
+ "updated": "2026-12-25T02:31:54+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -146,6 +146,11 @@
    "at": "2027-01-03T16:00:00+01:00",
    "title": "Why did the Emperor choose the Grey Knights over the Custodes?",
    "creator": "fanaticalvarez"
+  },
+  {
+   "at": "2027-01-03T22:00:00+01:00",
+   "title": "Night Lords edit",
+   "creator": "doodxyy"
   }
  ],
  "recent": [
@@ -223,15 +228,15 @@
   }
  ],
  "reserve": {
-  "ready": 99,
-  "later": 201,
-  "creators": 54
+  "ready": 144,
+  "later": 156,
+  "creators": 52
  },
  "aside": {
   "total": 336,
   "posted": 7,
-  "waiting": 18,
-  "left": 311,
+  "waiting": 19,
+  "left": 310,
   "held": 0,
   "computer": 222,
   "gone": 15

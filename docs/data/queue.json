@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T00:46:14+01:00",
+ "updated": "2026-12-25T02:31:47+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -205,35 +205,6 @@
    "auto": true,
    "buffer": "6b2a93389a04942bf8a3a15c",
    "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
-  {
-   "id": "t7711065208265166083",
-   "at": "2026-12-27T22:00:00+01:00",
-   "ts": 1798405200,
-   "state": "ready",
-   "title": "The night haunter and the raven lord, the two emos",
-   "creator": "skinnycat1337",
-   "caption": "The night haunter and the raven lord, the two emos\nAll credits to @skinnycat1337\n#warhammer #konradcurze #corvuscorax #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7711065208265166083.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7711065208265166083.jpg",
-   "bytes": 11662386,
-   "sha256": "9c0bd4292c4ed715881406e5aba59a8c6fe93b6eb4b09d2ace4a15a46afa783f",
-   "duration": 27.6,
-   "source": "https://www.tiktok.com/@skinnycat1337/video/7711065208265166083",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7711065208265166083",
-   "tags": "The night haunter and the raven lord, the two emos #warhammer40k #warhammer #fyp #konradcurze #corvuscorax ",
-   "hashes": [
-    "cc3233c3cccc3367",
-    "a1b0f29393b3f0ca",
-    "cc945d793a92e18d",
-    "e09f0ee0172fe1c5",
-    "9b67349bf4680699"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T05:16:10+00:00"
   },
   {
    "id": "t7705560599945612566",
@@ -814,6 +785,35 @@
    "label": "aside",
    "fit_score": null,
    "added": "2026-12-24T19:03:38+00:00"
+  },
+  {
+   "id": "t7691383481498078486",
+   "at": "2027-01-03T22:00:00+01:00",
+   "ts": 1799010000,
+   "state": "ready",
+   "title": "Night Lords edit",
+   "creator": "doodxyy",
+   "caption": "Night Lords edit\nAll credits to @doodxyy\n#warhammercomunity #nightlords #warhammer #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7691383481498078486.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7691383481498078486.jpg",
+   "bytes": 7508460,
+   "sha256": "b3e22552f481640c98814c81f4e7d0a5099001b0000bc14df4f80c355a6cb91d",
+   "duration": 20.4,
+   "source": "https://www.tiktok.com/@doodxyy/video/7691383481498078486",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7691383481498078486",
+   "tags": "(reupload) ALL FAKE TIKTOK ⚠️⚠️ . warhammer edit . night lords edit . #warhammercomunity #nightlords #warhammer #warhammeredit #warhammer40k ",
+   "hashes": [
+    "9c378872dc238d37",
+    "91366c6691b26c77",
+    "895255265f255e9b",
+    "adad1742e23a2fa1",
+    "b8725157b8a89d71"
+   ],
+   "label": "aside",
+   "fit_score": null,
+   "added": "2026-12-25T01:31:47+00:00"
   }
  ],
  "auto": [
@@ -1071,6 +1071,38 @@
    "added": "2026-12-22T03:44:20+00:00",
    "auto": true,
    "buffer": "6b2d6c2dbc1a406ff0b926ad",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7711065208265166083",
+   "at": "2026-12-27T22:00:00+01:00",
+   "ts": 1798405200,
+   "state": "ready",
+   "title": "The night haunter and the raven lord, the two emos",
+   "creator": "skinnycat1337",
+   "caption": "The night haunter and the raven lord, the two emos\nAll credits to @skinnycat1337\n#warhammer #konradcurze #corvuscorax #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7711065208265166083.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7711065208265166083.jpg",
+   "bytes": 11662386,
+   "sha256": "9c0bd4292c4ed715881406e5aba59a8c6fe93b6eb4b09d2ace4a15a46afa783f",
+   "duration": 27.6,
+   "source": "https://www.tiktok.com/@skinnycat1337/video/7711065208265166083",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7711065208265166083",
+   "tags": "The night haunter and the raven lord, the two emos #warhammer40k #warhammer #fyp #konradcurze #corvuscorax ",
+   "hashes": [
+    "cc3233c3cccc3367",
+    "a1b0f29393b3f0ca",
+    "cc945d793a92e18d",
+    "e09f0ee0172fe1c5",
+    "9b67349bf4680699"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-22T05:16:10+00:00",
+   "auto": true,
+   "buffer": "6b2dc700b153ef714df9e826",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   }
  ],
