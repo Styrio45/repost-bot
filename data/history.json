@@ -10799,6 +10799,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723211460846931233",
       "buffer": "6b2a933e2a13061f472da0e8"
+    },
+    {
+      "key": "tiktok:7702448736424824094",
+      "url": "https://www.tiktok.com/@hell5cream/video/7702448736424824094",
+      "title": "IMPERIUM OF MAN",
+      "uploader": "hell5cream",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "cc3713ce3381cf70",
+        "bf10d08c329fcb35",
+        "9b996ca5a5aa5899",
+        "dbabb6251891e3a2",
+        "e48a23971e795a39"
+      ],
+      "posted_at": "2026-12-25T16:04:55+01:00",
+      "results": {
+        "tiktok": "7723257916878294311"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723257916878294311",
+      "buffer": "6b2a934373c50221fe6b5098"
     }
   ],
   "rejected": {
@@ -11056,7 +11078,8 @@
     "2026-12-24T13:00:00+01:00",
     "2026-12-24T16:00:00+01:00",
     "2026-12-24T22:00:00+01:00",
-    "2026-12-25T13:00:00+01:00"
+    "2026-12-25T13:00:00+01:00",
+    "2026-12-25T16:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
