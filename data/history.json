@@ -10755,6 +10755,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722886862121094433",
       "buffer": "6b2a93352a13061f472d9d31"
+    },
+    {
+      "key": "tiktok:7692155391626464526",
+      "url": "https://www.tiktok.com/@gleephammer/video/7692155391626464526",
+      "title": "Blood angels namemog",
+      "uploader": "gleephammer",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "ab8fd0a1c596f0c6",
+        "ac833c86cbd50eb9",
+        "946a1a6d6f4b3896",
+        "d4bdb2c3144ba8ce",
+        "c4859d3933b6a297"
+      ],
+      "posted_at": "2026-12-24T22:03:13+01:00",
+      "results": {
+        "tiktok": "7722979147076701473"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722979147076701473",
+      "buffer": "6b2a93389a04942bf8a3a15c"
     }
   ],
   "rejected": {
@@ -11010,7 +11032,8 @@
     "2026-12-23T16:00:00+01:00",
     "2026-12-23T22:00:00+01:00",
     "2026-12-24T13:00:00+01:00",
-    "2026-12-24T16:00:00+01:00"
+    "2026-12-24T16:00:00+01:00",
+    "2026-12-24T22:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {

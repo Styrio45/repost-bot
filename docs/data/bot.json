@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-24T20:03:41+01:00",
+ "updated": "2026-12-25T00:46:14+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-24T22:00:00+01:00",
-   "title": "Blood angels namemog",
-   "creator": "gleephammer"
-  },
   {
    "at": "2026-12-25T13:00:00+01:00",
    "title": "I own a Laslock for home defense",
@@ -155,6 +150,14 @@
  ],
  "recent": [
   {
+   "at": "2026-12-24T22:03:13+01:00",
+   "title": "Blood angels namemog",
+   "creator": "gleephammer",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722979147076701473",
+   "error": null
+  },
+  {
    "at": "2026-12-24T16:05:05+01:00",
    "title": "Warhammer Emperor’s Children edit but flippin evil edition",
    "creator": "averageduckenjoyer",
@@ -199,7 +202,7 @@
    "title": "The World Eaters",
    "creator": "kharn.13.7",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722236485809736993",
+   "link": null,
    "error": null
   },
   {
@@ -239,7 +242,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 8,
+  "posted_30d": 9,
   "failed_30d": 0
  }
 }

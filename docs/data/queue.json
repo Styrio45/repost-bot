@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T20:03:38+01:00",
+ "updated": "2026-12-25T00:46:14+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -11,41 +11,9 @@
   "start": "2026-12-22",
   "days": 190,
   "per_day": 3,
-  "done": 8
+  "done": 9
  },
  "items": [
-  {
-   "id": "t7715254663678823711",
-   "at": "2026-12-22T22:00:00+01:00",
-   "ts": 1797973200,
-   "state": "published",
-   "title": "The World Eaters",
-   "creator": "kharn.13.7",
-   "caption": "The World Eaters\nAll credits to @kharn.13.7\n#40k #warhammercommunity #worldeaters #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7715254663678823711.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7715254663678823711.jpg",
-   "bytes": 17370670,
-   "sha256": "eb5ff84731ab5276851b5f7d92b874ea8c4e5bd3b2b17365386147901dca8997",
-   "duration": 29.0,
-   "source": "https://www.tiktok.com/@kharn.13.7/video/7715254663678823711",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722236485809736993",
-   "published_at": "2026-12-22T22:01:21+01:00",
-   "key": "tiktok:7715254663678823711",
-   "tags": "The World Eaters #40k #warhammercommunity #worldeaters #warhammer #spacemarines ",
-   "hashes": [
-    "cd2e7033cacdce30",
-    "c44e1db3791315ad",
-    "d4870fcb09e173d2",
-    "d9619fa55598051f",
-    "91d39c3c6c73c165"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T03:23:12+00:00",
-   "auto": true,
-   "buffer": "6b2a930bb3666b0b01a1ff5e",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7630259765314309398",
    "at": "2026-12-23T13:00:00+01:00",
@@ -204,6 +172,38 @@
    "added": "2026-12-22T04:23:56+00:00",
    "auto": true,
    "buffer": "6b2a93352a13061f472d9d31",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7692155391626464526",
+   "at": "2026-12-24T22:00:00+01:00",
+   "ts": 1798146000,
+   "state": "published",
+   "title": "Blood angels namemog",
+   "creator": "gleephammer",
+   "caption": "Blood angels namemog\nAll credits to @gleephammer\n#warhammer #40k #warhammercommunity #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7692155391626464526.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7692155391626464526.jpg",
+   "bytes": 4625157,
+   "sha256": "50d2dbe0f6a79eff5c39af0aaea64fa0d5969fd0e723eb97ac34b52e75eb23c1",
+   "duration": 18.4,
+   "source": "https://www.tiktok.com/@gleephammer/video/7692155391626464526",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722979147076701473",
+   "published_at": "2026-12-24T22:03:13+01:00",
+   "key": "tiktok:7692155391626464526",
+   "tags": "Blood angels namemog  #warhammer #40k #fypシ #warhammercommunity #bloodangels",
+   "hashes": [
+    "ab8fd0a1c596f0c6",
+    "ac833c86cbd50eb9",
+    "946a1a6d6f4b3896",
+    "d4bdb2c3144ba8ce",
+    "c4859d3933b6a297"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-22T03:36:05+00:00",
+   "auto": true,
+   "buffer": "6b2a93389a04942bf8a3a15c",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
@@ -817,38 +817,6 @@
   }
  ],
  "auto": [
-  {
-   "id": "t7692155391626464526",
-   "at": "2026-12-24T22:00:00+01:00",
-   "ts": 1798146000,
-   "state": "ready",
-   "title": "Blood angels namemog",
-   "creator": "gleephammer",
-   "caption": "Blood angels namemog\nAll credits to @gleephammer\n#warhammer #40k #warhammercommunity #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7692155391626464526.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7692155391626464526.jpg",
-   "bytes": 4625157,
-   "sha256": "50d2dbe0f6a79eff5c39af0aaea64fa0d5969fd0e723eb97ac34b52e75eb23c1",
-   "duration": 18.4,
-   "source": "https://www.tiktok.com/@gleephammer/video/7692155391626464526",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7692155391626464526",
-   "tags": "Blood angels namemog  #warhammer #40k #fypシ #warhammercommunity #bloodangels",
-   "hashes": [
-    "ab8fd0a1c596f0c6",
-    "ac833c86cbd50eb9",
-    "946a1a6d6f4b3896",
-    "d4bdb2c3144ba8ce",
-    "c4859d3933b6a297"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T03:36:05+00:00",
-   "auto": true,
-   "buffer": "6b2a93389a04942bf8a3a15c",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7242805875558157573",
    "at": "2026-12-25T13:00:00+01:00",
