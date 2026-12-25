@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T14:44:25+00:00",
+ "updated": "2026-12-25T15:13:27+00:00",
  "slots": {
   "2026-12-22T13:00:00+01:00": {
    "state": "posted",
@@ -89,11 +89,12 @@
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723211460846931233"
   },
   "2026-12-25T16:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-22T03:38:56+00:00",
+   "state": "posted",
+   "updated": "2026-12-25T15:13:27+00:00",
    "title": "IMPERIUM OF MAN",
    "creator": "hell5cream",
-   "detail": "prêt : à publier depuis ton application"
+   "detail": "publié sur TikTok",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723257916878294311"
   },
   "2026-12-25T22:00:00+01:00": {
    "state": "pending",
