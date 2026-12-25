@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T01:31:48+00:00",
+ "updated": "2026-12-25T13:35:07+00:00",
  "slots": {
   "2026-12-21T22:00:00+01:00": {
    "state": "posted",
@@ -88,11 +88,12 @@
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722979147076701473"
   },
   "2026-12-25T13:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-22T03:37:27+00:00",
+   "state": "posted",
+   "updated": "2026-12-25T13:35:07+00:00",
    "title": "I own a Laslock for home defense",
    "creator": "dogehammerfortykay",
-   "detail": "prêt : à publier depuis ton application"
+   "detail": "publié sur TikTok",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723211460846931233"
   },
   "2026-12-25T16:00:00+01:00": {
    "state": "pending",
