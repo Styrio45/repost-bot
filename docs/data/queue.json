@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T02:31:47+01:00",
+ "updated": "2026-12-25T14:35:09+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -11,41 +11,9 @@
   "start": "2026-12-22",
   "days": 190,
   "per_day": 3,
-  "done": 9
+  "done": 10
  },
  "items": [
-  {
-   "id": "t7630259765314309398",
-   "at": "2026-12-23T13:00:00+01:00",
-   "ts": 1798027200,
-   "state": "published",
-   "title": "The Weirdest Weirdboy",
-   "creator": "dreadanon",
-   "caption": "The Weirdest Weirdboy\nAll credits to @dreadanon\n#orks #40kmemes #astraquantinutum40k #warhammer40k #warhammer40000",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7630259765314309398.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7630259765314309398.jpg",
-   "bytes": 34862709,
-   "sha256": "5108711ec1d31a01d118db5427c2355e49c569b5a13b8970d88ab6824e3b0c72",
-   "duration": 89.4,
-   "source": "https://www.tiktok.com/@dreadanon/video/7630259765314309398",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722468824997580071",
-   "published_at": "2026-12-23T13:02:54+01:00",
-   "key": "tiktok:7630259765314309398",
-   "tags": "The Weirdest Weirdboy #orks #warhammer40k #40kmemes",
-   "hashes": [
-    "8bb454486a7d3f0b",
-    "e7a49c52999ec49a",
-    "a8df968fd7c90980",
-    "efd1902e96729a91",
-    "c9d5e313de4a4a43"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T03:25:19+00:00",
-   "auto": true,
-   "buffer": "6b2a9322b3666b0b01a20b86",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7684179956699516168",
    "at": "2026-12-23T16:00:00+01:00",
@@ -204,6 +172,38 @@
    "added": "2026-12-22T03:36:05+00:00",
    "auto": true,
    "buffer": "6b2a93389a04942bf8a3a15c",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7242805875558157573",
+   "at": "2026-12-25T13:00:00+01:00",
+   "ts": 1798200000,
+   "state": "published",
+   "title": "I own a Laslock for home defense",
+   "creator": "dogehammerfortykay",
+   "caption": "I own a Laslock for home defense\nAll credits to @dogehammerfortykay\n#dogehammer #dogehammerfortykay #dogehammer40k #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7242805875558157573.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7242805875558157573.jpg",
+   "bytes": 22533201,
+   "sha256": "114cf461b2c19cf97709b700596518bc2fc3827e6d1a8804af4c9f61eaffb2d7",
+   "duration": 52.4,
+   "source": "https://www.tiktok.com/@dogehammerfortykay/video/7242805875558157573",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723211460846931233",
+   "published_at": "2026-12-25T13:04:46+01:00",
+   "key": "tiktok:7242805875558157573",
+   "tags": "I own a Laslock for home defense #dogehammer #dogehammerfortykay #dogehammer40k #dogehammer40000 #warhammer #warhammer40k #warhammer40000 #warhammercommunity #warhammercommunity40k #doge #dogememe #wa",
+   "hashes": [
+    "d65a341c6d517c66",
+    "f0f1d8d8e0c8fc23",
+    "8e8bcadea1c6cb11",
+    "8ca66bdab5d813c8",
+    "8de0277e50956b3c"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-22T03:37:26+00:00",
+   "auto": true,
+   "buffer": "6b2a933e2a13061f472da0e8",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
@@ -817,38 +817,6 @@
   }
  ],
  "auto": [
-  {
-   "id": "t7242805875558157573",
-   "at": "2026-12-25T13:00:00+01:00",
-   "ts": 1798200000,
-   "state": "ready",
-   "title": "I own a Laslock for home defense",
-   "creator": "dogehammerfortykay",
-   "caption": "I own a Laslock for home defense\nAll credits to @dogehammerfortykay\n#dogehammer #dogehammerfortykay #dogehammer40k #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7242805875558157573.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7242805875558157573.jpg",
-   "bytes": 22533201,
-   "sha256": "114cf461b2c19cf97709b700596518bc2fc3827e6d1a8804af4c9f61eaffb2d7",
-   "duration": 52.4,
-   "source": "https://www.tiktok.com/@dogehammerfortykay/video/7242805875558157573",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7242805875558157573",
-   "tags": "I own a Laslock for home defense #dogehammer #dogehammerfortykay #dogehammer40k #dogehammer40000 #warhammer #warhammer40k #warhammer40000 #warhammercommunity #warhammercommunity40k #doge #dogememe #wa",
-   "hashes": [
-    "d65a341c6d517c66",
-    "f0f1d8d8e0c8fc23",
-    "8e8bcadea1c6cb11",
-    "8ca66bdab5d813c8",
-    "8de0277e50956b3c"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T03:37:26+00:00",
-   "auto": true,
-   "buffer": "6b2a933e2a13061f472da0e8",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7702448736424824094",
    "at": "2026-12-25T16:00:00+01:00",

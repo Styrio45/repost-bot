@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-25T02:31:54+01:00",
+ "updated": "2026-12-25T14:35:09+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-25T13:00:00+01:00",
-   "title": "I own a Laslock for home defense",
-   "creator": "dogehammerfortykay"
-  },
   {
    "at": "2026-12-25T16:00:00+01:00",
    "title": "IMPERIUM OF MAN",
@@ -155,6 +150,14 @@
  ],
  "recent": [
   {
+   "at": "2026-12-25T13:04:46+01:00",
+   "title": "I own a Laslock for home defense",
+   "creator": "dogehammerfortykay",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723211460846931233",
+   "error": null
+  },
+  {
    "at": "2026-12-24T22:03:13+01:00",
    "title": "Blood angels namemog",
    "creator": "gleephammer",
@@ -199,7 +202,7 @@
    "title": "The Weirdest Weirdboy",
    "creator": "dreadanon",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722468824997580071",
+   "link": null,
    "error": null
   },
   {
@@ -234,8 +237,8 @@
  },
  "aside": {
   "total": 336,
-  "posted": 7,
-  "waiting": 19,
+  "posted": 8,
+  "waiting": 18,
   "left": 310,
   "held": 0,
   "computer": 222,
@@ -247,7 +250,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 9,
+  "posted_30d": 10,
   "failed_30d": 0
  }
 }

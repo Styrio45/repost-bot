@@ -10777,6 +10777,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722979147076701473",
       "buffer": "6b2a93389a04942bf8a3a15c"
+    },
+    {
+      "key": "tiktok:7242805875558157573",
+      "url": "https://www.tiktok.com/@dogehammerfortykay/video/7242805875558157573",
+      "title": "I own a Laslock for home defense",
+      "uploader": "dogehammerfortykay",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "d65a341c6d517c66",
+        "f0f1d8d8e0c8fc23",
+        "8e8bcadea1c6cb11",
+        "8ca66bdab5d813c8",
+        "8de0277e50956b3c"
+      ],
+      "posted_at": "2026-12-25T13:04:46+01:00",
+      "results": {
+        "tiktok": "7723211460846931233"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723211460846931233",
+      "buffer": "6b2a933e2a13061f472da0e8"
     }
   ],
   "rejected": {
@@ -11033,7 +11055,8 @@
     "2026-12-23T22:00:00+01:00",
     "2026-12-24T13:00:00+01:00",
     "2026-12-24T16:00:00+01:00",
-    "2026-12-24T22:00:00+01:00"
+    "2026-12-24T22:00:00+01:00",
+    "2026-12-25T13:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
