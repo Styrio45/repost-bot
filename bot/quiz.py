@@ -650,8 +650,10 @@ POINTS = {"clues": ["0-2 PTS", "3-5 PTS", "6-8 PTS", "9 PTS"], 1: ["0-1/5", "2-3
 DARES = {3: ["LEVEL 3 IS EVIL", "BET YOU MISS LEVEL 3", "NO GOOGLE!", "ONLY FANS OF THE FANS GET 3/3"], 4: ["LEVEL 4 IS EVIL", "BET YOU MISS THE LAST ONE", "NO GOOGLE!", "CAN YOU GET 4/4?"], 5: ["THE LAST ONE IS EVIL", "5/5 OR NOTHING", "NO GOOGLE!", "ANSWER BEFORE THE CLOCK"], 1: ["SAY THEM OUT LOUD", "NO GOOGLE!", "NOBODY GETS ALL 5", "PLAY WITH A FRIEND"]}
 CALLS = ["COMMENT IT", "TELL ME BELOW", "SEND IT TO A FRIEND", "BE HONEST"]
 ENDS = [["WHAT'S", "YOUR SCORE?"], ["HOW MANY", "DID YOU GET?"], ["SO...", "WHO ARE YOU?"]]
-TAGS = {"foot": ["#football", "#soccer", "#footballquiz", "#quiz", "#worldcup", "#championsleague", "#ballers", "#footballtiktok", "#guesstheplayer", "#trivia"],
-        "anime": ["#anime", "#manga", "#animequiz", "#quiz", "#otaku", "#animefan", "#onepiece", "#naruto", "#dragonball", "#trivia"]}
+TAGS = {"foot": ["#football", "#soccer", "#footballquiz", "#quiz", "#ballknowledge", "#footballfans", "#footballtrivia", "#trivia"],
+        "anime": ["#anime", "#manga", "#animequiz", "#quiz", "#otaku", "#animefan", "#animetrivia", "#trivia"]}
+MORE = {"foot": {"path": "#guesstheplayer", "clues": "#guesstheplayer", "letters": "#guesstheplayer", "wc": "#worldcup", "cl": "#championsleague"},
+        "anime": {"emoji": "#guesstheanime", "clues": "#guesstheanime", "letters": "#guesstheanime"}}
 SAYS = ["The last one is evil 😈", "Comment your score!", "How many did you get?", "Send it to a friend who thinks they know everything", "No Google 👀"]
 
 
@@ -750,14 +752,13 @@ def video(mem: dict, theme: str, views: dict | None = None) -> dict:
     ident = f"{theme}-quiz-{n:04d}"
     done["used"].update({q.key: n for q in chosen})
     done["videos"].append({"id": ident, "kind": kind, "look": look, "who": sorted({w for q in chosen for w in (q.who, q.more.get("also")) if w})})
-    return {"id": ident, "kind": kind, "label": label, "caption": caption(rnd, theme, line, rounds), "show": show}
+    return {"id": ident, "kind": kind, "label": label, "caption": caption(rnd, theme, kind, line, rounds), "show": show}
 
 
-def caption(rnd, theme: str, line: str, rounds: int) -> str:
+def caption(rnd, theme: str, kind: str, line: str, rounds: int) -> str:
     """At most 160 characters, hashtags included: what Snapchat accepts."""
     text = f"{line} {'⚽' if theme == 'foot' else '🔥'} {rnd.choice(SAYS if rounds > 1 else SAYS[1:])}"
-    tags = TAGS[theme][:4] + rnd.sample(TAGS[theme][4:], 3)
-    for t in tags:
+    for t in TAGS[theme][:4] + [MORE[theme].get(kind, "#challenge")] + rnd.sample(TAGS[theme][4:], 2):
         if len(text) + len(t) < 158:
             text += " " + t
     return text

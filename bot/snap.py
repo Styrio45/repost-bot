@@ -2,14 +2,15 @@
 
     python -m bot.snap check      are the keys right, are the accounts still linked? (ticks your steps)
     python -m bot.snap link       answers your issue: links the account whose code docs/snapchat.html
-                                  just sent, checks the keys ("Vérifier" in the app), or notes that a
-                                  creator said yes ("Il a dit oui")
+                                  just sent, checks the keys ("Vérifier" in the app), notes that a creator
+                                  said yes ("Il a dit oui") or that you posted a video yourself ("Je l'ai postée")
     python -m bot.snap publish    gives Snapchat the next videos, and looks at what became of the others
 
 The accounts are in config.yaml: a new one is one more line. docs/data/snap.json is what the app
-shows: the steps that are done, and each account with its videos ("items"). A video is "ready",
-then "given" once Snapchat has it (it goes out by itself at its time), then "live" or "refused".
-Its "creator" must have said yes ("" for a video of your own): Snapchat's terms ask for it.
+shows: the steps that are done, and each account with the videos that were used ("items"). They come
+from docs/data/snapstock.json (bot/snapstock.py), get a time there ("ready"), are "given" once Snapchat
+has them (they go out by themselves at their time), then "live" or "refused". "posted": by you.
+Their "creator" must have said yes ("" for a video of your own): Snapchat's terms ask for it.
 """
 import json
 import os
@@ -24,6 +25,7 @@ from .state import ROOT, load_config
 from .storage import fetch
 
 FILE = ROOT / "docs" / "data" / "snap.json"
+STOCK = FILE.with_name("snapstock.json")
 WORK = ROOT / "work"
 APART = timedelta(minutes=45)           # between two videos of an account, when one is late
 SETTLED = timedelta(minutes=30)         # after its time, a video must be on the profile
@@ -45,6 +47,11 @@ def save(d: dict) -> None:
         return                                              # nothing new: no commit, no new page
     d["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     FILE.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def stock() -> dict[str, list[dict]]:
+    """The videos that are ready, for each account (bot/snapstock.py)."""
+    return json.loads(STOCK.read_text(encoding="utf-8"))["accounts"] if STOCK.exists() else {}
 
 
 def when(text: str) -> datetime:
@@ -124,6 +131,17 @@ def agree(d: dict, ident: str, name: str) -> str:
     return f"C'est noté ✅ @{c['name']} est d'accord pour {a['title']}. Garde sa réponse dans tes messages TikTok."
 
 
+def posted(d: dict, ident: str, video: str) -> str:
+    """You published a video of the stock yourself: the bot never will."""
+    a = next((a for a in d["accounts"] if a["id"] == ident), None)
+    i = next((i for i in stock().get(ident, []) if i["id"] == video), None)
+    if not a or not i:
+        raise Refused("lien", "cette vidéo n'attend plus")
+    if all(x["id"] != video for x in a["items"]):
+        a["items"].append({**i, "state": "posted", "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    return f"C'est noté ✅ « {i['title']} » ne sera pas publiée une deuxième fois sur {a['title']}."
+
+
 def allowed(a: dict, i: dict) -> bool:
     """Is this video yours, or did its creator say yes?"""
     who = i.get("creator", "?").lower()
@@ -167,7 +185,8 @@ def follow(acc, a: dict, now: datetime) -> None:
     numbers = acc.numbers() if any(i["state"] == "live" for i in a["items"]) else {}
     for i in a["items"]:
         i.update(numbers.get(i.get("spotlight"), {}))
-    a["items"] = [i for i in a["items"] if i["state"] in ("ready", "given") or now - when(i["at"]) < KEEP]
+    here = {i["id"] for i in stock().get(a["id"], [])}      # still in the list: never to be used again
+    a["items"] = [i for i in a["items"] if i["state"] in ("ready", "given") or i["id"] in here or now - when(i["at"]) < KEEP]
 
 
 def moment(a: dict, i: dict, now: datetime) -> datetime:
@@ -180,6 +199,32 @@ def moment(a: dict, i: dict, now: datetime) -> datetime:
         if abs(x - at) < APART:
             at = x + APART
     return at
+
+
+def following(a: dict) -> dict | None:
+    """The next video: two reposts, then a quiz, and quizzes alone while no creator said yes."""
+    used = {i["id"] for i in a["items"]}
+    wait = [i for i in stock().get(a["id"], []) if i["id"] not in used and allowed(a, i)]
+    before = [i.get("creator", "").lower() for i in sorted(a["items"], key=lambda i: when(i["at"]))]
+    ours, theirs = [i for i in wait if not i["creator"]], [i for i in wait if i["creator"]]
+    if ours and (not theirs or len(before) > 1 and all(before[-2:])):
+        return ours[0]
+    return next((i for i in theirs if i["creator"].lower() not in before[-3:]), next(iter(theirs), None))
+
+
+def plan(cfg: dict, a: dict, now: datetime) -> None:
+    """Gives a video to every coming posting time that has none."""
+    tz, times = ZoneInfo(cfg["timezone"]), cfg["snapchat"].get("times", [])
+    today, until = now.astimezone(tz).date(), now + timedelta(hours=cfg["snapchat"]["ahead_hours"])
+    for day in (today, today + timedelta(days=1)):
+        for t in times:
+            at = datetime.combine(day, datetime.strptime(t, "%H:%M").time(), tz)
+            taken = [when(i["at"]).astimezone(tz) for i in a["items"]]
+            if not now + timedelta(minutes=5) < at <= until or any(abs(x - at) < APART for x in taken) \
+                    or sum(x.date() == day for x in taken) >= len(times):       # three a day at most, yours included
+                continue
+            if i := following(a):
+                a["items"].append({**i, "state": "ready", "at": at.isoformat()})
 
 
 def give(cfg: dict, d: dict, acc, a: dict, now: datetime) -> None:
@@ -207,6 +252,8 @@ def give(cfg: dict, d: dict, acc, a: dict, now: datetime) -> None:
 
 
 def publish(cfg: dict, d: dict, now: datetime) -> None:
+    if not any(a["linked"] for a in d["accounts"]):
+        return
     d["setup"].pop("problem", None)
     d.pop("stopped", None)
     for a in d["accounts"]:
@@ -215,6 +262,7 @@ def publish(cfg: dict, d: dict, now: datetime) -> None:
         try:
             acc = snapchat.Account(a["id"])
             follow(acc, a, now)
+            plan(cfg, a, now)
             give(cfg, d, acc, a, now)
         except Stopped as e:
             stopped(d, e, a)
@@ -236,6 +284,8 @@ def main(what: str) -> tuple[str, bool]:
             said = "Les deux clés sont bonnes ✅ Reviens dans l'application dans une minute : l'étape sera cochée."
         elif what == "link" and (yes := re.search(r":\s*accord ([a-z][a-z0-9-]*) @?([\w.]{2,24})\s*$", title)):
             said = agree(d, *yes.groups())
+        elif what == "link" and (done := re.search(r":\s*postée ([a-z][a-z0-9-]*) ([\w-]{2,60})\s*$", title)):
+            said = posted(d, *done.groups())
         elif what == "link":
             said = link(d, title, os.environ.get("BODY", ""))
         else:

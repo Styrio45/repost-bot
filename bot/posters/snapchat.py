@@ -176,6 +176,8 @@ class Account:
         if r.status_code < 400 and str(j.get("request_status") or "SUCCESS").upper() != "ERROR":
             return j
         code = str(j.get("error_code") or f"HTTP {r.status_code}")
+        if r.status_code >= 500 or r.status_code == 429:        # not about this video: the next run tries again
+            raise RuntimeError(f"Snapchat answered {code}")
         if r.status_code == 401:
             raise Stopped(CUT, "linked")
         if r.status_code == 403 or code == "AUTHORIZATION_PERMISSION_DENIED":
@@ -189,7 +191,7 @@ class Account:
         self.profile = me["id"]
         try:
             more = self.call("GET", f"public/v1/public_profiles/{self.profile}")["public_profiles"][0]["public_profile"]
-        except (Refused, Stopped, LookupError):                 # only the number of subscribers
+        except (Refused, Stopped, LookupError, RuntimeError):   # only the number of subscribers
             more = {}
         return {**more, **me}
 

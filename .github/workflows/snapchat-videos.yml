@@ -1,0 +1,59 @@
+name: Snapchat videos
+
+on:
+  schedule:                      # (UTC) makes what was used since the last time: reposts first, quizzes between them
+    - cron: "41 2 * * *"
+    - cron: "11 14 * * *"
+  workflow_dispatch:             # also started by the workflow "Snapchat" when a creator said yes
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapchat-videos
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: What is missing?
+        id: need
+        run: |
+          pip install -q requests cryptography PyYAML tzdata
+          python -m bot.snapstock need | tee -a "$GITHUB_OUTPUT"
+
+      - name: Install the tools
+        if: steps.need.outputs.make == 'yes'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q numpy scipy yt-dlp imagehash Pillow
+          npm ci --prefix quiz --no-audit --no-fund
+
+      - name: Write yt-dlp cookies (optional)
+        if: steps.need.outputs.make == 'yes'
+        env:
+          YTDLP_COOKIES: ${{ secrets.YTDLP_COOKIES }}
+        run: if [ -n "$YTDLP_COOKIES" ]; then printf '%s' "$YTDLP_COOKIES" > cookies.txt; fi
+
+      - name: Make the videos
+        if: steps.need.outputs.make == 'yes'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          YTDLP_COOKIES_FILE: cookies.txt
+        run: python -m bot.snapstock make
+
+      - name: Save
+        if: always() && steps.need.outputs.make == 'yes'
+        run: |
+          rm -f cookies.txt
+          bash scripts/save_history.sh

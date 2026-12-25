@@ -181,8 +181,8 @@ GAMES.emoji = {
 // ---------- a line of our own over the video of somebody else, and their name ----------
 function note(show) {
   const S = SKINS[show.theme](show);
-  return { clear: true, draw() {
-    g.clearRect(0, 0, W, H); S.tag(show.note, 330, 1.1, S.title === "#fff" ? "#ffc531" : S.title);
+  return { clear: true, draw(t) {
+    g.clearRect(0, 0, W, H); if (!t) return S.tag(show.note, 330, 1.1, S.title === "#fff" ? "#ffc531" : S.title);
     const w = wide(show.credit, 50, "Anton") + 64; put(() => { box(-w / 2, -40, w, 80, 40, "rgba(0,0,0,.55)"); words(show.credit, 0, 18, 50, { fill: "#fff" }); }, W / 2, 1510);
   } };
 }

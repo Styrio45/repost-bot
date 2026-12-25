@@ -35,8 +35,11 @@ Notre propre outil, gratuit et sans intermédiaire : `bot/snap.py` donne les vid
 publie seul sur Spotlight à l'heure prévue. **À faire une fois** : déclarer l'outil dans un compte pro
 Snapchat, mettre ses deux clés dans le secret GitHub `SNAP_KEYS`, puis demander à Snapchat d'ouvrir
 l'accès (l'application montre ces étapes et prépare le message). Rien ne part avant leur accord.
-**Vidéos d'autres créateurs** : seulement après leur « oui » (bouton « Il a dit oui » de l'application), avec
-leur nom dans la description ; sans accord noté, le bot ne donne pas la vidéo à Snapchat.
+**La réserve** : le workflow « Snapchat videos » garde six vidéos prêtes par compte (`bot/snapstock.py`), et le
+workflow « Snapchat » en publie trois par jour au plus : deux reposts, puis un quiz.
+**Les reposts** : dès qu'un créateur a dit oui (bouton « Il a dit oui » de l'application), le bot reprend seul
+ses vidéos en plein écran, les plus vues d'abord, chacune une seule fois, avec son nom sur l'image et dans la
+description, et une phrase à nous (`quiz/bank/notes.txt`). Sans accord noté, rien de lui n'est pris.
 **Nos propres vidéos** : des quiz animés de 30 secondes, 11 jeux et 14 décors. `bot/quiz.py` choisit les
 questions dans `quiz/bank` : une question déjà posée ne revient pas avant au moins 600 vidéos. `quiz/` en fait
 une vidéo. Dessins, musique et bruitages sont faits par le code : aucune image de match ou d'anime, donc
@@ -71,6 +74,7 @@ Le code est dans `android/`, l'écran est la page `docs/status.html`. Pour publi
 | File d'attente et vérification | `bot/phonequeue.py` |
 | Publication automatique | `bot/autopilot.py`, `bot/posters/buffer.py` |
 | Snapchat | `bot/snap.py`, `bot/posters/snapchat.py`, `docs/data/snap.json` |
+| Réserve de vidéos Snapchat | `bot/snapstock.py`, `docs/data/snapstock.json`, ce qui a servi dans `data/quiz.json` |
 | Quiz animés | `bot/quiz.py`, questions dans `quiz/bank`, vidéo dans `quiz/make.mjs` |
 | Statistiques de l'application | `bot/appdata.py` |
 | Choix des clips | `bot/pool.py`, `bot/variety.py`, `bot/judge.py`, `bot/dedupe.py` |

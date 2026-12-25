@@ -1,6 +1,8 @@
 name: Snapchat
 
 on:
+  schedule:                      # (UTC) Snapchat gets each video a day ahead: a late run changes nothing
+    - cron: "17 5,11,17,23 * * *"
   issues:                        # docs/snapchat.html sends the code of an account this way
     types: [opened]
   workflow_dispatch:
@@ -14,6 +16,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write                 # starts "Snapchat videos"
 
 concurrency:
   group: snapchat
@@ -40,7 +43,7 @@ jobs:
       - name: Run
         env:
           SNAP_KEYS: ${{ secrets.SNAP_KEYS }}
-          WHAT: ${{ github.event.inputs.what || 'link' }}
+          WHAT: ${{ github.event.inputs.what || (github.event_name == 'schedule' && 'publish' || 'link') }}
           TITLE: ${{ github.event.issue.title }}
           BODY: ${{ github.event.issue.body }}
           ANSWER: ${{ runner.temp }}/answer.txt
@@ -57,6 +60,18 @@ jobs:
           gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$ANSWER"
           gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"
 
+      - name: Publish on the account that was just linked
+        if: github.event_name == 'issues'
+        env:
+          SNAP_KEYS: ${{ secrets.SNAP_KEYS }}
+        run: python -m bot.snap publish
+
       - name: Save
         if: always()
         run: bash scripts/save_history.sh
+
+      - name: Make new videos (a creator said yes, or you posted one yourself)
+        if: github.event_name == 'issues' && (contains(github.event.issue.title, ' accord ') || contains(github.event.issue.title, ' postée '))
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run snapchat-videos.yml --repo "$GITHUB_REPOSITORY" --ref main
