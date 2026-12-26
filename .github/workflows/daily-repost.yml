@@ -1,7 +1,7 @@
 name: Daily repost
 
 on:
-  schedule:                      # (UTC) keeps a week of clips ready in the queue; delays don't matter
+  schedule:                      # (UTC) keeps ten days of clips ready in the queue; delays don't matter
     - cron: "27 7 * * *"
     - cron: "26 12 * * *"
     - cron: "26 15 * * *"

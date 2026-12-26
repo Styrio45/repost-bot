@@ -38,7 +38,7 @@ export function createBot({ install }) {
 
   function tiles() {
     const bot = data.bot, items = data.queue?.items || [];
-    const ready = bot?.reserve.ready, perDay = data.queue?.times.length || 3;
+    const ready = bot?.reserve.ready, perDay = data.queue?.times.length || 4;
     const posted = bot?.totals.posted, failed = bot?.totals.failed;
     const waiting = items.filter(c => c.state === "ready").length, given = items.filter(c => c.state === "ready" && c.auto).length;
     const aside = bot?.aside;

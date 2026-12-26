@@ -10,9 +10,10 @@ local:
   github_repo: Styrio45/repost-bot
 
 timezone: Europe/Paris
-# Your audience: 43 % USA, 10 % UK (follower demographics). 12:00 Paris = 6 am New York.
-# 16:00 = 10 am NY / late afternoon Europe; 22:00 = 4 pm NY, 1 pm LA, evening Europe.
-post_times: ["13:00", "16:00", "22:00"]   # your best hours; cron-job.org triggers GitHub at 12:40, 15:40, 21:40
+# Your audience: 43 % USA, 10 % UK (follower demographics). Four of the best hours of your former
+# account (average views): 16:00 223 000, 13:00 202 000, 22:00 195 000, 20:00 164 000; 19:00 only 34 000.
+# In New York they are 10 am, 7 am, 4 pm and 2 pm.
+post_times: ["13:00", "16:00", "20:00", "22:00"]   # cron-job.org also wakes GitHub at 12:40, 15:40, 21:40
 
 # Creators never reposted, whatever their clips (names or @handles, any case)
 blocked_creators: ["LichkeanVO", "lichkean"]
@@ -308,7 +309,7 @@ variety:
   title_check_posts: 800       # same/near-same title as any of these posts = recycled
   style_window_posts: 6        # in the last 6 posts...
   style_max_in_window: 3       # ...one style (meme, edit, lore, animation) at most 3 times
-                               # and the 2 clips of a day are never the same style
+                               # and the clips of a day are never the same style
 
 # The bot looks at the pictures: a clip made of film, animation or game footage is refused, even
 # when its title does not say so (bot/footage.py)
@@ -339,8 +340,9 @@ targets:
     # themselves (bot/autopilot.py); without it, the Android app reminds you at each time and opens
     # TikTok with the video and the caption.
     account: astraquantinutum40k   # never post on another account
-    queue_size: 30                 # clips ready in advance: 30 = ten days
-    goal_days: 190                 # 3 posts a day for 190 days (progress shown in the app)
+    queue_size: 40                 # clips ready in advance: 40 = ten days
+    goal_days: 190                 # that many days, with a post at each of the post_times (progress shown in the app)
+    goal_before: {until: "2026-12-27", per_day: 3}   # the first days had fewer posts: they are not late
     max_hashtags: 5                # TikTok only makes 5 clickable
     keep_hashtags: ["#astraquantinutum40k", "#warhammer40k"]   # always; then the creator's
     privacy: PUBLIC_TO_EVERYONE    # unaudited TikTok apps must use SELF_ONLY

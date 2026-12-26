@@ -72,7 +72,9 @@ const https = v => (/^https?:\/\//i.test(str(v)) ? v : "");
 function normGoal(g) {
   const days = num(g?.days), perDay = num(g?.per_day);
   if (!days || !perDay) return null;
-  return { start: /^\d{4}-\d{2}-\d{2}$/.test(g.start) ? g.start : null, days, perDay, done: num(g.done) ?? 0 };
+  const isDay = x => /^\d{4}-\d{2}-\d{2}$/.test(x), b = obj(g.before);       // before that day: fewer posts a day
+  return { start: isDay(g.start) ? g.start : null, days, perDay, done: num(g.done) ?? 0,
+    before: isDay(b.until) && num(b.per_day) ? { until: b.until, perDay: num(b.per_day) } : null };
 }
 
 function normQueue(raw) {

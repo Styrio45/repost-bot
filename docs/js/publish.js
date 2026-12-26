@@ -12,7 +12,7 @@ import { statusPill, legendItems, whenText, countdownText, titleOf, clipMeta, th
 import * as notify from "./notify.js";
 import { createSteps, tiktokSteps, outLink, BUFFER, SECRETS } from "./steps.js";
 
-const DEFAULT_TIMES = ["13:00", "16:00", "22:00"];
+const DEFAULT_TIMES = ["13:00", "16:00", "20:00", "22:00"];
 const SEEN_DELAY = 2 * 3600_000;          // time the bot needs to see a post on the profile
 const toneOf = c => STATES[CLIP_STATE[c.status]].tone;
 const weekdayShort = new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", weekday: "short" });
@@ -39,7 +39,9 @@ export function createPublish() {
     const box = $("#challenge"), goal = data.queue?.goal;
     box.hidden = !goal;
     if (!goal) return;
-    const total = goal.days * goal.perDay, today = paris(now).key;
+    const first = goal.start && goal.before ? Math.min(goal.days, Math.max(0, daysBetween(goal.start, goal.before.until))) : 0;
+    const upTo = n => n * goal.perDay - Math.min(n, first) * (goal.perDay - (goal.before?.perDay ?? 0));      // posts expected in the first n days
+    const total = upTo(goal.days), today = paris(now).key;
     const times = data.queue.times.length ? data.queue.times : DEFAULT_TIMES;
     let day = 0, expected = 0, note, tone = "grey", iconName = "calendar";
     if (!goal.start) note = "Commence à ta première publication";
@@ -49,7 +51,7 @@ export function createPublish() {
       const [y, m, d] = today.split("-").map(Number);
       const passed = times.filter(t => { const [hh, mm] = t.split(":").map(Number); return now - parisDate(y, m, d, hh, mm) > SEEN_DELAY; }).length;
       const over = daysBetween(goal.start, today) >= goal.days;
-      expected = over ? total : Math.min(total, (day - 1) * goal.perDay + Math.min(goal.perDay, passed));
+      expected = over ? total : Math.min(total, upTo(day - 1) + Math.min(goal.perDay, passed));
       const late = expected - goal.done;
       if (goal.done >= total) [note, tone, iconName] = ["Défi réussi", "green", "check"];
       else if (over) [note, tone, iconName] = [`Terminé, il manque ${fmt(total - goal.done)}`, "grey", "info"];

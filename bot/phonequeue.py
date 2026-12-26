@@ -1,4 +1,4 @@
-"""Your queue: a week of clips ready to go out, one per posting time (docs/data/queue.json).
+"""Your queue: ten days of clips ready to go out, one per posting time (docs/data/queue.json).
 
 The videos wait in the GitHub release "queue". With the secret BUFFER_API_KEY they go out by
 themselves (bot/autopilot.py). Without it, or for a clip Buffer does not take, the Android app
@@ -6,7 +6,7 @@ downloads the video in advance, reminds you at the exact time and opens TikTok w
 the caption. Each run here:
   1. looks at your TikTok profile, and at Buffer, to see what was really published;
   2. gives a later slot to clips that were not;
-  3. prepares new clips until every slot of the coming week has one: first the ones you put aside
+  3. prepares new clips until every slot of these days has one: first the ones you put aside
      (bot/aside.py), then the best of the reserve;
   4. gives Buffer the next ones.
 
@@ -57,11 +57,12 @@ def save(cfg: dict, hist: dict, q: dict) -> None:
     done = sum(1 for p in hist["posted"] if re.fullmatch(r"\d+|published", str((p.get("results") or {}).get("tiktok", "")))
                and str(p.get("posted_at"))[:10] >= (start or "9"))
     alone = [i for i in q["items"] if i.get("auto") and i["state"] != "published"]
+    before = cfg["targets"]["tiktok"].get("goal_before")
     out = {"updated": datetime.now(ZoneInfo(cfg["timezone"])).isoformat(timespec="seconds"),
            "account": cfg["targets"]["tiktok"].get("account", ""), "times": cfg["post_times"],
            "mode": q.get("mode", "phone"),
            "goal": {"start": start, "days": cfg["targets"]["tiktok"].get("goal_days", 190),
-                    "per_day": len(cfg["post_times"]), "done": done},
+                    "per_day": len(cfg["post_times"]), "done": done, **({"before": before} if before else {})},
            "items": [i for i in q["items"] if i not in alone], "auto": alone}
     out.update({k: q[k] for k in ("setup", "stopped", "silent") if q.get(k)})      # your steps; Buffer's problem
     old = _read()

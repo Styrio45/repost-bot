@@ -1,6 +1,6 @@
 # Astra : file d'attente TikTok Warhammer 40k
 
-3 clips de fans par jour sur TikTok (@astraquantinutum40k), à 13h, 16h et 22h, heure de Paris.
+4 clips de fans par jour sur TikTok (@astraquantinutum40k), à 13h, 16h, 20h et 22h, heure de Paris.
 Le bot prépare tout à l'avance sur GitHub, Buffer publie. Aucun ordinateur à laisser allumé.
 
 ## Comment ça marche
@@ -16,11 +16,11 @@ Le bot prépare tout à l'avance sur GitHub, Buffer publie. Aucun ordinateur à 
    (« file » dans la liste) attend son tour dans la branche `files`, ou dans un ZIP gardé dans une release.
    Si une de tes vidéos disparaît de ton TikTok, l'application te prévient et une partie de la liste
    attend ton accord.
-3. **File d'attente** : dix jours de clips prêts (30) dans `docs/data/queue.json`, avec la légende
+3. **File d'attente** : dix jours de clips prêts (40) dans `docs/data/queue.json`, avec la légende
    finale : titre, crédit du créateur, ses hashtags, puis les tiens (5 au total, la limite de TikTok).
    Les vidéos attendent dans la version GitHub « queue » et sont effacées après publication.
 4. **Publication automatique** : le bot donne à [Buffer](https://buffer.com) (forfait gratuit) les clips
-   des 3 prochains jours. Ils partent seuls, en public, même si GitHub s'arrête. Buffer garde 10 posts
+   des 2 prochains jours. Ils partent seuls, en public, même si GitHub s'arrête. Buffer garde 10 posts
    en attente au maximum : le bot complète à chaque passage. Un clip refusé par TikTok est remplacé.
    **À faire une fois** : ajouter TikTok dans Buffer, y créer une clé, la mettre dans le secret GitHub
    `BUFFER_API_KEY` (la page « Publier » de l'application montre ces étapes et les coche). La clé dure 1 an.
