@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T00:33:30+01:00",
+ "updated": "2026-12-26T02:28:24+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -146,6 +146,11 @@
    "at": "2027-01-04T16:00:00+01:00",
    "title": "Warhammer 40K Nightlords edit",
    "creator": "averageduckenjoyer"
+  },
+  {
+   "at": "2027-01-04T22:00:00+01:00",
+   "title": "The BRAVE OGRYN",
+   "creator": "warriortier"
   }
  ],
  "recent": [
@@ -247,15 +252,15 @@
   }
  ],
  "reserve": {
-  "ready": 139,
-  "later": 160,
-  "creators": 55
+  "ready": 134,
+  "later": 166,
+  "creators": 56
  },
  "aside": {
   "total": 336,
   "posted": 9,
-  "waiting": 19,
-  "left": 308,
+  "waiting": 20,
+  "left": 307,
   "held": 0,
   "computer": 222,
   "gone": 15

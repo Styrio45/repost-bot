@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T00:33:30+01:00",
+ "updated": "2026-12-26T02:28:21+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -205,35 +205,6 @@
    "auto": true,
    "buffer": "6b2c6dbb3bd26f9f130c84ae",
    "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
-  {
-   "id": "t7704177818267077920",
-   "at": "2026-12-28T22:00:00+01:00",
-   "ts": 1798491600,
-   "state": "ready",
-   "title": "Crazy boys",
-   "creator": "boris40k",
-   "caption": "Crazy boys\nAll credits to @boris40k\n#worldeaters #nightlords #astraquantinutum40k #warhammer40k #warhammer40000",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7704177818267077920.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7704177818267077920.jpg",
-   "bytes": 10259652,
-   "sha256": "2a3a399bf9e46549facdc98e592fbfdc283ace26520b69b72e4c9793bc2c7c41",
-   "duration": 21.1,
-   "source": "https://www.tiktok.com/@boris40k/video/7704177818267077920",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7704177818267077920",
-   "tags": "Crazy boys #fyp #edit #warhammer40k #worldeaters #nightlords @✠ @dhitmt @checkers @🦭🇦🇶🇵🇱🇪🇺 @Carl_ @HELL5CREAM @Lorgar&CurzeApologist @Pilsberry Hoeboy @Tsorby27 @𝐕𝐢𝐨𝐥𝐢𝐭𝐳 ",
-   "hashes": [
-    "919e6c71396466ce",
-    "d09e03c578f03fc3",
-    "85181eaf70c76976",
-    "8cb3734c7625a58b",
-    "ccf187cc3358b136"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T05:19:05+00:00"
   },
   {
    "id": "t7539146862155140374",
@@ -814,6 +785,35 @@
    "label": "aside",
    "fit_score": null,
    "added": "2026-12-25T15:15:20+00:00"
+  },
+  {
+   "id": "t7175538541622086954",
+   "at": "2027-01-04T22:00:00+01:00",
+   "ts": 1799096400,
+   "state": "ready",
+   "title": "The BRAVE OGRYN",
+   "creator": "warriortier",
+   "caption": "The BRAVE OGRYN\nAll credits to @warriortier\n#warhammer #40k #40klore #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7175538541622086954.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7175538541622086954.jpg",
+   "bytes": 16685170,
+   "sha256": "bb213ec1f1cb8df74a9d6f42c6238183305dbdc6e61df84a1a73c0f875b53f27",
+   "duration": 57.4,
+   "source": "https://www.tiktok.com/@warriortier/video/7175538541622086954",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7175538541622086954",
+   "tags": "The BRAVE OGRYN - #warhammer #warhammer40k #40k #40klore #rpg #ttrpg #gw40k #ogryn #imperium #wh40k #deathkorpsofkrieg #lore #warhammer40000",
+   "hashes": [
+    "86f29313119b797a",
+    "8cb862f2917274b7",
+    "c6ca3335357cc8e2",
+    "f88887f7d450d2d2",
+    "fca0f7d8a1874652"
+   ],
+   "label": "aside",
+   "fit_score": null,
+   "added": "2026-12-26T01:28:21+00:00"
   }
  ],
  "auto": [
@@ -1071,6 +1071,38 @@
    "added": "2026-12-22T03:46:05+00:00",
    "auto": true,
    "buffer": "6b2e881c3b7750b7ea97fadc",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7704177818267077920",
+   "at": "2026-12-28T22:00:00+01:00",
+   "ts": 1798491600,
+   "state": "ready",
+   "title": "Crazy boys",
+   "creator": "boris40k",
+   "caption": "Crazy boys\nAll credits to @boris40k\n#worldeaters #nightlords #astraquantinutum40k #warhammer40k #warhammer40000",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7704177818267077920.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7704177818267077920.jpg",
+   "bytes": 10259652,
+   "sha256": "2a3a399bf9e46549facdc98e592fbfdc283ace26520b69b72e4c9793bc2c7c41",
+   "duration": 21.1,
+   "source": "https://www.tiktok.com/@boris40k/video/7704177818267077920",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7704177818267077920",
+   "tags": "Crazy boys #fyp #edit #warhammer40k #worldeaters #nightlords @✠ @dhitmt @checkers @🦭🇦🇶🇵🇱🇪🇺 @Carl_ @HELL5CREAM @Lorgar&CurzeApologist @Pilsberry Hoeboy @Tsorby27 @𝐕𝐢𝐨𝐥𝐢𝐭𝐳 ",
+   "hashes": [
+    "919e6c71396466ce",
+    "d09e03c578f03fc3",
+    "85181eaf70c76976",
+    "8cb3734c7625a58b",
+    "ccf187cc3358b136"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-22T05:19:05+00:00",
+   "auto": true,
+   "buffer": "6b2f17c09150bd720a7af59a",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   }
  ],
