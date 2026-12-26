@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-26T23:39:32+00:00",
+ "updated": "2026-12-26T23:40:01+00:00",
  "slots": {
-  "2026-12-26T16:00:00+01:00": {
-   "state": "posted",
-   "updated": "2026-12-26T16:38:24+00:00",
-   "title": "The true Primarch fantasy",
-   "creator": "rxstat",
-   "detail": "publié sur TikTok",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723628945760881959"
-  },
   "2026-12-26T22:00:00+01:00": {
    "state": "posted",
    "updated": "2026-12-26T23:31:27+00:00",
@@ -281,6 +273,13 @@
    "updated": "2026-12-26T23:39:32+00:00",
    "title": "Mercy | Sanguinius edit",
    "creator": "hell5cream",
+   "detail": "prêt : partira tout seul"
+  },
+  "2027-01-05T22:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-26T23:40:01+00:00",
+   "title": "Konrad Curze, The Night Haunter, Primarch of the VIIIth legion",
+   "creator": "barbarina333",
    "detail": "prêt : partira tout seul"
   }
  }
