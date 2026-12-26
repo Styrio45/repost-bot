@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-26T23:31:32+00:00",
+ "updated": "2026-12-26T23:33:11+00:00",
  "slots": {
-  "2026-12-23T13:00:00+01:00": {
-   "state": "posted",
-   "updated": "2026-12-23T13:37:15+00:00",
-   "title": "The Weirdest Weirdboy",
-   "creator": "dreadanon",
-   "detail": "publié sur TikTok",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722468824997580071"
-  },
   "2026-12-23T16:00:00+01:00": {
    "state": "posted",
    "updated": "2026-12-23T19:12:14+00:00",
@@ -110,6 +102,13 @@
    "title": "Scrapped salamanders edit",
    "creator": "pilsberryhoeboy",
    "detail": "programmé : part tout seul"
+  },
+  "2026-12-27T20:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-26T23:33:11+00:00",
+   "title": "An important call from Greasus Goldtooth 🐀📞👹",
+   "creator": "dreadanon",
+   "detail": "prêt : partira tout seul"
   },
   "2026-12-27T22:00:00+01:00": {
    "state": "pending",
