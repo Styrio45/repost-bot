@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T23:40:01+00:00",
+ "updated": "2026-12-26T23:40:05+00:00",
  "slots": {
   "2026-12-26T22:00:00+01:00": {
    "state": "posted",
@@ -25,10 +25,10 @@
   },
   "2026-12-27T20:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-26T23:33:11+00:00",
+   "updated": "2026-12-26T23:40:05+00:00",
    "title": "An important call from Greasus Goldtooth 🐀📞👹",
    "creator": "dreadanon",
-   "detail": "prêt : partira tout seul"
+   "detail": "programmé : part tout seul"
   },
   "2026-12-27T22:00:00+01:00": {
    "state": "pending",
