@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:49:28+00:00",
+ "updated": "2026-12-26T23:31:27+00:00",
  "slots": {
   "2026-12-23T13:00:00+01:00": {
    "state": "posted",
@@ -90,11 +90,12 @@
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723628945760881959"
   },
   "2026-12-26T22:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-24T00:54:47+00:00",
+   "state": "posted",
+   "updated": "2026-12-26T23:31:27+00:00",
    "title": "The Adeptus Titanicus",
    "creator": "k4srkin",
-   "detail": "programmé : part tout seul"
+   "detail": "publié sur TikTok",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723721187334851879"
   },
   "2026-12-27T13:00:00+01:00": {
    "state": "pending",
