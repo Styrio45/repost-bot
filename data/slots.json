@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-26T23:33:52+00:00",
+ "updated": "2026-12-26T23:34:42+00:00",
  "slots": {
-  "2026-12-23T22:00:00+01:00": {
-   "state": "posted",
-   "updated": "2026-12-23T23:51:47+00:00",
-   "title": "I need a hero 🗣🔥",
-   "creator": "doodxyy",
-   "detail": "publié sur TikTok",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722607919048494375"
-  },
   "2026-12-24T13:00:00+01:00": {
    "state": "posted",
    "updated": "2026-12-24T13:42:36+00:00",
@@ -150,6 +142,13 @@
    "title": "Devastation of Baal: Dante meets Gulliman",
    "creator": "scaraboccult",
    "detail": "programmé : part tout seul"
+  },
+  "2026-12-29T20:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-26T23:34:42+00:00",
+   "title": "Abaddon the Despoiler edit",
+   "creator": "waaghedits",
+   "detail": "prêt : partira tout seul"
   },
   "2026-12-29T22:00:00+01:00": {
    "state": "pending",
