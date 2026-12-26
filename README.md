@@ -81,6 +81,7 @@ Le code est dans `android/`, l'écran est la page `docs/status.html`. Pour publi
 | Choix des clips | `bot/pool.py`, `bot/variety.py`, `bot/judge.py`, `bot/dedupe.py` |
 | Images de films refusées | `bot/footage.py`, seuil dans `config.yaml` (`footage`) |
 | Historique (jamais reposté) | `data/history.json` |
+| Tests, sans réseau et sans toucher aux vraies données | `bash tests/run.sh` (détails : `tests/README.md`) |
 
 Workflows : « Daily repost » remplit la file (4 fois par jour), « Refresh app data (TikTok) » lit ton
 profil. À la main : Actions → Daily repost → Run workflow → `now` ajoute un clip à publier tout de suite,
