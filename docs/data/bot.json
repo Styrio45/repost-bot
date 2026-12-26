@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-26T18:49:31+01:00",
+ "updated": "2026-12-27T00:40:08+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-26T22:00:00+01:00",
-   "title": "The Adeptus Titanicus",
-   "creator": "k4srkin"
-  },
   {
    "at": "2026-12-27T13:00:00+01:00",
    "title": "The Necrons Are NOT EVIL According To Cawl",
@@ -16,6 +11,11 @@
    "at": "2026-12-27T16:00:00+01:00",
    "title": "Scrapped salamanders edit",
    "creator": "pilsberryhoeboy"
+  },
+  {
+   "at": "2026-12-27T20:00:00+01:00",
+   "title": "An important call from Greasus Goldtooth 🐀📞👹",
+   "creator": "dreadanon"
   },
   {
    "at": "2026-12-27T22:00:00+01:00",
@@ -33,6 +33,11 @@
    "creator": "carl_edits40k"
   },
   {
+   "at": "2026-12-28T20:00:00+01:00",
+   "title": "oh Angron, you never tasted freedom, not even once",
+   "creator": "barbarina333"
+  },
+  {
    "at": "2026-12-28T22:00:00+01:00",
    "title": "Crazy boys",
    "creator": "boris40k"
@@ -46,6 +51,11 @@
    "at": "2026-12-29T16:00:00+01:00",
    "title": "Devastation of Baal: Dante meets Gulliman",
    "creator": "scaraboccult"
+  },
+  {
+   "at": "2026-12-29T20:00:00+01:00",
+   "title": "Abaddon the Despoiler edit",
+   "creator": "waaghedits"
   },
   {
    "at": "2026-12-29T22:00:00+01:00",
@@ -63,6 +73,11 @@
    "creator": "divinehotdog"
   },
   {
+   "at": "2026-12-30T20:00:00+01:00",
+   "title": "Saint Celestine",
+   "creator": "frdrc04"
+  },
+  {
    "at": "2026-12-30T22:00:00+01:00",
    "title": "The World Eaters, gladiators and berserkers",
    "creator": "kharn.13.7"
@@ -76,6 +91,11 @@
    "at": "2026-12-31T16:00:00+01:00",
    "title": "The Hateful Eighth",
    "creator": "primarchs.on.top"
+  },
+  {
+   "at": "2026-12-31T20:00:00+01:00",
+   "title": "Konrad rebukes his brother Sanguinius by reminding him of what they were bred to be",
+   "creator": "the_barberik2.0"
   },
   {
    "at": "2026-12-31T22:00:00+01:00",
@@ -93,6 +113,11 @@
    "creator": "burkeblack"
   },
   {
+   "at": "2027-01-01T20:00:00+01:00",
+   "title": "Aeldari edit",
+   "creator": "femboy_licker"
+  },
+  {
    "at": "2027-01-01T22:00:00+01:00",
    "title": "When you finally try Warhammer 40k",
    "creator": "moahammer11"
@@ -106,6 +131,11 @@
    "at": "2027-01-02T16:00:00+01:00",
    "title": "When You Make a Mistake at Work",
    "creator": "bazingagamingvideos"
+  },
+  {
+   "at": "2027-01-02T20:00:00+01:00",
+   "title": "DAEMON WHO SAVED SPACE MARINE’S LIFE FOR ONE REASON",
+   "creator": "accentandattitude"
   },
   {
    "at": "2027-01-02T22:00:00+01:00",
@@ -123,6 +153,11 @@
    "creator": "fanaticalvarez"
   },
   {
+   "at": "2027-01-03T20:00:00+01:00",
+   "title": "Moth Mortarion Tries Showing Off To Snake Fulgrim",
+   "creator": "idioticsynergy"
+  },
+  {
    "at": "2027-01-03T22:00:00+01:00",
    "title": "Night Lords edit",
    "creator": "doodxyy"
@@ -138,6 +173,11 @@
    "creator": "averageduckenjoyer"
   },
   {
+   "at": "2027-01-04T20:00:00+01:00",
+   "title": "What Happened to Sanguinius’s Body After the Battle with Horus?",
+   "creator": "cultofthetraitor"
+  },
+  {
    "at": "2027-01-04T22:00:00+01:00",
    "title": "The BRAVE OGRYN",
    "creator": "warriortier"
@@ -151,9 +191,27 @@
    "at": "2027-01-05T16:00:00+01:00",
    "title": "I will stand in the face of despair",
    "creator": "carl_edits40k"
+  },
+  {
+   "at": "2027-01-05T20:00:00+01:00",
+   "title": "Mercy | Sanguinius edit",
+   "creator": "hell5cream"
+  },
+  {
+   "at": "2027-01-05T22:00:00+01:00",
+   "title": "Konrad Curze, The Night Haunter, Primarch of the VIIIth legion",
+   "creator": "barbarina333"
   }
  ],
  "recent": [
+  {
+   "at": "2026-12-26T22:02:44+01:00",
+   "title": "The Adeptus Titanicus",
+   "creator": "k4srkin",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723721187334851879",
+   "error": null
+  },
   {
    "at": "2026-12-26T16:04:52+01:00",
    "title": "The true Primarch fantasy",
@@ -199,7 +257,7 @@
    "title": "Blood angels namemog",
    "creator": "gleephammer",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722979147076701473",
+   "link": null,
    "error": null
   },
   {
@@ -268,15 +326,15 @@
   }
  ],
  "reserve": {
-  "ready": 93,
-  "later": 207,
-  "creators": 57
+  "ready": 128,
+  "later": 172,
+  "creators": 54
  },
  "aside": {
   "total": 336,
   "posted": 9,
-  "waiting": 22,
-  "left": 305,
+  "waiting": 33,
+  "left": 294,
   "held": 0,
   "computer": 222,
   "gone": 15
@@ -284,10 +342,11 @@
  "times": [
   "13:00",
   "16:00",
+  "20:00",
   "22:00"
  ],
  "totals": {
-  "posted_30d": 14,
+  "posted_30d": 15,
   "failed_30d": 0
  }
 }
