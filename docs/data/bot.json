@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-26T02:28:24+01:00",
+ "updated": "2026-12-26T15:23:56+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-26T13:00:00+01:00",
-   "title": "Terminus Decree be like",
-   "creator": "adwordx"
-  },
   {
    "at": "2026-12-26T16:00:00+01:00",
    "title": "The true Primarch fantasy",
@@ -151,9 +146,22 @@
    "at": "2027-01-04T22:00:00+01:00",
    "title": "The BRAVE OGRYN",
    "creator": "warriortier"
+  },
+  {
+   "at": "2027-01-05T13:00:00+01:00",
+   "title": "SPOILERS FOR THE END AND THE DEATH!",
+   "creator": "hoodguard"
   }
  ],
  "recent": [
+  {
+   "at": "2026-12-26T13:04:19+01:00",
+   "title": "Terminus Decree be like",
+   "creator": "adwordx",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723582421555367201",
+   "error": null
+  },
   {
    "at": "2026-12-25T22:02:16+01:00",
    "title": "So jolly | Night Lords Christmas",
@@ -199,7 +207,7 @@
    "title": "Lionel Heresy",
    "creator": "femboy_licker",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722840277634829607",
+   "link": null,
    "error": null
   },
   {
@@ -252,15 +260,15 @@
   }
  ],
  "reserve": {
-  "ready": 134,
-  "later": 166,
+  "ready": 102,
+  "later": 198,
   "creators": 56
  },
  "aside": {
   "total": 336,
   "posted": 9,
-  "waiting": 20,
-  "left": 307,
+  "waiting": 21,
+  "left": 306,
   "held": 0,
   "computer": 222,
   "gone": 15
@@ -271,7 +279,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 12,
+  "posted_30d": 13,
   "failed_30d": 0
  }
 }
