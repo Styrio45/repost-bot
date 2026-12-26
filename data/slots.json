@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-26T23:38:37+00:00",
+ "updated": "2026-12-26T23:39:32+00:00",
  "slots": {
-  "2026-12-26T13:00:00+01:00": {
-   "state": "posted",
-   "updated": "2026-12-26T14:22:33+00:00",
-   "title": "Terminus Decree be like",
-   "creator": "adwordx",
-   "detail": "publié sur TikTok",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723582421555367201"
-  },
   "2026-12-26T16:00:00+01:00": {
    "state": "posted",
    "updated": "2026-12-26T16:38:24+00:00",
@@ -282,6 +274,13 @@
    "updated": "2026-12-26T17:49:28+00:00",
    "title": "I will stand in the face of despair",
    "creator": "carl_edits40k",
+   "detail": "prêt : partira tout seul"
+  },
+  "2027-01-05T20:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-26T23:39:32+00:00",
+   "title": "Mercy | Sanguinius edit",
+   "creator": "hell5cream",
    "detail": "prêt : partira tout seul"
   }
  }
