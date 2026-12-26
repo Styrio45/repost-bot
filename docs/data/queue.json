@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:38:26+01:00",
+ "updated": "2026-12-26T18:49:28+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -205,35 +205,6 @@
    "auto": true,
    "buffer": "6b2c1d122f4e19e221002378",
    "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
-  {
-   "id": "t7706426016050334998",
-   "at": "2026-12-29T16:00:00+01:00",
-   "ts": 1798556400,
-   "state": "ready",
-   "title": "Devastation of Baal: Dante meets Gulliman",
-   "creator": "scaraboccult",
-   "caption": "Devastation of Baal: Dante meets Gulliman\nAll credits to @scaraboccult\n#40k #bloodangel #ultramarine #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7706426016050334998.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7706426016050334998.jpg",
-   "bytes": 13213217,
-   "sha256": "48ee0601b2deb52c5c8cc42228cabbe7808beefb9916f8e4beec564616f4be74",
-   "duration": 100.9,
-   "source": "https://www.tiktok.com/@scaraboccult/video/7706426016050334998",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7706426016050334998",
-   "tags": "Devastation of Baal: Dante meets Gulliman. #warhammer40k #40k #bloodangel #ultramarine #40klore ",
-   "hashes": [
-    "ce94b12a26554ddb",
-    "ce94b12a26554ddb",
-    "ce94b12a26554ddb",
-    "ce94b12a2e55cccb",
-    "ce94b12a26554ddb"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T15:31:02+00:00"
   },
   {
    "id": "t7713961848390896927",
@@ -814,6 +785,35 @@
    "label": "aside",
    "fit_score": null,
    "added": "2026-12-26T14:23:51+00:00"
+  },
+  {
+   "id": "t7539337027230256406",
+   "at": "2027-01-05T16:00:00+01:00",
+   "ts": 1799161200,
+   "state": "ready",
+   "title": "I will stand in the face of despair",
+   "creator": "carl_edits40k",
+   "caption": "I will stand in the face of despair\nAll credits to @carl_edits40k\n#warhammerplus #warhammer #Warhammer40kEdit #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7539337027230256406.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7539337027230256406.jpg",
+   "bytes": 19735346,
+   "sha256": "44614f2c2f1459389911cc9e190bcda8dadbcb3976eecc2f480c1a5c8e6a3397",
+   "duration": 63.6,
+   "source": "https://www.tiktok.com/@carl_edits40k/video/7539337027230256406",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7539337027230256406",
+   "tags": "I will stand tall in the face despair ———————————————— #warhammerplus #warhammer #Warhammer40kEdit #sanguinius #supermanmovie  ———————————————— @𝗔𝗥𝗨𝗡_𝟭𝟵 @mr.courier6 @Pp @Lion'el Johnson @✠𝕭𝖔𝖗𝖎𝖘✠ @San",
+   "hashes": [
+    "e292b73d1de812e2",
+    "8485b2e4e0b3dcdb",
+    "81c64ca76e33a36e",
+    "e76c19991a981bdc",
+    "b6b2e25349a5a5a5"
+   ],
+   "label": "aside",
+   "fit_score": null,
+   "added": "2026-12-26T17:49:28+00:00"
   }
  ],
  "auto": [
@@ -1071,6 +1071,38 @@
    "added": "2026-12-22T14:42:43+00:00",
    "auto": true,
    "buffer": "6b2fcdb01190b2fe840f9254",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7706426016050334998",
+   "at": "2026-12-29T16:00:00+01:00",
+   "ts": 1798556400,
+   "state": "ready",
+   "title": "Devastation of Baal: Dante meets Gulliman",
+   "creator": "scaraboccult",
+   "caption": "Devastation of Baal: Dante meets Gulliman\nAll credits to @scaraboccult\n#40k #bloodangel #ultramarine #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7706426016050334998.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7706426016050334998.jpg",
+   "bytes": 13213217,
+   "sha256": "48ee0601b2deb52c5c8cc42228cabbe7808beefb9916f8e4beec564616f4be74",
+   "duration": 100.9,
+   "source": "https://www.tiktok.com/@scaraboccult/video/7706426016050334998",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7706426016050334998",
+   "tags": "Devastation of Baal: Dante meets Gulliman. #warhammer40k #40k #bloodangel #ultramarine #40klore ",
+   "hashes": [
+    "ce94b12a26554ddb",
+    "ce94b12a26554ddb",
+    "ce94b12a26554ddb",
+    "ce94b12a2e55cccb",
+    "ce94b12a26554ddb"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-22T15:31:02+00:00",
+   "auto": true,
+   "buffer": "6b2ffd896a8dfd2bf752087f",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   }
  ],

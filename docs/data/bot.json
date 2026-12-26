@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:38:26+01:00",
+ "updated": "2026-12-26T18:49:31+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -146,6 +146,11 @@
    "at": "2027-01-05T13:00:00+01:00",
    "title": "SPOILERS FOR THE END AND THE DEATH!",
    "creator": "hoodguard"
+  },
+  {
+   "at": "2027-01-05T16:00:00+01:00",
+   "title": "I will stand in the face of despair",
+   "creator": "carl_edits40k"
   }
  ],
  "recent": [
@@ -263,15 +268,15 @@
   }
  ],
  "reserve": {
-  "ready": 102,
-  "later": 198,
-  "creators": 56
+  "ready": 93,
+  "later": 207,
+  "creators": 57
  },
  "aside": {
   "total": 336,
   "posted": 9,
-  "waiting": 21,
-  "left": 306,
+  "waiting": 22,
+  "left": 305,
   "held": 0,
   "computer": 222,
   "gone": 15
