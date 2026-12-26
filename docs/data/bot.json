@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-26T15:23:56+01:00",
+ "updated": "2026-12-26T17:38:26+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-26T16:00:00+01:00",
-   "title": "The true Primarch fantasy",
-   "creator": "rxstat"
-  },
   {
    "at": "2026-12-26T22:00:00+01:00",
    "title": "The Adeptus Titanicus",
@@ -155,6 +150,14 @@
  ],
  "recent": [
   {
+   "at": "2026-12-26T16:04:52+01:00",
+   "title": "The true Primarch fantasy",
+   "creator": "rxstat",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723628945760881959",
+   "error": null
+  },
+  {
    "at": "2026-12-26T13:04:19+01:00",
    "title": "Terminus Decree be like",
    "creator": "adwordx",
@@ -199,7 +202,7 @@
    "title": "Warhammer Emperor’s Children edit but flippin evil edition",
    "creator": "averageduckenjoyer",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722886862121094433",
+   "link": null,
    "error": null
   },
   {
@@ -279,7 +282,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 13,
+  "posted_30d": 14,
   "failed_30d": 0
  }
 }
