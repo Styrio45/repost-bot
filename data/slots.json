@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-26T17:46:49+00:00",
+ "updated": "2026-12-26T17:49:28+00:00",
  "slots": {
-  "2026-12-22T22:00:00+01:00": {
-   "state": "posted",
-   "updated": "2026-12-22T21:03:38+00:00",
-   "title": "The World Eaters",
-   "creator": "kharn.13.7",
-   "detail": "publié sur TikTok",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722236485809736993"
-  },
   "2026-12-23T13:00:00+01:00": {
    "state": "posted",
    "updated": "2026-12-23T13:37:15+00:00",
@@ -291,6 +283,13 @@
    "updated": "2026-12-26T14:23:52+00:00",
    "title": "SPOILERS FOR THE END AND THE DEATH!",
    "creator": "hoodguard",
+   "detail": "prêt : partira tout seul"
+  },
+  "2027-01-05T16:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-26T17:49:28+00:00",
+   "title": "I will stand in the face of despair",
+   "creator": "carl_edits40k",
    "detail": "prêt : partira tout seul"
   }
  }
