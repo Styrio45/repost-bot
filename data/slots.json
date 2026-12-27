@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T14:41:39+00:00",
+ "updated": "2026-12-27T14:41:45+00:00",
  "slots": {
   "2026-12-26T22:00:00+01:00": {
    "state": "posted",
@@ -54,10 +54,10 @@
   },
   "2026-12-28T20:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-26T23:33:52+00:00",
+   "updated": "2026-12-27T14:41:45+00:00",
    "title": "oh Angron, you never tasted freedom, not even once",
    "creator": "barbarina333",
-   "detail": "prêt : partira tout seul"
+   "detail": "programmé : part tout seul"
   },
   "2026-12-28T22:00:00+01:00": {
    "state": "pending",
