@@ -82,7 +82,8 @@ DISCOVERED = Path(__file__).resolve().parent.parent / "data" / "discovered_creat
 
 
 def discovered_creator_urls(cfg: dict) -> list[str]:
-    """Each day: the best discovered creators + creators not tested yet + a random slice."""
+    """Each day: the best discovered creators + creators not tested yet + a random slice, and those
+    who make voice-overs."""
     import json
     import random
     from datetime import date
@@ -97,6 +98,7 @@ def discovered_creator_urls(cfg: dict) -> list[str]:
     rest = [kv for kv in ranked if kv not in pick]
     random.Random(date.today().isoformat()).shuffle(rest)
     pick += rest[: n - len(pick)]
+    pick += [kv for kv in ranked if kv[1].get("voice", 0) >= 2 and kv not in pick][: cfg["sources"].get("voice_per_day", 25)]
     return [f"https://www.tiktok.com/@{h}" for h, _ in pick]
 
 
@@ -131,17 +133,19 @@ def learn_creators(cfg: dict, candidates: list[dict]) -> int:
             and not variety.blocked(cfg, c)
         h = _handle(c)
         if re.fullmatch(r"[a-z0-9._]{3,24}", h) and h not in known and not _blocked_handle(cfg, h):
-            st = seen_now.setdefault(h, {"ok": 0, "views": 0, "topics": set()})
+            st = seen_now.setdefault(h, {"ok": 0, "views": 0, "topics": set(), "voice": 0})
             if ok:
                 st["ok"] += 1
+                st["voice"] += variety.acted(cfg, c)
                 st["views"] = max(st["views"], int(c.get("views") or 0))
                 st["topics"].add(variety.topic(cfg, c.get("title", "")) or "général")
         if ok:   # creators mentioned in a fitting clip: new ones to test
-            text = f"{c.get('title', '')} {c.get('description', '')}".lower()
+            text, voice = f"{c.get('title', '')} {c.get('description', '')}".lower(), variety.voice(cfg, c)
             for m in re.findall(r"@([a-z0-9._]{3,24})", text):
                 m = m.strip(".")
                 if len(m) >= 3 and m not in known and m not in found and not _blocked_handle(cfg, m):
-                    found[m] = {"clips": 0, "views": 0, "score": 1, "first_seen": today, "via": "mention",
+                    # voice actors name the others in their captions: these are read first
+                    found[m] = {"clips": 0, "views": 0, "score": 2 if voice else 1, "first_seen": today, "via": "mention",
                                 "tested": False, "misses": 0}
                     added += 1
     for h, st in seen_now.items():
@@ -157,6 +161,8 @@ def learn_creators(cfg: dict, candidates: list[dict]) -> int:
             row["clips"] = row.get("clips", 0) + st["ok"]
             row["views"] = max(row.get("views", 0), st["views"])
             row["topics"] = sorted(set(row.get("topics", [])) | st["topics"])[:8]
+            if st["voice"]:
+                row["voice"] = st["voice"]             # scenes with voices among the videos just read
             row["misses"] = 0
             row.pop("dead", None)
         else:

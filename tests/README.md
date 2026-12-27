@@ -5,7 +5,7 @@ données ne changent pas. Buffer, TikTok et Snapchat sont imités, et l'horloge 
 
 | Commande | Ce qui est vérifié | Durée |
 |---|---|---|
-| `bash tests/run.sh` | le bot : heures de publication, Buffer, liste d'attente, file du téléphone, Snapchat | 40 s |
+| `bash tests/run.sh` | le bot : heures de publication, Buffer, liste d'attente, voiceovers, file du téléphone, Snapchat | 40 s |
 | `bash tests/run.sh videos` | la fabrication des vidéos Snapchat | 1 min |
 | `bash tests/run.sh quiz` | les questions des quiz et leurs images | 15 s |
 | `bash tests/run.sh instagram` | la lecture du fichier d'Instagram, avec deux faux fichiers | 10 s |

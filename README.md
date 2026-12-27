@@ -16,6 +16,9 @@ Le bot prépare tout à l'avance sur GitHub, Buffer publie. Aucun ordinateur à 
    (« file » dans la liste) attend son tour dans la branche `files`, ou dans un ZIP gardé dans une release.
    Si une de tes vidéos disparaît de ton TikTok, l'application te prévient et une partie de la liste
    attend ton accord.
+   **Voiceovers** : au moins une scène jouée par un fan tous les deux jours, à une heure différente chaque
+   fois (`voice_every_days` dans `config.yaml`). Les nouvelles passent d'abord, puis celles de ta liste.
+   **Tes propres posts** : le bot note les vidéos que tu publies toi-même et ne les ressort jamais.
 3. **File d'attente** : dix jours de clips prêts (40) dans `docs/data/queue.json`, avec la légende
    finale : titre, crédit du créateur, ses hashtags, puis les tiens (5 au total, la limite de TikTok).
    Les vidéos attendent dans la version GitHub « queue » et sont effacées après publication.

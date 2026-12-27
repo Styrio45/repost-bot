@@ -178,7 +178,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
         trusted = is_trusted(cfg, c)
         lv = cfg.get("long_videos") or {}
         can_cut = trusted and lv.get("cut_trusted")
-        max_src = lv.get("max_source_minutes", 40) * 60 if can_cut else cfg["max_duration_sec"]
+        max_src = lv.get("max_source_minutes", 40) * 60 if can_cut else variety.longest(cfg, c)
         dur = c.get("duration")
         if dur and not (cfg["min_duration_sec"] <= dur <= max_src):
             hist["rejected"][c["key"]] = f"duration {dur}s"
@@ -214,7 +214,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
                 clip["path"] = media.best_segment(clip["path"], lv.get("clip_length_sec", 60))
                 log(f"cut {c['key']} ({info['duration']:.0f}s) to its most action-packed {lv.get('clip_length_sec', 60)}s")
                 info = media.probe(clip["path"])
-            if not (cfg["min_duration_sec"] <= info["duration"] <= cfg["max_duration_sec"] + 1):
+            if not (cfg["min_duration_sec"] <= info["duration"] <= variety.longest(cfg, clip) + 1):
                 hist["rejected"][c["key"]] = f"duration {info['duration']:.0f}s"
                 continue
             frames = media.frames(clip["path"], WORK / "frames")

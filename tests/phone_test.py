@@ -42,7 +42,7 @@ def pick(cfg, hist, n, extra=None, exclude=None, day=None, cands=None):
              "description": "x #warhammer40k #orks #fyp #waaagh #dakka", "uploader": f"artist{i}", "label": "meme", "fit_score": 90, "hashes": [], "path": str(f)}]
 main.pick_clips = pick; pool.candidates = lambda c, h: []
 PROFILE = [None]; appdata.read_profile = lambda cfg: PROFILE[0]
-cfg, hist = state.load_config(), state.load_history(); n0 = len(hist["posted"])
+cfg, hist = state.load_config(), state.load_history(); n0 = len(hist["posted"]); cfg["variety"]["voice_every_days"] = 0      # voice-overs: voice_test.py
 cfg["post_times"], cfg["targets"]["tiktok"]["queue_size"] = ["13:00", "16:00", "22:00"], 21
 pq.QUEUE.write_text(json.dumps({"items": [], "auto": []}))              # nothing is ready yet
 def q(): return json.loads(pq.QUEUE.read_text())

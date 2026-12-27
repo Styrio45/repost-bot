@@ -17,9 +17,9 @@ CHATTER = re.compile(
     r"next (guys|time|video|vid|edit)|hop(ped)? on|views|shadow ?ban\w*|struck down|algorithm|(use|check) the comments|"
     r"commission\w*|asking for|asked (me|for)|so here you go|o algo|ran out of|my goats?|my (channel|page|account|friends?|first|last)|"
     r"(another|making|made|make|posting|posted) (this|another|an? edit)|banner update|not feeling|idk|ngl|lowkey tired|yaoi|"
-    r"intro by|voice ?-?(by|over)|thanks to|thank you|shout ?out|bit late|(didn'?t|haven'?t|not) post\w*|(got|was|been) removed|taken down|"
+    r"intro by|voiced? ?-?(by|over|act\w*)|thanks to|thank you|shout ?out|bit late|(didn'?t|haven'?t|not) post\w*|(got|was|been) removed|taken down|"
     r"(other|only|first|last|next|this|these|non-warhammer) edits?|this page|my youtube|thanksgiving|halloween|f+u+k+|"
-    r"smash|sorry (for|about)|hope (you|y'?all)|give(ing)? credit|art(ist)? ?by|artists?:|i'?m back|merry christmas|happy new year)\b", re.I)
+    r"smash|sorry (for|about)|hope (you|y'?all)|give(ing)? credit|art(ist)? ?by|artists?:|i'?m back+|merry christmas|happy new year)\b", re.I)
 SPLIT = re.compile(r"\n+|\s*\|+\s*|\s+//+\s*|\s+\.\s+|\s+-\s+|[✧✦★☆•◆◇▪]+|[—–_=~]{3,}")
 
 PRIMARCHS = {
@@ -79,7 +79,8 @@ def _part(text: str) -> str:
         return ""
     if re.search(r"\b(by|with|from|to|and|the|of|for|ft|feat|via)$", text, re.I):
         return ""                                               # cut before a tagged friend: "Chibi by"
-    if {w.lower() for w in words} <= {"warhammer", "wh", "k", "edit", "edits", "meme", "memes", "the", "a", "new", "an"}:
+    if {w.lower() for w in words} <= {"warhammer", "wh", "k", "edit", "edits", "meme", "memes", "the", "a", "new", "an",
+                                      "dramatic", "reading", "comic", "webcomic", "dub", "fan"}:
         return ""                                               # says nothing: named after its subject instead
     if sum(unicodedata.name(ch, "").startswith(("LATIN", "GREEK")) for ch in text if ch.isalpha()) < 0.7 * _letters(text):
         return ""                                               # 𝕗𝕒𝕟𝕔𝕪 letters
@@ -93,7 +94,7 @@ def clean(clip: dict) -> str:
     text = desc if desc and (clip.get("platform") == "tiktok" or cut) else title
     text = re.sub(r"\(?\s*\b(full (version|video|vid|animation)|watch (it )?(here|on \w+))\s*:?\s*(https?://|www\.)\S+", "", text, flags=re.I)
     text = re.sub(r"(https?://|www\.)\S+", "", text)
-    text = re.sub(r"#\S*|[\u200b\u200c\u200e\u200f\u2060\ufeff]", "", text)     # hashtags, invisible characters
+    text = re.sub(r"#\S*|[\u200b\u200c\u200e\u200f\u2060\ufeff【】]", "", text)     # hashtags, invisible characters, brackets
     for p in SPLIT.split(text):
         good = _part(p or "")
         if good:
@@ -122,6 +123,8 @@ def fallback(clip: dict) -> str:
     else:
         who = "Warhammer 40k"
     kind = {"meme": "meme", "edit": "edit", "lore": "lore", "animation": "animation"}.get(variety.style(text), "")
+    if variety.VOICE.search(text) and not variety.JOKE.search(re.sub(r"#\S+", " ", text)):
+        kind = "voice over"
     if who == "Warhammer 40k":
         return f"{who} {kind or 'edit'}"
     return f"{who} {kind}" if kind else f"{who} | Warhammer 40k"

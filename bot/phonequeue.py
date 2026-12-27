@@ -139,7 +139,9 @@ def confirm(cfg: dict, hist: dict, q: dict, profile: dict | None, now: datetime)
         return 0
     free = [v for v in profile["videos"] if str(v["id"]) not in
             {str((p.get("results") or {}).get("tiktok", "")) for p in hist["posted"]}]
-    pairs = sorted(((likeness(i, v), n, i, v) for i in waiting(q) for n, v in enumerate(free)),
+    # Buffer never publishes before the time: such a video is one of yours (manual.learn looks at its pictures)
+    pairs = sorted(((likeness(i, v), n, i, v) for i in waiting(q) for n, v in enumerate(free)
+                    if not i.get("auto") or when(v["t"]) > when(i["at"]) - timedelta(minutes=10)),
                    key=lambda x: (-x[0], x[2]["ts"], x[1]))
     found, used = {}, set()                                 # the surest pairs first, each video once
     for score, n, i, v in pairs:
@@ -273,6 +275,75 @@ def choose(cfg: dict, hist: dict, plan: list, slot: datetime, planned_ok: bool =
     return (picked[0], None) if picked else (None, None)
 
 
+def voice_times(cfg: dict, hist: dict, q: dict, plan: list, now: datetime) -> list[datetime]:
+    """The times to give to a scene with voices, so that one goes out at least every so many days
+    (config: variety.voice_every_days). Another hour each time: the numbers will tell which one suits them."""
+    every, tz = (cfg.get("variety") or {}).get("voice_every_days") or 0, ZoneInfo(cfg["timezone"])
+    free = {}                                               # the clips that can still move, day by day
+    for i in waiting(q):
+        if every and not i.get("auto") and i.get("label") != "planned" and i["ts"] > (now + timedelta(days=1)).timestamp():
+            free.setdefault(when(i["at"]).astimezone(tz).date(), []).append(i["ts"])
+    if not free:
+        return []
+    known = hist["posted"][-60:] + planned.history_entries(plan) + as_history_entries(q)
+    voices = {when(p["posted_at"]).astimezone(tz).date() for p in known if p.get("posted_at") and variety.acted(cfg, p)}
+    day, end, times = min(free), max(free), []
+    last = max((d for d in voices if d < day), default=day - timedelta(days=every))
+    while day <= end:
+        if day in voices:
+            last = day
+        elif (day - last).days >= every and day in free:
+            hours = sorted(free[day])
+            times.append(datetime.fromtimestamp(hours[day.toordinal() // every % len(hours)], timezone.utc))
+            last = day
+        day += timedelta(days=1)
+    return times
+
+
+def add_voices(cfg: dict, hist: dict, q: dict, plan: list, rel: "Release", now: datetime, most: int = 6) -> None:
+    """Gives those times to scenes with voices: new ones first, else those of your list. The clip that
+    had the time goes out later; it keeps it when nothing is found, or when something fails."""
+    from . import pool
+    from .main import WORK, pick_clips
+    # those that cannot go out today ("later") can very well go out that day
+    new = [dict(c) for c in pool.load()["items"].values() if c.get("status") in ("waiting", "later") and variety.good_voice(cfg, c)]
+    tz, failures = ZoneInfo(cfg["timezone"]), 0
+    for slot in voice_times(cfg, hist, q, plan, now)[:most]:
+        had = next(i for i in waiting(q) if abs(i["ts"] - slot.timestamp()) < 60)
+        to = another_time(cfg, hist, q, plan, had, now)
+        day, skip, clip = slot.astimezone(tz).date().isoformat(), {i["key"] for i in q["items"]}, None
+        # the nearest ones last: the topics and the styles around that day are those that count
+        others = sorted(manual.as_history_entries() + planned.history_entries(plan) + as_history_entries(
+            {"items": [i for i in q["items"] if i is not had]}), key=lambda p: -abs((when(p["posted_at"]) - slot).total_seconds()))
+        if new:
+            try:
+                clip = next(iter(pick_clips(cfg, hist, 1, day=day, extra=others, exclude=skip | aside.keys(), cands=new)), None)
+            except Exception as e:                          # e.g. the pictures cannot be checked: those of your list can go
+                print(f"::warning::no new voice-over this time: {str(e)[:200]}")
+                new = []
+        try:
+            clip = clip or aside.pick(cfg, hist, day, others, skip, only=lambda c: variety.acted(cfg, c))
+            if not clip or not to:
+                print(f"no voice-over for {day}: the clip of that time stays")
+                continue
+            add(cfg, q, rel, clip, slot)
+        except Exception as e:
+            print(f"::warning::voice-over not queued {clip['key'] if clip else 'for ' + day}: {str(e)[:300]}")
+            incidents.record("queue", str(e)[:200], "unresolved")
+            failures += 1
+            if failures >= 2:
+                break
+            continue
+        had.update(at=to.isoformat(timespec="seconds"), ts=int(to.timestamp()))
+        save(cfg, hist, q)
+        save_history(hist)
+        status.update(slot.astimezone(tz), "pending", q["items"][-1]["title"], q["items"][-1]["creator"],
+                      detail="prêt : partira tout seul" if q.get("mode") == "auto" else "prêt : à publier depuis ton application")
+        print(f"voice-over for {slot.astimezone(tz):%d/%m %H:%M}: {clip['key']}; {had['key']} goes to {to.astimezone(tz):%d/%m %H:%M}")
+    save_history(hist)                                      # the refused ones are not looked at again
+    shutil.rmtree(WORK, ignore_errors=True)
+
+
 def add(cfg: dict, q: dict, rel: "Release", clip: dict, slot: datetime) -> dict:
     """Stores the clip's video and puts the clip in the queue."""
     from .main import build_caption
@@ -315,8 +386,9 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
         slots = sorted(slots + [t for t in (planned.at(e) for e in plan if not e.get("done"))
                                 if now < t < now + timedelta(days=8)
                                 and not any(abs((t - x).total_seconds()) < 60 for x in taken)])
-    print(f"queue: {len(waiting(q))} clips waiting, {len(slots)} to prepare")
-    if not slots:
+    voices = [] if now_count else voice_times(cfg, hist, q, plan, now)
+    print(f"queue: {len(waiting(q))} clips waiting, {len(slots)} to prepare, {len(voices)} times for a voice-over")
+    if not slots and not voices:
         return 0
     rel, failures, bad = Release(), 0, set()
     cands = pool.candidates(cfg, hist)
@@ -347,6 +419,8 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
                       detail="prêt : partira tout seul" if q.get("mode") == "auto" else "prêt : à publier depuis ton application")
         print(f"ready for {slot.astimezone(tz):%d/%m %H:%M}: {item['key']}\n{item['caption']}")
     shutil.rmtree(WORK, ignore_errors=True)
+    if not now_count and failures < 3:
+        add_voices(cfg, hist, q, plan, rel, now)
     return failures
 
 
@@ -371,6 +445,14 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
     profile = appdata.read_profile(cfg)
     print(f"TikTok profile: {len(profile['videos'])} videos" if profile else "TikTok profile not readable this time")
     confirm(cfg, hist, q, profile, now)
+    yours = set()
+    try:
+        if prepare:                                         # what you published yourself never comes back
+            manual.learn(hist, q, profile, now)
+            yours = manual.again(cfg, waiting(q))
+            q["items"] = [i for i in q["items"] if i.get("auto") or i["key"] not in yours]
+    except Exception as e:
+        print(f"::warning::your own videos were not noted: {str(e)[:200]}")
     try:
         lost = aside.lost_videos(hist, profile, now)
         if lost:
@@ -382,7 +464,7 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
         link = autopilot.connect(cfg, q, now)
         if link:
             autopilot.check(cfg, hist, q, now, link, bool(profile))
-            autopilot.take_back(q, link, aside.risky())
+            autopilot.take_back(q, link, aside.risky() | yours)
             plan = planned.load()                           # a clip you planned takes its time
             if autopilot.take_back(q, link, in_the_way(q, plan, now), keep=True):
                 make_room(cfg, hist, q, plan, now)

@@ -1,6 +1,6 @@
 #!/bin/bash
 # The tests of the bot, each in its own copy of the project: no network, the real data is never touched.
-#   bash tests/run.sh           the bot: posting times, Buffer, waiting list, phone queue, Snapchat (under a minute)
+#   bash tests/run.sh           the bot: posting times, Buffer, waiting list, voice-overs, phone queue, Snapchat (about a minute)
 #   bash tests/run.sh videos    the factory of Snapchat videos (needs: npm ci --prefix quiz, and Playwright's Chromium)
 #   bash tests/run.sh quiz      the quiz questions and their pictures (same needs)
 #   bash tests/run.sh instagram the reader of the Instagram file, with two false ones (needs ffmpeg)
@@ -31,6 +31,7 @@ case ${1:-bot} in
       git archive $FIRST data/history.json docs/data/queue.json docs/data/app.json | tar -x -C "$D"; go "waiting list: $part" "$D" "$PY" "$T/aside_test.py" $part
     done
     for part in now late refused; do D=$(since $FOUR data docs/data); go "four a day: $part" "$D" "$PY" "$T/four_test.py" $part; done
+    for part in "kinds times shortage" fortnight by_hand; do D=$(since $FOUR data docs/data); go "voice-overs: $part" "$D" "$PY" "$T/voice_test.py" $part; done
     D=$(copy); SNAPTMP=$D go "snapchat" "$D" "$PY" "$T/snap_test.py" ;;
   videos)
     export PW=playwright

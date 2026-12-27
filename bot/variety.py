@@ -55,11 +55,12 @@ def blocked(cfg: dict, clip: dict) -> bool:
 
 
 def unwanted(cfg: dict, clip: dict) -> bool:
-    """A creator you never want reposted (config: blocked_creators)."""
-    bad = {creator(b) for b in cfg.get("blocked_creators") or []}
+    """A creator you never want reposted (config: blocked_creators): neither their videos nor, as far as
+    the text says it, somebody else's video with their voice in it."""
+    bad = {creator(b) for b in cfg.get("blocked_creators") or []} - {""}
     who = {creator(clip.get("uploader")), creator(clip.get("uploader_handle")), creator(clip.get("credit"))}
-    url = (clip.get("url") or "").lower()
-    return bool(bad & (who - {""})) or any(f"@{b}/" in url or url.endswith(f"@{b}") for b in bad)
+    url, said = (clip.get("url") or "").lower(), creator(_said(clip))
+    return bool(bad & who) or any(f"@{b}/" in url or url.endswith(f"@{b}") or len(b) >= 6 and b in said for b in bad)
 
 
 STYLE_RX = {"meme": r"meme|parody|dub\b|dubbed|be like|\bvs\.?\b|versus|\bpov\b|virgin|chad|sales pitch|"
@@ -76,6 +77,54 @@ def style(text: str) -> str:
     return "other"
 
 
+VOICE = re.compile(r"voice[\s-]*(over|acting|acted|act(or|ress)s?\s*[:=@-])|voiced by|\bdub(s|bed|bing)?\b|"
+                   r"#\w*(voiceover|voiceact|comicdub|fandub)|dramatic reading", re.I)
+JOKE = re.compile(r"meme|parody|be like|virgin|\bchad\b|when you|😂|🤣|\blol\b|lmao|funny|skit|comedy|joke", re.I)
+PART = re.compile(r"\b(?:part|pt)\b\.?\s*#?(?:\d|[iv]+\b)", re.I)
+
+
+def _by(cfg: dict, clip: dict, names: str) -> bool:
+    known = {creator(c) for c in (cfg.get("variety") or {}).get(names) or []}
+    return bool(known & {creator(clip.get(k)) for k in ("uploader", "uploader_handle", "credit")} - {""})
+
+
+def _said(clip: dict) -> str:
+    return " ".join(str(clip.get(k) or "") for k in ("title", "caption", "description"))
+
+
+def voice(cfg: dict, clip: dict) -> bool:
+    """A voice-over or a dub: its text says so, or its creator makes little else (config: voice_creators)."""
+    return _by(cfg, clip, "voice_creators") or bool(VOICE.search(_said(clip)))
+
+
+def acted(cfg: dict, clip: dict) -> bool:
+    """A voice-over that plays a scene, like those you publish yourself; not a joke with voices, there
+    are many of them already (config: joke_creators). Hashtags don't count: everybody writes #40kmemes."""
+    return voice(cfg, clip) and not _by(cfg, clip, "joke_creators") and not JOKE.search(re.sub(r"#\S+", " ", _said(clip)))
+
+
+def longest(cfg: dict, clip: dict) -> int:
+    """Seconds at most for a clip that the bot finds: a scene needs more time than an edit (config: voice_max_sec)."""
+    return max(cfg["max_duration_sec"], (cfg.get("variety") or {}).get("voice_max_sec", 0) if acted(cfg, clip) else 0)
+
+
+def good_voice(cfg: dict, clip: dict) -> bool:
+    """An acted scene that the bot may choose by itself: seen enough at its creator's, and whole (no "part 2")."""
+    least = (cfg.get("variety") or {}).get("voice_min_views", 0)
+    return acted(cfg, clip) and (clip.get("views") or 0) >= least and not PART.search(_said(clip))
+
+
+def kind(cfg: dict, clip: dict) -> str:
+    """The style that counts for the mix of the feed: a scene with voices is one, whatever it tells."""
+    return "voice-over" if acted(cfg, clip) else style(f"{clip.get('title', '')} {clip.get('description', '')}")
+
+
+def same_title(a: str, b: str) -> bool:
+    """The same title, almost the same, or one of them with something added ("... part 2")."""
+    short = min(a, b, key=len)
+    return a == b or len(a) >= 15 and SequenceMatcher(None, a, b).ratio() >= 0.85 or len(short) >= 25 and short in a and short in b
+
+
 def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict], day: str | None = None,
           titles: bool = True) -> str | None:
     """Return why this clip would make the feed repetitive, or None if it's fine.
@@ -88,8 +137,7 @@ def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict], da
     t = _norm(clip.get("description") or clip.get("title"))
     if titles and len(t) >= 10:
         for p in posted[-v.get("title_check_posts", 800):] + today_picks:
-            old = _norm(p.get("title"))
-            if t == old or (len(t) >= 15 and SequenceMatcher(None, t, old).ratio() >= 0.85):
+            if same_title(t, _norm(p.get("title"))):
                 return f"same title as an earlier post ({p.get('key')})"
 
     # 2. same creator too recently
@@ -112,12 +160,12 @@ def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict], da
 
     # 3. keep the mix of styles: never two of the same style on one day,
     #    and no style taking over the last few posts
-    st = style(f"{clip.get('title','')} {clip.get('description','')}")
+    st = kind(cfg, clip)
     if st != "other":
-        if any(style(f"{p.get('title','')} {p.get('description','')}") == st for p in today_picks):
+        if any(kind(cfg, p) == st for p in today_picks):
             return f"style '{st}' already picked today"
         win = posted[-v.get("style_window_posts", 6):]
-        used = sum(1 for p in win if style(p.get("title", "")) == st)
+        used = sum(1 for p in win if kind(cfg, {k: p.get(k) for k in ("title", "uploader")}) == st)
         if used >= v.get("style_max_in_window", 3):
             return f"style '{st}' used {used} times in the last {len(win)} posts"
 

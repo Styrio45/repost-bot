@@ -199,6 +199,7 @@ planned.load = lambda: []
 main.WORK = state.ROOT / "work_test"
 cfg = state.load_config()
 cfg["post_times"], cfg["targets"]["tiktok"]["queue_size"] = ["13:00", "16:00", "22:00"], 21      # the saved queue these cases start from: 21 clips, three a day
+cfg["variety"]["voice_every_days"] = 0          # voice-overs have their own test: voice_test.py
 HIST, QUEUE = state.HISTORY.read_text(), pq.QUEUE.read_text()
 
 

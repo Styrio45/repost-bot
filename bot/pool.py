@@ -130,8 +130,8 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
             it["status"], it["why"] = "later", f"réserve : déjà {cap} clips de ce créateur (diversité)"
     # keep the reserve to size: best open clips + recent history of decisions
     size = (cfg.get("pool") or {}).get("size", 200)
-    open_ = sorted((i for i in items.values() if i["status"] in ("waiting", "later")),
-                   key=lambda i: -(i["score"] or 0))[:size]
+    open_ = sorted((i for i in items.values() if i["status"] in ("waiting", "later")), key=lambda i: -(i["score"] or 0))
+    open_ = open_[:size] + [i for i in open_[size:] if variety.good_voice(cfg, i)][:100]     # (they have times of their own)
     cutoff = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
     closed = [i for i in items.values() if i["status"] in ("posted", "rejected") and i.get("checked", "") >= cutoff]
     p["items"] = {i["key"]: i for i in open_ + closed[-1000:]}
