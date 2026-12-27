@@ -87,7 +87,8 @@ export function captionEditor(getClip, id) {
       sync();
     },
     value: () => area.value,
-    flush,
+    /** Saves what you wrote. Without the last line, every window you opened (and its video) stayed in memory. */
+    close() { flush(); removeEventListener("pagehide", flush); },
   };
 }
 

@@ -1,4 +1,5 @@
 // The 3D never runs away and it rests: one drawing a picture after a flick, none when you leave it alone, none behind a window.
+// And the videos you opened do not fill the memory.
 const { chromium, devices } = require('playwright');
 (async () => {
   const b = await chromium.launch(); let bad = 0;
@@ -53,6 +54,13 @@ const { chromium, devices } = require('playwright');
     (async () => {
       const { c, during } = await open('publier', '#orbit', { reducedMotion: 'reduce' }), still = await during(1500);
       check('ring: no movement for who asked for less of it', still.drawn <= 1, still); await c.close();
+    })(),
+    (async () => {
+      const { p, c } = await open('publier', '#orbit'), cdp = await c.newCDPSession(p);
+      const use = async n => { for (let i = 0; i < n; i++) { await p.evaluate(() => scrollTo(0, 0)); await p.click('#hero .thumb'); await p.waitForSelector('dialog[open]'); await p.keyboard.press('Escape'); await p.waitForSelector('dialog:not([open])', { state: 'attached' }); await p.click('#tab-stats'); await p.click('#tab-publier'); } };
+      const nodes = async () => { for (let i = 0; i < 3; i++) await cdp.send('HeapProfiler.collectGarbage'); return (await cdp.send('Memory.getDOMCounters')).nodes; };
+      await use(3); const before = await nodes(); await use(8); const after = await nodes();
+      check('8 more videos opened and closed: nothing of them stays in memory', after - before < 150, { before, after }); await c.close();
     })(),
   ]);
   await b.close(); process.exit(bad ? 1 : 0);

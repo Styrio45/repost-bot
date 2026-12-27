@@ -132,7 +132,7 @@ export function createPublish() {
   function placeholder(title, text, iconName = "queue") {
     const key = "empty:" + title + text;
     if (heroKey === key) return;
-    editor?.flush();
+    editor?.close();
     heroKey = key; parts = null; editor = null; target = null;
     hero.className = "card hero empty-hero";
     hero.replaceChildren(h("div", { class: "empty-state" }, icon(iconName, "big-ico"), h("h2", { id: "hero-title" }, title), h("p", null, text)));
@@ -144,7 +144,7 @@ export function createPublish() {
   }
 
   function buildHero(clip) {
-    editor?.flush();
+    editor?.close();
     heroKey = clip.id;
     editor = captionEditor(() => findClip(heroKey), "hero-caption");
     parts = {

@@ -18,7 +18,7 @@ function ensure() {
 }
 
 function release() {
-  editor?.flush();
+  editor?.close();
   const video = dialog.querySelector("video");
   if (video) { video.pause(); video.querySelectorAll("source").forEach(x => x.remove()); video.load(); }
   clear(dialog);
