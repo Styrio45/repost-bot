@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T19:31:57+00:00",
+ "updated": "2026-12-27T19:32:24+00:00",
  "slots": {
   "2026-12-27T20:00:00+01:00": {
    "state": "posted",
@@ -53,10 +53,10 @@
   },
   "2026-12-29T16:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-26T17:46:49+00:00",
-   "title": "Devastation of Baal: Dante meets Gulliman",
-   "creator": "scaraboccult",
-   "detail": "programmé : part tout seul"
+   "updated": "2026-12-27T19:32:24+00:00",
+   "title": "How a Space Marine becomes a Dreadnought",
+   "creator": "lore_blade",
+   "detail": "prêt : partira tout seul"
   },
   "2026-12-29T20:00:00+01:00": {
    "state": "pending",
