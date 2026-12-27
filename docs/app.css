@@ -329,7 +329,7 @@ textarea.caption {
 /* ---------- orbit ---------- */
 .stage-card { display: flex; flex-direction: column; overflow: hidden; }
 .orbit {
-  position: relative; height: 340px; margin: -4px -8px -6px; border-radius: 14px;
+  position: relative; z-index: 1; height: 340px; margin: -4px -8px -6px; border-radius: 14px;
   background: radial-gradient(70% 60% at 50% 46%, rgba(51, 140, 237, .09), transparent 70%);
 }
 .orbit, .skyline { touch-action: pan-y; }              /* sideways is for the 3D, up and down for the page */

@@ -92,14 +92,15 @@ export function createOrbit(host, { onSelect }) {
     stars[i % 3].push([rand(), rand(), 0.5 + rand() * 0.8]);
   }
 
-  /** Back off until the whole dial fits, whatever the screen. The lights are the background of the page: they cost nothing. */
+  /** Back off until the whole dial fits, whatever the screen. The lights are the background of the page: they cost nothing.
+   *  Three colours at most in a gradient of the page: with four, the graphics of Android's emulator crashed. */
   function fit() {
     if (!stage.width) return;
     const upright = (Math.sin(view.el) * (R + 0.3) + 1.25) / cam.half + R * Math.cos(view.el) * 0.35;
     view.far = Math.max((R + 0.42) / Math.sin(Math.atan(cam.wide)), upright) * 1.02;
     cam.aim(0, view.el, view.far, LOOK);
     const top = cam.at(0, 0, -R).Y, low = cam.at(0, 0, R).Y, wide = 4.9 * cam.at(0, 0, 0).S, high = 4.9 / R * (low - top) / 2;
-    const { X, Y, S } = cam.at(0, COIN, 0), light = (rgb, k) => [[k, 0], [k * 0.45, 30], [k * 0.1, 65], [0, 100]].map(([a, at]) => `rgba(${rgb},${a.toFixed(3)}) ${at}%`).join();
+    const { X, Y, S } = cam.at(0, COIN, 0), light = (rgb, k) => [[k, 0], [k * 0.3, 42], [0, 100]].map(([a, at]) => `rgba(${rgb},${a.toFixed(3)}) ${at}%`).join();
     host.style.background = `radial-gradient(${1.9 * S}px ${1.9 * S}px at ${X}px ${Y}px, ${light("106,168,245", 0.26)}), radial-gradient(${wide}px ${high}px at ${X}px ${(top + low) / 2}px, ${light("90,155,245", 0.34)})`;
     stage.changed();
   }

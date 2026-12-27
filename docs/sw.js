@@ -1,7 +1,7 @@
 // Offline reading: the app and the last data are kept on the device.
 // Online, the network always wins. When it does not answer in time, the whole app comes from the device at once.
 // VERSION is the fingerprint of the files of SHELL, which change together: python3 tests/offline_test.py fix
-const VERSION = "astra-00802533";
+const VERSION = "astra-61a7d42c";
 const SHELL = [
   "status.html", "app.css", "manifest.json",
   "js/main.js", "js/util.js", "js/icons.js", "js/data.js", "js/native.js", "js/clips.js", "js/slots.js", "js/notify.js",
@@ -11,8 +11,8 @@ const SHELL = [
 ];
 // may not exist yet: cached only when they do
 const DATA = ["data/queue.json", "data/bot.json", "data/tiktok.json", "data/snap.json", "data/snapstock.json", "stats.json"];
-const START = 2500, TIMEOUT = 5000;                 // how long the page itself, then a file, may take
-const kept = new Set();                            // the pages that were opened from the device: their files too
+const START = 2500, TIMEOUT = 5000, SLOW = 700;     // how long the page itself, then a file, may take (ms)
+const kept = new Set();                            // the pages whose files come from the device
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
@@ -63,8 +63,12 @@ async function networkFirst(event, key, shell) {
     return hit;
   };
   try {
-    const slow = new Promise(resolve => setTimeout(resolve, page ? START : TIMEOUT));
+    const start = Date.now(), slow = new Promise(resolve => setTimeout(resolve, page ? START : TIMEOUT));
     const response = await Promise.race([network, slow]);
+    if (page && response?.ok && Date.now() - start > SLOW) {      // a slow network, and the page is the one we have: no need to ask for its files
+      const copy = await cache.match(key.href);
+      if (copy && await copy.text() === await response.clone().text() && event.resultingClientId) kept.add(event.resultingClientId);
+    }
     if (response && response.status < 500) return response;
     return (await cached()) || network;
   } catch {
