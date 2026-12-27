@@ -76,6 +76,28 @@ def style(text: str) -> str:
     return "other"
 
 
+VOICE = re.compile(r"voice[\s-]*(over|act)|voiced by|\bvoice (actor|actress)|\bdub(s|bed|bing)?\b|"
+                   r"#\w*(voiceover|voiceact|comicdub|fandub)|dramatic reading", re.I)
+
+
+def voice(cfg: dict, clip: dict) -> bool:
+    """A voice-over or a dub: its text says so, or its creator makes little else (config: voice_creators)."""
+    known = {creator(c) for c in (cfg.get("variety") or {}).get("voice_creators") or []}
+    who = {creator(clip.get("uploader")), creator(clip.get("uploader_handle")), creator(clip.get("credit"))} - {""}
+    return bool(who & known) or bool(VOICE.search(" ".join(str(clip.get(k) or "") for k in ("title", "caption", "description"))))
+
+
+def kind(cfg: dict, clip: dict) -> str:
+    """The style that counts for the mix of the feed: a voice-over is one, whatever it tells."""
+    return "voice" if voice(cfg, clip) else style(f"{clip.get('title', '')} {clip.get('description', '')}")
+
+
+def same_title(a: str, b: str) -> bool:
+    """The same title, almost the same, or one of them with something added ("... part 2")."""
+    short = min(a, b, key=len)
+    return a == b or len(a) >= 15 and SequenceMatcher(None, a, b).ratio() >= 0.85 or len(short) >= 25 and short in a and short in b
+
+
 def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict], day: str | None = None,
           titles: bool = True) -> str | None:
     """Return why this clip would make the feed repetitive, or None if it's fine.
@@ -88,8 +110,7 @@ def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict], da
     t = _norm(clip.get("description") or clip.get("title"))
     if titles and len(t) >= 10:
         for p in posted[-v.get("title_check_posts", 800):] + today_picks:
-            old = _norm(p.get("title"))
-            if t == old or (len(t) >= 15 and SequenceMatcher(None, t, old).ratio() >= 0.85):
+            if same_title(t, _norm(p.get("title"))):
                 return f"same title as an earlier post ({p.get('key')})"
 
     # 2. same creator too recently
@@ -112,12 +133,12 @@ def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict], da
 
     # 3. keep the mix of styles: never two of the same style on one day,
     #    and no style taking over the last few posts
-    st = style(f"{clip.get('title','')} {clip.get('description','')}")
+    st = kind(cfg, clip)
     if st != "other":
-        if any(style(f"{p.get('title','')} {p.get('description','')}") == st for p in today_picks):
+        if any(kind(cfg, p) == st for p in today_picks):
             return f"style '{st}' already picked today"
         win = posted[-v.get("style_window_posts", 6):]
-        used = sum(1 for p in win if style(p.get("title", "")) == st)
+        used = sum(1 for p in win if kind(cfg, {k: p.get(k) for k in ("title", "uploader")}) == st)
         if used >= v.get("style_max_in_window", 3):
             return f"style '{st}' used {used} times in the last {len(win)} posts"
 

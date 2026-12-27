@@ -50,7 +50,7 @@ official_block:
              "astartes\\s*(ii|2)\\b", "astartes\\s*(episode|ep\\.?|part)\\s*\\d", "syama", "secret level",
              "angels of death", "hammer and bolter", "pariah nexus", "helsreach", "interrogator",
              "the exodite", "broken blade", "warhammer\\s*tv", "henry cavill", "amazon",
-             "audio\\s*(book|drama)", "\\bdramatic reading\\b"]      # their novels read aloud
+             "audio\\s*(book|drama)"]      # their novels read aloud (a fan's own voice is fine: 27 Dec 2026)
 
 # Snapchat: one line per account. A new line is a new tab in the app, and one tap links it.
 # Published by our own tool (bot/snap.py), once Snap has opened its API to it.
@@ -135,6 +135,19 @@ sources:
     - https://www.tiktok.com/@idioticsynergy
     - https://www.tiktok.com/@dogehammerfortykay
     - https://www.tiktok.com/@curtisccoomber
+    # Voice-overs and dubs, by fans (you like them; more since Astartes II came out, 18 Dec 2026).
+    # The bot also learns the other voice actors they name in their captions.
+    - https://www.tiktok.com/@hanvoiceover
+    - https://www.tiktok.com/@dreadanon
+    - https://www.tiktok.com/@chrisnaturallyrp
+    - https://www.tiktok.com/@naturallyrpvoiceover
+    - https://www.tiktok.com/@aragon_va
+    - https://www.tiktok.com/@kuyalawva
+    - https://www.tiktok.com/@alkacs.va
+    - https://www.tiktok.com/@cptcutlass
+    - https://www.tiktok.com/@lordquinneri
+    - https://www.tiktok.com/@danielquintonvo
+    - https://www.tiktok.com/@jmvoiceover
     # Meme hashtags
     - https://www.tiktok.com/tag/warhammermemes
     - https://www.tiktok.com/tag/40kmemes
@@ -201,6 +214,7 @@ sources:
   per_source_limit: 25             # how many recent videos to look at per source
   max_profile_creators: 40         # + TikTok profiles of creators you credited (whole account)
   discovered_per_day: 60           # + a daily slice of creators the bot DISCOVERED on hashtags
+  voice_per_day: 25                # + those of them who make voice-overs
   discovered_max: 1000             # size of the discovered-creators database
 
 # Official channels: their animations/cinematics are accepted even when the title
@@ -303,6 +317,14 @@ language:
 
 # Variety: never recycled, never repetitive
 variety:
+  # Voice-overs and dubs: at least one every 2 days, new ones first, then those of your own list; every
+  # time at another hour. On the former account they did 1.6 times the views of the others (0 = no rule).
+  voice_every_days: 2
+  voice_min_views: 3000        # a new one needs at least this many views at its creator's
+  voice_creators: ["dreadanon", "idioticsynergy", "rufusjuice", "oruzekuvo", "chaoticvoices", "grayva", "cptcutlass",
+                   "kieranbartonvo", "hanvoiceover", "chrisnaturallyrp", "naturallyrpvoiceover", "aragon_va",
+                   "kuyalawva", "alkacs.va", "lordquinneri", "danielquintonvo", "jmvoiceover", "kevinn7", "kvn7va",
+                   "icarustalevo", "dvqo"]
   creator_cooldown_days: 7     # same creator at most once a week
   topic_window_posts: 10       # look at the last 10 posts...
   topic_max_in_window: 2       # ...a specific topic (angron, custodes, necron...) max 2 times

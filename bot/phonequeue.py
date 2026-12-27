@@ -273,6 +273,71 @@ def choose(cfg: dict, hist: dict, plan: list, slot: datetime, planned_ok: bool =
     return (picked[0], None) if picked else (None, None)
 
 
+def voice_times(cfg: dict, hist: dict, q: dict, plan: list, now: datetime) -> list[datetime]:
+    """The times to give to a voice-over or a dub, so that one goes out at least every so many days
+    (config: variety.voice_every_days). Another hour each time: the numbers will tell which one suits them."""
+    every, tz = (cfg.get("variety") or {}).get("voice_every_days") or 0, ZoneInfo(cfg["timezone"])
+    free = {}                                               # the clips that can still move, day by day
+    for i in waiting(q):
+        if every and not i.get("auto") and i.get("label") != "planned" and i["ts"] > (now + timedelta(days=1)).timestamp():
+            free.setdefault(when(i["at"]).astimezone(tz).date(), []).append(i["ts"])
+    if not free:
+        return []
+    known = hist["posted"][-60:] + planned.history_entries(plan) + as_history_entries(q)
+    voices = {when(p["posted_at"]).astimezone(tz).date() for p in known if p.get("posted_at") and variety.voice(cfg, p)}
+    day, end, times = min(free), max(free), []
+    last = max((d for d in voices if d < day), default=day - timedelta(days=every))
+    while day <= end:
+        if day in voices:
+            last = day
+        elif (day - last).days >= every and day in free:
+            hours = sorted(free[day])
+            times.append(datetime.fromtimestamp(hours[day.toordinal() // every % len(hours)], timezone.utc))
+            last = day
+        day += timedelta(days=1)
+    return times
+
+
+def add_voices(cfg: dict, hist: dict, q: dict, plan: list, rel: "Release", cands: list, now: datetime, most: int = 6) -> int:
+    """Gives those times to voice-overs: new ones first, else those of your list. The clip that had
+    the time goes out later. Returns the failures."""
+    from .main import WORK, pick_clips
+    least = (cfg.get("variety") or {}).get("voice_min_views", 0)
+    new = [c for c in cands if variety.voice(cfg, c) and (c.get("views") or 0) >= least]
+    failures, tz = 0, ZoneInfo(cfg["timezone"])
+    for slot in voice_times(cfg, hist, q, plan, now)[:most]:
+        had = next(i for i in waiting(q) if abs(i["ts"] - slot.timestamp()) < 60)
+        day, skip = slot.astimezone(tz).date().isoformat(), {i["key"] for i in q["items"]}
+        others = manual.as_history_entries() + planned.history_entries(plan) + \
+            as_history_entries({"items": [i for i in q["items"] if i is not had]})
+        clip = None
+        try:
+            found = pick_clips(cfg, hist, 1, day=day, extra=others, exclude=skip | aside.keys(), cands=new) if new else []
+            clip = found[0] if found else aside.pick(cfg, hist, day, others, skip, only=lambda c: variety.voice(cfg, c))
+            if not clip:
+                print(f"no voice-over for {day}: the clip of that time stays")
+                continue
+            to = another_time(cfg, hist, q, plan, had, now)
+            if not to:
+                break
+            add(cfg, q, rel, clip, slot)
+        except Exception as e:                              # that time keeps its clip
+            print(f"voice-over not queued {clip['key'] if clip else 'for ' + day}: {str(e)[:300]}")
+            incidents.record("queue", str(e)[:200], "unresolved")
+            failures += 1
+            if failures >= 2:
+                break
+            continue
+        had.update(at=to.isoformat(timespec="seconds"), ts=int(to.timestamp()))
+        save(cfg, hist, q)
+        save_history(hist)
+        status.update(slot.astimezone(tz), "pending", q["items"][-1]["title"], q["items"][-1]["creator"],
+                      detail="prêt : partira tout seul" if q.get("mode") == "auto" else "prêt : à publier depuis ton application")
+        print(f"voice-over for {slot.astimezone(tz):%d/%m %H:%M}: {clip['key']}; {had['key']} goes to {to.astimezone(tz):%d/%m %H:%M}")
+    shutil.rmtree(WORK, ignore_errors=True)
+    return failures
+
+
 def add(cfg: dict, q: dict, rel: "Release", clip: dict, slot: datetime) -> dict:
     """Stores the clip's video and puts the clip in the queue."""
     from .main import build_caption
@@ -315,8 +380,9 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
         slots = sorted(slots + [t for t in (planned.at(e) for e in plan if not e.get("done"))
                                 if now < t < now + timedelta(days=8)
                                 and not any(abs((t - x).total_seconds()) < 60 for x in taken)])
-    print(f"queue: {len(waiting(q))} clips waiting, {len(slots)} to prepare")
-    if not slots:
+    voices = [] if now_count else voice_times(cfg, hist, q, plan, now)
+    print(f"queue: {len(waiting(q))} clips waiting, {len(slots)} to prepare, {len(voices)} times for a voice-over")
+    if not slots and not voices:
         return 0
     rel, failures, bad = Release(), 0, set()
     cands = pool.candidates(cfg, hist)
@@ -347,7 +413,7 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
                       detail="prêt : partira tout seul" if q.get("mode") == "auto" else "prêt : à publier depuis ton application")
         print(f"ready for {slot.astimezone(tz):%d/%m %H:%M}: {item['key']}\n{item['caption']}")
     shutil.rmtree(WORK, ignore_errors=True)
-    return failures
+    return failures if now_count or failures >= 3 else failures + add_voices(cfg, hist, q, plan, rel, cands, now)
 
 
 def alarm(cfg: dict, q: dict, lost: list[dict], now: datetime) -> None:
@@ -371,6 +437,11 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
     profile = appdata.read_profile(cfg)
     print(f"TikTok profile: {len(profile['videos'])} videos" if profile else "TikTok profile not readable this time")
     confirm(cfg, hist, q, profile, now)
+    try:
+        if prepare:                                         # what you published yourself never comes back
+            manual.learn(hist, q, profile, now)
+    except Exception as e:
+        print(f"::warning::your own videos were not noted: {str(e)[:200]}")
     try:
         lost = aside.lost_videos(hist, profile, now)
         if lost:

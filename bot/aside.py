@@ -117,14 +117,14 @@ def _unfit(cfg: dict, clip: dict, online: list[dict], work) -> str:
     return f"same video as {same['key']}" if same else ""
 
 
-def pick(cfg: dict, hist: dict, day: str, extra: list[dict], skip: set) -> dict | None:
+def pick(cfg: dict, hist: dict, day: str, extra: list[dict], skip: set, only=None) -> dict | None:
     """The next clip of the list that fits that day, downloaded, or None. extra: the clips that wait,
-    as history entries; skip: their keys, and those that failed in this run."""
+    as history entries; skip: their keys, and those that failed in this run; only: says which clips will do."""
     from .main import WORK
     a, before, today = load(), hist["posted"] + extra, datetime.now(timezone.utc).date().isoformat()
     state = states(hist, {}, a)
     todo = in_order([c for c in a["clips"] if state[c["key"]] == "left" and c["key"] not in skip
-                     and c.get("tried") != today and not variety.unwanted(cfg, c)])
+                     and c.get("tried") != today and not variety.unwanted(cfg, c) and (not only or only(c))])
     same_day = [p for p in before if str(p.get("posted_at", ""))[:10] == day]
     often = spacing(cfg, hist, [c for c in a["clips"] if state[c["key"]] == "left"], day)
     missed, changed, found = [], False, None
