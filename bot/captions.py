@@ -6,6 +6,7 @@ usable is left it returns "", and fallback() names the clip after its subject ("
 """
 import re
 import unicodedata
+from functools import lru_cache
 
 from . import variety
 
@@ -19,20 +20,25 @@ CHATTER = re.compile(
     r"(another|making|made|make|posting|posted) (this|another|an? edit)|banner update|not feeling|idk|ngl|lowkey tired|yaoi|"
     r"intro by|voiced? ?-?(by|over|act\w*)|thanks to|thank you|shout ?out|bit late|(didn'?t|haven'?t|not) post\w*|(got|was|been) removed|taken down|"
     r"(other|only|first|last|next|this|these|non-warhammer) edits?|this page|my youtube|thanksgiving|halloween|f+u+k+|"
-    r"smash|sorry (for|about)|hope (you|y'?all)|give(ing)? credit|art(ist)? ?by|artists?:|i'?m back+|merry christmas|happy new year)\b", re.I)
+    r"smash|sorry (for|about)|hope (you|y'?all)|found (this|a|an|some)|give(ing)? credit|art(ist)? ?by|artists?:|i'?m back+|merry christmas|happy new year)\b", re.I)
+# where the credits of a voice-over begin, right after its title; a title between quotes, at the start
+CREDITS = re.compile(r"\s*\b(voiced? ?(acted|acting)? ?(over)? ?by|comics? credits?|image origins?|would you want|art(work)? by|comic (strip )?by|written by)\b", re.I)
+QUOTED = re.compile(r"\s*([“\"][^“”\"]{3,60}[”\"])\s*(?=\w)")
 SPLIT = re.compile(r"\n+|\s*\|+\s*|\s+//+\s*|\s+\.\s+|\s+-\s+|[✧✦★☆•◆◇▪]+|[—–_=~]{3,}")
 
 PRIMARCHS = {
     "Sanguinius": "sanguinius", "Angron": "angron", "Konrad Curze": r"curze|konrad|night ?haunter", "Perturabo": "perturabo",
-    "Fulgrim": "fulgrim", "Guilliman": "guilliman|roboute", "Horus": r"\bhorus\b|horus ?lupercal", "Lorgar": "lorgar",
-    "Magnus the Red": r"magnus ?the ?red|\bmagnus\b", "Leman Russ": "leman ?russ", "Lion El'Jonson": "lion ?el|eljonson",
+    "Fulgrim": "fulgrim", "Guilliman": "guill?iman|gulliman|roboute", "Horus": r"\bhorus\b|horus ?lupercal", "Lorgar": "lorgar",
+    "Magnus the Red": r"magnus ?the ?red|\bmagnus\b", "Leman Russ": "leman ?russ", "Lion El'Jonson": r"lion ?el|eljonson|\bthe lion\b",
     "Rogal Dorn": "rogal|\\bdorn\\b", "Vulkan": r"\bvulkan", "Ferrus Manus": "ferrus", "Corvus Corax": r"\bcorax|corvus",
     "Alpharius": "alpharius|omegon", "Jaghatai Khan": "jaghatai", "Mortarion": "mortarion"}
 CHARACTERS = {
     "Abaddon": "abaddon", "Erebus": "erebus", "Khârn": r"\bkh[aâ]rn\b", "Belisarius Cawl": r"\bcawl\b", "Ghazghkull": "ghazghkull",
     "Saint Celestine": "celestine", "Yvraine": "yvraine", "Lucius": r"\blucius\b", "Ahriman": "ahriman", "Typhus": r"\btyphus\b",
     "Marneus Calgar": "calgar", "Trazyn": "trazyn", "Eisenhorn": "eisenhorn", "Sigismund": "sigismund",
-    "The Emperor": "emperor ?of ?mankind|god ?emperor|big ?e\\b", "Ciaphas Cain": "ciaphas", "Tyberos": "tyberos"}
+    "The Emperor": "emperor ?of ?mankind|god ?emperor|big ?e\\b", "Ciaphas Cain": "ciaphas", "Tyberos": "tyberos",
+    "Dante": r"\bdante\b", "Mephiston": "mephiston", "Rylanor": "rylanor", "Eidolon": "eidolon", "Malcador": "malcador",
+    "Loken": r"\bloken\b", "Ka'Bandha": "ka.?bandha"}
 CHAPTERS = {
     "Black Templars": "black ?templar", "Blood Angels": "blood ?angel", "Dark Angels": "dark ?angel", "Ultramarines": "ultramarine",
     "World Eaters": "world ?eater", "Iron Warriors": "iron ?warrior", "Iron Hands": "iron ?hand", "Night Lords": "night ?lord",
@@ -95,11 +101,23 @@ def clean(clip: dict) -> str:
     text = re.sub(r"\(?\s*\b(full (version|video|vid|animation)|watch (it )?(here|on \w+))\s*:?\s*(https?://|www\.)\S+", "", text, flags=re.I)
     text = re.sub(r"(https?://|www\.)\S+", "", text)
     text = re.sub(r"#\S*|[\u200b\u200c\u200e\u200f\u2060\ufeff【】]", "", text)     # hashtags, invisible characters, brackets
+    if variety.VOICE.search(text):
+        start = QUOTED.match(text)
+        text = start.group(1) if start else CREDITS.split(text)[0]
+        if any(re.fullmatch(rf"\W*({rx})s?\W*", text, re.I) for rx in CHAPTERS.values()):
+            return ""                                           # "NightLords": "Night Lords voice over" is better
     for p in SPLIT.split(text):
         good = _part(p or "")
         if good:
             return good
     return ""
+
+
+@lru_cache(maxsize=4096)
+def people(text: str) -> frozenset:
+    """The characters named in a title, not in its hashtags or its credits."""
+    text = re.sub(r"[@#]\S+", " ", text)
+    return frozenset(n for n, rx in (PRIMARCHS | CHARACTERS).items() if re.search(rx, text, re.I))
 
 
 def fallback(clip: dict) -> str:

@@ -214,7 +214,8 @@ def another_time(cfg: dict, hist: dict, q: dict, plan: list, item: dict, now: da
     """A free slot for this clip, on a day where the feed stays varied when there is one."""
     free, tz = free_slots(cfg, hist, q, now, days=60), ZoneInfo(cfg["timezone"])
     me = as_history_entries({"items": [item]})[0]
-    others = hist["posted"] + planned.history_entries(plan) + as_history_entries({"items": [x for x in q["items"] if x is not item]})
+    others = hist["posted"] + manual.as_history_entries() + planned.history_entries(plan) + as_history_entries(
+        {"items": [x for x in q["items"] if x is not item]})
     for t in free:
         day = t.astimezone(tz).date().isoformat()
         if not variety.check(cfg, me, others, [p for p in others if str(p.get("posted_at", ""))[:10] == day], day=day, titles=False):
@@ -233,6 +234,15 @@ def make_room(cfg: dict, hist: dict, q: dict, plan: list, now: datetime) -> None
                 if new:
                     i.update(at=new.isoformat(timespec="seconds"), ts=int(new.timestamp()))
                     print(f"moved to {new:%d/%m %H:%M}, its time is for your planned clip: {i['key']}")
+
+
+def move(cfg: dict, hist: dict, q: dict, plan: list, now: datetime, keys: set, why: str) -> None:
+    """These clips go out another day (those that Buffer still has don't move)."""
+    for i in [i for i in waiting(q) if i["key"] in keys and not i.get("auto")]:
+        new = another_time(cfg, hist, q, plan, i, now)
+        if new:
+            i.update(at=new.isoformat(timespec="seconds"), ts=int(new.timestamp()))
+            print(f"moved to {new:%d/%m %H:%M} UTC, {why}: {i['key']}")
 
 
 def choose(cfg: dict, hist: dict, plan: list, slot: datetime, planned_ok: bool = True,
@@ -306,7 +316,8 @@ def add_voices(cfg: dict, hist: dict, q: dict, plan: list, rel: "Release", now: 
     from . import pool
     from .main import WORK, pick_clips
     # those that cannot go out today ("later") can very well go out that day
-    new = [dict(c) for c in pool.load()["items"].values() if c.get("status") in ("waiting", "later") and variety.good_voice(cfg, c)]
+    new = sorted((dict(c) for c in pool.load()["items"].values() if c.get("status") in ("waiting", "later") and variety.good_voice(cfg, c)),
+                 key=lambda c: -variety.voice_rank(c))
     tz, failures = ZoneInfo(cfg["timezone"]), 0
     for slot in voice_times(cfg, hist, q, plan, now)[:most]:
         had = next(i for i in waiting(q) if abs(i["ts"] - slot.timestamp()) < 60)
@@ -317,7 +328,7 @@ def add_voices(cfg: dict, hist: dict, q: dict, plan: list, rel: "Release", now: 
             {"items": [i for i in q["items"] if i is not had]}), key=lambda p: -abs((when(p["posted_at"]) - slot).total_seconds()))
         if new:
             try:
-                clip = next(iter(pick_clips(cfg, hist, 1, day=day, extra=others, exclude=skip | aside.keys(), cands=new)), None)
+                clip = next(iter(pick_clips(cfg, hist, 1, day=day, extra=others, exclude=skip | aside.keys(), cands=new, in_order=True)), None)
             except Exception as e:                          # e.g. the pictures cannot be checked: those of your list can go
                 print(f"::warning::no new voice-over this time: {str(e)[:200]}")
                 new = []
@@ -379,7 +390,9 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
     else:
         size = cfg["targets"]["tiktok"].get("queue_size", 21)
         room = max(size - len(waiting(q)), 0)
-        slots = free_slots(cfg, hist, q, now, days=size // len(cfg["post_times"]) + 1)[:room]
+        days = size // len(cfg["post_times"])
+        free = free_slots(cfg, hist, q, now, days=days + 1)
+        slots = free[:max(room, sum(t < now + timedelta(days=days / 2) for t in free))]     # (a clip that moved left its time)
     if not now_count:                                       # posts you planned at other times
         make_room(cfg, hist, q, plan, now)
         taken = slots + [when(i["at"]) for i in q["items"]]
@@ -445,12 +458,13 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
     profile = appdata.read_profile(cfg)
     print(f"TikTok profile: {len(profile['videos'])} videos" if profile else "TikTok profile not readable this time")
     confirm(cfg, hist, q, profile, now)
-    yours = set()
+    yours, echo = set(), set()
     try:
         if prepare:                                         # what you published yourself never comes back
             manual.learn(hist, q, profile, now)
             yours = manual.again(cfg, waiting(q))
             q["items"] = [i for i in q["items"] if i.get("auto") or i["key"] not in yours]
+            echo = manual.echoes(cfg, waiting(q), now)
     except Exception as e:
         print(f"::warning::your own videos were not noted: {str(e)[:200]}")
     try:
@@ -465,6 +479,7 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
         if link:
             autopilot.check(cfg, hist, q, now, link, bool(profile))
             autopilot.take_back(q, link, aside.risky() | yours)
+            autopilot.take_back(q, link, echo, keep=True)
             plan = planned.load()                           # a clip you planned takes its time
             if autopilot.take_back(q, link, in_the_way(q, plan, now), keep=True):
                 make_room(cfg, hist, q, plan, now)
@@ -474,6 +489,7 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
         q["mode"] = "phone"                                 # (clips given to Buffer from elsewhere still go out)
         q.pop("stopped", None), q.pop("silent", None)
         q["setup"] = {k: v for k, v in q.get("setup", {}).items() if k != "problem"} | {"given": False}
+    move(cfg, hist, q, planned.load(), now, echo, "you have just published that scene")
     move_missed(cfg, hist, q, now, without_buffer=prepare and not link and (q["mode"] == "phone" or bool(q.get("stopped"))))
     q["items"] = [i for i in q["items"] if i["state"] != "published" or when(i["published_at"]) > now - KEEP_DONE]
     save(cfg, hist, q)

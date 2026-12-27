@@ -62,6 +62,14 @@ def again(cfg: dict, waiting: list[dict]) -> set:
     return set(out)
 
 
+def echoes(cfg: dict, waiting: list[dict], now: datetime) -> set:
+    """The clips that tell a scene you have just published by hand: they can wait for some days."""
+    from . import variety
+    yours = [{"key": i["key"], "title": i["title"], "posted_at": i["posted_at"]} for i in load() if i.get("source") == YOURS]
+    return {i["key"] for i in waiting if (at := datetime.fromisoformat(i["at"])) > now + timedelta(hours=1)
+            and i.get("label") != "planned" and variety.same_scene(cfg, i, yours, at)}
+
+
 def learn(hist: dict, queue: dict, profile: dict | None, now: datetime) -> int:
     """Notes the videos of your TikTok that the bot did not publish: their title, the creator you
     credit, and a print of their pictures. Returns how many are new."""

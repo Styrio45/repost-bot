@@ -1,4 +1,5 @@
 """Keep the feed varied: no recycled titles, no creator or topic over-used."""
+import math
 import re
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
@@ -80,7 +81,9 @@ def style(text: str) -> str:
 VOICE = re.compile(r"voice[\s-]*(over|acting|acted|act(or|ress)s?\s*[:=@-])|voiced by|\bdub(s|bed|bing)?\b|"
                    r"#\w*(voiceover|voiceact|comicdub|fandub)|dramatic reading", re.I)
 JOKE = re.compile(r"meme|parody|be like|virgin|\bchad\b|when you|😂|🤣|\blol\b|lmao|funny|skit|comedy|joke", re.I)
-PART = re.compile(r"\b(?:part|pt)\b\.?\s*#?(?:\d|[iv]+\b)", re.I)
+PART = re.compile(r"\b(?:part|pt)\b\.?\s*#?(?:\d|[iv]+\b)|\bp\.?[1-9]\b", re.I)
+RUDE = re.compile(r"\b([gb]f|(girl|boy) ?friend|waifu|husbando|\w*wife|milf|thicc|sexy|sweet|scruff|kiss\w*|lick\w*|naughty|bratty|"
+                  r"pregnant|seduc\w*|flirt\w*|horny|nsfw|smut|outfit|slaanesh|aids|mental)\b", re.I)
 
 
 def _by(cfg: dict, clip: dict, names: str) -> bool:
@@ -109,9 +112,19 @@ def longest(cfg: dict, clip: dict) -> int:
 
 
 def good_voice(cfg: dict, clip: dict) -> bool:
-    """An acted scene that the bot may choose by itself: seen enough at its creator's, and whole (no "part 2")."""
-    least = (cfg.get("variety") or {}).get("voice_min_views", 0)
-    return acted(cfg, clip) and (clip.get("views") or 0) >= least and not PART.search(_said(clip))
+    """An acted scene that the bot may choose by itself: seen enough at its creator's, whole (no "part 2"),
+    and that anybody can watch."""
+    said, least = re.sub(r"#\S+", " ", _said(clip)), (cfg.get("variety") or {}).get("voice_min_views", 0)
+    return acted(cfg, clip) and (clip.get("views") or 0) >= least and not PART.search(said) and not RUDE.search(said)
+
+
+def voice_rank(clip: dict) -> float:
+    """The scenes to try first: much seen at their creator's, with characters that everybody knows
+    ("Dante meets Guilliman"); the funny ones after them."""
+    from . import captions
+    title = str(clip.get("title") or "")
+    known = min(len(captions.people(title)) + 2 * bool(re.search(r"\bprimarchs\b", title, re.I)), 2)
+    return 15 * math.log10(max(clip.get("views") or 0, 1)) + 10 * known - 10 * bool(JOKE.search(_said(clip)))
 
 
 def kind(cfg: dict, clip: dict) -> str:
@@ -123,6 +136,25 @@ def same_title(a: str, b: str) -> bool:
     """The same title, almost the same, or one of them with something added ("... part 2")."""
     short = min(a, b, key=len)
     return a == b or len(a) >= 15 and SequenceMatcher(None, a, b).ratio() >= 0.85 or len(short) >= 25 and short in a and short in b
+
+
+def _close(post: dict, now: datetime, days: int) -> bool:
+    """Less than that many days between them, before or after: some are queued for later."""
+    try:
+        when = datetime.fromisoformat(post["posted_at"])
+    except Exception:
+        return False
+    return abs(now - (when if when.tzinfo else when.replace(tzinfo=timezone.utc))) <= timedelta(days=days)
+
+
+def same_scene(cfg: dict, clip: dict, posts: list[dict], now: datetime) -> dict | None:
+    """The video, close to that date, where the same two characters meet: the scenes of the novels are
+    played by several voices."""
+    from . import captions
+    cast, days = captions.people(_said(clip)), (cfg.get("variety") or {}).get("scene_cooldown_days", 14)
+    if not 2 <= len(cast) <= 3:                             # more names than that is a list, not a scene
+        return None
+    return next((p for p in posts if _close(p, now, days) and len(them := captions.people(_said(p))) <= 3 and len(cast & them) >= 2), None)
 
 
 def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict], day: str | None = None,
@@ -146,17 +178,10 @@ def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict], da
     if c:
         if any(creator(p.get("uploader")) == c for p in today_picks):
             return f"creator {clip.get('uploader')} already picked today"
-        for p in reversed(posted):
-            if creator(p.get("uploader")) != c:
-                continue
-            try:
-                when = datetime.fromisoformat(p["posted_at"])
-            except Exception:
-                continue
-            if when.tzinfo is None:
-                when = when.replace(tzinfo=timezone.utc)
-            if abs(now - when) <= timedelta(days=days):     # before or after: some are queued for later
-                return f"creator {clip.get('uploader')} posted less than {days} days ago"
+        if any(creator(p.get("uploader")) == c and _close(p, now, days) for p in posted):
+            return f"creator {clip.get('uploader')} posted less than {days} days ago"
+    if same := same_scene(cfg, clip, posted, now):
+        return f"same scene as another post of these days ({same.get('key')})"
 
     # 3. keep the mix of styles: never two of the same style on one day,
     #    and no style taking over the last few posts

@@ -136,7 +136,7 @@ def preference_score(cfg, c, rng) -> float:
 
 
 def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None = None,
-               day: str | None = None, cands: list | None = None) -> list[dict]:
+               day: str | None = None, cands: list | None = None, in_order: bool = False) -> list[dict]:
     if n <= 0:
         return []
     previous = hist["posted"] + (extra or [])
@@ -162,8 +162,9 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
     # Mix sources so every search gets a chance, and favour clips with more views.
     import random
     rng = random.Random(datetime.now(timezone.utc).strftime("%Y-%m-%d"))
-    rng.shuffle(uniq)
-    uniq.sort(key=lambda c: -preference_score(cfg, c, rng))
+    if not in_order:                                        # (the best ones are already first)
+        rng.shuffle(uniq)
+        uniq.sort(key=lambda c: -preference_score(cfg, c, rng))
     log(f"{len(uniq)} new candidates (best-performing styles and topics first)")
 
     picked, judged, yt_blocked, filmed = [], 0, 0, []

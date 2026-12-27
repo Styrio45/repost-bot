@@ -40,8 +40,9 @@ def save(p: dict) -> None:
 
 
 def age_hours(p: dict) -> float:
+    """Hours since the last search ("updated" is also the date of a simple check of the clips)."""
     try:
-        return (datetime.now(timezone.utc) - datetime.fromisoformat(p["updated"])).total_seconds() / 3600
+        return (datetime.now(timezone.utc) - datetime.fromisoformat(p.get("searched") or p["updated"])).total_seconds() / 3600
     except Exception:
         return 1e9
 
@@ -109,6 +110,7 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
             elif c["key"] in items:                    # fresher view counts
                 items[c["key"]]["views"] = c.get("views") or items[c["key"]].get("views")
         print(f"[pool] {len(cands)} clips seen, {new} new in the reserve")
+        p["searched"] = now_iso()
     for k in aside.keys():                              # your own list goes out by itself, before the reserve
         items.pop(k, None)
     tz = cfg["timezone"]

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T20:21:54+01:00",
+ "updated": "2026-12-27T20:30:42+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -300,35 +300,6 @@
    "label": "warhammer",
    "fit_score": 100,
    "added": "2026-12-23T19:16:25+00:00"
-  },
-  {
-   "id": "t7564747636176112918",
-   "at": "2026-12-30T20:00:00+01:00",
-   "ts": 1798657200,
-   "state": "ready",
-   "title": "Papa Nurgle on the beauty of life",
-   "creator": "rufusjuice",
-   "caption": "Papa Nurgle on the beauty of life\nAll credits to @rufusjuice\n#nurgle #nurgle40k #chaos #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7564747636176112918.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7564747636176112918.jpg",
-   "bytes": 11428264,
-   "sha256": "368aa562d248fab3848e4b8b3d0e3278e907fc53c89f8b0267e0a333efe2780f",
-   "duration": 106.1,
-   "source": "https://www.tiktok.com/@rufusjuice/video/7564747636176112918",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7564747636176112918",
-   "tags": "Papa Nurgle on the beauty of life - A 40k Dramatic Reading #nurgle#nurgle40k #chaos #deathguard #warhammer #warhammer40k #warhammercommunity #reading#acting#voiceover#voiceacting #short #fyp#foryou#fo",
-   "hashes": [
-    "bd5d27ae8e1c1c03",
-    "bd5d27ae8e1c1c03",
-    "bd5d27ae8e1c1c03",
-    "bd5d27ae8e1c1c03",
-    "bd5d27ae8e1c1c03"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-27T19:20:51+00:00"
   },
   {
    "id": "t7716642548994837790",

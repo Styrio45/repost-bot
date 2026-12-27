@@ -54,15 +54,24 @@ def kinds():
     check("a scene with voices is recognised", all(variety.acted(cfg, x) for x in yes), [x["title"] for x in yes if not variety.acted(cfg, x)])
     check("jokes with voices and the rest are not", not any(variety.acted(cfg, x) for x in no), [x["title"] for x in no if variety.acted(cfg, x)])
     check("it is a style of its own: two on one day never", [variety.kind(cfg, x) for x in (yes[0], no[0], no[4])] == ["voice-over", "meme", "edit"] and "voice-over" in str(variety.check(cfg, yes[1], [], [yes[0]])))
-    good = lambda **k: variety.good_voice(cfg, scene(1, **k)); check("chosen by itself: seen enough, and whole", good() and not good(views=2_999) and not good(title="Dante and Guilliman part 2 #voiceover") and not good(title="Dante and Guilliman PT. 1 voice over"))
+    good = lambda **k: variety.good_voice(cfg, scene(1, **k)); check("chosen by itself: seen enough, whole, and for everybody", good() and good(title="Fulgrim falls #slaanesh #voiceover") and not any((good(views=9_999), *(good(title=f"{t} #voiceover") for t in ("Dante and Guilliman part 2", "Dante PT. 1 voice over", "You're too sweet P2", "Flayed Necron GF", "Slaanesh Outfit")))))
+    order = sorted([scene(1, title="Papa Nurgle on life #voiceover", views=5_600), scene(2, title="PLAN B #voiceover #meme", views=90_000), scene(3, title="Dante has a vision of Sanguinius #voiceover", views=90_000), scene(4, title="The Traitor Primarchs argue #voiceover", views=600_000), scene(5, title="Heretical Book #voiceover", views=90_000)], key=lambda x: -variety.voice_rank(x))
+    check("the great scenes first, the funny ones and the little seen last", [x["key"][-1] for x in order] == list("43521"), [x["title"] for x in order])
     check("a scene may last four minutes, an edit three", (variety.longest(cfg, yes[0]), variety.longest(cfg, no[4])) == (240, 180))
     bad = [c("Fulgrim edit", "LichkeanVO"), c("Fulgrim edit #warhammer Voiced by: @LichkeanVO"), c("Curze speaks, voice: lichkean vo"), c("x", credit="Lichkean"), c("x", url="https://www.tiktok.com/@lichkeanvo/video/1")]
     check("never LichkeanVO, nor a video with their voice", all(variety.unwanted(cfg, x) and variety.blocked(cfg, x) for x in bad) and not any(variety.unwanted(cfg, x) for x in yes + no), [x["title"] for x in bad if not variety.unwanted(cfg, x)])
     t = lambda x: main.build_caption(cfg, dict(x, url="https://www.tiktok.com/@a/video/1", platform="tiktok"), "tiktok")
     check("titles: without the label, the credit or \"voiced by\"", [t(x)[0] for x in yes] == ["Dante Meets Roboute Guilliman", "Papa Nurgle on the beauty of life", "Sanguinius Meets His Sons", "Rise… my night lords", "WHO LEFT DA GUNZ?", "The oath"], [t(x)[0] for x in yes])
     check("a scene without a title is named after its subject", t(c("Voiced by me #guilliman #warhammer40k"))[0] == "Guilliman voice over", t(c("Voiced by me #guilliman #warhammer40k"))[0])
+    for text, title in (("“A perfect father” art by @someone and voiced by me. #sanguinius", "“A perfect father”"), ("Chuck that servo skull inside a warp storm Voice acted by yours truly Comic credits - unknown sadly", "Chuck that servo skull inside a warp storm"),
+                        ("NightLords comic by @someone on instagram. Voiced by me. #nightlords40k", "Night Lords voice over"), ("Found this super cool nightlords short comic on insta. Voiced by me", "Night Lords voice over"), ('"Based on What?" Warhammer 40K Meme Dub', '"Based on What?"')):
+        check(f"title: {title}", t(c(text))[0] == title, t(c(text))[0])
     check("credit and five hashtags at most", all(t(x)[1].split("\n")[1].startswith("All credits to @") and t(x)[1].count("#") <= 5 for x in yes), t(yes[4])[1])
     check("a title you used with something added is the same video", variety.same_title("dante meets roboute guilliman", "dante meets roboute guilliman part 2") and not variety.same_title("angron edit", "angron edit with music"))
+
+    p = lambda day, title: {"key": "p", "title": title, "posted_at": f"2026-12-{day:02d}T20:00:00+01:00"}; same = lambda title, *posts, day="2026-12-30": "same scene" in str(variety.check(cfg, scene(9, "zz", title=title), list(posts), [], day=day))
+    check("the same scene by another voice waits two weeks", same("Devastation of Baal: Dante meets Gulliman #40k", p(27, "Dante Meets Roboute Guilliman| Warhammer Voice Over")) and not same("Devastation of Baal: Dante meets Gulliman", p(12, "Dante Meets Roboute Guilliman")))
+    check("...one of the two with somebody else, a list of names, or names in hashtags: not the same scene", not any(same(a, p(27, b)) for a, b in (("Dante has a vision of Sanguinius", "Dante meets Guilliman"), ("Angron Fulgrim Magnus Lorgar edit", "Angron and Fulgrim talk"), ("A quiet day #dante #guilliman", "Dante meets Guilliman"))))
 
 def times():
     now = real(2027, 1, 1, 6, tzinfo=timezone.utc); at = lambda d, h: real(2027, 1, d, h, tzinfo=timezone.utc)
@@ -121,6 +130,11 @@ def by_hand():
     worst = live(w, hist, 6); told = [v["title"] for v in w.videos]; out = {p["key"] for p in hist["posted"]}
     check("one that Buffer had: taken back, never published twice", w.gone == [a["buffer"]] and a["caption"] not in told, w.gone); check("one that waited here: it leaves the queue", b["key"] not in {i["key"] for i in every()} | out and b["caption"] not in told)
     check("the same words with other pictures: another video, it goes out", c["key"] in out and c["caption"] in told and twin in noted()); w.videos = [v for v in w.videos if "tiktok:" + v["id"] not in mine]; result("their times have other clips", w, hist, worst)
+    # another version of a scene that you have just published
+    w, hist = world(); T.run(w, hist, 3); q = queue(); a = next(i for i in q["auto"] if i["title"] == "Devastation of Baal: Dante meets Gulliman"); at, n, w.gone = a["at"], len(every(q)), []
+    k = publish(w, "Dante Meets Roboute Guilliman| Voice Over All credits to Hanvoiceover", -200); T.run(w, hist, 60); T.run(w, hist, 60); now = {i["key"]: i for i in every()}; there = [i["key"] for i in now.values() if i["at"] == at]
+    check("the bot's version of your scene is taken back, it goes out two weeks later", w.gone == [a["buffer"]] and a["key"] in now and (pq.when(now[a["key"]]["at"]) - Clock.T).days >= 13, (w.gone, now.get(a["key"], {}).get("at")))
+    check("its time has another clip", len(there) == 1 and there != [a["key"]] and len(now) == n + 1, (there, n, len(now))); worst = live(w, hist, 6); w.videos = [v for v in w.videos if "tiktok:" + v["id"] != k]; result("the days go on", w, hist, worst)
     # not to be read, and the bot's own
     w, hist = world(); T.run(w, hist, 3); w.videos.clear(); k = publish(w, "Another one", -200); DEAD.add(k); n = [T.run(w, hist, 60) and len(noted()[k]["hashes"]) for _ in range(5)]
     check("pictures that cannot be read: three tries, its title is known all the same", ASKED.count(k) == 3 and n == [0] * 5 and noted()[k]["title"] == "Another one", ASKED.count(k)); live(w, hist, 4); check("the bot's own videos are never taken for yours", set(noted()) == {k} and len(w.videos) > 10, len(w.videos))

@@ -322,7 +322,7 @@ variety:
   # (0 = no rule), new ones first, then those of your own list, each time at another hour. On the former
   # account they did 1.6 times the views of the others.
   voice_every_days: 2
-  voice_min_views: 3000        # a new one needs at least this many views at its creator's
+  voice_min_views: 10000       # a new one needs at least this many views at its creator's
   voice_max_sec: 240           # and may last this long (the other finds: max_duration_sec)
   # all their videos are voice-overs, even when the text does not say it
   voice_creators: ["dreadanon", "idioticsynergy", "rufusjuice", "oruzekuvo", "chaoticvoices", "grayva", "cptcutlass",
@@ -332,6 +332,7 @@ variety:
   # funny dubs: your list is full of them, they go out by themselves and do not count here
   joke_creators: ["dreadanon", "idioticsynergy", "oruzekuvo"]
   creator_cooldown_days: 7     # same creator at most once a week
+  scene_cooldown_days: 14      # the same two characters together (e.g. Dante and Guilliman, by another voice)
   topic_window_posts: 10       # look at the last 10 posts...
   topic_max_in_window: 2       # ...a specific topic (angron, custodes, necron...) max 2 times
   title_check_posts: 800       # same/near-same title as any of these posts = recycled
