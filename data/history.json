@@ -10975,6 +10975,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724061172911082791",
       "buffer": "6b3050546a8dfd2bf77155e7"
+    },
+    {
+      "key": "tiktok:7711065208265166083",
+      "url": "https://www.tiktok.com/@skinnycat1337/video/7711065208265166083",
+      "title": "The night haunter and the raven lord, the two emos",
+      "uploader": "skinnycat1337",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "cc3233c3cccc3367",
+        "a1b0f29393b3f0ca",
+        "cc945d793a92e18d",
+        "e09f0ee0172fe1c5",
+        "9b67349bf4680699"
+      ],
+      "posted_at": "2026-12-27T22:02:55+01:00",
+      "results": {
+        "tiktok": "7724092380185382177"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724092380185382177",
+      "buffer": "6b2dc700b153ef714df9e826"
     }
   ],
   "rejected": {
@@ -11241,7 +11263,8 @@
     "2026-12-26T22:00:00+01:00",
     "2026-12-27T13:00:00+01:00",
     "2026-12-27T16:00:00+01:00",
-    "2026-12-27T20:00:00+01:00"
+    "2026-12-27T20:00:00+01:00",
+    "2026-12-27T22:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {

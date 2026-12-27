@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T20:47:40+01:00",
+ "updated": "2026-12-27T23:08:43+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -12,45 +12,13 @@
   "start": "2026-12-22",
   "days": 190,
   "per_day": 4,
-  "done": 18,
+  "done": 19,
   "before": {
    "until": "2026-12-27",
    "per_day": 3
   }
  },
  "items": [
-  {
-   "id": "t7713797149670018318",
-   "at": "2026-12-25T22:00:00+01:00",
-   "ts": 1798232400,
-   "state": "published",
-   "title": "So jolly | Night Lords Christmas",
-   "creator": "kinofanboy",
-   "caption": "So jolly | Night Lords Christmas\nAll credits to @kinofanboy\n#warhammer #40k #nightlords #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7713797149670018318.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7713797149670018318.jpg",
-   "bytes": 11338449,
-   "sha256": "06cdc8da091f0a17621b813844d324b39e5a8fc96acd213968cd02202f655a5f",
-   "duration": 18.1,
-   "source": "https://www.tiktok.com/@kinofanboy/video/7713797149670018318",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723349991279856935",
-   "published_at": "2026-12-25T22:02:16+01:00",
-   "key": "tiktok:7713797149670018318",
-   "tags": "so jolly // #warhammer #40k #nightlords #spacemarines #edit",
-   "hashes": [
-    "dcbc9ac019f9ca8c",
-    "84b68e9783636b33",
-    "8c9ec36137b0ca9b",
-    "ebefc7574f04040c",
-    "84b49c1e5ececc4e"
-   ],
-   "label": "planned",
-   "fit_score": null,
-   "added": "2026-12-24T00:56:22+00:00",
-   "auto": true,
-   "buffer": "6b2c6dbb3bd26f9f130c84ae",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7639204116312476960",
    "at": "2026-12-26T13:00:00+01:00",
@@ -241,6 +209,38 @@
    "added": "2026-12-26T23:33:11+00:00",
    "auto": true,
    "buffer": "6b3050546a8dfd2bf77155e7",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7711065208265166083",
+   "at": "2026-12-27T22:00:00+01:00",
+   "ts": 1798405200,
+   "state": "published",
+   "title": "The night haunter and the raven lord, the two emos",
+   "creator": "skinnycat1337",
+   "caption": "The night haunter and the raven lord, the two emos\nAll credits to @skinnycat1337\n#warhammer #konradcurze #corvuscorax #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7711065208265166083.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7711065208265166083.jpg",
+   "bytes": 11662386,
+   "sha256": "9c0bd4292c4ed715881406e5aba59a8c6fe93b6eb4b09d2ace4a15a46afa783f",
+   "duration": 27.6,
+   "source": "https://www.tiktok.com/@skinnycat1337/video/7711065208265166083",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724092380185382177",
+   "published_at": "2026-12-27T22:02:55+01:00",
+   "key": "tiktok:7711065208265166083",
+   "tags": "The night haunter and the raven lord, the two emos #warhammer40k #warhammer #fyp #konradcurze #corvuscorax ",
+   "hashes": [
+    "cc3233c3cccc3367",
+    "a1b0f29393b3f0ca",
+    "cc945d793a92e18d",
+    "e09f0ee0172fe1c5",
+    "9b67349bf4680699"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-22T05:16:10+00:00",
+   "auto": true,
+   "buffer": "6b2dc700b153ef714df9e826",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
@@ -1347,38 +1347,6 @@
   }
  ],
  "auto": [
-  {
-   "id": "t7711065208265166083",
-   "at": "2026-12-27T22:00:00+01:00",
-   "ts": 1798405200,
-   "state": "ready",
-   "title": "The night haunter and the raven lord, the two emos",
-   "creator": "skinnycat1337",
-   "caption": "The night haunter and the raven lord, the two emos\nAll credits to @skinnycat1337\n#warhammer #konradcurze #corvuscorax #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7711065208265166083.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7711065208265166083.jpg",
-   "bytes": 11662386,
-   "sha256": "9c0bd4292c4ed715881406e5aba59a8c6fe93b6eb4b09d2ace4a15a46afa783f",
-   "duration": 27.6,
-   "source": "https://www.tiktok.com/@skinnycat1337/video/7711065208265166083",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7711065208265166083",
-   "tags": "The night haunter and the raven lord, the two emos #warhammer40k #warhammer #fyp #konradcurze #corvuscorax ",
-   "hashes": [
-    "cc3233c3cccc3367",
-    "a1b0f29393b3f0ca",
-    "cc945d793a92e18d",
-    "e09f0ee0172fe1c5",
-    "9b67349bf4680699"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T05:16:10+00:00",
-   "auto": true,
-   "buffer": "6b2dc700b153ef714df9e826",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7705560599945612566",
    "at": "2026-12-28T13:00:00+01:00",
