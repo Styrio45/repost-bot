@@ -1,6 +1,6 @@
 """Plays GitHub and TikTok for the debug build of the app, which sees this computer as 10.0.2.2:8000.
 
-GitHub: the bot's queue.json, slots.json, app.json (updates of the app) and the videos. TikTok: the public profile page. It also
+GitHub: the bot's queue.json, snap.json, slots.json, app.json (updates of the app) and the videos. TikTok: the public profile page. It also
 serves the app's page: a small one, or the real one (docs/). Both run the JavaScript that the test sends.
 """
 import hashlib
@@ -62,6 +62,7 @@ class Server(ThreadingHTTPServer):
     def __init__(self, log: Path):
         super().__init__(("", 8000), Handler)
         self.items, self.slots, self.files, self.hits = [], {}, {}, []
+        self.snaps = {}                                 # the videos of your Snapchat accounts: {"foot": [...]}
         self.app = {"version": 1, "url": ""}            # the newest version of the app
         self.damaged, self.slow = set(), {}             # videos sent wrong / bytes per second
         self.numbers = {"followerCount": 211, "heartCount": 2526, "videoCount": 8}
@@ -90,6 +91,20 @@ class Server(ThreadingHTTPServer):
                 "key": "tiktok:1", "tags": "", "hashes": ["0f0f"], "label": None, "added": at} | more
         self.items.append(item)
         return item
+
+    def snap(self, account: str, cid: str, ts: float, title: str, state: str = "hand") -> dict:
+        """A video like the ones of bot/snap.py, for this Snapchat account."""
+        item = self.clip(cid, ts, title, "", state, caption=f"{title} 🤔 #quiz #été")
+        self.items.remove(item)
+        self.snaps.setdefault(account, []).append(item)
+        return item
+
+    def snapchat(self) -> str:
+        """The bot's real file, with the videos of this test."""
+        real = json.loads((SITE / "data/snap.json").read_text("utf-8"))
+        for a in real["accounts"]:
+            a.update(items=self.snaps.get(a["id"], []), linked=False)
+        return json.dumps(real, ensure_ascii=False)
 
     def queue(self) -> str:
         updated = datetime.fromtimestamp(time.time() + self.ahead, timezone.utc).isoformat()
@@ -165,6 +180,8 @@ class Handler(BaseHTTPRequestHandler):
             self.reply((s.site[path].read_bytes() if s.site else PAGE.encode()) + LISTEN.encode())
         elif path == "/data/queue.json" and s.items:
             self.reply(s.queue().encode(), "application/json")
+        elif path == "/data/snap.json":
+            self.reply(s.snapchat().encode(), "application/json")
         elif path == "/data/slots.json" and s.slots:
             self.reply(json.dumps({"slots": s.slots}).encode(), "application/json")
         elif path == "/data/app.json":

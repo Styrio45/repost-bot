@@ -33,6 +33,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * published, "seen" the phone saw one more video on your profile, "skipped" you don't want it.
  * Clips of the list "auto" go out by themselves (the bot gave them to Buffer): nothing to do for
  * them, the phone only looks at your profile and tells you when they are online.
+ *
+ * The videos of your Snapchat accounts come from another file (snap.json) and have a "snap", the name
+ * of their account. Nobody can look at Snapchat for you: opened there ("handed") is all we know.
  */
 final class Queue {
     static final String TAG = "Astra";
@@ -56,8 +59,12 @@ final class Queue {
     // ---------- the bot's queue ----------
 
     private static JSONObject feed(Context c) {
+        return feed(c, "json");
+    }
+
+    private static JSONObject feed(Context c, String file) {
         try {
-            return new JSONObject(prefs(c).getString("json", "{}"));
+            return new JSONObject(prefs(c).getString(file, "{}"));
         } catch (JSONException e) {
             return new JSONObject();
         }
@@ -72,24 +79,60 @@ final class Queue {
         return feed(c).optString("mode").equals("auto");
     }
 
-    /** Every clip of the queue, soonest first. */
+    /** Every clip for your TikTok, soonest first. */
     static List<JSONObject> items(Context c) {
         List<JSONObject> out = new ArrayList<>();
         JSONObject feed = feed(c);
-        for (String list : new String[]{"items", "auto"}) {
-            JSONArray a = feed.optJSONArray(list);
-            for (int i = 0; a != null && i < a.length(); i++) {
-                JSONObject it = a.optJSONObject(i);
-                if (it != null && it.optString("id").matches("[A-Za-z0-9_-]{1,64}")) out.add(it);
+        for (String list : new String[]{"items", "auto"}) add(out, feed.optJSONArray(list));
+        return sorted(out);
+    }
+
+    /** Every video for your Snapchat accounts that you publish yourself ("hand"), until two days after its time. */
+    static List<JSONObject> snaps(Context c) {
+        List<JSONObject> out = new ArrayList<>(), all = new ArrayList<>();
+        JSONArray accounts = feed(c, "snap").optJSONArray("accounts");
+        for (int i = 0; accounts != null && i < accounts.length(); i++) {
+            JSONObject a = accounts.optJSONObject(i);
+            if (a == null || a.optString("name").isEmpty()) continue;
+            all.clear();
+            add(all, a.optJSONArray("items"));
+            for (JSONObject it : all) {
+                if (!it.optString("state").equals("hand") || at(it) < System.currentTimeMillis() - 48 * HOUR) continue;
+                try {
+                    out.add(it.put("snap", a.optString("name")));
+                } catch (JSONException ignored) {           // never: it has a name
+                }
             }
         }
-        Collections.sort(out, (x, y) -> Long.compare(at(x), at(y)));
-        return out;
+        return sorted(out);
+    }
+
+    private static void add(List<JSONObject> out, JSONArray a) {
+        for (int i = 0; a != null && i < a.length(); i++) {
+            JSONObject it = a.optJSONObject(i);
+            if (it != null && it.optString("id").matches("[A-Za-z0-9_-]{1,64}")) out.add(it);
+        }
+    }
+
+    private static List<JSONObject> sorted(List<JSONObject> l) {
+        Collections.sort(l, (x, y) -> Long.compare(at(x), at(y)));
+        return l;
+    }
+
+    /** TikTok and Snapchat together, soonest first. */
+    static List<JSONObject> all(Context c) {
+        List<JSONObject> out = items(c);
+        out.addAll(snaps(c));
+        return sorted(out);
     }
 
     static JSONObject item(Context c, String id) {
-        for (JSONObject it : items(c)) if (it.optString("id").equals(id)) return it;
+        for (JSONObject it : all(c)) if (it.optString("id").equals(id)) return it;
         return null;
+    }
+
+    static boolean snap(JSONObject it) {
+        return it.has("snap");
     }
 
     static long at(JSONObject it) {
@@ -108,11 +151,27 @@ final class Queue {
     /** Still to be published by you. */
     static boolean open(Context c, JSONObject it) {
         String s = state(c, it.optString("id"));
-        return !published(it) && !auto(it) && !s.equals("done") && !s.equals("seen") && !s.equals("skipped");
+        return !published(it) && !auto(it) && !s.equals("done") && !s.equals("seen") && !s.equals("skipped")
+                && !(snap(it) && s.equals("handed"));
+    }
+
+    /** Reads the videos of your Snapchat accounts. Without an answer, the old ones stay. */
+    private static void syncSnaps(Context c) {
+        try {
+            String body = Net.text(BuildConfig.DATA + "snap.json", null);
+            new JSONObject(body).getJSONArray("accounts");
+            List<JSONObject> before = snaps(c);
+            prefs(c).edit().putString("snap", body).commit();
+            for (JSONObject it : before)                    // no longer yours to post: no more reminder
+                if (item(c, it.optString("id")) == null) Notifier.cancel(c, it.optString("id"));
+        } catch (IOException | JSONException e) {
+            Log.w(TAG, "Snapchat videos not refreshed: " + e.getMessage());
+        }
     }
 
     /** Reads the bot's queue. False without network or with an unusable answer: the old one stays. */
     static boolean sync(Context c) {
+        syncSnaps(c);
         try {
             String body = Net.text(BuildConfig.DATA + "queue.json", null);
             new JSONObject(body).getJSONArray("items");
@@ -216,14 +275,16 @@ final class Queue {
         }
     }
 
-    /** Videos of the next 3 days (12 hours on mobile data, 24 when the bot publishes by itself). */
+    /** Videos of the next 3 days (12 hours on mobile data, 24 when the bot publishes by itself).
+     *  Those for Snapchat are bigger and six a day: never in advance on mobile data. */
     static void downloadNext(Context c) {
         ConnectivityManager cm = (ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
-        long limit = System.currentTimeMillis() + (cm.isActiveNetworkMetered() ? 12 : automatic(c) ? 24 : 72) * HOUR;
+        boolean mobile = cm.isActiveNetworkMetered();
+        long limit = System.currentTimeMillis() + (mobile ? 12 : automatic(c) ? 24 : 72) * HOUR;
         int n = 0;
-        for (JSONObject old : items(c)) {
+        for (JSONObject old : all(c)) {
             JSONObject it = item(c, old.optString("id"));   // as it is now: a download can take minutes
-            if (it == null || !open(c, it) || at(it) > limit || n++ >= 9 || has(c, it)) continue;
+            if (it == null || !open(c, it) || snap(it) && mobile || at(it) > limit || n++ >= 12 || has(c, it)) continue;
             try {
                 video(c, it);
             } catch (IOException e) {
@@ -236,7 +297,7 @@ final class Queue {
     private static void clean(Context c) {
         Set<String> keep = new HashSet<>();
         long old = System.currentTimeMillis() - 24 * HOUR;
-        for (JSONObject it : items(c)) {
+        for (JSONObject it : all(c)) {
             String id = it.optString("id");
             if (open(c, it) || !published(it) && stamp(c, id) > old) keep.add(id);
             else Gallery.remove(c, id);

@@ -9,7 +9,9 @@ import android.os.Build;
 
 import org.json.JSONObject;
 
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 /** Exact alarms at your posting times. They need no network, no computer and no open app. */
@@ -45,8 +47,8 @@ final class Alarms {
     static synchronized void schedule(Context c) {
         long now = System.currentTimeMillis();
         Set<String> set = new HashSet<>();
-        JSONObject missed = null;
-        for (JSONObject it : Queue.items(c)) {
+        Map<String, String> missed = new HashMap<>();       // one for each account
+        for (JSONObject it : Queue.all(c)) {
             String id = it.optString("id");
             boolean auto = Queue.auto(it) && !Queue.state(c, id).equals("seen");
             if (!auto && !Queue.open(c, it)) continue;
@@ -62,21 +64,23 @@ final class Alarms {
                     set.add(id);
                 }
             } else if (!auto && at > now - 6 * Queue.HOUR && Queue.prefs(c).getLong("n:" + id, 0) != at) {
-                missed = it;                                // the phone was off: only the latest one
+                missed.put(it.optString("snap"), id);       // the phone was off: only the latest one
             }
         }
         for (String id : Queue.prefs(c).getStringSet("alarms", new HashSet<>()))
             if (!set.contains(id)) manager(c).cancel(broadcast(c, DUE, id));
         Queue.prefs(c).edit().putStringSet("alarms", set).commit();
-        if (missed != null) due(c, missed.optString("id"));
+        for (String id : missed.values()) due(c, id);
     }
 
     static void due(Context c, String id) {
         JSONObject it = Queue.item(c, id);
         if (it == null || !Queue.open(c, it) || Queue.state(c, id).equals("handed")) return;
         Queue.prefs(c).edit().putLong("n:" + id, Queue.at(it)).putInt("r:" + id, 0).commit();
+        if (Queue.snap(it)) for (JSONObject x : Queue.snaps(c))     // one at a time for each account: the others are in the app
+            if (x.optString("snap").equals(it.optString("snap"))) Notifier.cancel(c, x.optString("id"));
         Notifier.due(c, it, false);
-        set(c, REMIND, id, System.currentTimeMillis() + REMINDERS[0] * Queue.MIN);
+        if (!Queue.snap(it)) set(c, REMIND, id, System.currentTimeMillis() + REMINDERS[0] * Queue.MIN);
         Queue.changed();
     }
 
@@ -86,7 +90,7 @@ final class Alarms {
         Notifier.due(c, it, true);
         int n = Queue.prefs(c).getInt("r:" + id, 0) + 1;
         Queue.prefs(c).edit().putInt("r:" + id, n).commit();
-        if (n < REMINDERS.length) set(c, REMIND, id, System.currentTimeMillis() + REMINDERS[n] * Queue.MIN);
+        if (n < REMINDERS.length && !Queue.snap(it)) set(c, REMIND, id, System.currentTimeMillis() + REMINDERS[n] * Queue.MIN);
     }
 
     static void later(Context c, String id, int minutes) {

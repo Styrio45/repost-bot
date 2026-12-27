@@ -67,12 +67,12 @@ final class Notifier {
         return it.optString("title", "Clip") + (who.isEmpty() ? "" : " — @" + who);
     }
 
-    /** Posting time: one tap opens TikTok with the video, the caption is already copied. */
+    /** Posting time: one tap opens TikTok (or Snapchat) with the video, the caption is already copied. */
     static void due(Context c, JSONObject it, boolean again) {
         String id = it.optString("id");
         PendingIntent publish = PublishActivity.pending(c, id);
-        Notification.Builder b = builder(c, REMINDERS,
-                (again ? "Rappel · " : "") + time(Queue.at(it)) + " · ton TikTok est prêt", clip(it))
+        Notification.Builder b = builder(c, REMINDERS, (again ? "Rappel · " : "") + time(Queue.at(it))
+                + (Queue.snap(it) ? " · Snapchat " + it.optString("snap") : " · ton TikTok est prêt"), clip(it))
                 .setCategory(Notification.CATEGORY_REMINDER)
                 .setContentIntent(publish)
                 .addAction(action("Publier", publish))
