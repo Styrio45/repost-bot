@@ -1,17 +1,18 @@
 // Offline reading: the app and the last data are kept on the device.
-// Online, the network always wins (the cache only answers when it fails or is too slow).
-const VERSION = "astra-v1";
+// Online, the network always wins. When it does not answer in time, the whole app comes from the device at once.
+// VERSION is the fingerprint of the files of SHELL, which change together: python3 tests/offline_test.py fix
+const VERSION = "astra-039b56af";
 const SHELL = [
   "status.html", "app.css", "manifest.json",
   "js/main.js", "js/util.js", "js/icons.js", "js/data.js", "js/native.js", "js/clips.js", "js/slots.js", "js/notify.js",
   "js/publish.js", "js/steps.js", "js/snap.js", "js/sheet.js", "js/ui.js", "js/stats.js", "js/bot.js", "js/charts.js",
   "js/stage.js", "js/orbit.js", "js/skyline.js",
-  "vendor/three-0.188.0.min.js",
   "app-icon-192.png", "app-icon-512.png", "app-icon-180.png",
 ];
 // may not exist yet: cached only when they do
 const DATA = ["data/queue.json", "data/bot.json", "data/tiktok.json", "data/snap.json", "data/snapstock.json", "stats.json"];
-const TIMEOUT = 5000;
+const START = 2500, TIMEOUT = 5000;                 // how long the page itself, then a file, may take
+const kept = new Set();                            // the pages that were opened from the device: their files too
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
@@ -35,33 +36,34 @@ self.addEventListener("fetch", event => {
   // videos, partial requests and other sites (GitHub API, TikTok…) go straight to the network
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
   if (request.destination === "video" || request.headers.has("range") || url.pathname.endsWith(".mp4")) return;
-  event.respondWith(url.pathname.includes("/vendor/") ? cacheFirst(request) : networkFirst(event));
+  const shell = SHELL.some(name => url.pathname.endsWith("/" + name));
+  url.search = "";
+  event.respondWith(shell && request.mode !== "navigate" && kept.has(event.clientId) ? fromDevice(request, url.href) : networkFirst(event, url, shell));
 });
 
-async function cacheFirst(request) {
-  const cache = await caches.open(VERSION);
-  const hit = await cache.match(request, { ignoreSearch: true });
-  if (hit) return hit;
-  const response = await fetch(request);
-  if (response.ok) await cache.put(request, response.clone());
-  return response;
+async function fromDevice(request, key) {
+  return (await (await caches.open(VERSION)).match(key)) || fetch(request);
 }
 
-async function networkFirst(event) {
+async function networkFirst(event, key, shell) {
   const { request } = event;
   const cache = await caches.open(VERSION);
-  const key = new URL(request.url);
-  key.search = "";
+  const stop = new AbortController();
   const network = (async () => {
-    const response = await fetch(request.url, { cache: "no-cache", credentials: "same-origin" });
-    if (response.ok && !response.redirected) await cache.put(key.href, response.clone());
+    setTimeout(() => stop.abort(), 30_000);        // a dead connection is not kept for ever
+    const response = await fetch(request.url, { cache: "no-cache", credentials: "same-origin", signal: stop.signal });
+    if (!shell && response.ok && !response.redirected) await cache.put(key.href, response.clone());
     return response;
   })();
   event.waitUntil(network.catch(() => {}));      // keep updating the cache after a timeout
-  const cached = async () => (await cache.match(key.href)) ||
-    (request.mode === "navigate" ? cache.match("status.html") : undefined);
+  const page = request.mode === "navigate";
+  const cached = async () => {
+    const hit = (await cache.match(key.href)) || (page ? await cache.match("status.html") : undefined);
+    if (hit && page && event.resultingClientId) kept.add(event.resultingClientId);
+    return hit;
+  };
   try {
-    const slow = new Promise(resolve => setTimeout(resolve, TIMEOUT));
+    const slow = new Promise(resolve => setTimeout(resolve, page ? START : TIMEOUT));
     const response = await Promise.race([network, slow]);
     if (response && response.status < 500) return response;
     return (await cached()) || network;

@@ -85,6 +85,13 @@ subscribe(kind => {
 addEventListener("astra:clips", update);
 
 /* ---------- tabs ---------- */
+/** The first cards rise one after the other: only those you see, each one costs the phone a layer. */
+function enter(panel) {
+  if (reducedMotion()) return;
+  [...panel.querySelectorAll(".card, .tile")].slice(0, 5).forEach((card, i) => card.animate(
+    [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
+    { duration: 380, delay: i * 45, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "backwards" }));
+}
 function show(tab) {
   if (!TABS.includes(tab)) tab = "publier";
   if (tab === current) return;
@@ -99,11 +106,6 @@ function show(tab) {
     button.setAttribute("aria-selected", String(t === tab));
     button.tabIndex = t === tab ? 0 : -1;
   }
-  const panel = $("#panel-" + tab);
-  panel.classList.remove("enter");
-  void panel.offsetWidth;                       // restart the entrance animation
-  panel.classList.add("enter");
-  scrollTo(0, 0);
   publish.setActive(tab === "publier");
   if (tab === "stats") {
     if (!tiktok) { tiktok = createStats($("#stats-root"), { kind: "tiktok" }); tiktok.waiting(); }
@@ -118,6 +120,8 @@ function show(tab) {
   } else archive?.setActive(false);
   if (tab === "bot") bot.render();
   if (space === "snap") snap.render(tab);
+  enter($("#panel-" + tab));
+  scrollTo(0, 0);
 }
 
 function go(tab) {
@@ -196,7 +200,7 @@ window.onAstra = () => {
   appChanged();
   if (Date.now() - filesAt > 30_000) { filesAt = Date.now(); refreshFiles(); }
 };
-setInterval(() => { if (!document.hidden && native.available) appChanged(); }, 3000);
+setInterval(() => { if (!document.hidden && native.available) appChanged(); }, 15_000);      // it calls onAstra itself: only in case
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) return;
   appChanged();
@@ -218,3 +222,4 @@ setInterval(tick, 1000);
 tick();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(e => console.warn("Hors connexion indisponible :", e.message));
 document.documentElement.classList.add("booted");
+try { sessionStorage.removeItem("astra.again"); } catch { /* private mode */ }

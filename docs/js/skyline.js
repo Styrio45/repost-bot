@@ -1,233 +1,210 @@
-// "Relief": values as 3D towers (days as a calendar, or one tower per video). Drag to turn,
-// tap a tower for details. Without WebGL: a plain column chart.
-import { h, clear, compact, reducedMotion } from "./util.js";
-import { loadThree, webglAvailable, createStage } from "./stage.js";
-import { barChart } from "./charts.js";
+// "Relief": values as 3D towers (days as a calendar, or one tower per video).
+// Drag to turn, tap a tower for details, arrow keys to walk from one to the next.
+import { compact, reducedMotion } from "./util.js";
+import { Camera, createStage } from "./stage.js";
 
-const RAMP = ["#1c5cab", "#2370cd", "#338ced", "#6aabf1", "#b6d5f8"];   // one hue, more = lighter
+const RAMP = [[28, 92, 171], [35, 112, 205], [51, 140, 237], [106, 171, 241], [182, 213, 248]];    // one hue, more = lighter
+const LEVELS = 24, HALF = 0.37, LOOK = 0.75;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const between = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+
+/* every colour of a tower is written once: base colour, then how much light a face gets */
+const WHITE = { rgb: [255, 255, 255], lit: [] }, NOTHING = { rgb: [42, 49, 64], lit: [] };
+const levels = Array.from({ length: LEVELS + 1 }, (_, n) => {
+  const x = (n / LEVELS) * (RAMP.length - 1), i = Math.min(RAMP.length - 2, Math.floor(x));
+  return { rgb: between(RAMP[i], RAMP[i + 1], x - i), lit: [] };
+});
+const pointed = levels.map(l => ({ rgb: between(l.rgb, WHITE.rgb, 0.35), lit: [] }));
+const lit = (base, light) => { const k = Math.round(light * 32); return base.lit[k] ||= `rgb(${base.rgb.map(v => Math.round(Math.min(255, (v * k) / 32)))})`; };
 
 /** model: {cells:[{v, col, row, title, short}], cols, rows, colLabels, rowLabels, unit, label} */
 export function createSkyline(host, { onSelect }) {
-  let model = null, impl = null, active = true;
-  (async () => {
-    if (webglAvailable()) {
-      try { impl = gl(await loadThree(), host, onSelect); } catch (e) { console.warn("3D indisponible :", e.message); }
-    }
-    if (!impl) { clear(host); impl = flat(host, onSelect); }
-    host.dataset.mode = impl.mode;
-    if (model) impl.setData(model);
-    impl.setActive(active);
-  })();
-  return {
-    setData(next) { model = next; impl?.setData(next); },
-    setActive(value) { active = value; impl?.setActive(value); },
-  };
-}
+  const cam = new Camera(32), view = { az: 0.48, el: 0.66, vel: 0, far: 30 };
+  let model = null, towers = [], selected = -1, hovered = -1, progress = 1, max = 1, peak = -1, HEIGHT = 3.4;
 
-function flat(host, onSelect) {
-  const box = h("div", { class: "chart" });
-  host.append(box);
-  return {
-    mode: "flat",
-    setData(m) {
-      barChart(box, {
-        bars: m.cells.map(c => ({ x: c.short, title: c.title, v: c.v })), unit: m.unit, label: m.label,
-        onPick: i => onSelect(m.cells[i]),
-      });
-    },
-    setActive() {},
-  };
-}
-
-function gl(T, host, onSelect) {
-  const labelBox = h("div", { class: "sky-labels" });
-  let model = null, mesh = null, floor = null, lines = null;
-  let selected = -1, hovered = -1, progress = 1, max = 1, peak = -1;
-  const HEIGHT = 3.4;
-  const view = { az: 0.48, el: 0.66, vel: 0 };
-  const stage = createStage(T, host, {
-    onFrame, onResize: () => fit(), onTap(p) { const i = pick(p); if (i >= 0) choose(i); },
+  const stage = createStage(host, {
+    draw, onResize(w, height) { cam.size(w, height); grow(); },
+    onTap(p) { const i = pick(p); if (i >= 0) choose(i); },
     onHover(p) {
       const i = p ? pick(p) : -1;
       if (i === hovered) return;
       hovered = i;
       stage.surface.style.cursor = i >= 0 ? "pointer" : "";
-      paint();
       stage.invalidate();
     },
     drag: {
       start() { view.vel = 0; },
       move(dx, dy) {
-        view.az += dx * 0.008;
-        view.vel = dx * 0.008 * 30;
-        view.el = Math.max(0.25, Math.min(1.45, view.el + dy * 0.005));
+        view.az -= dx * 0.008;
+        view.vel = -dx * 0.008 * 30;
+        view.el = clamp(view.el + dy * 0.005, 0.25, 1.45);
         fit();
       },
     },
   });
-  host.append(labelBox);
-  const { scene, camera } = stage;
-  scene.add(new T.AmbientLight(0xffffff, 1.35));
-  const sun = new T.DirectionalLight(0xffffff, 1.9);
-  sun.position.set(4, 8, 6);
-  scene.add(sun);
-  const ray = new T.Raycaster();
-  const dummy = new T.Object3D();
-  const ramp = RAMP.map(c => new T.Color(c));
-  const zero = new T.Color("#2a3140"), white = new T.Color("#ffffff");
-  const colour = k => {
-    if (k <= 0) return zero;
-    const x = Math.min(1, k) * (ramp.length - 1), i = Math.min(ramp.length - 2, Math.floor(x));
-    return ramp[i].clone().lerp(ramp[i + 1], x - i);
-  };
 
-  const spot = c => [c.col - (model.cols - 1) / 2, c.row - (model.rows - 1) / 2];
   const tall = v => (v > 0 ? 0.14 + (v / max) * HEIGHT : 0.05);
-
-  function build() {
-    if (!mesh) return;
-    model.cells.forEach((c, i) => {
-      const delay = (c.col / Math.max(1, model.cols)) * 0.5;
-      const k = Math.min(1, Math.max(0, progress * 1.5 - delay)), ease = 1 - Math.pow(1 - k, 3);
-      const [x, z] = spot(c);
-      dummy.position.set(x, 0, z);
-      dummy.scale.set(1, Math.max(0.03, tall(c.v) * ease), 1);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(i, dummy.matrix);
-    });
-    mesh.instanceMatrix.needsUpdate = true;
-    mesh.computeBoundingSphere();
-    mesh.computeBoundingBox();
-  }
-
-  function paint() {
-    if (!mesh) return;
-    model.cells.forEach((c, i) => {
-      const base = colour(c.v / max);
-      mesh.setColorAt(i, i === selected ? white : i === hovered ? base.clone().lerp(white, 0.35) : base);
-    });
-    mesh.instanceColor.needsUpdate = true;
-  }
-
-  function remove(object) {
-    if (!object) return;
-    scene.remove(object);
-    object.geometry.dispose();
-    object.material.dispose();
-    object.dispose?.();
-  }
 
   function setData(next) {
     model = next;
-    remove(mesh); remove(floor); remove(lines);
-    mesh = floor = lines = null;
-    selected = hovered = -1;
-    labelBox.replaceChildren();
-    if (!model.cells.length) { stage.invalidate(); return; }
+    selected = hovered = peak = -1;
     max = Math.max(1, ...model.cells.map(c => c.v || 0));
-    peak = model.cells.reduce((best, c, i) => ((c.v || 0) > (model.cells[best].v || 0) ? i : best), 0);
-    const box = new T.BoxGeometry(0.74, 1, 0.74);
-    box.translate(0, 0.5, 0);
-    mesh = new T.InstancedMesh(box, new T.MeshLambertMaterial({ color: 0xffffff }), model.cells.length);
-    scene.add(mesh);
-    floor = new T.Mesh(new T.PlaneGeometry(model.cols + 0.5, model.rows + 0.5),
-      new T.MeshBasicMaterial({ color: 0x8fb4e8, transparent: true, opacity: 0.06, depthWrite: false }));
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.01;
-    scene.add(floor);
-    const w = (model.cols + 0.5) / 2, d = (model.rows + 0.5) / 2;
-    const edge = [-w, 0, -d, w, 0, -d, w, 0, -d, w, 0, d, w, 0, d, -w, 0, d, -w, 0, d, -w, 0, -d];
-    const geo = new T.BufferGeometry();
-    geo.setAttribute("position", new T.Float32BufferAttribute(edge, 3));
-    lines = new T.LineSegments(geo, new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.18 }));
-    scene.add(lines);
+    model.cells.forEach((c, i) => { if (c.v > 0 && (peak < 0 || c.v > model.cells[peak].v)) peak = i; });
+    towers = model.cells.map((c, i) => ({
+      i, x: c.col - (model.cols - 1) / 2, z: c.row - (model.rows - 1) / 2, wait: (c.col / Math.max(1, model.cols)) * 0.5, d: 0,
+      level: c.v > 0 ? Math.round((c.v / max) * LEVELS) : -1, sideX: false, sideZ: false,
+      low: new Float32Array(6), top: new Float32Array(8),        // its corners on the canvas
+    }));
     progress = reducedMotion() ? 1 : 0;
-    build();
-    paint();
+    grow();
+    stage.wake();
+  }
+
+  /** Towers as tall as the place allows without looking at them from further away. */
+  function grow() {
+    if (!model || !stage.width) return;
+    const far = [3.4, 4, 4.7, 5.5, 6.4].map(high => { HEIGHT = high; fit(); return view.far; });
+    HEIGHT = [3.4, 4, 4.7, 5.5, 6.4][far.findLastIndex?.(f => f <= far[0] * 1.02) ?? 0];
     fit();
   }
 
-  /** Back the camera off until the whole model fits, whatever the angle and screen. */
+  /** Back off until the whole model fits, whatever the angle and the screen. */
   function fit() {
     if (!model || !stage.width) return;
     const hx = model.cols / 2 + 0.9, hz = model.rows / 2 + 0.9;
-    const corners = [];
-    for (const x of [-hx, hx]) for (const y of [0, HEIGHT + 0.5]) for (const z of [-hz, hz]) corners.push(new T.Vector3(x, y, z));
-    const target = new T.Vector3(0, HEIGHT * 0.22, 0);
-    let distance = 30;
-    const place = () => {
-      camera.position.set(Math.cos(view.el) * Math.sin(view.az) * distance, Math.sin(view.el) * distance, Math.cos(view.el) * Math.cos(view.az) * distance).add(target);
-      camera.lookAt(target);
-      camera.updateMatrixWorld();
-    };
+    let far = 30;
     for (let i = 0; i < 4; i++) {
-      place();
+      cam.aim(view.az, view.el, far, LOOK * (HEIGHT / 3.4));
       let extent = 0.01;
-      for (const c of corners) { const p = c.clone().project(camera); extent = Math.max(extent, Math.abs(p.x) / 0.94, Math.abs(p.y) / 0.88); }
-      distance *= extent;
+      for (const x of [-hx, hx]) for (const y of [0, HEIGHT + 0.5]) for (const z of [-hz, hz]) {
+        cam.at(x, y, z);
+        extent = Math.max(extent, Math.abs(cam.X - cam.midX) / (cam.midX * 0.94), Math.abs(cam.Y - cam.midY) / (cam.midY * 0.88));
+      }
+      far *= extent;
     }
-    place();
-    stage.invalidate();
+    view.far = far;
   }
 
-  function labels() {
-    if (!model || !mesh) return;
-    const list = [], front = Math.cos(view.az) >= 0 ? 1 : -1, side = Math.sin(view.az) >= 0 ? 1 : -1;
-    const add = (key, text, x, y, z, cls) => {
-      const p = stage.project(new T.Vector3(x, y, z));
-      list.push({ key, text, x: p.x, y: p.y, cls });
-    };
-    for (const i of new Set([selected, peak])) {
-      if (i < 0 || !model.cells[i].v) continue;
-      const c = model.cells[i], [x, z] = spot(c);
-      add("v" + i, compact(c.v), x, tall(c.v) + 0.45, z, i === selected ? "val selected" : "val");
-    }
-    for (const l of model.rowLabels) add("r" + l.row, l.text, side * (model.cols / 2 + 0.75), 0, l.row - (model.rows - 1) / 2, "row");
-    for (const l of model.colLabels) add("c" + l.col, l.text, l.col - (model.cols - 1) / 2, 0, front * (model.rows / 2 + 0.75), "col");
-    const existing = new Map([...labelBox.children].map(n => [n.dataset.key, n]));
-    const placed = [];
-    for (const it of list) {
-      let node = existing.get(it.key);
-      if (!node) { node = h("span", { dataset: { key: it.key } }); labelBox.append(node); }
-      existing.delete(it.key);
-      if (node.textContent !== it.text) node.textContent = it.text;
-      node.className = "sky-label " + it.cls;
-      const w = it.text.length * 6.5 + 8;
-      const clash = placed.some(p => Math.abs(p.x - it.x) < (p.w + w) / 2 && Math.abs(p.y - it.y) < 14);
-      node.hidden = clash;
-      if (!clash) placed.push({ x: it.x, y: it.y, w });
-      node.style.transform = `translate(-50%, -50%) translate(${it.x.toFixed(1)}px, ${it.y.toFixed(1)}px)`;
-    }
-    for (const node of existing.values()) node.remove();
-  }
-
-  function onFrame(t, dt) {
+  function draw(ctx, t, dt) {
     let moving = false;
-    if (model && mesh && progress < 1) { progress = Math.min(1, progress + dt / 0.9); build(); moving = true; }
-    if (Math.abs(view.vel) > 0.03 && !reducedMotion() && !stage.surface.classList.contains("dragging")) {
+    if (progress < 1) { progress = Math.min(1, progress + dt / 0.9); moving = true; }
+    if (Math.abs(view.vel) > 0.03 && !reducedMotion() && !stage.held) {
       view.az += view.vel * dt;
       view.vel *= Math.pow(0.03, dt);
       fit();
       moving = true;
     }
-    labels();
+    if (!model?.cells.length) return false;
+    cam.aim(view.az, view.el, view.far, LOOK * (HEIGHT / 3.4));
+    floor(ctx);
+    const eyeX = cam.sinA * cam.cosE * view.far, eyeZ = cam.cosA * cam.cosE * view.far;
+    // the light turns with you: the face on your left is the bright one
+    const light = angle => 0.66 + 0.25 * Math.max(0, Math.cos(angle - view.az + 0.5));
+    const lightX = light(eyeX > 0 ? Math.PI / 2 : -Math.PI / 2), lightZ = light(eyeZ > 0 ? 0 : Math.PI);
+    for (const w of towers) w.d = Math.hypot(w.x - eyeX, w.z - eyeZ);
+    for (const w of [...towers].sort((a, b) => b.d - a.d)) tower(ctx, w, eyeX, eyeZ, lightX, lightZ);
+    labels(ctx);
     return moving;
   }
 
+  function floor(ctx) {
+    const w = (model.cols + 0.5) / 2, d = (model.rows + 0.5) / 2;
+    ctx.beginPath();
+    for (const [x, z] of [[-w, -d], [w, -d], [w, d], [-w, d]]) { cam.at(x, 0, z); ctx.lineTo(cam.X, cam.Y); }
+    ctx.closePath();
+    ctx.fillStyle = "rgba(143,180,232,.07)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.2)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  /** The two sides turned to you, then the roof. Corners: 0 and 2 are the ends, 1 the edge between the sides, 3 behind. */
+  function tower(ctx, w, eyeX, eyeZ, lightX, lightZ) {
+    const k = clamp(progress * 1.5 - w.wait, 0, 1), y = Math.max(0.03, tall(model.cells[w.i].v || 0) * (1 - Math.pow(1 - k, 3)));
+    const nearX = eyeX > w.x ? HALF : -HALF, nearZ = eyeZ > w.z ? HALF : -HALF, { low, top } = w;
+    w.sideX = Math.abs(eyeX - w.x) > HALF; w.sideZ = Math.abs(eyeZ - w.z) > HALF;
+    const at = [w.x + nearX, w.z - nearZ, w.x + nearX, w.z + nearZ, w.x - nearX, w.z + nearZ, w.x - nearX, w.z - nearZ];
+    for (let n = 0; n < 8; n += 2) {
+      cam.at(at[n], y, at[n + 1]); top[n] = cam.X; top[n + 1] = cam.Y;
+      if (n < 6) { cam.at(at[n], 0, at[n + 1]); low[n] = cam.X; low[n + 1] = cam.Y; }
+    }
+    const base = w.i === selected ? WHITE : w.level < 0 ? NOTHING : (w.i === hovered ? pointed : levels)[w.level];
+    const over = low[4] > low[2] ? 0.5 : -0.5;               // each face goes half a point under the next: no hairline
+    if (w.sideX) {
+      ctx.fillStyle = lit(base, lightX);
+      ctx.beginPath();
+      ctx.moveTo(low[0], low[1]); ctx.lineTo(low[2] + over, low[3]); ctx.lineTo(top[2] + over, top[3] - 0.5); ctx.lineTo(top[0], top[1] - 0.5);
+      ctx.fill();
+    }
+    if (w.sideZ) {
+      ctx.fillStyle = lit(base, lightZ);
+      ctx.beginPath();
+      ctx.moveTo(low[2], low[3]); ctx.lineTo(low[4], low[5]); ctx.lineTo(top[4], top[5] - 0.5); ctx.lineTo(top[2], top[3] - 0.5);
+      ctx.fill();
+    }
+    ctx.fillStyle = lit(base, 1.06);
+    ctx.beginPath();
+    ctx.moveTo(top[0], top[1]); ctx.lineTo(top[2], top[3]); ctx.lineTo(top[4], top[5]); ctx.lineTo(top[6], top[7]);
+    ctx.fill();
+  }
+
+  function labels(ctx) {
+    const FONT = 'px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', placed = [];
+    const front = Math.cos(view.az) >= 0 ? 1 : -1, side = Math.sin(view.az) >= 0 ? 1 : -1;
+    const write = (text, X, Y, paint) => {
+      const w = text.length * 6.5 + 8;
+      if (placed.some(p => Math.abs(p.X - X) < (p.w + w) / 2 && Math.abs(p.Y - Y) < 14)) return;
+      placed.push({ X, Y, w });
+      paint(X, Y, w);
+    };
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    ctx.font = "700 12" + FONT;
+    for (const i of new Set([selected, peak])) {
+      if (i < 0 || !model.cells[i].v) continue;
+      const text = compact(model.cells[i].v), { top } = towers[i];
+      write(text, (top[0] + top[4]) / 2, Math.min(top[1], top[3], top[5], top[7]) - 11, (X, Y) => {      // just above the roof
+        ctx.strokeStyle = "rgba(9,12,18,.6)";
+        ctx.lineWidth = i === selected ? 7 : 3;
+        ctx.strokeText(text, X, Y);
+        ctx.fillStyle = "#f4f5f7";
+        ctx.fillText(text, X, Y);
+      });
+    }
+    ctx.font = "11" + FONT;
+    ctx.fillStyle = "#9aa2b0";
+    const onFloor = (text, x, z) => { cam.at(x, 0, z); write(text, cam.X, cam.Y, (X, Y) => ctx.fillText(text, X, Y)); };
+    for (const l of model.rowLabels) onFloor(l.text, side * (model.cols / 2 + 0.75), l.row - (model.rows - 1) / 2);
+    for (const l of model.colLabels) onFloor(l.text, l.col - (model.cols - 1) / 2, front * (model.rows / 2 + 0.75));
+  }
+
+  /* ---------- choosing a tower ---------- */
+  function inside(p, ...c) {
+    let sign = 0;
+    for (let n = 0; n < c.length; n += 2) {
+      const m = (n + 2) % c.length, cross = (c[m] - c[n]) * (p.y - c[n + 1]) - (c[m + 1] - c[n + 1]) * (p.x - c[n]);
+      if (cross * sign < 0) return false;
+      if (cross) sign = cross;
+    }
+    return true;
+  }
+  /** The nearest tower under this point, or -1. */
   function pick(p) {
-    if (!mesh) return -1;
-    ray.setFromCamera(new T.Vector2(p.x, p.y), camera);
-    const hit = ray.intersectObject(mesh, false)[0];
-    return hit ? hit.instanceId : -1;
+    for (const w of [...towers].sort((a, b) => a.d - b.d)) {
+      const { low: l, top: t } = w;
+      if (inside(p, ...t) || (w.sideX && inside(p, l[0], l[1], l[2], l[3], t[2], t[3], t[0], t[1]))
+        || (w.sideZ && inside(p, l[2], l[3], l[4], l[5], t[4], t[5], t[2], t[3]))) return w.i;
+    }
+    return -1;
   }
   function choose(i) {
     selected = i;
-    paint();
     stage.invalidate();
     onSelect(model.cells[i]);
   }
 
-  // keyboard: arrows walk the towers
   host.tabIndex = 0;
   host.addEventListener("keydown", e => {
     const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
@@ -243,5 +220,5 @@ function gl(T, host, onSelect) {
     }
   });
 
-  return { mode: "webgl", setData, setActive: v => stage.setActive(v) };
+  return { setData, setActive: stage.setActive };
 }

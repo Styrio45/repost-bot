@@ -3,11 +3,11 @@ const { chromium, devices } = require('playwright');
 const out = process.env.OUT || __dirname, base = 'http://127.0.0.1:8123/status.html';
 const WV = 'Mozilla/5.0 (Linux; Android 14; Pixel 7; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0 Mobile Safari/537.36';
 (async () => {
-  const browser = await chromium.launch(); let bad = 0;
+  let bad = 0;
   const views = { phone: { ...devices['Pixel 7'], deviceScaleFactor: 1.5 }, small: { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }, app: { ...devices['Pixel 7'], deviceScaleFactor: 1, userAgent: WV }, computer: { viewport: { width: 1366, height: 900 } } };
   await Promise.all(Object.entries(views).filter(([n]) => new RegExp(process.argv[2] || '.').test(n)).map(async ([name, view]) => {
     const check = (what, ok, d = '') => { if (!ok) bad++; console.log(ok ? 'PASS' : 'FAIL', name + ': ' + what, ok ? '' : JSON.stringify(d)); };
-    const ctx = await browser.newContext({ ...view, locale: 'fr-FR', timezoneId: 'Europe/Paris', serviceWorkers: 'block' });
+    const browser = await chromium.launch(), ctx = await browser.newContext({ ...view, locale: 'fr-FR', timezoneId: 'Europe/Paris', serviceWorkers: 'block' });
     const p = await ctx.newPage(), errors = []; p.setDefaultTimeout(6000); let gone = false, snap = { setup: {}, accounts: [{ id: 'anime', title: 'Animé', icon: 'star', name: '' }, { id: 'foot', title: 'Football', icon: 'ball', name: '' }] };
     p.on('pageerror', e => errors.push(e.message));
     p.on('console', m => { if (m.type() === 'error' && !/api\.github\.com|403|429|404|ERR_|Failed to load/.test(m.text() + m.location().url)) errors.push(m.text()); });
@@ -139,5 +139,5 @@ const WV = 'Mozilla/5.0 (Linux; Android 14; Pixel 7; wv) AppleWebKit/537.36 (KHT
     check('no error', !errors.length, errors);
     await ctx.close();
   }));
-  await browser.close(); process.exit(bad ? 1 : 0);
+  process.exit(bad ? 1 : 0);
 })();

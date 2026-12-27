@@ -50,10 +50,11 @@ case ${1:-bot} in
     D=$(since $FOUR data docs/data); (cd "$D" && offline "$PY" "$T/screens/next_queue.py" docs) || exit 1
     python3 -m http.server 8123 --bind 127.0.0.1 --directory "$D/docs" > /dev/null 2>&1 & WEB=$!; sleep 1; export DOCS=$D/docs
     js() { local name=$1 s=$SECONDS; shift; timeout 110 node "$T/screens/$1" "${@:2}" > "$R/$name" 2>&1; echo "exit $?" >> "$R/$name"; sed -i "\$i $((SECONDS - s)) s" "$R/$name"; }
-    (js "two spaces: phones" snapchat.js '^(phone|small)$'; js "3D and tabs" tabs.js) & A=$!              # three at a time: more would be too slow
+    (js "two spaces: phones" snapchat.js '^(phone|small)$'; js "3D and tabs" tabs.js; js "3D at rest" calm.js) & A=$!              # three at a time: more would be too slow
     (js "two spaces: app, computer" snapchat.js '^(app|computer)$'; js "3D and touch" touch.js) & B=$!
     (js "challenge" challenge.js; js "modes: app" modes.js '^app31'; js "modes: others" modes.js '^(web|app20|app30)'
-     js "waiting list tile" tile.js; js "player: foot" reels.js foot; js "player: anime" reels.js anime) & C=$!
+     js "waiting list tile" tile.js; js "player: foot" reels.js foot; js "player: anime" reels.js anime; js "slow network" slow.js) & C=$!
+    go "offline copy" "$PWD" "$PY" "$T/offline_test.py"
     wait $A $B $C; kill $WEB ;;
 esac
 wait

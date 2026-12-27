@@ -18,6 +18,7 @@ const METRICS = [
   { k: "saves", label: "Enregistrements", unit: "enregistrements" },
   { k: "followers", label: "Abonnés", unit: "abonnés", historyOnly: true },
 ];
+const small = matchMedia("(max-width: 699px)");
 const UNIT_TEXT = { day: "jour par jour", week: "semaine par semaine", month: "mois par mois" };
 const STYLE_FR = { meme: "Memes / parodies", edit: "Edits / cinématiques", lore: "Lore", animation: "Animations", other: "Autres" };
 
@@ -360,7 +361,7 @@ export function createStats(root, { kind }) {
     const days = daysBetween(R.from, R.to) + 1, history = covers(S, k, R.from);
     const value = (a, b) => bucketValue(S, k, { from: a, to: b }, history) ?? 0;
     const weekday = key => (keyDate(key).getUTCDay() + 6) % 7;
-    const narrow = innerWidth < 700;
+    const narrow = small.matches;
     const note = history ? `${m.gain} par le compte.` : `${m.label} des ${words}, à leur date de publication.`;
     if (days <= 10) {
       const cells = Array.from({ length: days }, (_, i) => { const d = addDays(R.from, i); return { col: i, row: 0, v: value(d, d), from: d, to: d, title: fmtKeyLong(d), short: fmtKey(d) }; });
@@ -599,7 +600,7 @@ export function createStats(root, { kind }) {
       return;
     }
     if (!active) return;
-    const key = [S.asOf?.getTime(), S.posts.length, S.history.length, period, metric, skyMode, innerWidth < 700].join("|");
+    const key = [S.asOf?.getTime(), S.posts.length, S.history.length, period, metric, skyMode, small.matches].join("|");
     if (!force && key === lastRender) return;
     lastRender = key;
     renderFilters();

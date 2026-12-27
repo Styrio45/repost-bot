@@ -17,6 +17,9 @@ données ne changent pas. Buffer, TikTok et Snapchat sont imités, et l'horloge 
 Deux jours servent de point de départ : le 22/12/2026 (21 clips prêts, 3 par jour, début de la publication
 automatique) et le 26/12/2026 (la veille du passage à 4 par jour).
 
+Après un changement dans `docs/` : `python3 tests/offline_test.py fix` donne un nouveau numéro à la copie de
+l'application que le téléphone garde (`docs/sw.js`). Sans lui, `screens` échoue.
+
 Autres outils, à lancer dans une copie du projet :
 
 - `tests/when.py 13,16,20,22 60` : quand chaque clip de la liste d'attente sortira, avec les vraies règles.

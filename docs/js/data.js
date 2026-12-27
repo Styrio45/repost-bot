@@ -169,8 +169,18 @@ export function accountReading() {
 }
 
 /* ---------- data files (same site) ---------- */
-const signatures = {};
+const signatures = {}, PATIENCE = 1500;
+/** The network is slow: what was read the last time is shown while we wait. */
+async function lastTime(name, url, norm) {
+  await new Promise(r => setTimeout(r, PATIENCE));
+  try {
+    const kept = data[name] === undefined && await caches.match(new URL(url, location.href).href);
+    const value = kept && norm(await kept.json());
+    if (value && data[name] === undefined) { data[name] = value; emit(name); }
+  } catch { /* nothing kept, or no cache in this browser */ }
+}
 async function loadFile(name, url, norm) {
+  if (data[name] === undefined) lastTime(name, url, norm);
   try {
     const r = await fetch(url, { cache: "no-cache" });
     if (!r.ok) throw new Error("HTTP " + r.status);

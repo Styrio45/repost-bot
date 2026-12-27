@@ -3,17 +3,26 @@ import { h, s, compact, fmt, pctText, reducedMotion } from "./util.js";
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
+/* New charts wait for each other: every width is read first, then they are all drawn. Reading one after drawing
+   another would make the phone lay out the whole page again for each of them. */
+const fresh = new Map();
+function drawFresh() {
+  const all = [...fresh].map(([host, run]) => [run, host.clientWidth]);
+  fresh.clear();
+  for (const [run, width] of all) run(width);
+}
 /** Redraw when the width changes (also when a hidden tab becomes visible). */
 function responsive(host, draw) {
   host.chartObserver?.disconnect();
   let width = 0;
-  const run = () => {
-    const w = Math.round(host.clientWidth);
+  const run = wide => {
+    const w = Math.round(wide);
     if (w > 0 && w !== width) { const first = !width; width = w; draw(w, first); }
   };
-  host.chartObserver = new ResizeObserver(run);
+  host.chartObserver = new ResizeObserver(() => run(host.clientWidth));
   host.chartObserver.observe(host);
-  run();
+  if (!fresh.size) queueMicrotask(drawFresh);
+  fresh.set(host, run);
 }
 
 export function ticks(lo, hi, count = 4) {

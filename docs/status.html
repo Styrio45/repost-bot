@@ -17,6 +17,25 @@
 <link rel="modulepreload" href="js/util.js">
 <link rel="modulepreload" href="js/data.js">
 <link rel="modulepreload" href="js/clips.js">
+<link rel="modulepreload" href="js/publish.js">
+<link rel="modulepreload" href="js/orbit.js">
+<link rel="modulepreload" href="js/stage.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/slots.js">
+<link rel="modulepreload" href="js/icons.js">
+<link rel="modulepreload" href="js/sheet.js">
+<link rel="modulepreload" href="js/steps.js">
+<link rel="modulepreload" href="js/stats.js">
+<link rel="modulepreload" href="js/bot.js">
+<link rel="modulepreload" href="js/snap.js">
+<script>
+  // A slow network in the middle of an update: an old file among the new ones, and nothing starts. Once more, they are all here.
+  addEventListener("error", function (e) {
+    if (document.documentElement.classList.contains("booted") || !(e.target === window || e.target.tagName === "SCRIPT")) return;
+    try { if (sessionStorage.getItem("astra.again")) return; sessionStorage.setItem("astra.again", "1"); } catch (x) { return; }
+    setTimeout(function () { location.reload(); }, 1500);
+  }, true);
+</script>
 <script type="module" src="js/main.js"></script>
 </head>
 <body>

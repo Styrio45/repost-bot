@@ -18,17 +18,33 @@ export const plural = (n, one, many) => `${fmt(n)} ${Math.abs(n) >= 2 ? many : o
 /* ---------- Paris time ---------- */
 const partsFmt = new Intl.DateTimeFormat("en-CA", {
   timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit",
-  hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", weekday: "short",
+  hour: "2-digit", minute: "2-digit", hourCycle: "h23",
 });
-const WEEKDAY = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+/** How far ahead of UTC Paris is (ms). Asking the calendar is slow: once a month, or once an hour in the months it changes. */
+const ahead = new Map();
+function offset(ms) {
+  const at = new Date(ms), month = at.getUTCFullYear() * 12 + at.getUTCMonth(), hour = Math.floor(ms / 36e5);
+  const ask = t => {
+    const p = {};
+    for (const x of partsFmt.formatToParts(t)) p[x.type] = +x.value;
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute) - t;
+  };
+  if (!ahead.has(month)) {
+    const first = ask(Date.UTC(0, month)), last = ask(Date.UTC(0, month + 1) - 36e5);
+    ahead.set(month, first === last ? first : null);
+  }
+  const all = ahead.get(month);
+  if (all != null) return all;
+  if (!ahead.has("h" + hour)) ahead.set("h" + hour, ask(hour * 36e5));
+  return ahead.get("h" + hour);
+}
 
 /** Calendar parts of a Date as seen in Paris. wd: 0 = Monday. */
 export function paris(date) {
-  const p = {};
-  for (const x of partsFmt.formatToParts(date)) p[x.type] = x.value;
+  const p = new Date(+date + offset(+date));
   return {
-    y: +p.year, m: +p.month, d: +p.day, h: +p.hour % 24, min: +p.minute, s: +p.second,
-    wd: WEEKDAY[p.weekday], key: `${p.year}-${p.month}-${p.day}`,
+    y: p.getUTCFullYear(), m: p.getUTCMonth() + 1, d: p.getUTCDate(), h: p.getUTCHours(), min: p.getUTCMinutes(), s: p.getUTCSeconds(),
+    wd: (p.getUTCDay() + 6) % 7, key: p.toISOString().slice(0, 10),
   };
 }
 

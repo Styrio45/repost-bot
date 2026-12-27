@@ -372,6 +372,7 @@ export function createPublish() {
     if (target && ["scheduled", "auto"].includes(target.status) && target.at <= now) return render();
     tickHero(now);
     renderAccountStrip();
+    orbit.tick(now);
   }
 
   return {
