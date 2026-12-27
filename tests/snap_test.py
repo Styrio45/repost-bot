@@ -259,6 +259,20 @@ snap.main("link"); ok("said twice: noted once", len(items("anime")) == 1); snap.
 for title in ("postée anime c99", "postée cars c1", "postée anime", "postée anime ../x"):
     before = snap.FILE.read_text(); os.environ["TITLE"] = "Relier Snapchat : " + title; said, fine = snap.main("link"); ok("not a video that waits: " + title, said.startswith("Pas encore") and fine and snap.FILE.read_text() == before, said)
 reset([("anime", "anime.zone")]); reserve(anime=[quizz(k) for k in range(1, 9)]); W.reject.clear(); W.fail = [("POST .*/media$", 500)] * 4; snap.main("publish"); ok("an upload that fails: tried again at the next run, at its time", len(W.posts) == 0 and items("anime")[0]["state"] == "ready", items("anime")); snap.main("publish"); ok("and nothing is skipped", sent_() == [("04 13:00", "1"), ("04 16:00", "2"), ("04 22:00", "3")], sent_())
+# --- 6d. by hand: Snapchat has not opened the accounts, the phone gets the videos of the day ahead
+def named(**names): d = snap.load(CFG); [a.update(name=names.get(a["id"], "")) for a in d["accounts"]]; snap.save(d)
+hand = lambda who="anime": [(paris(datetime.fromisoformat(i["at"])), i["id"], i["state"]) for i in items(who)]
+CFG["snapchat"]["by_hand"] = True; reset(); os.environ["SNAP_KEYS"] = ""; named(anime="anime.zone", foot="foot.zone"); ten = [quizz(k) for k in range(1, 11)]
+reserve(anime=[theirs(30, "Dd")] + ten, foot=[quizz(50), quizz(51)]); snap.main("publish")
+ok("by hand: the three places of the day ahead", hand() == [("04 13:00", "c1", "hand"), ("04 16:00", "c2", "hand"), ("04 22:00", "c3", "hand")], hand()); ok("by hand: the other account too", [x[1] for x in hand("foot")] == ["c50", "c51"], hand("foot"))
+ok("by hand: the phone reads the time as a number", all(i["ts"] == datetime.fromisoformat(i["at"]).timestamp() for i in items("anime"))); ok("by hand: Snapchat hears nothing, nothing is wrong", not W.log and "problem" not in state()["setup"] and "stopped" not in state())
+was = snap.FILE.read_text(); NOW[0] += timedelta(minutes=30); snap.main("publish"); ok("by hand: a second run changes nothing", snap.FILE.read_text() == was)
+NOW[0] = day(13); snap.main("publish"); ok("by hand: the next place, a day ahead", hand()[3:] == [("05 13:00", "c4", "hand")], hand()); reserve(anime=ten[4:], foot=[])
+os.environ["TITLE"] = "Relier Snapchat : postée anime c2"; said, fine = snap.main("link"); ok("by hand: you say it is published", fine and "C'est noté" in said and hand()[1][2] == "posted", (said, hand()))
+NOW[0] = day(13, 2); snap.main("publish"); ok("by hand: two days after its time a video leaves the phone, and never comes back", [x[1] for x in hand()] == ["c2", "c3", "c4", "c5", "c6", "c7"], hand())
+os.environ["SNAP_KEYS"] = APP + "\n" + SECRET; assert "est relié" in linked("anime", "anime.zone"); snap.main("publish"); ok("linked: what your phone has is not sent as well", sent_() == [] and "c7" in [x[1] for x in hand()], (sent_(), hand()))
+NOW[0] = day(20, 2); snap.main("publish"); ok("linked: the free places go out by themselves", sent_() == [("07 16:00", "8")], sent_())
+reset(); named(anime="", foot="foot.zone"); reserve(anime=ten, foot=ten); snap.main("publish"); ok("by hand: not on an account without a name", not hand() and len(hand("foot")) == 3); CFG["snapchat"]["by_hand"] = False; reset(); named(foot="foot.zone"); snap.main("publish"); ok("by hand can be turned off", not hand("foot"))
 CFG["snapchat"].pop("times"); snap.STOCK.unlink()
 # --- 7. descriptions
 for title, who, tags in (("Gojo vs Sukuna", "editor", ["anime", "#JJK", "jjk", "gojo"]), ("🔥" * 200, "x", ["a"]), ("a" * 300, "someone_with_a_long_name", ["tag"] * 50), ("", "", ["x", "", "#"]), ("Titre  avec\nlignes", "", [f"motclef{k}" for k in range(60)])):

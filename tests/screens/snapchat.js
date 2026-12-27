@@ -15,7 +15,7 @@ const WV = 'Mozilla/5.0 (Linux; Android 14; Pixel 7; wv) AppleWebKit/537.36 (KHT
     let stock = null; await p.route('**/data/snapstock.json*', r => stock ? r.fulfill({ contentType: 'application/json', body: JSON.stringify(stock) }) : r.fulfill({ status: 404, body: '' }));
     const went = []; await ctx.route('https://www.tiktok.com/**', r => { went.push(r.request().url()); return r.abort(); });
     await p.route('**/data/snap.json*', r => gone ? r.fulfill({ status: 404, body: '' }) : snap ? r.fulfill({ contentType: 'application/json', body: JSON.stringify(snap) }) : r.continue());
-    if (name === 'app') await p.addInitScript(() => { window.AstraNative = { info: () => JSON.stringify({ version: 4, updates: true, update: 0, notifications: true, tiktok: true, synced: Date.now(), items: {} }) }; });
+    if (name === 'app') await p.addInitScript(() => { const kept = k => JSON.parse(sessionStorage[k] || 'null'); window.AstraNative = { info: () => JSON.stringify({ version: 4, updates: true, update: 0, notifications: true, tiktok: true, synced: 1, items: {}, ...kept('info') }), publish: id => { sessionStorage.published = JSON.stringify([...kept('published') || [], id]); } }; });
     const state = () => p.evaluate(() => ({
       tab: document.documentElement.dataset.tab, hash: location.hash, space: [...document.querySelectorAll('.spaces button[aria-pressed=true]')].map(b => b.dataset.space).join(),
       nav: [...document.querySelectorAll('.tabs button')].filter(b => b.offsetParent || getComputedStyle(b).display !== 'none' && !b.hidden).map(b => b.dataset.tab).join(),
@@ -114,7 +114,7 @@ const WV = 'Mozilla/5.0 (Linux; Android 14; Pixel 7; wv) AppleWebKit/537.36 (KHT
     stock = { accounts: { anime: ['q1', 'q2', 'q3'].map(i => vid('anime-' + i)).concat(vid('anime-r1', 'ooomin'), vid('anime-r2', 'fyemaj'), vid('anime-r3', 'ooomin'), { id: '../x', video: 'javascript:1' }), foot: 5, cars: [] } };
     const acc = more => [{ id: 'anime', title: 'Animé', icon: 'star', name: 'anime.zone', creators: [], ...more }, { id: 'foot', title: 'Football', icon: 'ball', name: 'foot.zone' }];
     a = await go({ pro: true, app: true, given: true, asked: true }, {}, acc({})); s = await state(); const reels = () => p.locator('#panel-anime .reels li').allInnerTexts().then(x => x.map(y => y.replace(/\s+/g, ' ').trim()));
-    let r1 = await reels(); check('the videos that wait: two reposts, then a quiz', r1.map(x => /r\d|q\d/.exec(x)[0]).join() === 'r1,r2,q1,r3,q2,q3' && /Repost · @ooomin/.test(r1[0]) && /Quiz$/.test(r1[2]) && /<i>Titre<\/i>/.test(r1[0]) && /6 prêtes/.test(a) && /dès que Snapchat aura dit oui/.test(a) && /Snapchat réfléchit/.test(a) && s.wide <= 0, [r1, s, a.slice(0, 300)]);
+    let r1 = await reels(); check('the videos that wait: two reposts, then a quiz', r1.map(x => /r\d|q\d/.exec(x)[0]).join() === 'r1,r2,q1,r3,q2,q3' && /Repost · @ooomin/.test(r1[0]) && /Quiz$/.test(r1[2]) && /<i>Titre<\/i>/.test(r1[0]) && /6 prêtes/.test(a) && /ton téléphone te prévient et ouvre Snapchat/.test(a) && /Snapchat réfléchit/.test(a) && s.wide <= 0, [r1, s, a.slice(0, 300)]);
     await p.screenshot({ path: `${out}/${name}-reels.png` });
     await p.locator('#panel-anime .reels .thumb').nth(2).click(); await p.waitForTimeout(500); let d = await text('dialog[open]'); const la = n => p.locator('dialog[open] a', { hasText: n }).getAttribute('href');
     check('one opens: its text, and what you can do with it', /Titre<\/i> anime-q1 Quiz · pour @anime\.zone Texte anime-q1 #quiz Télécharger Copier le texte Je l'ai postée/.test(d) && (await la('Télécharger')) === 'http://127.0.0.1:8123/v/anime-q1.mp4' && new URL(await la("Je l'ai postée")).searchParams.get('title') === 'Relier Snapchat : postée anime anime-q1' && (await state()).wide <= 0, d);
@@ -126,6 +126,30 @@ const WV = 'Mozilla/5.0 (Linux; Android 14; Pixel 7; wv) AppleWebKit/537.36 (KHT
     check('those that went out are no longer in the row', r1.map(x => /r\d|q\d/.exec(x)[0]).join() === 'r3,q2,q3' && /3 prêtes/.test(a) && /Elles partent toutes seules/.test(a) && s.wide <= 0, [r1, s]);
     check('what became of them, the newest first', l1.length === 4 && /anime-r2 .*Repost · @fyemaj Programmée/.test(l1[0]) && /anime-q1 .*refusée par Snapchat Refusée/.test(l1[1]) && /anime-r1 .*4\s?321 vues/.test(l1[2]) && /Postée par toi/.test(l1[3]) && (await p.locator('#panel-anime .top-list a').first().getAttribute('href')) === 'https://www.snapchat.com/spotlight/W7', l1);
     await p.screenshot({ path: `${out}/${name}-sent.png`, fullPage: true }); stock = null;
+    // posted from your phone, as long as Snapchat has not said yes
+    const hand = (id, h) => ({ ...vid(id), state: 'hand', at: at_(h) }), day = items => go({ pro: true, app: true, given: true, asked: true }, {}, acc({ items: items.map(([id, h]) => hand(id, h)) }));
+    const card = p.locator('#panel-anime .snap-card').first(), lines = async () => (await card.locator('.top-list li').allInnerTexts()).map(x => x.replace(/\s+/g, ' ').trim()), inApp = name === 'app';
+    const phone = info => p.evaluate(i => sessionStorage.setItem('info', JSON.stringify(i)), info), asked = () => p.evaluate(() => JSON.parse(sessionStorage.published || '[]'));
+    if (inApp) await phone({ version: 5 });
+    stock = { accounts: { anime: ['q1', 'q2', 'q3'].map(i => vid('anime-' + i)) } }; a = await day([['anime-old', -60], ['anime-q0', -26], ['anime-q1', -2], ['anime-q2', 1]]); s = await state(); let c0 = await text('#panel-anime .snap-card >> nth=0');
+    check('to post by hand: the latest one that is due is on top', /Sur @anime\.zone À poster Maintenant/i.test(c0) && /anime-q1$/.test((await card.locator('h3').innerText()).trim()) && !/anime-old/.test(a) && /Depuis ton téléphone/.test(a) && s.wide <= 0, [c0, s]);
+    r1 = await reels(); check('...those are not in the row of the next ones', r1.length === 1 && /q3/.test(r1[0]) && /1 prête/.test(a) && !/Tes publications/.test(a), r1);
+    const l2 = await lines(); check('...the others below, the oldest first, with their time', l2.length === 2 && /anime-q0 .*· \d\d:\d\d/.test(l2[0]) && /anime-q2 .*· \d\d:\d\d/.test(l2[1]), l2);
+    await p.screenshot({ path: `${out}/${name}-hand${inApp ? '-old' : ''}.png` });
+    check(inApp ? 'an app that is not up to date: it says that it will come' : 'without the app: it says where to do it', (inApp ? /se met à jour toute seule/ : /Ouvre l'application sur ton téléphone/).test(c0) && !/Poster/.test(c0) && /Voir la vidéo/.test(c0), c0);
+    await card.locator('.btn.big').click(); await p.waitForTimeout(400); d = await text('dialog[open]');
+    check('...and the video opens, to download it with its text', /anime-q1 Quiz · pour @anime\.zone Texte anime-q1 #quiz Télécharger Copier le texte$/.test(d), d); await p.goBack(); await p.waitForTimeout(300);
+    if (inApp) {
+      await phone({ version: 6, items: { 'anime-q0': { state: 'handed' } } }); a = await day([['anime-q0', -26], ['anime-q1', -2], ['anime-q2', 1]]); c0 = await text('#panel-anime .snap-card >> nth=0');
+      check('the app opens Snapchat: one big button, and what is left to do there', /Vérifie que c'est le compte anime\.zone\. Choisis Spotlight, colle le texte \(déjà copié\) et envoie\. Poster sur Snapchat/.test(c0) && /anime-q0 Ouverte dans Snapchat Recommencer/.test(c0) && (await state()).wide <= 0, c0);
+      await p.screenshot({ path: `${out}/${name}-hand.png` });
+      await card.locator('.btn.big').click(); await card.locator('button', { hasText: 'Recommencer' }).click(); await card.locator('.top-list .btn', { hasText: 'Poster' }).click();
+      check('...each button gives its own video to the app', (await asked()).join() === 'anime-q1,anime-q0,anime-q2', await asked());
+      await phone({ version: 6, items: Object.fromEntries(['q0', 'q1', 'q2'].map(i => ['anime-' + i, { state: 'handed' }])) }); await p.evaluate(() => window.onAstra()); await p.waitForTimeout(300); c0 = await text('#panel-anime .snap-card >> nth=0');
+      check('...all opened: it says so at once', /Tout est posté Fait/.test(c0) && !/Poster|undefined|null/.test(c0) && (await lines()).length === 3, c0);
+      await p.screenshot({ path: `${out}/${name}-hand-done.png` }); await p.evaluate(() => sessionStorage.clear());
+    }
+    a = await day([['anime-q1', 20]]); c0 = await text('#panel-anime .snap-card >> nth=0'); check('the next one is for later: its day and time', /À poster (Aujourd'hui|Demain) · \d\d:\d\d/.test(c0) && !/undefined|null/.test(c0) && !(await lines()).length, c0); stock = null;
     const link = base.replace('status.html', 'snapchat.html'), see = async q => { await p.goto(link + q); await p.waitForTimeout(300); return [await text('main:not([hidden])'), await p.evaluate(() => [location.search, document.documentElement.scrollWidth - innerWidth, document.documentElement.lang])]; };
     let [t1, i1] = await see(''); check('the page for Snap: what the tool is, in English', /private tool/.test(t1) && /No scraping/.test(t1) && !/Dernière/.test(t1) && i1[1] <= 0 && i1[2] === 'en', [t1.slice(0, 200), i1]);
     await p.screenshot({ path: `${out}/${name}-about.png`, fullPage: true });

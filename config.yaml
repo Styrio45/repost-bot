@@ -59,6 +59,7 @@ snapchat:
     - {id: anime, title: "Animé", icon: star}
     - {id: foot, title: "Football", icon: ball}
   times: ["13:00", "16:00", "22:00"]   # three a day at most on each account
+  by_hand: true        # until an account is linked, your phone tells you when it is time and opens Snapchat with the video
   stock: 6             # videos kept ready for each account: two reposts for one quiz, quizzes alone while no creator said yes
   ahead_hours: 24      # Snapchat gets each video this long before its time and publishes it itself
   locale: en_US        # language and country of the descriptions

@@ -34,7 +34,10 @@ Notre propre outil, gratuit et sans intermédiaire : `bot/snap.py` donne les vid
 [API officielle](https://developers.snap.com/marketing-api/Public-Profile-API/GetStarted), et Snapchat les
 publie seul sur Spotlight à l'heure prévue. **À faire une fois** : déclarer l'outil dans un compte pro
 Snapchat, mettre ses deux clés dans le secret GitHub `SNAP_KEYS`, puis demander à Snapchat d'ouvrir
-l'accès (l'application montre ces étapes et prépare le message). Rien ne part avant leur accord.
+l'accès (l'application montre ces étapes et prépare le message).
+**En attendant leur accord** (`by_hand` dans `config.yaml`) : aux mêmes heures, l'application du téléphone te
+prévient. Un geste ouvre Snapchat avec la vidéo, le texte est déjà copié ; tu choisis Spotlight et tu envoies.
+Dès qu'un compte est relié, ses vidéos partent toutes seules.
 **La réserve** : le workflow « Snapchat videos » garde six vidéos prêtes par compte (`bot/snapstock.py`), et le
 workflow « Snapchat » en publie trois par jour au plus : deux reposts, puis un quiz.
 **Les reposts** : dès qu'un créateur a dit oui (bouton « Il a dit oui » de l'application), le bot reprend seul

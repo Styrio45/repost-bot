@@ -217,7 +217,7 @@ def make(cfg: dict, storage) -> bool:
 def clean(rel, d: dict, s: dict) -> None:
     """Deletes the videos nobody waits for any more; the small pictures stay as long as the app shows them."""
     items = [i for a in d["accounts"] for i in a["items"]]
-    wait = [i for l in s["accounts"].values() for i in l] + [i for i in items if i["state"] in ("ready", "given")]
+    wait = [i for l in s["accounts"].values() for i in l] + [i for i in items if i["state"] in ("ready", "given", "hand")]
     names = {f"{i['id']}.{ext}" for i in wait for ext in ("mp4", "jpg")} | {f"{i['id']}.jpg" for i in items}
     for name, asset in rel.assets().items():
         if name not in names:

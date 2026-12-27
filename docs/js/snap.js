@@ -3,9 +3,10 @@ import { h, $, fmt, fmtDayShort, fmtKeyLong, fmtTime, plural, toast, upperFirst 
 import { icon } from "./icons.js";
 import { data } from "./data.js";
 import { copyText } from "./clips.js";
+import { native } from "./native.js";
 import { openVideo } from "./sheet.js";
 import { copyButton, createSteps, giveKey, outLink, ticked } from "./steps.js";
-import { thumbnail } from "./ui.js";
+import { thumbnail, whenText } from "./ui.js";
 
 const TOOL = "Astra Publisher";
 const PAGE = "https://styrio45.github.io/repost-bot/snapchat.html";       // the redirect URI of our app: Snapchat wants exactly this one
@@ -112,12 +113,44 @@ function inOrder(wait, before) {
 
 const kindOf = v => (v.creator ? `Repost · @${v.creator}` : "Quiz");
 function play(a, v) {
+  const yours = v.state === "hand";                                      // already given to your phone: the bot never uses it again
   openVideo(v, pill("blue", "queue", "Prête"),
     h("p", { class: "meta" }, `${kindOf(v)} · pour @${a.name || a.title}`), h("p", { class: "caption-text" }, v.caption),
     h("div", { class: "setup-actions" }, outLink("Télécharger", v.video, "primary"), copyButton("Copier le texte", v.caption, "Texte copié"),
-      outLink("Je l'ai postée", tell(`postée ${a.id} ${v.id}`, "Le bot note que cette vidéo est publiée, et en prépare une autre."))),
-    h("p", { class: "note" }, (a.linked ? "Elle part toute seule." : "Elle partira toute seule après l'accord de Snapchat.")
-      + " Si tu la postes toi-même, dis-le au bot avec le dernier bouton : il ne la publiera pas une deuxième fois."));
+      yours ? null : outLink("Je l'ai postée", tell(`postée ${a.id} ${v.id}`, "Le bot note que cette vidéo est publiée, et en prépare une autre."))),
+    yours ? null : h("p", { class: "note" }, (a.linked ? "Elle part toute seule." : "Ton téléphone te la proposera à son tour.")
+      + " Si tu la postes toi-même avant, dis-le au bot avec le dernier bouton : il ne la donnera pas une deuxième fois."));
+}
+
+/* ---------- from your phone, as long as Snapchat has not opened its door to our tool ---------- */
+const OPENS = 6;                                                         // the version of the app that opens Snapchat with a video
+
+/** The videos to post yourself on this account: the one to post now on top, and what the app did with each. */
+function byHand(a, now = new Date()) {
+  const app = native.available ? native.info?.items : null;
+  const all = (a.items || []).filter(v => v.state === "hand" && now - v.at < 48 * 3600_000).sort((x, y) => x.at - y.at)
+    .map(v => ({ ...v, opened: ["handed", "done"].includes(app?.[v.id]?.state), when: whenText(v.at, now), due: v.at <= now }));
+  const left = all.filter(v => !v.opened), first = left.findLast(v => v.due) || left[0];
+  return { all, first, rest: all.filter(v => v !== first) };
+}
+
+function toPost({ a, first, rest, way }) {
+  const post = (v, label, cls) => (way === "app"
+    ? h("button", { type: "button", class: "btn " + cls, onclick: () => native.call("publish", v.id) }, label)
+    : h("button", { type: "button", class: "btn " + cls, onclick: () => play(a, v) }, "Voir la vidéo"));
+  return [
+    h("header", { class: "card-head" }, h("div", null, h("p", { class: "eyebrow" }, `Sur @${a.name}`), h("h2", null, first ? "À poster" : "Tout est posté")),
+      first ? pill(first.due ? "orange" : "blue", "clock", first.due ? "Maintenant" : first.when) : pill("green", "check", "Fait")),
+    first && h("div", { class: "hero-body" }, thumbnail(first, "hero-thumb", () => play(a, first)),
+      h("div", { class: "hero-info" }, h("h3", null, first.title),
+        way === "app" ? h("ol", { class: "todo" }, h("li", null, "Touche le bouton : Snapchat s'ouvre avec la vidéo."), h("li", null, "Vérifie que c'est le compte ", h("strong", null, a.name), "."),
+          h("li", null, "Choisis Spotlight, colle le texte (déjà copié) et envoie."))
+          : h("p", { class: "sub" }, way === "old" ? "L'application se met à jour toute seule. Ensuite, un bouton ouvrira Snapchat avec la vidéo."
+            : "Ouvre l'application sur ton téléphone : un bouton y ouvre Snapchat avec la vidéo."))),
+    first && post(first, "Poster sur Snapchat", "primary big"),
+    rest.length ? h("ol", { class: "top-list" }, rest.map(v => h("li", null,
+      h("div", { class: "top-main" }, h("p", null, v.title), h("p", { class: "sub" }, v.opened ? "Ouverte dans Snapchat" : v.when)),
+      v.opened ? h("button", { type: "button", class: "btn small ghost", onclick: () => (way === "app" ? native.call("publish", v.id) : play(a, v)) }, "Recommencer") : post(v, "Poster", "small")))) : null];
 }
 
 /** The videos that wait for this account. */
@@ -125,7 +158,7 @@ function next({ a, wait }) {
   return [
     h("header", { class: "card-head" }, h("div", null, h("p", { class: "eyebrow" }, "Fabriquées par le bot"), h("h2", null, "Tes prochaines vidéos")),
       pill("green", "check", plural(wait.length, "prête", "prêtes"))),
-    h("p", { class: "sub" }, (a.linked ? "Elles partent toutes seules, trois par jour." : "Elles partiront toutes seules, trois par jour, dès que Snapchat aura dit oui.")
+    h("p", { class: "sub" }, (a.linked ? "Elles partent toutes seules, trois par jour." : "Trois par jour : ton téléphone te prévient et ouvre Snapchat avec la vidéo.")
       + " Dès qu'une vidéo part, le bot en prépare une autre."),
     h("ul", { class: "reels" }, wait.map(v => h("li", null, thumbnail(v, "reel", () => play(a, v)), h("strong", null, v.title), h("span", { class: "sub" }, kindOf(v)))))];
 }
@@ -161,9 +194,9 @@ function page(id) {
   const title = find(id).title;
   const box = h("article", { class: "card setup", hidden: true, "aria-label": `Étapes du compte ${title}` });
   const head = h("article", { class: "card snap-head" });
-  const [reels, out, asks, seen] = Array.from({ length: 4 }, () => h("article", { class: "card snap-card", hidden: true }));
+  const [now, reels, out, asks, seen] = Array.from({ length: 5 }, () => h("article", { class: "card snap-card", hidden: true }));
   $("#panel-" + id).append(
-    h("h1", { class: "sr-only" }, `Snapchat : ${title}`), head, reels, out, asks, box, seen,
+    h("h1", { class: "sr-only" }, `Snapchat : ${title}`), head, now, reels, out, asks, box, seen,
     h("article", { class: "card" },
       h("header", { class: "card-head" }, h("div", null, h("p", { class: "eyebrow" }, "Pour garder ton compte"), h("h2", null, "Ce que Snapchat accepte"))),
       h("ul", { class: "rules" },
@@ -179,20 +212,24 @@ function page(id) {
   function fill(card, what, draw) {
     const key = JSON.stringify(what || null);
     card.hidden = !what;
-    if (what && shown[draw.name] !== key) card.replaceChildren(...draw(what));
+    if (what && shown[draw.name] !== key) card.replaceChildren(...draw(what).filter(Boolean));
     shown[draw.name] = key;
   }
   function render() {
-    const a = find(id), s = data.snap?.setup || {}, first = (data.snap?.accounts[0]?.id || "anime") === id;
-    const [tone, ico, text] = a.linked ? ["green", "check", "Relié"] : s.approved ? ["blue", "bolt", "Prêt à relier"] : s.asked ? ["orange", "clock", "Snapchat réfléchit"]
+    const a = find(id), s = data.snap?.setup || {}, first = (data.snap?.accounts[0]?.id || "anime") === id, mine = byHand(a);
+    const [tone, ico, text] = a.linked ? ["green", "check", "Relié"] : s.approved ? ["blue", "bolt", "Prêt à relier"] : mine.all.length ? ["blue", "phone", "Depuis ton téléphone"]
+      : s.asked ? ["orange", "clock", "Snapchat réfléchit"]
       : first ? ["blue", "bolt", "On commence par lui"] : ["grey", "later", "Ensuite"];
     head.replaceChildren(
       h("div", null, h("p", { class: "eyebrow" }, "Snapchat"), h("h2", null, a.title),
         h("p", { class: "sub" }, a.name ? `@${a.name}${a.followers ? ` · ${fmt(a.followers)} abonnés` : ""}` : "Pas encore relié")),
       h("span", { class: `pill tone-${tone}` }, icon(ico), h("span", null, text)));
     const used = new Set(a.items?.map(v => v.id)), wait = inOrder((data.stock?.[id] || []).filter(v => !used.has(v.id)), a.items || []);
+    const way = !native.has("publish") ? "web" : (native.info?.version || 0) < OPENS ? "old" : "app";
+    fill(now, mine.all.length && { a: { id, name: a.name, title: a.title }, first: mine.first, rest: mine.rest, way }, toPost);
     fill(reels, wait.length && { a: { id, name: a.name, title: a.title, linked: a.linked }, wait }, next);
-    fill(out, a.items?.length && a.items, sent);
+    const known = a.items?.filter(v => v.state !== "hand");
+    fill(out, known?.length && known, sent);
     fill(asks, a.creators?.length && { id, name: a.name, creators: a.creators }, creators);
     fill(seen, a.study, study);
     steps.render();

@@ -10,6 +10,8 @@ The accounts are in config.yaml: a new one is one more line. docs/data/snap.json
 shows: the steps that are done, and each account with the videos that were used ("items"). They come
 from docs/data/snapstock.json (bot/snapstock.py), get a time there ("ready"), are "given" once Snapchat
 has them (they go out by themselves at their time), then "live" or "refused". "posted": by you.
+"hand": Snapchat has not opened this account to our tool, so the app on your phone tells you when it is
+time and opens Snapchat with the video; whether you publish it or not, it is never used again.
 Their "creator" must have said yes ("" for a video of your own): Snapchat's terms ask for it.
 """
 import json
@@ -30,6 +32,7 @@ WORK = ROOT / "work"
 APART = timedelta(minutes=45)           # between two videos of an account, when one is late
 SETTLED = timedelta(minutes=30)         # after its time, a video must be on the profile
 KEEP = timedelta(days=30)               # how long the app shows what was published
+LATE = timedelta(days=2)                # how long a video you publish yourself stays on your phone after its time
 
 
 def load(cfg: dict) -> dict:
@@ -133,12 +136,15 @@ def agree(d: dict, ident: str, name: str) -> str:
 
 def posted(d: dict, ident: str, video: str) -> str:
     """You published a video of the stock yourself: the bot never will."""
-    a = next((a for a in d["accounts"] if a["id"] == ident), None)
-    i = next((i for i in stock().get(ident, []) if i["id"] == video), None)
-    if not a or not i:
+    a = next((a for a in d["accounts"] if a["id"] == ident), {"items": []})
+    known = next((i for i in a["items"] if i["id"] == video), None)
+    i = known or next((i for i in stock().get(ident, []) if i["id"] == video), None)
+    if not a.get("id") or not i:
         raise Refused("lien", "cette vidéo n'attend plus")
-    if all(x["id"] != video for x in a["items"]):
-        a["items"].append({**i, "state": "posted", "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    if not known:
+        a["items"].append(i := dict(i))
+    if not known or known["state"] == "hand":
+        i.update(state="posted", at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     return f"C'est noté ✅ « {i['title']} » ne sera pas publiée une deuxième fois sur {a['title']}."
 
 
@@ -212,7 +218,7 @@ def following(a: dict) -> dict | None:
     return next((i for i in theirs if i["creator"].lower() not in before[-3:]), next(iter(theirs), None))
 
 
-def plan(cfg: dict, a: dict, now: datetime) -> None:
+def plan(cfg: dict, a: dict, now: datetime, state: str = "ready") -> None:
     """Gives a video to every coming posting time that has none."""
     tz, times = ZoneInfo(cfg["timezone"]), cfg["snapchat"].get("times", [])
     today, until = now.astimezone(tz).date(), now + timedelta(hours=cfg["snapchat"]["ahead_hours"])
@@ -224,7 +230,15 @@ def plan(cfg: dict, a: dict, now: datetime) -> None:
                     or sum(x.date() == day for x in taken) >= len(times):       # three a day at most, yours included
                 continue
             if i := following(a):
-                a["items"].append({**i, "state": "ready", "at": at.isoformat()})
+                a["items"].append({**i, "state": state, "at": at.isoformat(), "ts": int(at.timestamp())})
+
+
+def by_hand(cfg: dict, a: dict, now: datetime) -> None:
+    """The videos you publish yourself from your phone, as long as this account is not linked."""
+    here = {i["id"] for i in stock().get(a["id"], [])}      # still in the list: never to be used again
+    a["items"] = [i for i in a["items"] if i["state"] != "hand" or i["id"] in here or now - when(i["at"]) < LATE]
+    if cfg["snapchat"].get("by_hand") and a["name"] and not a["linked"]:
+        plan(cfg, a, now, "hand")
 
 
 def give(cfg: dict, d: dict, acc, a: dict, now: datetime) -> None:
@@ -252,6 +266,8 @@ def give(cfg: dict, d: dict, acc, a: dict, now: datetime) -> None:
 
 
 def publish(cfg: dict, d: dict, now: datetime) -> None:
+    for a in d["accounts"]:
+        by_hand(cfg, a, now)
     if not any(a["linked"] for a in d["accounts"]):
         return
     d["setup"].pop("problem", None)
