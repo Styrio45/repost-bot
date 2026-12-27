@@ -60,7 +60,8 @@ export function createStage(T, host, { onFrame, onResize, onTap, onHover, drag, 
     busy = !!onFrame?.(t / 1000, dt);
     renderer.render(scene, camera);
     host.dataset.frames = String((+host.dataset.frames || 0) + 1);
-    if (busy || dirty || (continuous() && !reducedMotion())) raf = requestAnimationFrame(loop);
+    // through wake(): onFrame may have asked already, and two requests a picture become four, eight… thousands
+    if (busy || dirty || (continuous() && !reducedMotion())) wake();
   }
 
   function resize() {
