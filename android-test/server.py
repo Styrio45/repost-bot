@@ -30,18 +30,23 @@ show();
 </script></html>"""
 
 LISTEN = """<script>
+var waiting = null;
 function ask(method, path, body, done) {
   var x = new XMLHttpRequest(); x.open(method, path);
   x.onloadend = function () { done(x.status === 200 ? x.responseText : ""); }; x.send(body);
+  return x;
 }
 function loop() {
-  ask("GET", "/next", null, function (code) {
+  waiting = ask("GET", "/next", null, function (code) {
+    waiting = null;
     if (!code) return setTimeout(loop, 200);
     var said; try { said = String(eval(code)); } catch (e) { said = "ERROR " + e; }
     ask("POST", "/answer", said, loop);
   });
 }
 loop();
+// Android 16 cuts the network of an app you left: what was on its way is lost, so ask again when you come back
+document.addEventListener("visibilitychange", function () { if (!document.hidden && waiting) waiting.abort(); });
 </script>"""
 
 
@@ -132,8 +137,7 @@ class Server(ThreadingHTTPServer):
             if self.code is None:
                 self.page.wait_for(lambda: self.turn != turn, 20)
                 return ""
-            code, self.code = self.code, None
-            return code
+            return self.code                            # again if it asks again: Android cut its connection, the reply was lost
 
     # ---------- what the app asked ----------
 
@@ -182,7 +186,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode()
         with self.server.page:
-            self.server.answer = body
+            self.server.answer, self.server.code = body, None
             self.server.page.notify_all()
         self.reply(b"ok")
 

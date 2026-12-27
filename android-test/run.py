@@ -33,7 +33,8 @@ OUT, (APK, FAKE, NEWER, OLD) = Path(sys.argv[1]), sys.argv[2:6]
 HOUR = 3600
 NEWER_CODE = 1000                                           # the number of NEWER_APP
 BROWSER = 86                                                # the oldest Chrome that can run docs/js
-SEEN = 0.05                                                 # a 3D view that is drawn lights 15 to 45 % of its middle
+SEEN = 0.05                                                 # a 3D view that is drawn lights 15 to 50 % of its middle
+STUCK = 1500                                                # ms without a new picture: you feel that the page is stuck
 ONLY = os.environ.get("ONLY", "").split()                   # some tests only (first_start prepares the phone)
 results: list[tuple[str, str, str]] = []
 
@@ -731,6 +732,59 @@ def page_without_network() -> None:
         check("the page loads when you come back to the app", False, e)
 
 
+def page_ends() -> None:
+    """The process of the page ends (Android needs the memory) or it is stuck: the app stays open, the page comes back."""
+    def end() -> list[str]:
+        found = re.findall(r"^\s*(\d+) \S*sandboxed_process", sh("ps -A -w -o PID,NAME"), re.M)
+        if found:
+            sh("kill -9 " + " ".join(found))
+        return found
+
+    def answers(seconds: float = 40) -> bool:
+        try:
+            return server.js("1 + 1", seconds) == "2"
+        except TimeoutError:
+            return False
+    open_app()
+    answers()
+    app = sh(f"pidof {APP}")
+    ended = end()
+    check("the page's process ends while you look at it: the app stays open, the page comes back",
+          ended and answers() and sh(f"pidof {APP}") == app, f"ended: {ended}")
+    time.sleep(1)
+    sh("input keyevent KEYCODE_HOME")
+    time.sleep(2)
+    ended = end()
+    time.sleep(3)
+    still = sh(f"pidof {APP}") == app
+    open_app()
+    check("it ends while you are elsewhere: the page is there when you come back",
+          ended and still and answers() and sh(f"pidof {APP}") == app, f"ended: {ended}, app still there: {still}")
+
+    if SDK < 29:
+        note("SKIP", "the page is stuck: it is opened again by itself", "Android 9 cannot tell; the app does it from Android 10")
+    else:
+        server.js("setTimeout(function () { for (;;); }, 300), ''")
+        start = time.monotonic()
+        for _ in range(3):
+            time.sleep(1)
+            sh("input tap 360 800")                         # Android notices when your finger gets no answer
+        check("the page is stuck: it is opened again by itself", answers(60) and sh(f"pidof {APP}") == app,
+              f"{time.monotonic() - start:.0f} s")
+
+    message = None
+    for _ in range(4):
+        end()
+        message = wait(lambda: next((v for v in screen() if "plusieurs fois" in v["text"]), None), 6)
+        if message or not answers():
+            break
+    check("it ends again and again: the app says so, it does not try for ever", message, message and message["text"])
+    shot("page-ended-again-and-again")
+    if message:
+        touch(message)
+        check("a touch opens the page again", answers() and sh(f"pidof {APP}") == app)
+
+
 def goes_out_alone() -> None:
     """Automatic publishing: the bot gave these clips to Buffer. No reminder, nothing to do: the phone
     only says when they are online."""
@@ -933,8 +987,8 @@ def without_queue() -> None:
 
 
 def seen_in_page(part: str) -> str:
-    """The text of this part of the page (a CSS selector)."""
-    return server.js(f"(document.querySelector({json.dumps(part)}) || {{}}).textContent || ''")
+    """The text of this part of the page (a CSS selector). The page never breaks a line before "?": plain spaces here."""
+    return server.js(f"(document.querySelector({json.dumps(part)}) || {{}}).textContent || ''").replace("\u00a0", " ")
 
 
 def place(part: str) -> tuple[int, int]:
@@ -965,6 +1019,28 @@ def lit(part: str, around: int = 70) -> float:
     start = len(raw) - width * height * 4                   # the length of the header depends on the Android version
     points = [start + 4 * (width * j + i) for j in range(y - around, y + around) for i in range(x - around, x + around)]
     return round(sum(max(raw[p:p + 3]) > 100 for p in points) / len(points), 3)
+
+
+def thrown(part: str) -> int:
+    """Your finger throws this 3D sideways: the longest time between two pictures of the page during the next 6 seconds (ms)."""
+    server.js(f"document.querySelector({json.dumps(part)}).scrollIntoView({{block: 'center'}}), ''")
+    time.sleep(2)
+    x, y = place(part)
+    server.js("""(function (last, longest, end) {
+        requestAnimationFrame(function next() {
+            longest = Math.max(longest, performance.now() - last);
+            last = performance.now();
+            if (last < end) requestAnimationFrame(next); else last = Infinity;
+        });
+        window.longest = function () { return Math.round(Math.max(longest, performance.now() - last)); };
+        return '';
+    })(performance.now(), 0, performance.now() + 7000)""")
+    sh(f"input swipe {x + 200} {y + 60} {x - 200} {y + 60} 120")
+    time.sleep(6)
+    try:
+        return int(server.js("window.longest()", 60))
+    except TimeoutError:
+        return 60_000
 
 
 def real_page() -> None:
@@ -1008,11 +1084,11 @@ def real_page() -> None:
         time.sleep(3)
         opened.append(server.js("document.documentElement.dataset.tab"))
         shot("real-page-" + tab)
-        view = f"document.querySelector('#panel-{tab} .gl')"
+        view = f"document.querySelector('#panel-{tab} .view3d')"
         if server.js(f"{view} ? ({view}.scrollIntoView({{block: 'center'}}), 'yes') : ''"):
             time.sleep(3)                                   # the 3D draws only while you see it
             shot(f"real-page-{tab}-3d")
-            drawn[tab] = int(server.js(f"{view}.parentNode.dataset.frames || 0"))
+            drawn[tab] = int(server.js(f"{view}.parentNode.frames"))
     check("real page: your finger opens each tab", opened == tabs, opened)
     server.js("scrollTo(0, 0), ''")                         # the switch is at the top of the page
     there = []
@@ -1023,21 +1099,30 @@ def real_page() -> None:
         shot("real-page-space-" + there[-1])
     check("real page: your finger opens Snapchat, its two accounts, then TikTok again",
           there == ["anime", "foot", tabs[-1]], there)
-    flat = server.js("document.querySelector('#orbit').dataset.mode") == "flat"
-    if flat:
-        note("SKIP", "real page: the 3D is drawn", "no WebGL 2 in this virtual phone: the page shows its flat drawing")
-    else:
-        check("real page: the 3D is drawn", drawn and all(drawn.values()), f"images: {drawn}")
+    check("real page: the 3D is drawn", len(drawn) == 3 and all(drawn.values()), f"images: {drawn}")
     again = {}
     for tab in ("stats", "archive", "publier"):
         touch_page("#tab-" + tab)
         time.sleep(1)
-        server.js(f"document.querySelector('#panel-{tab} .gl').scrollIntoView({{block: 'center'}}), ''")
+        server.js(f"document.querySelector('#panel-{tab} .view3d').scrollIntoView({{block: 'center'}}), ''")
         time.sleep(3)
         shot(f"real-page-{tab}-again")
-        again[tab] = 0 if flat else lit(f"#panel-{tab} .gl")
-    if not flat:
-        check("real page: every 3D is whole when you come back to its tab", min(again.values()) > SEEN, f"lit: {again}")
+        again[tab] = lit(f"#panel-{tab} .view3d")
+    check("real page: every 3D is whole when you come back to its tab", min(again.values()) > SEEN, f"lit: {again}")
+    waits = {"#orbit": thrown("#orbit")}
+    touch_page("#tab-stats")
+    time.sleep(2)
+    waits["#panel-stats .skyline"] = thrown("#panel-stats .skyline")
+    check("real page: you throw the 3D with your finger, the page still follows", max(waits.values()) < STUCK,
+          f"longest wait, in ms: {waits}")
+    touch_page("#tab-publier")
+    server.js("document.querySelector('#orbit').scrollIntoView({block: 'center'}), ''")
+    images = lambda: int(server.js("document.querySelector('#orbit').frames"))
+    time.sleep(14)                                          # it moves for 9 seconds after your last touch
+    before = images()
+    time.sleep(4)
+    rest = images()
+    check("real page: the 3D rests when you leave it alone", rest - before <= 2, f"{rest - before} images in 4 seconds")
     start = log.mark()
     touch_page("#dock .publish")
     received('real page: "Publier sur TikTok"', clip, start)
@@ -1045,15 +1130,13 @@ def real_page() -> None:
     check("real page: back from TikTok, it asks if the clip is published",
           wait(lambda: "C'est publié ?" in seen_in_page("#dock"), 15), seen_in_page("#dock"))
     shot("real-page-back-from-tiktok")
-    images = [flat or int(server.js("document.querySelector('#orbit').dataset.frames"))]
+    # one new picture is enough: a phone as slow as this one gets no quiet movement any more
+    check("real page: back from TikTok, the 3D is drawn again", wait(lambda: images() > rest, 10), f"images: {rest}, then {images()}")
     server.js("document.querySelector('#orbit').scrollIntoView({block: 'center'}), ''")
     time.sleep(4)
     shot("real-page-back-from-tiktok-later")
-    if not flat:
-        images.append(int(server.js("document.querySelector('#orbit').dataset.frames")))
-        check("real page: back from TikTok, the 3D still moves", images[1] > images[0], f"images: {images}")
-        check("real page: back from TikTok, the 3D is still whole", wait(lambda: lit("#orbit") > SEEN, 5),
-              f"lit: {again['publier']} before, {lit('#orbit')} after")
+    check("real page: back from TikTok, the 3D is still whole", wait(lambda: lit("#orbit") > SEEN, 5),
+          f"lit: {again['publier']} before, {lit('#orbit')} after")
 
     def errors(since: int) -> list[str]:
         return [x for x in log.since(since) if "CONSOLE" in x and re.search(r"Uncaught|pageerror|\b[A-Z]\w*Error\b", x)]
@@ -1144,6 +1227,10 @@ def report() -> None:
     sys.exit(1 if failed else 0)
 
 
+# Google's services restart once, 2 or 3 minutes after the phone's first start: Android may end the app with them
+TAKEN = re.compile(rf"am_kill .*{APP}.*depends on provider com\.google")
+# what the phone's log says about the app when a test stops before its end
+ABOUT = re.compile(rf"am_(anr|kill|crash|proc_\w+|low_memory).*({APP}|gms\.persistent)|FATAL|Fatal signal|W Astra|render.?process", re.I)
 OUT.mkdir(parents=True, exist_ok=True)
 start_phone()
 SDK, ZONE = int(sh("getprop ro.build.version.sdk")), ZoneInfo(sh("getprop persist.sys.timezone") or "UTC")
@@ -1151,15 +1238,22 @@ print(f"Android {sh('getprop ro.build.version.release')}, API {SDK}, {ZONE}", fl
 server, log, clips = Server(OUT / "server.txt"), Log(), {}
 for test in (first_start, reminder, from_the_page, restart, install_again, confirmed, ignored, offline, later,
              seen_by_the_bot, numbers_kept, phone_was_off, left_during_the_download, edited, repaired,
-             page_without_network, goes_out_alone, updates_itself, without_queue, real_page, real_update,
+             page_without_network, page_ends, goes_out_alone, updates_itself, without_queue, real_page, real_update,
              real_download, no_crash):
     if ONLY and test.__name__ not in ONLY:
         continue
-    started = time.monotonic()
+    started, begun = time.monotonic(), log.mark()
     print(f"\n--- {test.__name__}", flush=True)
     try:
-        test()
+        try:
+            test()
+        except TimeoutError:
+            if test is not real_page or not any(TAKEN.search(x) for x in log.since(begun)):
+                raise
+            print("      Google's services restarted and Android ended the app with them: this test starts again", flush=True)
+            test()
     except Exception:
         check(f"{test.__name__} runs to its end", False, traceback.format_exc())
+        print("\n".join("      " + x[:240] for x in log.since(begun) if ABOUT.search(x)), flush=True)
     print(f"    {time.monotonic() - started:.0f} s", flush=True)
 report()

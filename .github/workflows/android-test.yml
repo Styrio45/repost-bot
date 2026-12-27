@@ -21,7 +21,7 @@ jobs:
   emulator:
     name: Android API ${{ matrix.api }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -57,12 +57,13 @@ jobs:
           ini=$ANDROID_AVD_HOME/test.avd/config.ini          # a phone of 360 x 760 dp:
           sed -i '/^hw.lcd\./d; /^hw.keyboard=/d' "$ini"
           printf 'hw.lcd.width=720\nhw.lcd.height=1520\nhw.lcd.density=320\nhw.keyboard=yes\n' >> "$ini"
+          # with swiftshader_indirect the emulator itself crashed as soon as the page drew its 3D (Android 14 and 16)
           nohup $ANDROID_HOME/emulator/emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot \
-            -gpu swiftshader_indirect -camera-back none -camera-front none -memory 4096 -cores 4 > out/emulator.txt 2>&1 &
+            -gpu swangle_indirect -camera-back none -camera-front none -memory 4096 -cores 4 > out/emulator.txt 2>&1 &
           wait $build || { cat out/build.txt; exit 1; }
           tail -5 out/build.txt
       - name: Test
-        timeout-minutes: 16
+        timeout-minutes: 22
         env:
           ONLY: ${{ github.event.inputs.only }}
         run: >

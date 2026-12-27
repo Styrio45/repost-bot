@@ -63,6 +63,7 @@ En haut de la page, on choisit TikTok (Warhammer) ou Snapchat (comptes animé et
 [Télécharger AstraPosts.apk](https://github.com/Styrio45/repost-bot/releases/download/app/AstraPosts.apk).
 À partir de la version 3.1, elle s'installe ses nouvelles versions toute seule (Android 12 et plus ; avant,
 Android demande de confirmer). Sur ordinateur : https://styrio45.github.io/repost-bot/status.html.
+À partir de la version 3.2, elle rouvre sa page toute seule si celle-ci s'arrête ou reste bloquée.
 Le code est dans `android/`, l'écran est la page `docs/status.html`. Pour publier une version : augmenter
 `versionCode` dans `android/app/build.gradle` et pousser sur `main` ; les téléphones la voient en 15 minutes.
 `android-test/` et le workflow « android-test » la testent sur de vrais Android virtuels.

@@ -12,20 +12,39 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.util.Log;
+import android.view.Gravity;
+import android.view.ViewGroup;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebViewRenderProcess;
+import android.webkit.WebViewRenderProcessClient;
+import android.widget.TextView;
 
 /** The app's screen: the page docs/status.html, which can use the phone through Bridge. */
 public class MainActivity extends Activity {
-    private WebView web;
-    private long loaded;
+    private volatile WebView web;
+    private long loaded, ended;
+    private int ends;                               // how many times in a row the page ended by itself
+    private boolean visible;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        open();
+        if (Build.VERSION.SDK_INT >= 33 && !Notifier.allowed(this))
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+        StatusJob.schedule(this);
+        load();
+        update(getIntent());
+    }
+
+    /** An empty page, ready to load: when the app starts, and after the old one ended. */
+    private void open() {
         web = new WebView(this);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -50,13 +69,58 @@ public class MainActivity extends Activity {
             public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
                 if (r.isForMainFrame()) loaded = 0;         // no network: loaded again when you come back
             }
+
+            /** The process of the page is gone: no memory left, or it was stuck. Without this, Android closes the app. */
+            @Override
+            public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+                Log.w(Queue.TAG, "the page ended, a new one opens");
+                if (v == web) again();
+                v.destroy();
+                return true;
+            }
         });
+        if (Build.VERSION.SDK_INT >= 29) web.setWebViewRenderProcessClient(new Stuck());
         setContentView(web);
-        if (Build.VERSION.SDK_INT >= 33 && !Notifier.allowed(this))
-            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
-        StatusJob.schedule(this);
-        load();
-        update(getIntent());
+    }
+
+    /** The page no longer answers your finger. Android says it again every 5 seconds: the second time, the page is ended. */
+    private static final class Stuck extends WebViewRenderProcessClient {
+        private int times;
+
+        @Override
+        public void onRenderProcessUnresponsive(WebView v, WebViewRenderProcess p) {
+            if (++times >= 2 && p != null) p.terminate();   // then onRenderProcessGone
+        }
+
+        @Override
+        public void onRenderProcessResponsive(WebView v, WebViewRenderProcess p) {
+            times = 0;
+        }
+    }
+
+    private void again() {
+        long now = System.currentTimeMillis();
+        ends = now - ended < Queue.MIN ? ends + 1 : 1;
+        ended = now;
+        open();
+        loaded = 0;                                         // you are elsewhere: it loads when you come back
+        if (visible && ends < 4) load();
+        else if (visible) sorry();
+    }
+
+    /** It ended four times in a row: not for ever. */
+    private void sorry() {
+        TextView t = new TextView(this);
+        t.setText("La page s'est arrêtée plusieurs fois.\nTouche ici pour la rouvrir.");
+        t.setTextSize(17);
+        t.setTextColor(0xFFF4F5F7);
+        t.setBackgroundColor(0xFF0F1115);
+        t.setGravity(Gravity.CENTER);
+        t.setOnClickListener(v -> {
+            ends = 0;
+            load();
+        });
+        setContentView(t);
     }
 
     @Override
@@ -72,6 +136,7 @@ public class MainActivity extends Activity {
     }
 
     private void load() {
+        if (web.getParent() == null) setContentView(web);   // the message of sorry() was there
         loaded = System.currentTimeMillis();
         web.loadUrl(BuildConfig.HOME);
     }
@@ -127,6 +192,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
+        visible = true;
         Updater.VISIBLE.incrementAndGet();
     }
 
@@ -134,9 +200,18 @@ public class MainActivity extends Activity {
     @Override
     protected void onStop() {
         super.onStop();
+        visible = false;
         Updater.VISIBLE.decrementAndGet();
         Context c = getApplicationContext();
         new Handler(Looper.getMainLooper()).postDelayed(() -> new Thread(() -> Updater.alone(c)).start(), 3000);
+    }
+
+    /** Android opens the app again after some changes of the phone's settings: the old page must not stay in memory. */
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (web.getParent() != null) ((ViewGroup) web.getParent()).removeView(web);
+        web.destroy();
     }
 
     @Override
