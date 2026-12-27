@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T20:44:16+01:00",
+ "updated": "2026-12-27T20:47:40+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -242,6 +242,35 @@
    "auto": true,
    "buffer": "6b3050546a8dfd2bf77155e7",
    "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7404117339110640928",
+   "at": "2026-12-30T16:00:00+01:00",
+   "ts": 1798642800,
+   "state": "ready",
+   "title": "Guilliman and The Cawl Inferior talk gods from \"Dark Imperium : Godblight\"",
+   "creator": "rufusjuice",
+   "caption": "Guilliman and The Cawl Inferior talk gods from \"Dark Imperium : Godblight\"\nAll credits to @rufusjuice\n#robouteguilliman #ultramarines #cawl #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7404117339110640928.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7404117339110640928.jpg",
+   "bytes": 57446473,
+   "sha256": "5f4391d1adbbf135e3aaafd06c7ab094eadfe050c92f0e9b8ee9ecc9f27696dd",
+   "duration": 216.1,
+   "source": "https://www.tiktok.com/@rufusjuice/video/7404117339110640928",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7404117339110640928",
+   "tags": "Guilliman and The Cawl Inferior talk gods from \"Dark Imperium : Godblight\" - A 40k Dramatic Reading #robouteguilliman #ultramarines #cawl #primarch #emperorofmankind #godblight #warhammer #warhammer40",
+   "hashes": [
+    "f1cb12a50fb60f98",
+    "f9cb13a50db60e98",
+    "acb434b432b52c77",
+    "afb4349632b72435",
+    "acb434b632b52477"
+   ],
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-27T19:47:18+00:00"
   },
   {
    "id": "t7675358209393036575",
@@ -650,6 +679,35 @@
    "added": "2026-12-24T01:53:40+00:00"
   },
   {
+   "id": "t7691383481498078486",
+   "at": "2027-01-03T13:00:00+01:00",
+   "ts": 1798977600,
+   "state": "ready",
+   "title": "Night Lords edit",
+   "creator": "doodxyy",
+   "caption": "Night Lords edit\nAll credits to @doodxyy\n#warhammercomunity #nightlords #warhammer #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7691383481498078486.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7691383481498078486.jpg",
+   "bytes": 7508460,
+   "sha256": "b3e22552f481640c98814c81f4e7d0a5099001b0000bc14df4f80c355a6cb91d",
+   "duration": 20.4,
+   "source": "https://www.tiktok.com/@doodxyy/video/7691383481498078486",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7691383481498078486",
+   "tags": "(reupload) ALL FAKE TIKTOK ⚠️⚠️ . warhammer edit . night lords edit . #warhammercomunity #nightlords #warhammer #warhammeredit #warhammer40k ",
+   "hashes": [
+    "9c378872dc238d37",
+    "91366c6691b26c77",
+    "895255265f255e9b",
+    "adad1742e23a2fa1",
+    "b8725157b8a89d71"
+   ],
+   "label": "aside",
+   "fit_score": null,
+   "added": "2026-12-25T01:31:47+00:00"
+  },
+  {
    "id": "t7670988233785822477",
    "at": "2027-01-03T16:00:00+01:00",
    "ts": 1798988400,
@@ -708,33 +766,33 @@
    "added": "2026-12-26T23:38:17+00:00"
   },
   {
-   "id": "t7691383481498078486",
+   "id": "t7641718164593609997",
    "at": "2027-01-03T22:00:00+01:00",
    "ts": 1799010000,
    "state": "ready",
-   "title": "Night Lords edit",
-   "creator": "doodxyy",
-   "caption": "Night Lords edit\nAll credits to @doodxyy\n#warhammercomunity #nightlords #warhammer #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7691383481498078486.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7691383481498078486.jpg",
-   "bytes": 7508460,
-   "sha256": "b3e22552f481640c98814c81f4e7d0a5099001b0000bc14df4f80c355a6cb91d",
-   "duration": 20.4,
-   "source": "https://www.tiktok.com/@doodxyy/video/7691383481498078486",
+   "title": "“The emperor returns”",
+   "creator": "artstotzka",
+   "caption": "“The emperor returns”\nAll credits to @artstotzka\n#voiceacting #fanart #warhammer40000 #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7641718164593609997.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7641718164593609997.jpg",
+   "bytes": 4127170,
+   "sha256": "0d97c45121eebc64c65cee94922f613f37033f86b224deebbdb6d8d9eef1fb59",
+   "duration": 36.0,
+   "source": "https://www.tiktok.com/@artstotzka/video/7641718164593609997",
    "link": null,
    "published_at": null,
-   "key": "tiktok:7691383481498078486",
-   "tags": "(reupload) ALL FAKE TIKTOK ⚠️⚠️ . warhammer edit . night lords edit . #warhammercomunity #nightlords #warhammer #warhammeredit #warhammer40k ",
+   "key": "tiktok:7641718164593609997",
+   "tags": "“The emperor returns” art by @grimdorables on insta! BUT I VOICED IT 😀! #voiceacting #fanart #warhammer40000 #fypシ #warhammercommunity ",
    "hashes": [
-    "9c378872dc238d37",
-    "91366c6691b26c77",
-    "895255265f255e9b",
-    "adad1742e23a2fa1",
-    "b8725157b8a89d71"
+    "83444e5936fa6a79",
+    "843f30e72fd4546a",
+    "dd0172ceb14d4a37",
+    "df00735eb4a9e4c8",
+    "ce3423df84349b71"
    ],
-   "label": "aside",
-   "fit_score": null,
-   "added": "2026-12-25T01:31:47+00:00"
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-27T19:47:40+00:00"
   },
   {
    "id": "t7225767097891130629",
@@ -1170,6 +1228,35 @@
    "label": "aside",
    "fit_score": null,
    "added": "2026-12-24T01:53:06+00:00"
+  },
+  {
+   "id": "t7643244312066592030",
+   "at": "2027-01-08T13:00:00+01:00",
+   "ts": 1799409600,
+   "state": "ready",
+   "title": "Unironically one of the strongest primarchs: Konrad Curze",
+   "creator": "_san.oj",
+   "caption": "Unironically one of the strongest primarchs: Konrad Curze\nAll credits to @_san.oj\n#warhammer #konradcurze #nightlords #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7643244312066592030.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7643244312066592030.jpg",
+   "bytes": 9756411,
+   "sha256": "0e3e031eb847e075c4239d3175ac7b2946046e8a1f08f43a2f65563002d41fbd",
+   "duration": 20.5,
+   "source": "https://www.tiktok.com/@_san.oj/video/7643244312066592030",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7643244312066592030",
+   "tags": "Unironically one of the strongest primarchs: Konrad Curze @Swoozyeditz @Carl_ @TacticalTourque @✠ @sons of perturabo #fyp #warhammer #konradcurze #nightlords #edit ",
+   "hashes": [
+    "d29f06a0992f7c36",
+    "d9bd2c21d36c392a",
+    "cfe132cf193c2632",
+    "c3e132c7193e363a",
+    "c43a0a4b2eee2b7c"
+   ],
+   "label": "aside",
+   "fit_score": null,
+   "added": "2026-12-27T19:46:08+00:00"
   },
   {
    "id": "t7601983586497039638",
