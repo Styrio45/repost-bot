@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T20:21:59+01:00",
+ "updated": "2026-12-27T20:37:25+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -34,8 +34,8 @@
   },
   {
    "at": "2026-12-29T16:00:00+01:00",
-   "title": "Devastation of Baal: Dante meets Gulliman",
-   "creator": "scaraboccult"
+   "title": "How a Space Marine becomes a Dreadnought",
+   "creator": "lore_blade"
   },
   {
    "at": "2026-12-29T20:00:00+01:00",
@@ -54,13 +54,13 @@
   },
   {
    "at": "2026-12-30T16:00:00+01:00",
-   "title": "Konrad Curze Edit; the most innocent primarch",
-   "creator": "divinehotdog"
+   "title": "Mortarion STINKS!",
+   "creator": "rufusjuice"
   },
   {
    "at": "2026-12-30T20:00:00+01:00",
-   "title": "Papa Nurgle on the beauty of life",
-   "creator": "rufusjuice"
+   "title": "False Gods | Origins of Evil",
+   "creator": "imm0rtalistenebris"
   },
   {
    "at": "2026-12-30T22:00:00+01:00",
@@ -129,8 +129,8 @@
   },
   {
    "at": "2027-01-03T13:00:00+01:00",
-   "title": "The virgin Cyberpsycho vs the CHAD Techpriest",
-   "creator": "dreadanon"
+   "title": "Eldar & Tau enter a bar",
+   "creator": "kuyalawva"
   },
   {
    "at": "2027-01-03T16:00:00+01:00",
@@ -209,8 +209,33 @@
   },
   {
    "at": "2027-01-07T13:00:00+01:00",
+   "title": "The Traitor Primarchs argue from \"The Lost and the Damned\"",
+   "creator": "rufusjuice"
+  },
+  {
+   "at": "2027-01-07T16:00:00+01:00",
+   "title": "Konrad Curze Edit; the most innocent primarch",
+   "creator": "divinehotdog"
+  },
+  {
+   "at": "2027-01-07T20:00:00+01:00",
    "title": "When you finally try Warhammer 40k",
    "creator": "moahammer11"
+  },
+  {
+   "at": "2027-01-14T13:00:00+01:00",
+   "title": "Erebus the hand of destiny",
+   "creator": "carl_edits40k"
+  },
+  {
+   "at": "2027-01-14T16:00:00+01:00",
+   "title": "The virgin Cyberpsycho vs the CHAD Techpriest",
+   "creator": "dreadanon"
+  },
+  {
+   "at": "2027-01-14T20:00:00+01:00",
+   "title": "Devastation of Baal: Dante meets Gulliman",
+   "creator": "scaraboccult"
   }
  ],
  "recent": [
@@ -360,15 +385,15 @@
   }
  ],
  "reserve": {
-  "ready": 93,
-  "later": 212,
-  "creators": 60
+  "ready": 90,
+  "later": 222,
+  "creators": 62
  },
  "aside": {
   "total": 336,
   "posted": 12,
-  "waiting": 34,
-  "left": 290,
+  "waiting": 36,
+  "left": 288,
   "held": 0,
   "computer": 222,
   "gone": 15
