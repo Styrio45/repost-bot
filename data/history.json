@@ -10931,6 +10931,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723953734866324769",
       "buffer": "6b2c6d5c3bd26f9f130c78c6"
+    },
+    {
+      "key": "tiktok:7545525244237335863",
+      "url": "https://www.tiktok.com/@pilsberryhoeboy/video/7545525244237335863",
+      "title": "Scrapped salamanders edit",
+      "uploader": "pilsberryhoeboy",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "f88ba3869d997464",
+        "acacb595c596d2c2",
+        "b38dcc8c46e78371",
+        "ef40f177515c0d2c",
+        "8ece65132c2fd626"
+      ],
+      "posted_at": "2026-12-27T16:04:56+01:00",
+      "results": {
+        "tiktok": "7724000052795985191"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724000052795985191",
+      "buffer": "6b2d6c2dbc1a406ff0b926ad"
     }
   ],
   "rejected": {
@@ -11194,7 +11216,8 @@
     "2026-12-26T13:00:00+01:00",
     "2026-12-26T16:00:00+01:00",
     "2026-12-26T22:00:00+01:00",
-    "2026-12-27T13:00:00+01:00"
+    "2026-12-27T13:00:00+01:00",
+    "2026-12-27T16:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
