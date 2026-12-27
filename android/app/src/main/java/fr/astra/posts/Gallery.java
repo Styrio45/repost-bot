@@ -18,7 +18,7 @@ import java.io.OutputStream;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
-/** Puts a clip in the phone's gallery (Films/Astra): TikTok reads it from there, and you can
+/** Puts a clip in the phone's gallery (Films/Astra): TikTok or Snapchat reads it from there, and you can
  *  also pick it by hand. The copy is removed once the clip is published. */
 final class Gallery {
     private Gallery() {

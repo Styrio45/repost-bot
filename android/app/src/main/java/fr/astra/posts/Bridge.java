@@ -24,7 +24,7 @@ final class Bridge {
     public String info() {
         JSONObject items = new JSONObject(), out = new JSONObject();
         try {
-            for (JSONObject it : Queue.items(c)) {
+            for (JSONObject it : Queue.all(c)) {
                 String id = it.optString("id");
                 Integer p = Queue.PROGRESS.get(id);
                 JSONObject o = new JSONObject()
@@ -35,7 +35,8 @@ final class Bridge {
                 items.put(id, o);
             }
             out.put("version", BuildConfig.VERSION_CODE).put("notifications", Notifier.allowed(c))
-                    .put("tiktok", PublishActivity.tiktok(c) != null)
+                    .put("tiktok", PublishActivity.installed(c, false) != null)
+                    .put("snapchat", PublishActivity.installed(c, true) != null)
                     .put("synced", Queue.prefs(c).getLong("synced", 0)).put("items", items)
                     .put("updates", Updater.allowed(c)).put("update", Updater.needsYou(c) ? Updater.ready(c) : 0)
                     .put("profile", Profile.last(c));       // null: no such key
@@ -124,7 +125,7 @@ final class Bridge {
     /** Shows the reminder you will get, with a real clip of the queue when there is one. */
     @JavascriptInterface
     public void test() {
-        for (JSONObject it : Queue.items(c)) {
+        for (JSONObject it : Queue.all(c)) {
             if (Queue.open(c, it)) {
                 Notifier.due(c, it, false);
                 return;
