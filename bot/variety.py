@@ -112,10 +112,11 @@ def longest(cfg: dict, clip: dict) -> int:
 
 
 def good_voice(cfg: dict, clip: dict) -> bool:
-    """An acted scene that the bot may choose by itself: seen enough at its creator's, whole (no "part 2"),
-    and that anybody can watch."""
-    said, least = re.sub(r"#\S+", " ", _said(clip)), (cfg.get("variety") or {}).get("voice_min_views", 0)
-    return acted(cfg, clip) and (clip.get("views") or 0) >= least and not PART.search(said) and not RUDE.search(said)
+    """An acted scene that the bot may choose by itself: seen enough at its creator's, long enough to be a
+    scene, whole (no "part 2"), and that anybody can watch."""
+    said, v = re.sub(r"#\S+", " ", _said(clip)), cfg.get("variety") or {}
+    return (acted(cfg, clip) and (clip.get("views") or 0) >= v.get("voice_min_views", 0) and
+            (clip.get("duration") or 0) >= v.get("voice_min_sec", 0) and not PART.search(said) and not RUDE.search(said))
 
 
 def voice_rank(clip: dict) -> float:

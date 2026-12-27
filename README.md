@@ -9,7 +9,8 @@ Le bot prépare tout à l'avance sur GitHub, Buffer publie. Aucun ordinateur à 
    de clips (`data/pool.json`).
 2. **Tri** : jamais de contenu officiel Games Workshop, jamais LichkeanVO, jamais deux fois le même
    clip (comparaison des images), en anglais, avec de la variété (créateur, style, sujet). Le bot
-   regarde aussi les images : un clip monté avec des scènes de film, de dessin animé ou de jeu est refusé.
+   regarde aussi les images : un clip monté avec des scènes de film, de dessin animé ou de jeu est refusé,
+   et un dessin qui n'est pas tout public aussi.
    **Ta liste passe avant** : les clips que tu as mis de côté et les vidéos de ton ancien compte
    (`data/aside.json`, `bot/aside.py`) sortent d'abord, chacun une seule fois, avec la même légende et la
    même variété ; celles qui avaient le mieux marché partent en premier. Une vidéo que tu donnes toi-même

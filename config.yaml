@@ -16,7 +16,8 @@ timezone: Europe/Paris
 post_times: ["13:00", "16:00", "20:00", "22:00"]   # cron-job.org also wakes GitHub at 12:40, 15:40, 21:40
 
 # Creators never reposted, whatever their clips (names or @handles, any case)
-blocked_creators: ["LichkeanVO", "lichkean"]
+blocked_creators: ["LichkeanVO", "lichkean",
+                   "kuyalawva", "lordquinneri"]     # comic dubs that are not for everybody
 
 # NEVER repost official content (Games Workshop / Warhammer+ / game publishers):
 # it is what got the Instagram account disabled on 18 Dec 2026. A clip is refused if its
@@ -143,10 +144,8 @@ sources:
     - https://www.tiktok.com/@chrisnaturallyrp
     - https://www.tiktok.com/@naturallyrpvoiceover
     - https://www.tiktok.com/@aragon_va
-    - https://www.tiktok.com/@kuyalawva
     - https://www.tiktok.com/@alkacs.va
     - https://www.tiktok.com/@cptcutlass
-    - https://www.tiktok.com/@lordquinneri
     - https://www.tiktok.com/@danielquintonvo
     - https://www.tiktok.com/@jmvoiceover
     # Meme hashtags
@@ -322,12 +321,13 @@ variety:
   # (0 = no rule), new ones first, then those of your own list, each time at another hour. On the former
   # account they did 1.6 times the views of the others.
   voice_every_days: 2
-  voice_min_views: 10000       # a new one needs at least this many views at its creator's
+  voice_min_views: 5000        # a new one needs at least this many views at its creator's
+  voice_min_sec: 25            # and to last this long: shorter ones are gags
   voice_max_sec: 240           # and may last this long (the other finds: max_duration_sec)
   # all their videos are voice-overs, even when the text does not say it
   voice_creators: ["dreadanon", "idioticsynergy", "rufusjuice", "oruzekuvo", "chaoticvoices", "grayva", "cptcutlass",
                    "kieranbartonvo", "hanvoiceover", "chrisnaturallyrp", "naturallyrpvoiceover", "aragon_va",
-                   "kuyalawva", "alkacs.va", "lordquinneri", "danielquintonvo", "jmvoiceover", "kevinn7", "kvn7va",
+                   "alkacs.va", "danielquintonvo", "jmvoiceover", "kevinn7", "kvn7va",
                    "icarustalevo", "dvqo"]
   # funny dubs: your list is full of them, they go out by themselves and do not count here
   joke_creators: ["dreadanon", "idioticsynergy", "oruzekuvo"]
@@ -345,6 +345,7 @@ variety:
 footage:
   max_share: 0.25                  # whole clip: 0 = refuses everything, 1 = accepts everything
   max_part: 0.4                    # its worst quarter: a few seconds of an official video are enough
+  max_rude: 0.35                   # drawings that are not for everybody (TikTok removes them, and warns the account)
 
 # Duplicate detection (perceptual hash of 5 frames per clip)
 dedupe:

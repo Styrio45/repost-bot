@@ -1,10 +1,14 @@
-"""Is this clip made of film, animation or game footage? Such clips are never queued.
+"""Is this clip made of film, animation or game footage, or of drawings that are not for everybody?
+Such clips are never queued.
 
 Official Warhammer videos closed the Instagram account, and a title rarely says what an edit is made
 of. An open image model (OpenAI CLIP) describes frames spread over the clip; a small classifier,
 trained on clips sorted by eye (data/footage.npz), says how much each frame looks like footage
 rather than artwork, miniatures or a meme picture. A few seconds are enough to lose an account, so
 the worst quarter of the clip counts too, not only the average.
+
+The same model compares each frame with a few descriptions ("a drawing of a woman with huge breasts",
+"a comic strip with speech bubbles"...; "words" in the file, the first "rude" ones are not for everybody).
 """
 import os
 import subprocess
@@ -96,24 +100,32 @@ def pictures(path: str) -> np.ndarray:
     return np.frombuffer(raw, np.uint8).reshape(-1, 224, 224, 3)
 
 
-def rate(path: str) -> tuple[float, float]:
-    """0 (artwork, miniatures, memes) to 1 (footage), over the readable frames: (the whole clip, its worst part)."""
+def rate(path: str) -> tuple[float, float, float]:
+    """0 (artwork, miniatures, memes) to 1 (footage), over the readable frames: (the whole clip, its worst
+    part); then 0 (for everybody) to 1 (rude)."""
     ready()
     session, w = _eyes
     shots = pictures(path)
     shots = shots[shots.reshape(len(shots), -1).std(1) > PLAIN] if len(shots) else shots
     if not len(shots):
-        return 1.0, 1.0                     # nothing to see: not worth posting
-    each = 1 / (1 + np.exp(-(_describe(session, shots) @ w["weights"] + w["bias"])))
-    return float(each.mean()), float(max(each[i:i + PART].mean() for i in range(max(1, len(each) - PART + 1))))
+        return 1.0, 1.0, 0.0                # nothing to see: not worth posting
+    seen = _describe(session, shots)
+    each = 1 / (1 + np.exp(-(seen @ w["weights"] + w["bias"])))
+    like = 100 * (seen @ w["words"].T).astype(np.float64)
+    like = np.exp(like - like.max(1, keepdims=True))
+    rude = like[:, :int(w["rude"])].sum(1) / like.sum(1)
+    return float(each.mean()), float(max(each[i:i + PART].mean() for i in range(max(1, len(each) - PART + 1)))), float(rude.mean())
 
 
 def check(cfg: dict, path: str) -> str:
     """Why this clip must not be posted, or ""."""
     rules = cfg.get("footage") or {}
-    limit, limit_part = rules.get("max_share", 0.25), rules.get("max_part", 0.4)
-    share, part = rate(path)
-    print(f"pictures: {share:.0%} footage (limit {limit:.0%}), worst part {part:.0%} (limit {limit_part:.0%})", flush=True)
+    limit, limit_part, limit_rude = rules.get("max_share", 0.25), rules.get("max_part", 0.4), rules.get("max_rude", 0.35)
+    share, part, rude = rate(path)
+    print(f"pictures: {share:.0%} footage (limit {limit:.0%}), worst part {part:.0%} (limit {limit_part:.0%}), "
+          f"{rude:.0%} rude (limit {limit_rude:.0%})", flush=True)
+    if rude > limit_rude:
+        return f"drawings that are not for everybody ({rude:.0%})"
     if share > limit:
         return f"film, animation or game footage ({share:.0%})"
     return f"film, animation or game footage in a part of it ({part:.0%})" if part > limit_part else ""

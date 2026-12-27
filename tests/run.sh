@@ -31,7 +31,7 @@ case ${1:-bot} in
       git archive $FIRST data/history.json docs/data/queue.json docs/data/app.json | tar -x -C "$D"; go "waiting list: $part" "$D" "$PY" "$T/aside_test.py" $part
     done
     for part in now late refused; do D=$(since $FOUR data docs/data); go "four a day: $part" "$D" "$PY" "$T/four_test.py" $part; done
-    for part in "kinds times shortage" fortnight by_hand; do D=$(since $FOUR data docs/data); go "voice-overs: $part" "$D" "$PY" "$T/voice_test.py" $part; done
+    for part in "kinds times shortage" fortnight by_hand; do D=$(since $FOUR data docs/data); cp data/footage.npz "$D/data/"; go "voice-overs: $part" "$D" "$PY" "$T/voice_test.py" $part; done
     D=$(copy); SNAPTMP=$D go "snapchat" "$D" "$PY" "$T/snap_test.py" ;;
   videos)
     export PW=playwright

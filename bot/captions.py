@@ -22,7 +22,7 @@ CHATTER = re.compile(
     r"(other|only|first|last|next|this|these|non-warhammer) edits?|this page|my youtube|thanksgiving|halloween|f+u+k+|"
     r"smash|sorry (for|about)|hope (you|y'?all)|found (this|a|an|some)|give(ing)? credit|art(ist)? ?by|artists?:|i'?m back+|merry christmas|happy new year)\b", re.I)
 # where the credits of a voice-over begin, right after its title; a title between quotes, at the start
-CREDITS = re.compile(r"\s*\b(voiced? ?(acted|acting)? ?(over)? ?by|comics? credits?|image origins?|would you want|art(work)? by|comic (strip )?by|written by)\b", re.I)
+CREDITS = re.compile(r"\s*\b(voiced? ?(acted|acting)? ?(over)? ?by|comics? credits?|image origins?|would you want|art(work)? by|(original )?comic (strip )?by|written by)\b", re.I)
 QUOTED = re.compile(r"\s*([“\"][^“”\"]{3,60}[”\"])\s*(?=\w)")
 SPLIT = re.compile(r"\n+|\s*\|+\s*|\s+//+\s*|\s+\.\s+|\s+-\s+|[✧✦★☆•◆◇▪]+|[—–_=~]{3,}")
 
@@ -99,9 +99,9 @@ def clean(clip: dict) -> str:
     cut = title.rstrip().endswith(("...", "…"))
     text = desc if desc and (clip.get("platform") == "tiktok" or cut) else title
     text = re.sub(r"\(?\s*\b(full (version|video|vid|animation)|watch (it )?(here|on \w+))\s*:?\s*(https?://|www\.)\S+", "", text, flags=re.I)
-    text = re.sub(r"(https?://|www\.)\S+", "", text)
+    text, voiced = re.sub(r"(https?://|www\.)\S+", "", text), variety.VOICE.search(text)
     text = re.sub(r"#\S*|[\u200b\u200c\u200e\u200f\u2060\ufeff【】]", "", text)     # hashtags, invisible characters, brackets
-    if variety.VOICE.search(text):
+    if voiced:
         start = QUOTED.match(text)
         text = start.group(1) if start else CREDITS.split(text)[0]
         if any(re.fullmatch(rf"\W*({rx})s?\W*", text, re.I) for rx in CHAPTERS.values()):

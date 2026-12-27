@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T20:37:21+01:00",
+ "updated": "2026-12-27T20:44:16+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -242,35 +242,6 @@
    "auto": true,
    "buffer": "6b3050546a8dfd2bf77155e7",
    "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
-  {
-   "id": "t7413378688231689504",
-   "at": "2026-12-30T16:00:00+01:00",
-   "ts": 1798642800,
-   "state": "ready",
-   "title": "Mortarion STINKS!",
-   "creator": "rufusjuice",
-   "caption": "Mortarion STINKS!\nAll credits to @rufusjuice\n#mortarion #guilliman #robouteguilliman #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7413378688231689504.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7413378688231689504.jpg",
-   "bytes": 2280215,
-   "sha256": "3cee0bbd856c05b65e58dc29bd63feca360fa40644337cc534187fa4d4771879",
-   "duration": 11.6,
-   "source": "https://www.tiktok.com/@rufusjuice/video/7413378688231689504",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7413378688231689504",
-   "tags": "Mortarion STINKS! #mortarion #guilliman #robouteguilliman #warhammer #warhammer40k #warhammercommunity #voiceacting #short #foru #forupage #foryoupageofficiall #foryourepage",
-   "hashes": [
-    "e9963a49c4766399",
-    "e9963a49c4766399",
-    "abd08d6c58b336b4",
-    "abd08d6c58b336b4",
-    "abd08d6c58b372b4"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-27T19:34:57+00:00"
   },
   {
    "id": "t7675358209393036575",
@@ -677,35 +648,6 @@
    "label": "aside",
    "fit_score": null,
    "added": "2026-12-24T01:53:40+00:00"
-  },
-  {
-   "id": "t7604947425547111711",
-   "at": "2027-01-03T13:00:00+01:00",
-   "ts": 1798977600,
-   "state": "ready",
-   "title": "Eldar & Tau enter a bar",
-   "creator": "kuyalawva",
-   "caption": "Eldar & Tau enter a bar\nAll credits to @kuyalawva\n#voiceover #tau #eldar40k #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7604947425547111711.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7604947425547111711.jpg",
-   "bytes": 1382809,
-   "sha256": "ebfaf29c3facb7dc3afaa73c2eff01fecf0b019e15b0643ca709e9a4819015bd",
-   "duration": 14.3,
-   "source": "https://www.tiktok.com/@kuyalawva/video/7604947425547111711",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7604947425547111711",
-   "tags": "【 Eldar & Tau enter a bar | Warhammer 40K Comic Dub】 🎙️Eldar: @Lavenders Voice 🎙️Tau VA / 🎥EDITING: Me! (@KuyalawVA) 🖌️Art by @Tonka_Kryga [Twitter]  ___ #voiceover #tau #eldar40k #Comicdub #warhmmer4",
-   "hashes": [
-    "b83c11474747476f",
-    "b83e11474747474f",
-    "b83e11474747474f",
-    "b83e10476747474f",
-    "b83e10476747474f"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-27T19:35:16+00:00"
   },
   {
    "id": "t7670988233785822477",

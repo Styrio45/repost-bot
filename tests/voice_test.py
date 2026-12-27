@@ -6,7 +6,7 @@ F = types.ModuleType("four_test"); F.__file__ = os.path.join(os.path.dirname(os.
 exec(compile(open(F.__file__).read().split('{"now": now')[0], F.__file__, "exec"), F.__dict__)        # its fake Buffer and TikTok, four posts a day
 T, begin, live, result, START = F.T, F.begin, F.live, F.result, F.START
 Clock, check, cfg, real, timedelta, timezone, pq = (getattr(T, n) for n in "Clock check cfg real timedelta timezone pq".split())
-from bot import aside, captions, dedupe, main, manual, media, pool, sources, variety
+from bot import aside, dedupe, main, manual, media, pool, sources, variety
 cfg["variety"]["voice_every_days"] = 2
 
 LENGTH, PICTURES, DEAD, ASKED, CHECKED = {}, {}, set(), [], [True]          # seconds of a video, whose pictures it shows
@@ -54,7 +54,7 @@ def kinds():
     check("a scene with voices is recognised", all(variety.acted(cfg, x) for x in yes), [x["title"] for x in yes if not variety.acted(cfg, x)])
     check("jokes with voices and the rest are not", not any(variety.acted(cfg, x) for x in no), [x["title"] for x in no if variety.acted(cfg, x)])
     check("it is a style of its own: two on one day never", [variety.kind(cfg, x) for x in (yes[0], no[0], no[4])] == ["voice-over", "meme", "edit"] and "voice-over" in str(variety.check(cfg, yes[1], [], [yes[0]])))
-    good = lambda **k: variety.good_voice(cfg, scene(1, **k)); check("chosen by itself: seen enough, whole, and for everybody", good() and good(title="Fulgrim falls #slaanesh #voiceover") and not any((good(views=9_999), *(good(title=f"{t} #voiceover") for t in ("Dante and Guilliman part 2", "Dante PT. 1 voice over", "You're too sweet P2", "Flayed Necron GF", "Slaanesh Outfit")))))
+    good = lambda **k: variety.good_voice(cfg, scene(1, **k)); check("chosen by itself: seen enough, whole, and for everybody", good() and good(title="Fulgrim falls #slaanesh #voiceover") and not any((good(views=4_999), good(duration=14), *(good(title=f"{t} #voiceover") for t in ("Dante and Guilliman part 2", "Dante PT. 1 voice over", "You're too sweet P2", "Flayed Necron GF", "Slaanesh Outfit")))))
     order = sorted([scene(1, title="Papa Nurgle on life #voiceover", views=5_600), scene(2, title="PLAN B #voiceover #meme", views=90_000), scene(3, title="Dante has a vision of Sanguinius #voiceover", views=90_000), scene(4, title="The Traitor Primarchs argue #voiceover", views=600_000), scene(5, title="Heretical Book #voiceover", views=90_000)], key=lambda x: -variety.voice_rank(x))
     check("the great scenes first, the funny ones and the little seen last", [x["key"][-1] for x in order] == list("43521"), [x["title"] for x in order])
     check("a scene may last four minutes, an edit three", (variety.longest(cfg, yes[0]), variety.longest(cfg, no[4])) == (240, 180))
@@ -63,7 +63,12 @@ def kinds():
     t = lambda x: main.build_caption(cfg, dict(x, url="https://www.tiktok.com/@a/video/1", platform="tiktok"), "tiktok")
     check("titles: without the label, the credit or \"voiced by\"", [t(x)[0] for x in yes] == ["Dante Meets Roboute Guilliman", "Papa Nurgle on the beauty of life", "Sanguinius Meets His Sons", "Rise… my night lords", "WHO LEFT DA GUNZ?", "The oath"], [t(x)[0] for x in yes])
     check("a scene without a title is named after its subject", t(c("Voiced by me #guilliman #warhammer40k"))[0] == "Guilliman voice over", t(c("Voiced by me #guilliman #warhammer40k"))[0])
-    for text, title in (("“A perfect father” art by @someone and voiced by me. #sanguinius", "“A perfect father”"), ("Chuck that servo skull inside a warp storm Voice acted by yours truly Comic credits - unknown sadly", "Chuck that servo skull inside a warp storm"),
+    from bot import footage
+    import numpy as np
+    known = np.load(footage.WEIGHTS); noise = np.random.default_rng(1).integers(0, 255, (16, 224, 224, 3), np.uint8); real_pictures, footage.pictures = footage.pictures, lambda p: noise
+    def seen(n): footage._eyes = types.SimpleNamespace(run=lambda *a: [np.repeat(known["words"][n][None], 16, 0)], get_inputs=lambda: [types.SimpleNamespace(name="x")]), known; return footage.rate("x")[2]
+    check("drawings that are not for everybody are recognised, the others are not", min(map(seen, range(7))) > 0.35 and max(map(seen, range(7, 29))) < 0.35, [round(seen(n), 2) for n in range(29)]); footage._eyes, footage.pictures = None, real_pictures
+    for text, title in (("“The emperor returns” art by @someone on insta! BUT I VOICED IT! #voiceacting", "“The emperor returns”"), ("“A perfect father” art by @someone and voiced by me. #sanguinius", "“A perfect father”"), ("Chuck that servo skull inside a warp storm Voice acted by yours truly Comic credits - unknown sadly", "Chuck that servo skull inside a warp storm"),
                         ("NightLords comic by @someone on instagram. Voiced by me. #nightlords40k", "Night Lords voice over"), ("Found this super cool nightlords short comic on insta. Voiced by me", "Night Lords voice over"), ('"Based on What?" Warhammer 40K Meme Dub', '"Based on What?"')):
         check(f"title: {title}", t(c(text))[0] == title, t(c(text))[0])
     check("credit and five hashtags at most", all(t(x)[1].split("\n")[1].startswith("All credits to @") and t(x)[1].count("#") <= 5 for x in yes), t(yes[4])[1])
