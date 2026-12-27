@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-27T19:11:32+01:00",
+ "updated": "2026-12-27T20:21:59+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-27T20:00:00+01:00",
-   "title": "An important call from Greasus Goldtooth 🐀📞👹",
-   "creator": "dreadanon"
-  },
   {
    "at": "2026-12-27T22:00:00+01:00",
    "title": "The night haunter and the raven lord, the two emos",
@@ -64,8 +59,8 @@
   },
   {
    "at": "2026-12-30T20:00:00+01:00",
-   "title": "Saint Celestine",
-   "creator": "frdrc04"
+   "title": "Papa Nurgle on the beauty of life",
+   "creator": "rufusjuice"
   },
   {
    "at": "2026-12-30T22:00:00+01:00",
@@ -109,8 +104,8 @@
   },
   {
    "at": "2027-01-01T22:00:00+01:00",
-   "title": "When you finally try Warhammer 40k",
-   "creator": "moahammer11"
+   "title": "Guilliman's True Brother",
+   "creator": "Chaotic Voices"
   },
   {
    "at": "2027-01-02T13:00:00+01:00",
@@ -201,9 +196,32 @@
    "at": "2027-01-06T16:00:00+01:00",
    "title": "The Emperor of Mankind once said",
    "creator": "spine_apples"
+  },
+  {
+   "at": "2027-01-06T20:00:00+01:00",
+   "title": "Rylanor and Fulgrim",
+   "creator": "scaraboccult"
+  },
+  {
+   "at": "2027-01-06T22:00:00+01:00",
+   "title": "Saint Celestine",
+   "creator": "frdrc04"
+  },
+  {
+   "at": "2027-01-07T13:00:00+01:00",
+   "title": "When you finally try Warhammer 40k",
+   "creator": "moahammer11"
   }
  ],
  "recent": [
+  {
+   "at": "2026-12-27T20:02:03+01:00",
+   "title": "An important call from Greasus Goldtooth 🐀📞👹",
+   "creator": "dreadanon",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724061172911082791",
+   "error": null
+  },
   {
    "at": "2026-12-27T16:04:56+01:00",
    "title": "Scrapped salamanders edit",
@@ -342,15 +360,15 @@
   }
  ],
  "reserve": {
-  "ready": 95,
-  "later": 205,
+  "ready": 93,
+  "later": 212,
   "creators": 60
  },
  "aside": {
   "total": 336,
-  "posted": 11,
-  "waiting": 33,
-  "left": 292,
+  "posted": 12,
+  "waiting": 34,
+  "left": 290,
   "held": 0,
   "computer": 222,
   "gone": 15
@@ -362,7 +380,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 17,
+  "posted_30d": 18,
   "failed_30d": 0
  }
 }

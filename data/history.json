@@ -10953,6 +10953,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724000052795985191",
       "buffer": "6b2d6c2dbc1a406ff0b926ad"
+    },
+    {
+      "key": "tiktok:7352297738484092193",
+      "url": "https://www.tiktok.com/@dreadanon/video/7352297738484092193",
+      "title": "An important call from Greasus Goldtooth 🐀📞👹",
+      "uploader": "dreadanon",
+      "label": "aside",
+      "fit_score": null,
+      "hashes": [
+        "8556d0b5d9f03c8e",
+        "d484d341e05f2f1f",
+        "854f35307b874bb4",
+        "854f35307b854bb5",
+        "e486d1d9e05e0f17"
+      ],
+      "posted_at": "2026-12-27T20:02:03+01:00",
+      "results": {
+        "tiktok": "7724061172911082791"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724061172911082791",
+      "buffer": "6b3050546a8dfd2bf77155e7"
     }
   ],
   "rejected": {
@@ -11169,7 +11191,8 @@
     "tiktok:7662942661136911624": "photo post, not a video",
     "tiktok:7356208195649424658": "off topic (not Warhammer 40k)",
     "tiktok:7489209195116399904": "official animation (seen)",
-    "tiktok:7444721435844644118": "duplicate of instagram:18009411599779013"
+    "tiktok:7444721435844644118": "duplicate of instagram:18009411599779013",
+    "tiktok:7484776243640978710": "film, animation or game footage in a part of it (42%)"
   },
   "post_days": [
     "2026-12-12",
@@ -11217,7 +11240,8 @@
     "2026-12-26T16:00:00+01:00",
     "2026-12-26T22:00:00+01:00",
     "2026-12-27T13:00:00+01:00",
-    "2026-12-27T16:00:00+01:00"
+    "2026-12-27T16:00:00+01:00",
+    "2026-12-27T20:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
