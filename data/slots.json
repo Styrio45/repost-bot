@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T19:18:29+00:00",
+ "updated": "2026-12-27T19:20:52+00:00",
  "slots": {
   "2026-12-27T20:00:00+01:00": {
    "state": "posted",
@@ -88,7 +88,7 @@
   },
   "2026-12-30T20:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-26T23:35:15+00:00",
+   "updated": "2026-12-27T19:20:52+00:00",
    "title": "Saint Celestine",
    "creator": "frdrc04",
    "detail": "prêt : partira tout seul"
