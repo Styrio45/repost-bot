@@ -1,13 +1,6 @@
 {
- "updated": "2026-12-27T19:36:01+00:00",
+ "updated": "2026-12-27T19:37:17+00:00",
  "slots": {
-  "2026-12-27T22:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-25T01:29:37+00:00",
-   "title": "The night haunter and the raven lord, the two emos",
-   "creator": "skinnycat1337",
-   "detail": "programmé : part tout seul"
-  },
   "2026-12-28T13:00:00+01:00": {
    "state": "pending",
    "updated": "2026-12-25T14:41:24+00:00",
@@ -279,6 +272,13 @@
    "updated": "2026-12-27T19:36:01+00:00",
    "title": "The virgin Cyberpsycho vs the CHAD Techpriest",
    "creator": "dreadanon",
+   "detail": "prêt : partira tout seul"
+  },
+  "2027-01-14T13:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-27T19:37:17+00:00",
+   "title": "Devastation of Baal: Dante meets Gulliman",
+   "creator": "scaraboccult",
    "detail": "prêt : partira tout seul"
   }
  }
