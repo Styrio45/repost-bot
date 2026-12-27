@@ -16,7 +16,16 @@
 "letters:DIEGO MILITO": 4,
 "letters:ANDY COLE": 4,
 "rank-born:ANTOINE GRIEZMANN+DIEGO COSTA+JI-SUNG PARK+OLIVER KAHN+RIO FERDINAND": 5,
-"top:wc-germany": 6
+"top:wc-germany": 6,
+"under:gloves:0:2120102102": 7,
+"under:goal-net:1:2101212010210212": 7,
+"under:trophy:3:1230123031102030210212": 7,
+"odd:kit:redstar:kit:nuremberg:2": 8,
+"odd:kit:manutd:kit:newells:21": 8,
+"odd:flag:cl:flag:pl:25": 8,
+"count:goal-net:7:569464": 9,
+"count:running-shoe:9:935463": 9,
+"count:kit:mancity:15:391372": 9
 },
 "videos": [
 {
@@ -76,6 +85,39 @@
 "who": [
 "wc-germany"
 ]
+},
+{
+"id": "foot-quiz-0007",
+"kind": "under",
+"look": "ice",
+"who": [
+"under 1",
+"under 2",
+"under 3"
+]
+},
+{
+"id": "foot-quiz-0008",
+"kind": "odd",
+"look": "gold",
+"who": [
+"eyes flag:cl",
+"eyes flag:pl",
+"eyes kit:manutd",
+"eyes kit:newells",
+"eyes kit:nuremberg",
+"eyes kit:redstar"
+]
+},
+{
+"id": "foot-quiz-0009",
+"kind": "count",
+"look": "beach",
+"who": [
+"count goal-net",
+"count kit:mancity",
+"count running-shoe"
+]
 }
 ],
 "clips": {}
@@ -97,7 +139,16 @@
 "truth:PIKACHU WAS THE FIRST POKEMON EVER DRAWN": 4,
 "truth:ASTRO BOY IS OLDER THAN DORAEMON": 4,
 "tops:miyazaki": 5,
-"rank-eps:DRAGON BALL+NARUTO+SLAM DUNK+THE PROMISED NEVERLAND+VIOLET EVERGARDEN": 6
+"rank-eps:DRAGON BALL+NARUTO+SLAM DUNK+THE PROMISED NEVERLAND+VIOLET EVERGARDEN": 6,
+"under:cherry-blossom:2:0221012012": 7,
+"under:dragon-face:0:2110201201201220": 7,
+"under:glowing-star:3:3201320113210321103230": 7,
+"gone:LUPIN THE THIRD:820201": 8,
+"gone:ONE PUNCH MAN:188098": 8,
+"gone:CAPTAIN TSUBASA:424688": 8,
+"odd:duck:dove:4": 9,
+"odd:dragon:<:13": 9,
+"odd:water-wave:<:35": 9
 },
 "videos": [
 {
@@ -156,6 +207,37 @@
 "look": "ocean",
 "who": [
 "NARUTO"
+]
+},
+{
+"id": "anime-quiz-0007",
+"kind": "under",
+"look": "torii",
+"who": [
+"under 1",
+"under 2",
+"under 3"
+]
+},
+{
+"id": "anime-quiz-0008",
+"kind": "gone",
+"look": "manga",
+"who": [
+"gone CAPTAIN TSUBASA",
+"gone LUPIN THE THIRD",
+"gone ONE PUNCH MAN"
+]
+},
+{
+"id": "anime-quiz-0009",
+"kind": "odd",
+"look": "sakura",
+"who": [
+"eyes dove",
+"eyes dragon",
+"eyes duck",
+"eyes water-wave"
 ]
 }
 ],

@@ -2,45 +2,6 @@
  "accounts": {
   "anime": [
    {
-    "id": "anime-quiz-0001",
-    "kind": "emoji",
-    "title": "Devine le héros avec 3 emojis",
-    "creator": "",
-    "caption": "Guess the anime hero with 3 emojis 🔥 No Google 👀 #anime #manga #animequiz #quiz #guesstheanime #animefan #animetrivia",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0001.mp4",
-    "sha256": "77545e76d3a422a3e5fd7346a3768023778c33072592febd2aa4083fb10c266b",
-    "bytes": 16274172,
-    "duration": 30,
-    "made": "2026-12-25T00:16:26+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0001.jpg"
-   },
-   {
-    "id": "anime-quiz-0002",
-    "kind": "letters",
-    "title": "Complète le nom du héros",
-    "creator": "",
-    "caption": "Can you complete the name of the hero? 🔥 The last one is evil 😈 #anime #manga #animequiz #quiz #guesstheanime #trivia #otaku",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0002.mp4",
-    "sha256": "2e4594284a841e626a97c7bb27a44f33364d857e2b4081d22fcfa79dc2fdf7b9",
-    "bytes": 21474875,
-    "duration": 30,
-    "made": "2026-12-25T00:17:07+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0002.jpg"
-   },
-   {
-    "id": "anime-quiz-0003",
-    "kind": "clues",
-    "title": "3 indices, un héros",
-    "creator": "",
-    "caption": "3 clues, 1 hero. How many points do you get? 🔥 No Google 👀 #anime #manga #animequiz #quiz #guesstheanime #animefan #animetrivia",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0003.mp4",
-    "sha256": "5a3481e253dc2f0552d0652ad3b76cac6c7d2529a1674670edc246ddde182c5e",
-    "bytes": 29513832,
-    "duration": 33,
-    "made": "2026-12-25T00:18:16+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0003.jpg"
-   },
-   {
     "id": "anime-quiz-0004",
     "kind": "truth",
     "title": "Vrai ou faux",
@@ -78,48 +39,48 @@
     "duration": 28,
     "made": "2026-12-25T00:20:24+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0006.jpg"
+   },
+   {
+    "id": "anime-quiz-0007",
+    "kind": "under",
+    "title": "Suis-le des yeux : où est-il ?",
+    "creator": "",
+    "caption": "Follow it with your eyes. Where is it now? 🔥 Send it to a friend with good eyes #anime #manga #animequiz #quiz #braintest #trivia #otaku",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0007.mp4",
+    "sha256": "804ae008a1ed33618e24df2a7cc14e6da03d4e6c3d69a7789140a569e2e6b8da",
+    "bytes": 10921868,
+    "duration": 33,
+    "made": "2026-12-27T18:52:06+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0007.jpg"
+   },
+   {
+    "id": "anime-quiz-0008",
+    "kind": "gone",
+    "title": "Qui a disparu ?",
+    "creator": "",
+    "caption": "Look for 3 seconds: which one is gone? 🔥 Comment your score! #anime #manga #animequiz #quiz #memorytest #trivia #otaku",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0008.mp4",
+    "sha256": "b4d6809abde9a8f9fcd8473c66de80298f6815b9d2751e7e181748fa05171640",
+    "bytes": 27128288,
+    "duration": 36,
+    "made": "2026-12-27T18:53:20+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0008.jpg"
+   },
+   {
+    "id": "anime-quiz-0009",
+    "kind": "odd",
+    "title": "Trouve l'intrus",
+    "creator": "",
+    "caption": "Find the different one in 5 seconds 🔥 Send it to a friend with good eyes #anime #manga #animequiz #quiz #spotthedifference #otaku #animefan",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0009.mp4",
+    "sha256": "93bea0a6dd73e02732f008df0faa283df17bb63fe812115345ecfa44a0f9866f",
+    "bytes": 12733307,
+    "duration": 27,
+    "made": "2026-12-27T18:54:09+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0009.jpg"
    }
   ],
   "foot": [
-   {
-    "id": "foot-quiz-0001",
-    "kind": "path",
-    "title": "Devine le joueur avec ses clubs",
-    "creator": "",
-    "caption": "Guess the player only by the clubs ⚽ How many did you get? #football #soccer #footballquiz #quiz #guesstheplayer #trivia #footballfans",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0001.mp4",
-    "sha256": "6135ea89d9dca0cc0250c01ecb181a0b5bcbfe71e754cd71f5acfdf4284c7031",
-    "bytes": 17620137,
-    "duration": 30,
-    "made": "2026-12-25T00:21:14+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0001.jpg"
-   },
-   {
-    "id": "foot-quiz-0002",
-    "kind": "clues",
-    "title": "3 indices, un joueur",
-    "creator": "",
-    "caption": "3 clues, 1 player. How many points do you get? ⚽ No Google 👀 #football #soccer #footballquiz #quiz #guesstheplayer #footballtrivia #trivia",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0002.mp4",
-    "sha256": "f8de5800c7578e570790bf3e956811c76d2bbab52c7f7b6fe86a14126edcb54f",
-    "bytes": 18735168,
-    "duration": 33,
-    "made": "2026-12-25T00:22:19+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0002.jpg"
-   },
-   {
-    "id": "foot-quiz-0003",
-    "kind": "truth",
-    "title": "Vrai ou faux",
-    "creator": "",
-    "caption": "True or false? 5 football facts ⚽ Comment your score! #football #soccer #footballquiz #quiz #challenge #footballfans #ballknowledge",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0003.mp4",
-    "sha256": "4d7c987780ea4f6c3c848e4e8042a3ae5756a79ba943a24dd9588c556b1a2d54",
-    "bytes": 18904437,
-    "duration": 36,
-    "made": "2026-12-25T00:23:16+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0003.jpg"
-   },
    {
     "id": "foot-quiz-0004",
     "kind": "letters",
@@ -158,8 +119,47 @@
     "duration": 28,
     "made": "2026-12-25T00:25:10+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0006.jpg"
+   },
+   {
+    "id": "foot-quiz-0007",
+    "kind": "under",
+    "title": "Suis-le des yeux : où est-il ?",
+    "creator": "",
+    "caption": "Follow it with your eyes. Where is it now? ⚽ Comment your score! #football #soccer #footballquiz #quiz #braintest #ballknowledge #trivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0007.mp4",
+    "sha256": "11ba190b6fadfab7ab205d364b2471ff1b9132d68129c9727651c17650baf0cb",
+    "bytes": 16647499,
+    "duration": 33,
+    "made": "2026-12-27T18:55:09+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0007.jpg"
+   },
+   {
+    "id": "foot-quiz-0008",
+    "kind": "odd",
+    "title": "Trouve l'intrus",
+    "creator": "",
+    "caption": "Find the different one in 5 seconds ⚽ Comment your score! #football #soccer #footballquiz #quiz #spotthedifference #footballfans #trivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0008.mp4",
+    "sha256": "4c274d599cacfb139654b92fa307e295af459174874aebbd78c37604a1e0c11e",
+    "bytes": 14691866,
+    "duration": 27,
+    "made": "2026-12-27T18:56:01+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0008.jpg"
+   },
+   {
+    "id": "foot-quiz-0009",
+    "kind": "count",
+    "title": "Combien en as-tu vu ?",
+    "creator": "",
+    "caption": "How many did you count? ⚽ Comment your score! #football #soccer #footballquiz #quiz #braintest #footballfans #footballtrivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0009.mp4",
+    "sha256": "48e0e3e465bfd5e1c2ee0b400c02dd28e331b409833cb0450b063561840b1ce8",
+    "bytes": 9361691,
+    "duration": 33,
+    "made": "2026-12-27T18:56:48+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0009.jpg"
    }
   ]
  },
- "updated": "2026-12-25T00:25:10+00:00"
+ "updated": "2026-12-27T18:56:49+00:00"
 }
