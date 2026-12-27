@@ -51,6 +51,22 @@
      "state": "hand",
      "at": "2026-12-28T16:00:00+01:00",
      "ts": 1798470000
+    },
+    {
+     "id": "anime-quiz-0004",
+     "kind": "truth",
+     "title": "Vrai ou faux",
+     "creator": "",
+     "caption": "True or false? 5 anime facts 🔥 The last one is evil 😈 #anime #manga #animequiz #quiz #challenge #animetrivia #animefan",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0004.mp4",
+     "sha256": "f60a437d19f52954b9b09b1114ab92bb1331ac76a18abb0eb8d850f3a3bb5209",
+     "bytes": 17753983,
+     "duration": 36,
+     "made": "2026-12-25T00:19:05+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0004.jpg",
+     "state": "hand",
+     "at": "2026-12-28T22:00:00+01:00",
+     "ts": 1798491600
     }
    ],
    "id": "anime",
@@ -190,6 +206,22 @@
      "state": "hand",
      "at": "2026-12-28T16:00:00+01:00",
      "ts": 1798470000
+    },
+    {
+     "id": "foot-quiz-0004",
+     "kind": "letters",
+     "title": "Complète le nom du joueur",
+     "creator": "",
+     "caption": "Can you complete the name of the player? ⚽ Send it to a friend who thinks they know everything #football #soccer #footballquiz #quiz #guesstheplayer #trivia",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0004.mp4",
+     "sha256": "c50c133f55ed29d6ca880c2cffb5770512f86ae63f1e1181ba3f4a49fc313362",
+     "bytes": 13885812,
+     "duration": 30,
+     "made": "2026-12-25T00:24:04+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0004.jpg",
+     "state": "hand",
+     "at": "2026-12-28T22:00:00+01:00",
+     "ts": 1798491600
     }
    ],
    "id": "foot",
@@ -286,6 +318,6 @@
   "given": true,
   "asked": true
  },
- "updated": "2026-12-27T18:07:30+00:00",
+ "updated": "2026-12-27T21:27:18+00:00",
  "client_id": "5af3ed85-92ed-42a7-af4a-d0d4b0d4679a"
 }
