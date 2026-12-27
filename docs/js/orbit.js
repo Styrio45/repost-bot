@@ -92,8 +92,7 @@ export function createOrbit(host, { onSelect }) {
     stars[i % 3].push([rand(), rand(), 0.5 + rand() * 0.8]);
   }
 
-  /** Back off until the whole dial fits, whatever the screen. The lights are the background of the page: they cost nothing.
-   *  Three colours at most in a gradient of the page: with four, the graphics of Android's emulator crashed. */
+  /** Back off until the whole dial fits, whatever the screen. The lights are the background of the page: they cost nothing. */
   function fit() {
     if (!stage.width) return;
     const upright = (Math.sin(view.el) * (R + 0.3) + 1.25) / cam.half + R * Math.cos(view.el) * 0.35;
