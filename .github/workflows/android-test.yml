@@ -48,7 +48,9 @@ jobs:
            fi
            gradle -p android assembleDebug -Pcode=1000 -Plabel=9.9; cp $apk/debug/app-debug.apk out/newer.apk
            gradle -p android assembleDebug
-           gradle -p android-test assembleDebug) > out/build.txt 2>&1 & build=$!
+           for app in com.zhiliaoapp.musically com.snapchat.android; do
+             gradle -p android-test assembleDebug -Pid=$app; cp android-test/build/outputs/apk/debug/FakeTikTok-debug.apk out/$app.apk
+           done) > out/build.txt 2>&1 & build=$!
           sudo chmod 666 /dev/kvm                             # full speed
           tools=$ANDROID_HOME/cmdline-tools/latest/bin
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"   # adb
@@ -68,7 +70,7 @@ jobs:
           ONLY: ${{ github.event.inputs.only }}
         run: >
           python3 android-test/run.py out android/app/build/outputs/apk/debug/app-debug.apk
-          android-test/build/outputs/apk/debug/FakeTikTok-debug.apk out/newer.apk out/old.apk
+          out/com.zhiliaoapp.musically.apk out/com.snapchat.android.apk out/newer.apk out/old.apk
       - name: What the emulator said
         if: failure()
         run: ls -l /dev/kvm; df -h . | tail -1; tail -60 out/emulator.txt

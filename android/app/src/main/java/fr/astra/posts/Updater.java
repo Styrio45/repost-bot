@@ -104,10 +104,10 @@ final class Updater {
     /** An update closes the app: not while you look at it, nor around the time of a clip you publish. */
     private static boolean quiet(Context c) {
         long now = System.currentTimeMillis();
-        for (JSONObject it : Queue.items(c)) {
+        for (JSONObject it : Queue.all(c)) {
             String id = it.optString("id");
             long in = Queue.at(it) - now;
-            if (Queue.open(c, it) && (in < 15 * Queue.MIN && in > -Queue.HOUR
+            if ((Queue.open(c, it) || Queue.snap(it)) && (in < 15 * Queue.MIN && in > -Queue.HOUR
                     || Queue.state(c, id).equals("handed") && now - Queue.stamp(c, id) < Queue.HOUR)) return false;
         }
         return VISIBLE.get() == 0;

@@ -21,8 +21,9 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
-/** Takes a shared video like TikTok does, then shows and logs what really arrived: its size, its
- *  fingerprint and the text in the clipboard. The test script waits for the log line "got {...}". */
+/** Takes a shared video like TikTok and Snapchat do, then shows and logs what really arrived: its size, its
+ *  fingerprint and the text in the clipboard. The test script waits for the log line "got {...}", or
+ *  "opened …" when it was opened without a video. */
 public class ShareActivity extends Activity {
     private TextView text;
     private ImageView picture;
@@ -45,7 +46,8 @@ public class ShareActivity extends Activity {
         setContentView(box);
         show();
         Uri video = getIntent().getParcelableExtra(Intent.EXTRA_STREAM);
-        new Thread(() -> read(video)).start();
+        if (video == null) Log.i("FakeTikTok", "opened " + getPackageName());
+        else new Thread(() -> read(video)).start();
     }
 
     private void read(Uri video) {
@@ -96,11 +98,11 @@ public class ShareActivity extends Activity {
     }
 
     private void show() {
-        text.setText("FAUX TIKTOK (test)\n\nVidéo reçue : " + (sha256 == null ? "…" : bytes + " octets\nsha256 " + sha256)
+        text.setText("FAUSSE APPLICATION (test) " + getPackageName() + "\n\nVidéo reçue : " + (sha256 == null ? "…" : bytes + " octets\nsha256 " + sha256)
                 + "\n\nPresse-papiers :\n" + (caption == null ? "…" : caption) + "\n");
         if (sha256 == null || caption == null) return;
         try {
-            Log.i("FakeTikTok", "got " + new JSONObject().put("bytes", bytes).put("sha256", sha256)
+            Log.i("FakeTikTok", "got " + new JSONObject().put("app", getPackageName()).put("bytes", bytes).put("sha256", sha256)
                     .put("type", getIntent().getType()).put("playable", playable)
                     .put("caption64", Base64.encodeToString(caption.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP)));
         } catch (JSONException e) {

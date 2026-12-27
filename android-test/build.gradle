@@ -1,10 +1,10 @@
-// emulator tests only: an app with TikTok's name for Android, never published anywhere
+// emulator tests only: an app with TikTok's name for Android, or Snapchat's (-Pid=…), never published anywhere
 plugins { id 'com.android.application' version '8.7.3' }
 android {
     namespace 'fr.astra.faketiktok'
     compileSdk 35
     defaultConfig {
-        applicationId 'com.zhiliaoapp.musically'
+        applicationId findProperty('id') ?: 'com.zhiliaoapp.musically'
         minSdk 24
         targetSdk 34
         versionCode 1

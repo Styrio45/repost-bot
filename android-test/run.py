@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests the Android app on an emulator: server.py plays GitHub and TikTok, adb plays your finger.
 
-    python3 android-test/run.py OUT APP.apk FAKE_TIKTOK.apk NEWER_APP.apk OLD_RELEASE.apk
+    python3 android-test/run.py OUT APP.apk FAKE_TIKTOK.apk FAKE_SNAPCHAT.apk NEWER_APP.apk OLD_RELEASE.apk
 
 NEWER_APP is the same app with a higher number; OLD_RELEASE the real one (signed, real GitHub) with a
 lower number.
@@ -26,10 +26,11 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from server import ACCOUNT, URL, Server
+from server import ACCOUNT, SITE, URL, Server
 
 APP = "fr.astra.posts"
-OUT, (APK, FAKE, NEWER, OLD) = Path(sys.argv[1]), sys.argv[2:6]
+OUT, (APK, FAKE, SNAP, NEWER, OLD) = Path(sys.argv[1]), sys.argv[2:7]
+SNAPCHAT = {a["id"]: a["name"] for a in json.loads((SITE / "data/snap.json").read_text("utf-8"))["accounts"]}
 HOUR = 3600
 NEWER_CODE = 1000                                           # the number of NEWER_APP
 BROWSER = 86                                                # the oldest Chrome that can run docs/js
@@ -96,11 +97,12 @@ def start_phone(old_start: str = "") -> None:
     wait(lambda: sh("id -u") == "0", 30)
     animations(False)
     for command in ("settings put global auto_time 0", "settings put global auto_time_zone 0",
-                    "cmd alarm set-timezone Europe/Paris",
                     "settings put global hide_error_dialogs 1", "settings put global verifier_verify_adb_installs 0",
                     "settings put system screen_off_timeout 1800000", "svc power stayon true",
                     "locksettings set-disabled true", "input keyevent KEYCODE_WAKEUP", "wm dismiss-keyguard"):
         sh(command)
+    # a phone that has just started may forget it: every time in the log would be read one hour wrong
+    wait(lambda: sh("cmd alarm set-timezone Europe/Paris; sleep 1; getprop persist.sys.timezone") == "Europe/Paris", 40)
 
 
 def animations(on: bool) -> None:
@@ -116,6 +118,7 @@ class Log:
     """The phone's log, copied to OUT/logcat.txt from the beginning to the end, over a restart too."""
     def __init__(self):
         self.path = OUT / "logcat.txt"
+        self.off = 0, 0                                     # the part where the phone was going off
         self.start()
 
     def start(self) -> None:
@@ -130,6 +133,11 @@ class Log:
         with self.path.open("rb") as f:
             f.seek(mark)
             return f.read().decode("utf-8", "replace").splitlines()
+
+    def on(self) -> list[str]:
+        """Everything, but not the moment where the phone goes off: Android then stops every app, whatever it does."""
+        data = self.path.read_bytes()
+        return (data[:self.off[0]] + data[self.off[1]:]).decode("utf-8", "replace").splitlines()
 
 
 # ---------- what you see and touch ----------
@@ -253,7 +261,14 @@ def notifications() -> dict[int, dict]:
 
 
 def showing(clip: dict) -> dict:
-    return notifications().get(number(clip["id"]), {})
+    """The notification of this clip; or what is left of its group (~number), which must go away with it."""
+    all_, key = notifications(), number(clip["id"])
+    return all_.get(key) or all_.get(~key, {})
+
+
+def unfolded() -> list[str]:
+    """The titles of the notifications that Android did not fold into one line without buttons."""
+    return [v["text"] for v in screen() if v["id"] == "android:id/title"]
 
 
 def posted(clip: dict, mark: int) -> list[float]:
@@ -272,8 +287,10 @@ def alarms(kind: str) -> dict[float, str]:
 
 
 def pref(name: str) -> str | None:
-    found = re.search(rf'name="{re.escape(name)}"(?: value="([^"]*)"|>([^<]*)<)',
-                      sh(f"cat /data/data/{APP}/shared_prefs/queue.xml"))
+    def whole() -> str:                                     # not while the app is writing it
+        xml = sh(f"cat /data/data/{APP}/shared_prefs/queue.xml")
+        return xml if xml.endswith("</map>") else ""
+    found = re.search(rf'name="{re.escape(name)}"(?: value="([^"]*)"|>([^<]*)<)', wait(whole, 3, 0.1))
     return found and (found[1] if found[1] is not None else found[2])
 
 
@@ -307,12 +324,12 @@ def on_time(what: str, clip: dict, expected: float, mark: int, title: str) -> bo
                  f"{seen.get('title')} / {seen.get('text')} / {seen.get('buttons')}") and ok
 
 
-def received(what: str, clip: dict, mark: int, caption: str = "") -> bool:
-    """TikTok opened and got this clip: every byte of it, and its exact caption."""
+def received(what: str, clip: dict, mark: int, caption: str = "", app: str = "TikTok") -> bool:
+    """TikTok (or Snapchat) opened and got this clip: every byte of it, and its exact caption."""
     if SDK < 29 and not storage_allowed():                  # the first time, old Android asks
         tap(":id/permission_allow_button")
     line = wait(lambda: next((x for x in log.since(mark) if "FakeTikTok: got " in x), ""), 45)
-    if not check(f"{what}: TikTok opens", line):
+    if not check(f"{what}: {app} opens", line and app.lower().replace("tiktok", "musically") in line, line[-60:] if line else ""):
         about = re.compile(rf"{APP}|zhiliaoapp|MediaScanner|MediaProvider|Not enough space")
         print("".join(f"      {x[:240]}\n" for x in log.since(mark) if about.search(x))[-9000:], flush=True)
         return False
@@ -330,7 +347,8 @@ def storage_allowed() -> bool:
 
 
 def title(clip: dict, again: bool = False) -> str:
-    return ("Rappel · " if again else "") + clip["at"][11:16] + " · ton TikTok est prêt"
+    account = next((SNAPCHAT[a] for a, l in server.snaps.items() if clip in l), "")
+    return ("Rappel · " if again else "") + (f"{account} · Snapchat" if account else clip["at"][11:16] + " · ton TikTok est prêt")
 
 
 def path(clip: dict) -> str:
@@ -465,9 +483,10 @@ def from_the_page() -> None:
 
 def restart() -> None:
     due, remind, checks = alarms("DUE"), alarms("REMIND"), alarms("CHECK")
-    old = start_id()
+    old, end = start_id(), log.mark()
     adb("reboot")
     start_phone(old)
+    log.off = end, log.mark()
     log.start()
     back = wait(lambda: alarms("DUE").keys() == due.keys(), 120, 2)
     check("after a restart of the phone: every posting alarm is back", back, f"{len(alarms('DUE'))} of {len(due)}")
@@ -854,6 +873,100 @@ def goes_out_alone() -> None:
     check("last minute: the reminder leaves by itself", wait(lambda: not showing(taken), 20) and rang, (len(rang or []), showing(taken)))
 
 
+def snapchat() -> None:
+    """The videos of your Snapchat accounts, published by you: the phone tells you when, and opens Snapchat with each one."""
+    t = now()
+    server.items.clear()
+    beside = server.clip("tBeside_30", t + 9 * HOUR, "TikTok beside", "cadia")
+    one = server.snap("anime", "anime-quiz-0001", t + 0.5 * HOUR, "Quel héros manque ?")
+    two = server.snap("foot", "foot-quiz-0001", t + 0.5 * HOUR, "Où est le ballon ?")
+    then, last = (server.snap("foot", f"foot-quiz-000{n}", t + h * HOUR, f"Quiz {n}") for n, h in ((2, 3), (3, 5)))
+    server.snap("anime", "anime-quiz-0009", t + 2 * HOUR, "Postée ailleurs", state="posted")
+    server.snap("anime", "anime-quiz-0008", t - 50 * HOUR, "Trop vieille")
+    check("the fake Snapchat installs", b"Success" in adb("install", "-r", SNAP))
+    check("Snapchat: the phone is on Wi-Fi", wifi(True))
+    open_app()
+    server.js("AstraNative.sync()")
+    check("Snapchat: one alarm per video to publish, beside those of TikTok",
+          wait(lambda: sorted(alarms("DUE")) == [one["ts"], then["ts"], last["ts"], beside["ts"]], 30), [x - t for x in sorted(alarms("DUE"))])
+    check("Snapchat: their videos are ready in advance", wait(lambda: {x["id"] + ".mp4" for x in (one, two, then, last)} <= videos(), 60), videos())
+    page = info()
+    check("Snapchat: the page knows them, and that Snapchat is there", page["snapchat"] is True and page["version"] >= 6
+          and {one["id"], two["id"], beside["id"]} <= set(page["items"]) and "anime-quiz-0009" not in page["items"], list(page["items"]))
+    close_app()
+    mark = log.mark()
+    clock(one["ts"] - 6)
+    for clip, name in ((one, "the first account"), (two, "the second one, at the same time")):
+        on_time(f"Snapchat, {name}", clip, clip["ts"], mark, title(clip))
+    check("Snapchat: the buttons", showing(two).get("buttons") == ["Publier", "Dans 15 min"], showing(two))
+    check("Snapchat: told once, no reminder after it", not alarms("REMIND"), alarms("REMIND"))
+    sh("cmd statusbar expand-notifications")
+    time.sleep(4)                                           # Android 16 folds them after 3 seconds
+    shot("snapchat-reminders")
+    check("Snapchat: four notifications or more, those with something to do are not folded",
+          len([n for n in notifications().values() if n["title"]]) >= 4 and {title(one), title(two)} <= set(unfolded()), unfolded())
+
+    def asked(name: str, button: str) -> bool:
+        """The question about the account, then your answer."""
+        view = wait(lambda: (lambda v: any(x["text"] == "Compte " + name for x in v)
+                             and next((x for x in v if x["text"].casefold() == button.casefold()), None))(screen()), 20)
+        shot("snapchat-which-account")
+        if view:
+            touch(view)
+        return bool(view)
+    mark = log.mark()
+    check('Snapchat: "Publier" pressed', press("Publier", title(one)))
+    check("Snapchat: it asks if the right account is open", asked(SNAPCHAT["anime"], "Oui, continuer"))
+    received("Snapchat, the first account", one, mark, app="Snapchat")
+    shot("snapchat-first-account")
+    check("Snapchat: noted, its reminder goes away", wait(lambda: state(one) == "handed" and not showing(one), 10), state(one))
+    check("Snapchat: nobody looks at your TikTok for it", not alarms("CHECK") and pref("b:" + one["id"]) is None, alarms("CHECK"))
+    check("Snapchat: the video is in the gallery too", f"astra_{one['id']}.mp4" in gallery(), gallery())
+    mark = log.mark()
+    check('Snapchat, the other account: "Publier" pressed', press("Publier", title(two)))
+    check("Snapchat, the other account: it asks again", asked(SNAPCHAT["foot"], "Changer de compte"))
+    check('"Changer de compte": Snapchat opens, without a video', wait(lambda: any("FakeTikTok: opened com.snapchat" in x for x in log.since(mark)), 20))
+    check('"Changer de compte": the reminder is still there', wait(lambda: showing(two), 10) and state(two) == "", state(two))
+    mark = log.mark()
+    check("Snapchat: you touch it again", press("Publier", title(two)))
+    received("Snapchat, the other account: no question this time", two, mark, app="Snapchat")
+
+    close_app()
+    mark = log.mark()
+    clock(then["ts"] - 6)
+    on_time("Snapchat, the next one", then, then["ts"], mark, title(then))
+    check('Snapchat: "Dans 15 min" pressed', press("Dans 15 min", title(then)))
+    times = wait(lambda: sorted(alarms("REMIND")), 10)
+    check('Snapchat, "Dans 15 min": back in 15 minutes', len(times) == 1 and abs(times[0] - now() - 900) < 30, [f"{x - now():.0f} s" for x in times])
+    mark = log.mark()
+    clock(times[0] - 4)
+    on_time('Snapchat, "Dans 15 min": it is back', then, times[0], mark, title(then, again=True))
+    check('Snapchat, "Dans 15 min": once', not alarms("REMIND"), alarms("REMIND"))
+    mark = log.mark()
+    clock(last["ts"] - 6)
+    on_time("Snapchat, the last one", last, last["ts"], mark, title(last))
+    check("Snapchat: one reminder at a time for each account", wait(lambda: not showing(then), 10), showing(then))
+
+    check("Snapchat: the phone is on mobile data", wifi(False))
+    late = server.snap("foot", "foot-quiz-0004", now() + HOUR, "Quiz 4")
+    open_app()
+    server.js("AstraNative.sync()")
+    wait(lambda: late["ts"] in alarms("DUE"), 20)
+    time.sleep(4)
+    check("Snapchat, mobile data: nothing is downloaded in advance", late["ts"] in alarms("DUE") and not server.asked(path(late)), server.asked(path(late)))
+    mark = log.mark()
+    server.js(f"AstraNative.publish('{late['id']}')")
+    received("Snapchat, from the page, before its time", late, mark, app="Snapchat")
+    check("Snapchat: no more alarm for it", wait(lambda: late["ts"] not in alarms("DUE"), 10))
+    check("Snapchat: TikTok keeps its own", alarms("DUE").keys() == {beside["ts"]} and state(beside) == "", [x - t for x in sorted(alarms("DUE"))])
+    server.snaps.clear()
+    check("Wi-Fi again", wifi(True))
+    open_app()
+    server.js("AstraNative.sync()")
+    check("Snapchat: videos that left the list leave the phone", wait(lambda: not any("quiz" in x for x in videos()), 20), videos())
+    check("Snapchat: ...and their reminder goes away", wait(lambda: not showing(last), 10), showing(last))
+
+
 def version() -> int:
     return int((re.search(r"versionCode=(\d+)", sh(f"dumpsys package {APP}")) or [0, 0])[1])
 
@@ -944,19 +1057,29 @@ def updates_itself() -> None:
     shot("updated")
 
 
+def github(file: str) -> dict:
+    """A file of the real bot. GitHub is sometimes too busy for a few seconds."""
+    for pause in (3, 10, 20, 0):
+        try:
+            with urllib.request.urlopen("https://raw.githubusercontent.com/Styrio45/repost-bot/main/docs/data/" + file) as f:
+                return json.load(f)
+        except urllib.error.URLError:
+            if not pause:
+                raise
+            time.sleep(pause)
+
+
 def real_update() -> None:
     """The real thing: an older number of the real app (same signature) updates itself from GitHub."""
     if not Path(OLD).exists():
         return note("SKIP", "the real update", "no signed build here")
-    with urllib.request.urlopen("https://raw.githubusercontent.com/Styrio45/repost-bot/main/docs/data/app.json") as f:
-        newest = json.load(f)["version"]
+    newest = github("app.json")["version"]
     adb("uninstall", APP)
     sh("date -u " + time.strftime("%m%d%H%M%Y.%S", time.gmtime()))              # back to the real time
     check("real update: an old version is installed", b"Success" in adb("install", OLD) and version() < newest, version())
-    with urllib.request.urlopen("https://raw.githubusercontent.com/Styrio45/repost-bot/main/docs/data/queue.json") as f:
-        for x in json.load(f)["items"]:                     # the app waits around the time of a clip
-            if x["state"] == "ready" and -HOUR < x["ts"] - now() < 1000:
-                clock(x["ts"] + HOUR + 60)
+    for x in github("queue.json")["items"]:                 # the app waits around the time of a clip
+        if x["state"] == "ready" and -HOUR < x["ts"] - now() < 1000:
+            clock(x["ts"] + HOUR + 60)
     if SDK < 31:
         return note("SKIP", "real update without you", "Android 11 and older ask you to confirm")
     if SDK >= 33:
@@ -1055,6 +1178,7 @@ def real_page() -> None:
                                                "The Lion & the Wolf", "Tau: greater good", "Mechanicus hymn"),
         ("baal.archive", "trench_coat", "macragge", "first.legion", "sept_40k", "omnissiah")), 1)]
     clip = coming[0]
+    quiz = server.snap("foot", "foot-quiz-0009", [x for x in times if x > now() + 600][0], "Où est le ballon ?")
     server.real_page()
     server.ahead = now() - time.time()
     animations(True)                                        # as on your phone: without them the 3D stands still
@@ -1138,6 +1262,29 @@ def real_page() -> None:
     check("real page: back from TikTok, the 3D is still whole", wait(lambda: lit("#orbit") > SEEN, 5),
           f"lit: {again['publier']} before, {lit('#orbit')} after")
 
+    server.js("scrollTo(0, 0), ''")
+    for target in ("[data-space=snap]", "#tab-foot"):
+        touch_page(target)
+        time.sleep(2)
+    card = "#panel-foot .hero-body + .btn"
+    check("real page: the next video for Snapchat, with its time", "Poster sur Snapchat" in seen_in_page(card)
+          and quiz["title"] in seen_in_page("#panel-foot") and quiz["at"][11:16] in seen_in_page("#panel-foot"), seen_in_page("#panel-foot")[:200])
+    shot("real-page-snapchat")
+    adb("install", "-r", SNAP)
+    animations(False)
+    start = log.mark()
+    server.js(f"document.querySelector('{card}').scrollIntoView({{block: 'center'}}), ''")
+    touch_page(card)
+    view = wait(lambda: next((v for v in screen() if v["text"].casefold() == "oui, continuer"), None), 15)
+    if view:
+        touch(view)                                         # which account: asked unless it was the last one
+    received('real page: "Poster sur Snapchat"', quiz, start, app="Snapchat")
+    open_app()
+    check("real page: back from Snapchat, nothing is left to post", wait(lambda: "Tout est posté" in seen_in_page("#panel-foot")
+          and "Ouverte dans Snapchat" in seen_in_page("#panel-foot"), 15), seen_in_page("#panel-foot")[:200])
+    shot("real-page-back-from-snapchat")
+    server.snaps.clear()
+
     def errors(since: int) -> list[str]:
         return [x for x in log.since(since) if "CONSOLE" in x and re.search(r"Uncaught|pageerror|\b[A-Z]\w*Error\b", x)]
     check("real page: no JavaScript error in the phone's log", not errors(mark), errors(mark)[:3] or "")
@@ -1149,11 +1296,7 @@ def real_page() -> None:
 def real_download() -> None:
     """The real thing: the APK you download, the bot's real queue, its videos and page on GitHub.
     Only TikTok stays fake: nothing is published."""
-    try:
-        with urllib.request.urlopen("https://raw.githubusercontent.com/Styrio45/repost-bot/main/docs/data/queue.json") as f:
-            queue = json.load(f)
-    except urllib.error.HTTPError:
-        queue = {"items": []}
+    queue = github("queue.json")
     coming = [x for x in queue["items"] if x["state"] == "ready" and x["ts"] > time.time() + 300]
     if not coming or queue.get("auto"):                     # automatic publishing: nothing to do on the phone
         return note("SKIP", "the real download", "no clip is waiting for the phone in the real queue")
@@ -1203,10 +1346,10 @@ def real_download() -> None:
 
 
 def no_crash() -> None:
-    lines = log.since(0)
-    bad = [x for x in lines if re.search(rf"(am_crash|am_anr): \[.*({APP}|com\.zhiliaoapp)", x)]
+    lines = log.on()
+    bad = [x for x in lines if re.search(rf"(am_crash|am_anr): \[.*({APP}|com\.zhiliaoapp|com\.snapchat)", x)]
     bad += [x for i, x in enumerate(lines) if "FATAL EXCEPTION" in x
-            and any(p in y for y in lines[i:i + 4] for p in (APP, "com.zhiliaoapp"))]
+            and any(p in y for y in lines[i:i + 4] for p in (APP, "com.zhiliaoapp", "com.snapchat"))]
     check("no crash and no freeze in the phone's log", not bad and len(lines) > 1000, bad[:3] or f"{len(lines)} lines")
 
 
@@ -1238,7 +1381,7 @@ print(f"Android {sh('getprop ro.build.version.release')}, API {SDK}, {ZONE}", fl
 server, log, clips = Server(OUT / "server.txt"), Log(), {}
 for test in (first_start, reminder, from_the_page, restart, install_again, confirmed, ignored, offline, later,
              seen_by_the_bot, numbers_kept, phone_was_off, left_during_the_download, edited, repaired,
-             page_without_network, page_ends, goes_out_alone, updates_itself, without_queue, real_page, real_update,
+             page_without_network, page_ends, goes_out_alone, snapchat, updates_itself, without_queue, real_page, real_update,
              real_download, no_crash):
     if ONLY and test.__name__ not in ONLY:
         continue

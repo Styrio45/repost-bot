@@ -52,6 +52,28 @@ final class Notifier {
                 .setAutoCancel(true);
     }
 
+    /** Something for you to do: in a group of its own. Otherwise Android folds four or more into one line without buttons. */
+    private static void todo(Context c, int key, String channel, Notification.Builder b) {
+        String group = "todo" + key;
+        manager(c).notify(key, b.setGroup(group).build());
+        Notification.Builder whole = Build.VERSION.SDK_INT >= 26        // Android wants one for the group: silent, never seen
+                ? new Notification.Builder(c, channel).setGroupAlertBehavior(Notification.GROUP_ALERT_CHILDREN)
+                : new Notification.Builder(c);
+        manager(c).notify(~key, whole.setSmallIcon(R.drawable.ic_stat).setColor(0xFFE0A93B)
+                .setGroup(group).setGroupSummary(true).setAutoCancel(true).build());
+    }
+
+    /** Something to know. */
+    private static void tell(Context c, int key, Notification.Builder b) {
+        manager(c).cancel(~key);                            // it was something to do before
+        manager(c).notify(key, b.build());
+    }
+
+    private static void cancel(Context c, int key) {
+        manager(c).cancel(key);
+        manager(c).cancel(~key);
+    }
+
     private static Notification.Action action(String label, PendingIntent p) {
         return new Notification.Action.Builder(null, label, p).build();
     }
@@ -67,29 +89,28 @@ final class Notifier {
         return it.optString("title", "Clip") + (who.isEmpty() ? "" : " — @" + who);
     }
 
-    /** Posting time: one tap opens TikTok with the video, the caption is already copied. */
+    /** Posting time: one tap opens TikTok (or Snapchat) with the video, the caption is already copied. */
     static void due(Context c, JSONObject it, boolean again) {
         String id = it.optString("id");
         PendingIntent publish = PublishActivity.pending(c, id);
-        Notification.Builder b = builder(c, REMINDERS,
-                (again ? "Rappel · " : "") + time(Queue.at(it)) + " · ton TikTok est prêt", clip(it))
+        Notification.Builder b = builder(c, REMINDERS, (again ? "Rappel · " : "")     // the account first: Android cuts long titles
+                + (Queue.snap(it) ? it.optString("snap") + " · Snapchat" : time(Queue.at(it)) + " · ton TikTok est prêt"), clip(it))
                 .setCategory(Notification.CATEGORY_REMINDER)
                 .setContentIntent(publish)
                 .addAction(action("Publier", publish))
                 .addAction(action("Dans 15 min", Alarms.broadcast(c, Alarms.LATER, id)));
         Bitmap frame = frame(c, id);
         if (frame != null) b.setLargeIcon(frame);
-        manager(c).notify(id.hashCode(), b.build());
+        todo(c, id.hashCode(), REMINDERS, b);
     }
 
     /** The video was not seen on the profile some time after TikTok was opened. */
     static void ask(Context c, JSONObject it) {
         String id = it.optString("id");
-        manager(c).notify(id.hashCode(), builder(c, REMINDERS, "Tu as publié ce TikTok ?", clip(it))
+        todo(c, id.hashCode(), REMINDERS, builder(c, REMINDERS, "Tu as publié ce TikTok ?", clip(it))
                 .setContentIntent(PublishActivity.pending(c, id))
                 .addAction(action("Oui, c'est publié", Alarms.broadcast(c, Alarms.DONE, id)))
-                .addAction(action("Pas encore", PublishActivity.pending(c, id)))
-                .build());
+                .addAction(action("Pas encore", PublishActivity.pending(c, id))));
     }
 
     static void published(Context c, JSONObject it) {
@@ -100,35 +121,33 @@ final class Notifier {
     static void show(Context c, int key, String title, String text, String link) {
         Intent open = link.startsWith("https://") ? new Intent(Intent.ACTION_VIEW, Uri.parse(link))
                 : new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        manager(c).notify(key, builder(c, POSTS, title, text)
+        tell(c, key, builder(c, POSTS, title, text)
                 .setContentIntent(PendingIntent.getActivity(c, key, open,
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE))
-                .build());
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE)));
     }
 
     /** An update that Android does not install without you. */
     static void update(Context c, String version) {
-        update(c, "Mise à jour prête", "Touche ici pour installer la version " + version + ".", Updater.INSTALL);
+        todo(c, 2, UPDATES, update(c, "Mise à jour prête", "Touche ici pour installer la version " + version + ".", Updater.INSTALL));
     }
 
     static void updated(Context c, String version) {
-        update(c, "Application mise à jour ✓", "La version " + version + " s'est installée. Rien à faire.", Intent.ACTION_MAIN);
+        tell(c, 2, update(c, "Application mise à jour ✓", "La version " + version + " s'est installée. Rien à faire.", Intent.ACTION_MAIN));
     }
 
-    private static void update(Context c, String title, String text, String action) {
-        manager(c).notify(2, builder(c, UPDATES, title, text)
+    private static Notification.Builder update(Context c, String title, String text, String action) {
+        return builder(c, UPDATES, title, text)
                 .setContentIntent(PendingIntent.getActivity(c, 2, new Intent(c, MainActivity.class).setAction(action)
                                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE))
-                .build());
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
     }
 
     static void noUpdate(Context c) {
-        manager(c).cancel(2);
+        cancel(c, 2);
     }
 
     static void cancel(Context c, String id) {
-        manager(c).cancel(id.hashCode());
+        cancel(c, id.hashCode());
     }
 
     private static Bitmap frame(Context c, String id) {
