@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-27T00:40:08+01:00",
+ "updated": "2026-12-27T15:42:57+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-27T13:00:00+01:00",
-   "title": "The Necrons Are NOT EVIL According To Cawl",
-   "creator": "deadliftsforthedarkgods"
-  },
   {
    "at": "2026-12-27T16:00:00+01:00",
    "title": "Scrapped salamanders edit",
@@ -201,9 +196,22 @@
    "at": "2027-01-05T22:00:00+01:00",
    "title": "Konrad Curze, The Night Haunter, Primarch of the VIIIth legion",
    "creator": "barbarina333"
+  },
+  {
+   "at": "2027-01-06T13:00:00+01:00",
+   "title": "The Grey Seer passes you the boof",
+   "creator": "dreadanon"
   }
  ],
  "recent": [
+  {
+   "at": "2026-12-27T13:05:09+01:00",
+   "title": "The Necrons Are NOT EVIL According To Cawl",
+   "creator": "deadliftsforthedarkgods",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723953734866324769",
+   "error": null
+  },
   {
    "at": "2026-12-26T22:02:44+01:00",
    "title": "The Adeptus Titanicus",
@@ -249,7 +257,7 @@
    "title": "I own a Laslock for home defense",
    "creator": "dogehammerfortykay",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723211460846931233",
+   "link": null,
    "error": null
   },
   {
@@ -326,15 +334,15 @@
   }
  ],
  "reserve": {
-  "ready": 128,
-  "later": 172,
-  "creators": 54
+  "ready": 129,
+  "later": 171,
+  "creators": 57
  },
  "aside": {
   "total": 336,
-  "posted": 9,
+  "posted": 10,
   "waiting": 33,
-  "left": 294,
+  "left": 293,
   "held": 0,
   "computer": 222,
   "gone": 15
@@ -346,7 +354,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 15,
+  "posted_30d": 16,
   "failed_30d": 0
  }
 }
