@@ -11041,6 +11041,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724371495220153639",
       "buffer": "6b2e881c3b7750b7ea97fadc"
+    },
+    {
+      "key": "tiktok:7708062717378170144",
+      "url": "https://www.tiktok.com/@barbarina333/video/7708062717378170144",
+      "title": "oh Angron, you never tasted freedom, not even once",
+      "uploader": "barbarina333",
+      "label": "aside",
+      "fit_score": null,
+      "hashes": [
+        "9c3163ce94356b4b",
+        "a5a5c5c6c6e45c4b",
+        "8485c7c7cdf83272",
+        "92c94a6e2db1499f",
+        "94337acd652496b3"
+      ],
+      "posted_at": "2026-12-28T20:03:51+01:00",
+      "results": {
+        "tiktok": "7724432710588058913"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724432710588058913",
+      "buffer": "6b3123a9becfa982017d12d7"
     }
   ],
   "rejected": {
@@ -11310,7 +11332,8 @@
     "2026-12-27T20:00:00+01:00",
     "2026-12-27T22:00:00+01:00",
     "2026-12-28T13:00:00+01:00",
-    "2026-12-28T16:00:00+01:00"
+    "2026-12-28T16:00:00+01:00",
+    "2026-12-28T20:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {

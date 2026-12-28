@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-28T19:00:58+01:00",
+ "updated": "2026-12-28T21:20:25+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-28T20:00:00+01:00",
-   "title": "oh Angron, you never tasted freedom, not even once",
-   "creator": "barbarina333"
-  },
   {
    "at": "2026-12-28T22:00:00+01:00",
    "title": "Crazy boys",
@@ -230,6 +225,14 @@
  ],
  "recent": [
   {
+   "at": "2026-12-28T20:03:51+01:00",
+   "title": "oh Angron, you never tasted freedom, not even once",
+   "creator": "barbarina333",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724432710588058913",
+   "error": null
+  },
+  {
    "at": "2026-12-28T16:06:13+01:00",
    "title": "Rise… my night lords",
    "creator": "carl_edits40k",
@@ -405,8 +408,8 @@
  },
  "aside": {
   "total": 336,
-  "posted": 12,
-  "waiting": 37,
+  "posted": 13,
+  "waiting": 36,
   "left": 287,
   "held": 0,
   "computer": 222,
@@ -419,7 +422,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 21,
+  "posted_30d": 22,
   "failed_30d": 0
  }
 }

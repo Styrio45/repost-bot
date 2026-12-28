@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T19:00:54+01:00",
+ "updated": "2026-12-28T21:20:25+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -12,7 +12,7 @@
   "start": "2026-12-22",
   "days": 190,
   "per_day": 4,
-  "done": 21,
+  "done": 22,
   "before": {
    "until": "2026-12-27",
    "per_day": 3
@@ -241,6 +241,38 @@
    "added": "2026-12-22T03:46:05+00:00",
    "auto": true,
    "buffer": "6b2e881c3b7750b7ea97fadc",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7708062717378170144",
+   "at": "2026-12-28T20:00:00+01:00",
+   "ts": 1798484400,
+   "state": "published",
+   "title": "oh Angron, you never tasted freedom, not even once",
+   "creator": "barbarina333",
+   "caption": "oh Angron, you never tasted freedom, not even once\nAll credits to @barbarina333\n#warhammertok #warhammeredit #warhammer #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7708062717378170144.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7708062717378170144.jpg",
+   "bytes": 21131566,
+   "sha256": "9a792778eb540b24bf950a224d54a0a97d47184e280f9331b16ec57d6f87ddd3",
+   "duration": 30.8,
+   "source": "https://www.tiktok.com/@barbarina333/video/7708062717378170144",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724432710588058913",
+   "published_at": "2026-12-28T20:03:51+01:00",
+   "key": "tiktok:7708062717378170144",
+   "tags": "oh Angron, you never tasted freedom, not even once #warhammer40k #warhammertok #warhammeredit #warhammer #worldeaters ",
+   "hashes": [
+    "9c3163ce94356b4b",
+    "a5a5c5c6c6e45c4b",
+    "8485c7c7cdf83272",
+    "92c94a6e2db1499f",
+    "94337acd652496b3"
+   ],
+   "label": "aside",
+   "fit_score": null,
+   "added": "2026-12-26T23:33:52+00:00",
+   "auto": true,
+   "buffer": "6b3123a9becfa982017d12d7",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
@@ -1289,38 +1321,6 @@
   }
  ],
  "auto": [
-  {
-   "id": "t7708062717378170144",
-   "at": "2026-12-28T20:00:00+01:00",
-   "ts": 1798484400,
-   "state": "ready",
-   "title": "oh Angron, you never tasted freedom, not even once",
-   "creator": "barbarina333",
-   "caption": "oh Angron, you never tasted freedom, not even once\nAll credits to @barbarina333\n#warhammertok #warhammeredit #warhammer #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7708062717378170144.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7708062717378170144.jpg",
-   "bytes": 21131566,
-   "sha256": "9a792778eb540b24bf950a224d54a0a97d47184e280f9331b16ec57d6f87ddd3",
-   "duration": 30.8,
-   "source": "https://www.tiktok.com/@barbarina333/video/7708062717378170144",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7708062717378170144",
-   "tags": "oh Angron, you never tasted freedom, not even once #warhammer40k #warhammertok #warhammeredit #warhammer #worldeaters ",
-   "hashes": [
-    "9c3163ce94356b4b",
-    "a5a5c5c6c6e45c4b",
-    "8485c7c7cdf83272",
-    "92c94a6e2db1499f",
-    "94337acd652496b3"
-   ],
-   "label": "aside",
-   "fit_score": null,
-   "added": "2026-12-26T23:33:52+00:00",
-   "auto": true,
-   "buffer": "6b3123a9becfa982017d12d7",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7704177818267077920",
    "at": "2026-12-28T22:00:00+01:00",
