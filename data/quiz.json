@@ -25,7 +25,10 @@
 "odd:flag:cl:flag:pl:25": 8,
 "count:goal-net:7:569464": 9,
 "count:running-shoe:9:935463": 9,
-"count:kit:mancity:15:391372": 9
+"count:kit:mancity:15:391372": 9,
+"gone:NETHERLANDS:4454": 10,
+"gone:IVORY COAST:27979": 10,
+"gone:GABON:83169": 10
 },
 "videos": [
 {
@@ -118,6 +121,16 @@
 "count kit:mancity",
 "count running-shoe"
 ]
+},
+{
+"id": "foot-quiz-0010",
+"kind": "gone",
+"look": "night",
+"who": [
+"gone GABON",
+"gone IVORY COAST",
+"gone NETHERLANDS"
+]
 }
 ],
 "clips": {}
@@ -148,7 +161,10 @@
 "gone:CAPTAIN TSUBASA:424688": 8,
 "odd:duck:dove:4": 9,
 "odd:dragon:<:13": 9,
-"odd:water-wave:<:35": 9
+"odd:water-wave:<:35": 9,
+"count:dagger:5:799615": 10,
+"count:red-heart:9:299041": 10,
+"count:turtle:14:641514": 10
 },
 "videos": [
 {
@@ -238,6 +254,16 @@
 "eyes dragon",
 "eyes duck",
 "eyes water-wave"
+]
+},
+{
+"id": "anime-quiz-0010",
+"kind": "count",
+"look": "ocean",
+"who": [
+"count dagger",
+"count red-heart",
+"count turtle"
 ]
 }
 ],
