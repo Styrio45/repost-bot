@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T21:20:25+01:00",
+ "updated": "2026-12-28T21:41:20+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -274,35 +274,6 @@
    "auto": true,
    "buffer": "6b3123a9becfa982017d12d7",
    "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
-  {
-   "id": "t7716642548994837790",
-   "at": "2026-12-30T22:00:00+01:00",
-   "ts": 1798664400,
-   "state": "ready",
-   "title": "The World Eaters, gladiators and berserkers",
-   "creator": "kharn.13.7",
-   "caption": "The World Eaters, gladiators and berserkers\nAll credits to @kharn.13.7\n#warhammercommunity #40k #warhammer #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7716642548994837790.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7716642548994837790.jpg",
-   "bytes": 22347321,
-   "sha256": "b10c6921d1108d49dbf6142ea6904ec2f2121637cf106fe84fb3e4383264c62d",
-   "duration": 53.6,
-   "source": "https://www.tiktok.com/@kharn.13.7/video/7716642548994837790",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7716642548994837790",
-   "tags": "The World Eaters,Gladiators and Berserkers, blood lusted hounds. #warhammercommunity #40k #warhammer #spacemarines #worldeaters ",
-   "hashes": [
-    "cd98266738ad9d70",
-    "d0c30db836dbe0a7",
-    "d0d6481b32e5c7e5",
-    "d40b279e1f6166cc",
-    "95975ec1332c6467"
-   ],
-   "label": "aside",
-   "fit_score": null,
-   "added": "2026-12-24T01:00:33+00:00"
   },
   {
    "id": "t7184501118460841222",
@@ -1575,6 +1546,38 @@
    "added": "2026-12-27T19:34:37+00:00",
    "auto": true,
    "buffer": "6b32a3cbb3ada3398675c09a",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7716642548994837790",
+   "at": "2026-12-30T22:00:00+01:00",
+   "ts": 1798664400,
+   "state": "ready",
+   "title": "The World Eaters, gladiators and berserkers",
+   "creator": "kharn.13.7",
+   "caption": "The World Eaters, gladiators and berserkers\nAll credits to @kharn.13.7\n#warhammercommunity #40k #warhammer #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7716642548994837790.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7716642548994837790.jpg",
+   "bytes": 22347321,
+   "sha256": "b10c6921d1108d49dbf6142ea6904ec2f2121637cf106fe84fb3e4383264c62d",
+   "duration": 53.6,
+   "source": "https://www.tiktok.com/@kharn.13.7/video/7716642548994837790",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7716642548994837790",
+   "tags": "The World Eaters,Gladiators and Berserkers, blood lusted hounds. #warhammercommunity #40k #warhammer #spacemarines #worldeaters ",
+   "hashes": [
+    "cd98266738ad9d70",
+    "d0c30db836dbe0a7",
+    "d0d6481b32e5c7e5",
+    "d40b279e1f6166cc",
+    "95975ec1332c6467"
+   ],
+   "label": "aside",
+   "fit_score": null,
+   "added": "2026-12-24T01:00:33+00:00",
+   "auto": true,
+   "buffer": "6b32c970fc98c37142517245",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   }
  ],
