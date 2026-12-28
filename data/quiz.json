@@ -28,7 +28,11 @@
 "count:kit:mancity:15:391372": 9,
 "gone:NETHERLANDS:4454": 10,
 "gone:IVORY COAST:27979": 10,
-"gone:GABON:83169": 10
+"gone:GABON:83169": 10,
+"match:2019-05-08:ajax:spurs": 11,
+"match:2021-05-29:mancity:chelsea": 11,
+"match:2006-06-16:ar:rs": 11,
+"match:1982-07-11:it:de": 11
 },
 "videos": [
 {
@@ -131,6 +135,21 @@
 "gone IVORY COAST",
 "gone NETHERLANDS"
 ]
+},
+{
+"id": "foot-quiz-0011",
+"kind": "score",
+"look": "arcade",
+"who": [
+"AMSTERDAM, MAY 2019",
+"CHAMPIONS LEAGUE FINAL 2021",
+"WORLD CUP 2006",
+"WORLD CUP FINAL 1982",
+"ajax",
+"ar",
+"it",
+"mancity"
+]
 }
 ],
 "clips": {}
@@ -164,7 +183,11 @@
 "odd:water-wave:<:35": 9,
 "count:dagger:5:799615": 10,
 "count:red-heart:9:299041": 10,
-"count:turtle:14:641514": 10
+"count:turtle:14:641514": 10,
+"who:HISOKA": 11,
+"who:DEIDARA": 11,
+"odd:onepiece:0": 11,
+"odd:yyh:0": 11
 },
 "videos": [
 {
@@ -264,6 +287,17 @@
 "count dagger",
 "count red-heart",
 "count turtle"
+]
+},
+{
+"id": "anime-quiz-0011",
+"kind": "cast",
+"look": "paper",
+"who": [
+"DEIDARA",
+"HISOKA",
+"onepiece",
+"yyh"
 ]
 }
 ],

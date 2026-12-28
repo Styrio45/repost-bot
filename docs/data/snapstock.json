@@ -2,19 +2,6 @@
  "accounts": {
   "anime": [
    {
-    "id": "anime-quiz-0005",
-    "kind": "top",
-    "title": "Trouve les 5",
-    "creator": "",
-    "caption": "Can you name all 5 before they appear? 🔥 How many did you get? #anime #manga #animequiz #quiz #challenge #trivia #animetrivia",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0005.mp4",
-    "sha256": "868006e4c05d04a2c1e3e6de14e3b8dfca49ef4bd222b7b018cd5df2c0e1826b",
-    "bytes": 11130451,
-    "duration": 28,
-    "made": "2026-12-25T00:19:47+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0005.jpg"
-   },
-   {
     "id": "anime-quiz-0006",
     "kind": "rank",
     "title": "Remets-les dans l'ordre",
@@ -78,22 +65,22 @@
     "duration": 33,
     "made": "2026-12-28T10:21:58+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0010.jpg"
+   },
+   {
+    "id": "anime-quiz-0011",
+    "kind": "cast",
+    "title": "L'intrus",
+    "creator": "",
+    "caption": "Who is in this anime, and who is not? 🔥 The last one is evil 😈 #anime #manga #animequiz #quiz #challenge #animetrivia #otaku",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0011.mp4",
+    "sha256": "b16e6eda17fd52a03c2b1cc4fdae8310c6149edcc96f28d3bd31cedae0b89b98",
+    "bytes": 26769820,
+    "duration": 34,
+    "made": "2026-12-28T23:49:13+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0011.jpg"
    }
   ],
   "foot": [
-   {
-    "id": "foot-quiz-0005",
-    "kind": "rank",
-    "title": "Remets-les dans l'ordre",
-    "creator": "",
-    "caption": "Can you put these 5 in the right order? ⚽ How many did you get? #football #soccer #footballquiz #quiz #challenge #footballtrivia #ballknowledge",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0005.mp4",
-    "sha256": "d73be878b2f8544a126c9cda3647a4cbd8b1535073cdb6f2f4430709c23689c6",
-    "bytes": 7804331,
-    "duration": 28,
-    "made": "2026-12-25T00:24:35+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0005.jpg"
-   },
    {
     "id": "foot-quiz-0006",
     "kind": "top",
@@ -158,8 +145,21 @@
     "duration": 36,
     "made": "2026-12-28T10:22:54+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0010.jpg"
+   },
+   {
+    "id": "foot-quiz-0011",
+    "kind": "score",
+    "title": "Trouve le score",
+    "creator": "",
+    "caption": "Do you remember the score? ⚽ How many did you get? #football #soccer #footballquiz #quiz #challenge #footballfans #trivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0011.mp4",
+    "sha256": "5c433cf2402c939a9a5d5295d41c7267611dbf503515bbdbd72f005c3ea6de91",
+    "bytes": 13635310,
+    "duration": 34,
+    "made": "2026-12-28T23:50:12+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0011.jpg"
    }
   ]
  },
- "updated": "2026-12-28T10:22:54+00:00"
+ "updated": "2026-12-28T23:50:13+00:00"
 }
