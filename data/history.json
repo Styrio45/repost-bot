@@ -11019,6 +11019,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724324692965805351",
       "buffer": "6b2e80941190b2fe849ed862"
+    },
+    {
+      "key": "tiktok:7607248257344998678",
+      "url": "https://www.tiktok.com/@carl_edits40k/video/7607248257344998678",
+      "title": "Rise… my night lords",
+      "uploader": "carl_edits40k",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "0000000000000000",
+        "851866679863e79e",
+        "db8bcc6ccd8c8c64",
+        "9a126d4d956be929",
+        "b59568683a1b0bcf"
+      ],
+      "posted_at": "2026-12-28T16:06:13+01:00",
+      "results": {
+        "tiktok": "7724371495220153639"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724371495220153639",
+      "buffer": "6b2e881c3b7750b7ea97fadc"
     }
   ],
   "rejected": {
@@ -11287,7 +11309,8 @@
     "2026-12-27T16:00:00+01:00",
     "2026-12-27T20:00:00+01:00",
     "2026-12-27T22:00:00+01:00",
-    "2026-12-28T13:00:00+01:00"
+    "2026-12-28T13:00:00+01:00",
+    "2026-12-28T16:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
