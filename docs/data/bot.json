@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-28T21:20:25+01:00",
+ "updated": "2026-12-28T23:49:03+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-28T22:00:00+01:00",
-   "title": "Crazy boys",
-   "creator": "boris40k"
-  },
   {
    "at": "2026-12-29T13:00:00+01:00",
    "title": "Chad Emprah does what Chad Emprah wants",
@@ -225,6 +220,14 @@
  ],
  "recent": [
   {
+   "at": "2026-12-28T22:03:59+01:00",
+   "title": "Crazy boys",
+   "creator": "boris40k",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724463666162158887",
+   "error": null
+  },
+  {
    "at": "2026-12-28T20:03:51+01:00",
    "title": "oh Angron, you never tasted freedom, not even once",
    "creator": "barbarina333",
@@ -285,7 +288,7 @@
    "title": "The Adeptus Titanicus",
    "creator": "k4srkin",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723721187334851879",
+   "link": null,
    "error": null
   },
   {
@@ -422,7 +425,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 22,
+  "posted_30d": 23,
   "failed_30d": 0
  }
 }

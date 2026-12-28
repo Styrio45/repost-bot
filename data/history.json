@@ -11063,6 +11063,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724432710588058913",
       "buffer": "6b3123a9becfa982017d12d7"
+    },
+    {
+      "key": "tiktok:7704177818267077920",
+      "url": "https://www.tiktok.com/@boris40k/video/7704177818267077920",
+      "title": "Crazy boys",
+      "uploader": "boris40k",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "919e6c71396466ce",
+        "d09e03c578f03fc3",
+        "85181eaf70c76976",
+        "8cb3734c7625a58b",
+        "ccf187cc3358b136"
+      ],
+      "posted_at": "2026-12-28T22:03:59+01:00",
+      "results": {
+        "tiktok": "7724463666162158887"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724463666162158887",
+      "buffer": "6b2f17c09150bd720a7af59a"
     }
   ],
   "rejected": {
@@ -11333,7 +11355,8 @@
     "2026-12-27T22:00:00+01:00",
     "2026-12-28T13:00:00+01:00",
     "2026-12-28T16:00:00+01:00",
-    "2026-12-28T20:00:00+01:00"
+    "2026-12-28T20:00:00+01:00",
+    "2026-12-28T22:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
