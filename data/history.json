@@ -10997,6 +10997,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724092380185382177",
       "buffer": "6b2dc700b153ef714df9e826"
+    },
+    {
+      "key": "tiktok:7705560599945612566",
+      "url": "https://www.tiktok.com/@idioticsynergy/video/7705560599945612566",
+      "title": "Warhammer 40k Meme Dub: Tyranid Rippers Get A Surprise",
+      "uploader": "idioticsynergy",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "de2931d4ce2b70d4",
+        "8b7f64819b7f2481",
+        "cd3832c7c9300f5f",
+        "8b70648f9b702d8f",
+        "8b70648f9b702d8f"
+      ],
+      "posted_at": "2026-12-28T13:04:42+01:00",
+      "results": {
+        "tiktok": "7724324692965805351"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724324692965805351",
+      "buffer": "6b2e80941190b2fe849ed862"
     }
   ],
   "rejected": {
@@ -11264,7 +11286,8 @@
     "2026-12-27T13:00:00+01:00",
     "2026-12-27T16:00:00+01:00",
     "2026-12-27T20:00:00+01:00",
-    "2026-12-27T22:00:00+01:00"
+    "2026-12-27T22:00:00+01:00",
+    "2026-12-28T13:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
