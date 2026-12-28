@@ -67,6 +67,22 @@
      "state": "hand",
      "at": "2026-12-28T22:00:00+01:00",
      "ts": 1798491600
+    },
+    {
+     "id": "anime-quiz-0005",
+     "kind": "top",
+     "title": "Trouve les 5",
+     "creator": "",
+     "caption": "Can you name all 5 before they appear? 🔥 How many did you get? #anime #manga #animequiz #quiz #challenge #trivia #animetrivia",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0005.mp4",
+     "sha256": "868006e4c05d04a2c1e3e6de14e3b8dfca49ef4bd222b7b018cd5df2c0e1826b",
+     "bytes": 11130451,
+     "duration": 28,
+     "made": "2026-12-25T00:19:47+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0005.jpg",
+     "state": "hand",
+     "at": "2026-12-29T13:00:00+01:00",
+     "ts": 1798545600
     }
    ],
    "id": "anime",
@@ -222,6 +238,22 @@
      "state": "hand",
      "at": "2026-12-28T22:00:00+01:00",
      "ts": 1798491600
+    },
+    {
+     "id": "foot-quiz-0005",
+     "kind": "rank",
+     "title": "Remets-les dans l'ordre",
+     "creator": "",
+     "caption": "Can you put these 5 in the right order? ⚽ How many did you get? #football #soccer #footballquiz #quiz #challenge #footballtrivia #ballknowledge",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0005.mp4",
+     "sha256": "d73be878b2f8544a126c9cda3647a4cbd8b1535073cdb6f2f4430709c23689c6",
+     "bytes": 7804331,
+     "duration": 28,
+     "made": "2026-12-25T00:24:35+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0005.jpg",
+     "state": "hand",
+     "at": "2026-12-29T13:00:00+01:00",
+     "ts": 1798545600
     }
    ],
    "id": "foot",
@@ -318,6 +350,6 @@
   "given": true,
   "asked": true
  },
- "updated": "2026-12-27T21:27:18+00:00",
+ "updated": "2026-12-28T14:14:26+00:00",
  "client_id": "5af3ed85-92ed-42a7-af4a-d0d4b0d4679a"
 }
