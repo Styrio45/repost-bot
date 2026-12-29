@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T21:54:11+00:00",
+ "updated": "2026-12-29T21:54:15+00:00",
  "slots": {
   "2026-12-28T13:00:00+01:00": {
    "state": "posted",
@@ -123,10 +123,10 @@
   },
   "2027-01-01T13:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-24T01:52:23+00:00",
+   "updated": "2026-12-29T21:54:15+00:00",
    "title": "All flee in the face of true heresy",
    "creator": "lordbepismaximus",
-   "detail": "prêt : partira tout seul"
+   "detail": "programmé : part tout seul"
   },
   "2027-01-01T16:00:00+01:00": {
    "state": "pending",
