@@ -41,7 +41,11 @@
 "wcgoals:GERD MULLER:MICHAEL BALLACK": 13,
 "wcgoals:MICHAEL OWEN:ROMELU LUKAKU": 13,
 "wcgoals:GABRIEL BATISTUTA:ROMARIO": 13,
-"wcgoals:CHRISTIAN VIERI:JURGEN KLINSMANN": 13
+"wcgoals:CHRISTIAN VIERI:JURGEN KLINSMANN": 13,
+"boot:2002": 14,
+"ballon:2024": 14,
+"ballon:1990": 14,
+"ballon:1971": 14
 },
 "videos": [
 {
@@ -187,6 +191,17 @@
 "ROMARIO",
 "ROMELU LUKAKU"
 ]
+},
+{
+"id": "foot-quiz-0014",
+"kind": "award",
+"look": "gold",
+"who": [
+"JOHAN CRUYFF",
+"LOTHAR MATTHAUS",
+"RODRI",
+"RONALDO NAZARIO"
+]
 }
 ],
 "clips": {}
@@ -232,7 +247,12 @@
 "from:SHOTO TODOROKI": 13,
 "from:GENOS": 13,
 "from:FAYE VALENTINE": 13,
-"from:REIGEN ARATAKA": 13
+"from:REIGEN ARATAKA": 13,
+"film:AKIRA:THE BOY AND THE HERON": 14,
+"film:CASTLE IN THE SKY:WEATHERING WITH YOU": 14,
+"film:A SILENT VOICE:SUZUME": 14,
+"film:HOWL'S MOVING CASTLE:PRINCESS MONONOKE": 14,
+"film:GHOST IN THE SHELL:MY NEIGHBOR TOTORO": 14
 },
 "videos": [
 {
@@ -365,6 +385,23 @@
 "GENOS",
 "REIGEN ARATAKA",
 "SHOTO TODOROKI"
+]
+},
+{
+"id": "anime-quiz-0014",
+"kind": "films",
+"look": "ocean",
+"who": [
+"A SILENT VOICE",
+"AKIRA",
+"CASTLE IN THE SKY",
+"GHOST IN THE SHELL",
+"HOWL'S MOVING CASTLE",
+"MY NEIGHBOR TOTORO",
+"PRINCESS MONONOKE",
+"SUZUME",
+"THE BOY AND THE HERON",
+"WEATHERING WITH YOU"
 ]
 }
 ],

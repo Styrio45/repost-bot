@@ -2,19 +2,6 @@
  "accounts": {
   "anime": [
    {
-    "id": "anime-quiz-0008",
-    "kind": "gone",
-    "title": "Qui a disparu ?",
-    "creator": "",
-    "caption": "Look for 3 seconds: which one is gone? 🔥 Comment your score! #anime #manga #animequiz #quiz #memorytest #trivia #otaku",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0008.mp4",
-    "sha256": "b4d6809abde9a8f9fcd8473c66de80298f6815b9d2751e7e181748fa05171640",
-    "bytes": 27128288,
-    "duration": 36,
-    "made": "2026-12-27T18:53:20+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0008.jpg"
-   },
-   {
     "id": "anime-quiz-0009",
     "kind": "odd",
     "title": "Trouve l'intrus",
@@ -78,22 +65,22 @@
     "duration": 34,
     "made": "2026-12-29T10:01:39+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0013.jpg"
+   },
+   {
+    "id": "anime-quiz-0014",
+    "kind": "films",
+    "title": "Quel film est sorti en premier ?",
+    "creator": "",
+    "caption": "Which anime film came first? 🔥 The last one is evil 😈 #anime #manga #animequiz #quiz #challenge #trivia #animetrivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0014.mp4",
+    "sha256": "ded0ac257eb833deb9b516604c8ccd9677767e8be0b1e599abf85c1349c36a3c",
+    "bytes": 16123098,
+    "duration": 36,
+    "made": "2026-12-29T21:12:14+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0014.jpg"
    }
   ],
   "foot": [
-   {
-    "id": "foot-quiz-0008",
-    "kind": "odd",
-    "title": "Trouve l'intrus",
-    "creator": "",
-    "caption": "Find the different one in 5 seconds ⚽ Comment your score! #football #soccer #footballquiz #quiz #spotthedifference #footballfans #trivia",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0008.mp4",
-    "sha256": "4c274d599cacfb139654b92fa307e295af459174874aebbd78c37604a1e0c11e",
-    "bytes": 14691866,
-    "duration": 27,
-    "made": "2026-12-27T18:56:01+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0008.jpg"
-   },
    {
     "id": "foot-quiz-0009",
     "kind": "count",
@@ -158,8 +145,21 @@
     "duration": 36,
     "made": "2026-12-29T10:03:19+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0013.jpg"
+   },
+   {
+    "id": "foot-quiz-0014",
+    "kind": "award",
+    "title": "Ballon d'Or et meilleurs joueurs",
+    "creator": "",
+    "caption": "Who won the golden trophy that year? ⚽ The last one is evil 😈 #football #soccer #footballquiz #quiz #challenge #ballknowledge #trivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0014.mp4",
+    "sha256": "58dd23803822187f9ae9dcc10c8be12f5f0a4300f4c835bc92cce73560399b3b",
+    "bytes": 20501707,
+    "duration": 34,
+    "made": "2026-12-29T21:13:06+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0014.jpg"
    }
   ]
  },
- "updated": "2026-12-29T10:03:20+00:00"
+ "updated": "2026-12-29T21:13:07+00:00"
 }
