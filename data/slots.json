@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T15:55:07+00:00",
+ "updated": "2026-12-29T20:14:55+00:00",
  "slots": {
   "2026-12-28T13:00:00+01:00": {
    "state": "posted",
@@ -50,11 +50,12 @@
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724742506570632481"
   },
   "2026-12-29T20:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-27T18:09:49+00:00",
+   "state": "posted",
+   "updated": "2026-12-29T20:14:55+00:00",
    "title": "Abaddon the Despoiler edit",
    "creator": "waaghedits",
-   "detail": "programmé : part tout seul"
+   "detail": "publié sur TikTok",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724804089753701665"
   },
   "2026-12-29T22:00:00+01:00": {
    "state": "pending",
