@@ -11085,6 +11085,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724463666162158887",
       "buffer": "6b2f17c09150bd720a7af59a"
+    },
+    {
+      "key": "tiktok:7539146862155140374",
+      "url": "https://www.tiktok.com/@royalke.40k/video/7539146862155140374",
+      "title": "Chad Emprah does what Chad Emprah wants",
+      "uploader": "royalke.40k",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "e0a30fd67107676a",
+        "849679671ef05c59",
+        "c3d15ece086970f3",
+        "c0d71e194bccad74",
+        "c99c3e26b06363b6"
+      ],
+      "posted_at": "2026-12-29T13:05:31+01:00",
+      "results": {
+        "tiktok": "7724695999716789537"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724695999716789537",
+      "buffer": "6b2fcdb01190b2fe840f9254"
     }
   ],
   "rejected": {
@@ -11356,7 +11378,8 @@
     "2026-12-28T13:00:00+01:00",
     "2026-12-28T16:00:00+01:00",
     "2026-12-28T20:00:00+01:00",
-    "2026-12-28T22:00:00+01:00"
+    "2026-12-28T22:00:00+01:00",
+    "2026-12-29T13:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {

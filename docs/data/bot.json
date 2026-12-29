@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-28T23:49:03+01:00",
+ "updated": "2026-12-29T15:41:37+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-29T13:00:00+01:00",
-   "title": "Chad Emprah does what Chad Emprah wants",
-   "creator": "royalke.40k"
-  },
   {
    "at": "2026-12-29T16:00:00+01:00",
    "title": "How a Space Marine becomes a Dreadnought",
@@ -220,6 +215,14 @@
  ],
  "recent": [
   {
+   "at": "2026-12-29T13:05:31+01:00",
+   "title": "Chad Emprah does what Chad Emprah wants",
+   "creator": "royalke.40k",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724695999716789537",
+   "error": null
+  },
+  {
    "at": "2026-12-28T22:03:59+01:00",
    "title": "Crazy boys",
    "creator": "boris40k",
@@ -280,7 +283,7 @@
    "title": "The Necrons Are NOT EVIL According To Cawl",
    "creator": "deadliftsforthedarkgods",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723953734866324769",
+   "link": null,
    "error": null
   },
   {
@@ -411,8 +414,8 @@
  },
  "aside": {
   "total": 336,
-  "posted": 13,
-  "waiting": 36,
+  "posted": 14,
+  "waiting": 35,
   "left": 287,
   "held": 0,
   "computer": 222,
@@ -425,7 +428,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 23,
+  "posted_30d": 24,
   "failed_30d": 0
  }
 }
