@@ -11151,6 +11151,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724804089753701665",
       "buffer": "6b31546c7b4f623d928b2307"
+    },
+    {
+      "key": "tiktok:7713961848390896927",
+      "url": "https://www.tiktok.com/@paul_the_geek/video/7713961848390896927",
+      "title": "What Happens After a Necron Victory?",
+      "uploader": "paul_the_geek",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "9472c00f1f7e2ed8",
+        "fd01be26527da8a1",
+        "b00e4fbdd9a44678",
+        "fffc70012da65a05",
+        "bf9111db9b194949"
+      ],
+      "posted_at": "2026-12-29T22:03:56+01:00",
+      "results": {
+        "tiktok": "7724834756147399969"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724834756147399969",
+      "buffer": "6b304e54b240e18b87295020"
     }
   ],
   "rejected": {
@@ -11425,7 +11447,8 @@
     "2026-12-28T22:00:00+01:00",
     "2026-12-29T13:00:00+01:00",
     "2026-12-29T16:00:00+01:00",
-    "2026-12-29T20:00:00+01:00"
+    "2026-12-29T20:00:00+01:00",
+    "2026-12-29T22:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
