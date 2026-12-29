@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-29T15:41:37+01:00",
+ "updated": "2026-12-29T16:55:11+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-29T16:00:00+01:00",
-   "title": "How a Space Marine becomes a Dreadnought",
-   "creator": "lore_blade"
-  },
   {
    "at": "2026-12-29T20:00:00+01:00",
    "title": "Abaddon the Despoiler edit",
@@ -215,6 +210,14 @@
  ],
  "recent": [
   {
+   "at": "2026-12-29T16:06:01+01:00",
+   "title": "How a Space Marine becomes a Dreadnought",
+   "creator": "lore_blade",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724742506570632481",
+   "error": null
+  },
+  {
    "at": "2026-12-29T13:05:31+01:00",
    "title": "Chad Emprah does what Chad Emprah wants",
    "creator": "royalke.40k",
@@ -275,7 +278,7 @@
    "title": "Scrapped salamanders edit",
    "creator": "pilsberryhoeboy",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724000052795985191",
+   "link": null,
    "error": null
   },
   {
@@ -414,8 +417,8 @@
  },
  "aside": {
   "total": 336,
-  "posted": 14,
-  "waiting": 35,
+  "posted": 15,
+  "waiting": 34,
   "left": 287,
   "held": 0,
   "computer": 222,
@@ -428,7 +431,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 24,
+  "posted_30d": 25,
   "failed_30d": 0
  }
 }

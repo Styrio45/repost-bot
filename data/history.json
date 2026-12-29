@@ -11107,6 +11107,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724695999716789537",
       "buffer": "6b2fcdb01190b2fe840f9254"
+    },
+    {
+      "key": "tiktok:7677342253353880854",
+      "url": "https://www.tiktok.com/@lore_blade/video/7677342253353880854",
+      "title": "How a Space Marine becomes a Dreadnought",
+      "uploader": "lore_blade",
+      "label": "aside",
+      "fit_score": null,
+      "hashes": [
+        "e8a58a5e28f5aa17",
+        "cdb6b201264dd1fa",
+        "ec85933b656886d3",
+        "bb71bdb942d0226a",
+        "cce42321bc7e34dc"
+      ],
+      "posted_at": "2026-12-29T16:06:01+01:00",
+      "results": {
+        "tiktok": "7724742506570632481"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724742506570632481",
+      "buffer": "6b3168f0becfa98201999b51"
     }
   ],
   "rejected": {
@@ -11379,7 +11401,8 @@
     "2026-12-28T16:00:00+01:00",
     "2026-12-28T20:00:00+01:00",
     "2026-12-28T22:00:00+01:00",
-    "2026-12-29T13:00:00+01:00"
+    "2026-12-29T13:00:00+01:00",
+    "2026-12-29T16:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
