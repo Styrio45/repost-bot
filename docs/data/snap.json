@@ -83,6 +83,38 @@
      "state": "hand",
      "at": "2026-12-29T13:00:00+01:00",
      "ts": 1798545600
+    },
+    {
+     "id": "anime-quiz-0006",
+     "kind": "rank",
+     "title": "Remets-les dans l'ordre",
+     "creator": "",
+     "caption": "Can you put these 5 in the right order? 🔥 Send it to a friend who thinks they know everything #anime #manga #animequiz #quiz #challenge #trivia #animefan",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0006.mp4",
+     "sha256": "1e159282e845b6ba1abfb9669be0401c93110d158cbf65a91049c3ea7362f92c",
+     "bytes": 9974678,
+     "duration": 28,
+     "made": "2026-12-25T00:20:24+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0006.jpg",
+     "state": "hand",
+     "at": "2026-12-29T16:00:00+01:00",
+     "ts": 1798556400
+    },
+    {
+     "id": "anime-quiz-0007",
+     "kind": "under",
+     "title": "Suis-le des yeux : où est-il ?",
+     "creator": "",
+     "caption": "Follow it with your eyes. Where is it now? 🔥 Send it to a friend with good eyes #anime #manga #animequiz #quiz #braintest #trivia #otaku",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0007.mp4",
+     "sha256": "804ae008a1ed33618e24df2a7cc14e6da03d4e6c3d69a7789140a569e2e6b8da",
+     "bytes": 10921868,
+     "duration": 33,
+     "made": "2026-12-27T18:52:06+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0007.jpg",
+     "state": "hand",
+     "at": "2026-12-29T22:00:00+01:00",
+     "ts": 1798578000
     }
    ],
    "id": "anime",
@@ -254,6 +286,38 @@
      "state": "hand",
      "at": "2026-12-29T13:00:00+01:00",
      "ts": 1798545600
+    },
+    {
+     "id": "foot-quiz-0006",
+     "kind": "top",
+     "title": "Trouve les 5 premiers",
+     "creator": "",
+     "caption": "Can you name all 5 before they appear? ⚽ Comment your score! #football #soccer #footballquiz #quiz #challenge #ballknowledge #footballtrivia",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0006.mp4",
+     "sha256": "8bd7e1978933f1ae3a35658c35eb1d4537c939adbf0ad6d33240318735e21f8c",
+     "bytes": 9222509,
+     "duration": 28,
+     "made": "2026-12-25T00:25:10+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0006.jpg",
+     "state": "hand",
+     "at": "2026-12-29T16:00:00+01:00",
+     "ts": 1798556400
+    },
+    {
+     "id": "foot-quiz-0007",
+     "kind": "under",
+     "title": "Suis-le des yeux : où est-il ?",
+     "creator": "",
+     "caption": "Follow it with your eyes. Where is it now? ⚽ Comment your score! #football #soccer #footballquiz #quiz #braintest #ballknowledge #trivia",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0007.mp4",
+     "sha256": "11ba190b6fadfab7ab205d364b2471ff1b9132d68129c9727651c17650baf0cb",
+     "bytes": 16647499,
+     "duration": 33,
+     "made": "2026-12-27T18:55:09+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0007.jpg",
+     "state": "hand",
+     "at": "2026-12-29T22:00:00+01:00",
+     "ts": 1798578000
     }
    ],
    "id": "foot",
@@ -350,6 +414,6 @@
   "given": true,
   "asked": true
  },
- "updated": "2026-12-28T14:14:26+00:00",
+ "updated": "2026-12-29T01:05:04+00:00",
  "client_id": "5af3ed85-92ed-42a7-af4a-d0d4b0d4679a"
 }
