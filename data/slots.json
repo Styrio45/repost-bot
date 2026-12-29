@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T20:14:55+00:00",
+ "updated": "2026-12-29T20:15:00+00:00",
  "slots": {
   "2026-12-28T13:00:00+01:00": {
    "state": "posted",
@@ -115,10 +115,10 @@
   },
   "2026-12-31T22:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-24T01:51:53+00:00",
+   "updated": "2026-12-29T20:15:00+00:00",
    "title": "This Is Why We Need to Follow the Sacred Rites of Ladder Safety",
    "creator": "cyberpizzatv",
-   "detail": "prêt : partira tout seul"
+   "detail": "programmé : part tout seul"
   },
   "2027-01-01T13:00:00+01:00": {
    "state": "pending",
