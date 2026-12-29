@@ -11129,6 +11129,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724742506570632481",
       "buffer": "6b3168f0becfa98201999b51"
+    },
+    {
+      "key": "tiktok:7699590766988922144",
+      "url": "https://www.tiktok.com/@waaghedits/video/7699590766988922144",
+      "title": "Abaddon the Despoiler edit",
+      "uploader": "waaghedits",
+      "label": "aside",
+      "fit_score": null,
+      "hashes": [
+        "cea6e68e268e8e26",
+        "c1c4591fe9669ac6",
+        "e5d6585a2d2f6078",
+        "b2c9c95575961a69",
+        "e0e2861af989cfc6"
+      ],
+      "posted_at": "2026-12-29T20:04:55+01:00",
+      "results": {
+        "tiktok": "7724804089753701665"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724804089753701665",
+      "buffer": "6b31546c7b4f623d928b2307"
     }
   ],
   "rejected": {
@@ -11402,7 +11424,8 @@
     "2026-12-28T20:00:00+01:00",
     "2026-12-28T22:00:00+01:00",
     "2026-12-29T13:00:00+01:00",
-    "2026-12-29T16:00:00+01:00"
+    "2026-12-29T16:00:00+01:00",
+    "2026-12-29T20:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {

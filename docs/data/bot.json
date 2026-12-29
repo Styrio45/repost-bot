@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-29T16:55:11+01:00",
+ "updated": "2026-12-29T21:15:03+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-29T20:00:00+01:00",
-   "title": "Abaddon the Despoiler edit",
-   "creator": "waaghedits"
-  },
   {
    "at": "2026-12-29T22:00:00+01:00",
    "title": "What Happens After a Necron Victory?",
@@ -210,6 +205,14 @@
  ],
  "recent": [
   {
+   "at": "2026-12-29T20:04:55+01:00",
+   "title": "Abaddon the Despoiler edit",
+   "creator": "waaghedits",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724804089753701665",
+   "error": null
+  },
+  {
    "at": "2026-12-29T16:06:01+01:00",
    "title": "How a Space Marine becomes a Dreadnought",
    "creator": "lore_blade",
@@ -270,7 +273,7 @@
    "title": "An important call from Greasus Goldtooth 🐀📞👹",
    "creator": "dreadanon",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724061172911082791",
+   "link": null,
    "error": null
   },
   {
@@ -417,8 +420,8 @@
  },
  "aside": {
   "total": 336,
-  "posted": 15,
-  "waiting": 34,
+  "posted": 16,
+  "waiting": 33,
   "left": 287,
   "held": 0,
   "computer": 222,
@@ -431,7 +434,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 25,
+  "posted_30d": 26,
   "failed_30d": 0
  }
 }
