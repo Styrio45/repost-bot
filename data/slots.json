@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T20:15:00+00:00",
+ "updated": "2026-12-29T21:54:11+00:00",
  "slots": {
   "2026-12-28T13:00:00+01:00": {
    "state": "posted",
@@ -58,11 +58,12 @@
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724804089753701665"
   },
   "2026-12-29T22:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-26T23:31:32+00:00",
+   "state": "posted",
+   "updated": "2026-12-29T21:54:11+00:00",
    "title": "What Happens After a Necron Victory?",
    "creator": "paul_the_geek",
-   "detail": "programmé : part tout seul"
+   "detail": "publié sur TikTok",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724834756147399969"
   },
   "2026-12-30T13:00:00+01:00": {
    "state": "pending",
