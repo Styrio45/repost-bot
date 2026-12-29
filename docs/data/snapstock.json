@@ -2,32 +2,6 @@
  "accounts": {
   "anime": [
    {
-    "id": "anime-quiz-0006",
-    "kind": "rank",
-    "title": "Remets-les dans l'ordre",
-    "creator": "",
-    "caption": "Can you put these 5 in the right order? 🔥 Send it to a friend who thinks they know everything #anime #manga #animequiz #quiz #challenge #trivia #animefan",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0006.mp4",
-    "sha256": "1e159282e845b6ba1abfb9669be0401c93110d158cbf65a91049c3ea7362f92c",
-    "bytes": 9974678,
-    "duration": 28,
-    "made": "2026-12-25T00:20:24+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0006.jpg"
-   },
-   {
-    "id": "anime-quiz-0007",
-    "kind": "under",
-    "title": "Suis-le des yeux : où est-il ?",
-    "creator": "",
-    "caption": "Follow it with your eyes. Where is it now? 🔥 Send it to a friend with good eyes #anime #manga #animequiz #quiz #braintest #trivia #otaku",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0007.mp4",
-    "sha256": "804ae008a1ed33618e24df2a7cc14e6da03d4e6c3d69a7789140a569e2e6b8da",
-    "bytes": 10921868,
-    "duration": 33,
-    "made": "2026-12-27T18:52:06+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0007.jpg"
-   },
-   {
     "id": "anime-quiz-0008",
     "kind": "gone",
     "title": "Qui a disparu ?",
@@ -78,35 +52,35 @@
     "duration": 34,
     "made": "2026-12-28T23:49:13+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0011.jpg"
+   },
+   {
+    "id": "anime-quiz-0012",
+    "kind": "number",
+    "title": "Trouve le nombre",
+    "creator": "",
+    "caption": "Guess the number: the closest one wins 🔥 The last one is evil 😈 #anime #manga #animequiz #quiz #challenge #animefan #trivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0012.mp4",
+    "sha256": "e556f6aae57ce8d3a2af677bcab61b2ce7fc281f141d52dffcecfa03e239da21",
+    "bytes": 17260430,
+    "duration": 34,
+    "made": "2026-12-29T10:00:52+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0012.jpg"
+   },
+   {
+    "id": "anime-quiz-0013",
+    "kind": "origin",
+    "title": "De quel anime vient ce héros ?",
+    "creator": "",
+    "caption": "Which anime is this hero from? 🔥 How many did you get? #anime #manga #animequiz #quiz #challenge #animefan #otaku",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0013.mp4",
+    "sha256": "463ff01cd1db84bbf099e031e688eeebe0f9b7b4db32a7593ba8c558169f9ae7",
+    "bytes": 17164890,
+    "duration": 34,
+    "made": "2026-12-29T10:01:39+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0013.jpg"
    }
   ],
   "foot": [
-   {
-    "id": "foot-quiz-0006",
-    "kind": "top",
-    "title": "Trouve les 5 premiers",
-    "creator": "",
-    "caption": "Can you name all 5 before they appear? ⚽ Comment your score! #football #soccer #footballquiz #quiz #challenge #ballknowledge #footballtrivia",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0006.mp4",
-    "sha256": "8bd7e1978933f1ae3a35658c35eb1d4537c939adbf0ad6d33240318735e21f8c",
-    "bytes": 9222509,
-    "duration": 28,
-    "made": "2026-12-25T00:25:10+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0006.jpg"
-   },
-   {
-    "id": "foot-quiz-0007",
-    "kind": "under",
-    "title": "Suis-le des yeux : où est-il ?",
-    "creator": "",
-    "caption": "Follow it with your eyes. Where is it now? ⚽ Comment your score! #football #soccer #footballquiz #quiz #braintest #ballknowledge #trivia",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0007.mp4",
-    "sha256": "11ba190b6fadfab7ab205d364b2471ff1b9132d68129c9727651c17650baf0cb",
-    "bytes": 16647499,
-    "duration": 33,
-    "made": "2026-12-27T18:55:09+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0007.jpg"
-   },
    {
     "id": "foot-quiz-0008",
     "kind": "odd",
@@ -158,8 +132,34 @@
     "duration": 34,
     "made": "2026-12-28T23:50:12+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0011.jpg"
+   },
+   {
+    "id": "foot-quiz-0012",
+    "kind": "wc",
+    "title": "Qui a gagné la Coupe du monde ?",
+    "creator": "",
+    "caption": "Who won the World Cup that year? ⚽ The last one is evil 😈 #football #soccer #footballquiz #quiz #worldcup #ballknowledge #footballfans",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0012.mp4",
+    "sha256": "539211ea909b258a3efb8ce05c993b054d6a445cf3c640b7122ac0ac7f341975",
+    "bytes": 15374006,
+    "duration": 34,
+    "made": "2026-12-29T10:02:24+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0012.jpg"
+   },
+   {
+    "id": "foot-quiz-0013",
+    "kind": "goals",
+    "title": "Qui a marqué le plus en Coupe du monde ?",
+    "creator": "",
+    "caption": "Who scored more at the World Cup? ⚽ The last one is evil 😈 #football #soccer #footballquiz #quiz #challenge #ballknowledge #trivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0013.mp4",
+    "sha256": "e5c23dc0a4d37c63bdeb61392d28224bbb46fd085db8ac94d99657950b6d7260",
+    "bytes": 19614209,
+    "duration": 36,
+    "made": "2026-12-29T10:03:19+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0013.jpg"
    }
   ]
  },
- "updated": "2026-12-28T23:50:13+00:00"
+ "updated": "2026-12-29T10:03:20+00:00"
 }

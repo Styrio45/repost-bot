@@ -32,7 +32,16 @@
 "match:2019-05-08:ajax:spurs": 11,
 "match:2021-05-29:mancity:chelsea": 11,
 "match:2006-06-16:ar:rs": 11,
-"match:1982-07-11:it:de": 11
+"match:1982-07-11:it:de": 11,
+"wc:2018": 12,
+"wc:2026": 12,
+"wc:1974": 12,
+"wc:1962": 12,
+"wcgoals:BOBBY CHARLTON:KYLIAN MBAPPE": 13,
+"wcgoals:GERD MULLER:MICHAEL BALLACK": 13,
+"wcgoals:MICHAEL OWEN:ROMELU LUKAKU": 13,
+"wcgoals:GABRIEL BATISTUTA:ROMARIO": 13,
+"wcgoals:CHRISTIAN VIERI:JURGEN KLINSMANN": 13
 },
 "videos": [
 {
@@ -150,6 +159,34 @@
 "it",
 "mancity"
 ]
+},
+{
+"id": "foot-quiz-0012",
+"kind": "wc",
+"look": "street",
+"who": [
+"br",
+"de",
+"es",
+"fr"
+]
+},
+{
+"id": "foot-quiz-0013",
+"kind": "goals",
+"look": "flare",
+"who": [
+"BOBBY CHARLTON",
+"CHRISTIAN VIERI",
+"GABRIEL BATISTUTA",
+"GERD MULLER",
+"JURGEN KLINSMANN",
+"KYLIAN MBAPPE",
+"MICHAEL BALLACK",
+"MICHAEL OWEN",
+"ROMARIO",
+"ROMELU LUKAKU"
+]
 }
 ],
 "clips": {}
@@ -187,7 +224,15 @@
 "who:HISOKA": 11,
 "who:DEIDARA": 11,
 "odd:onepiece:0": 11,
-"odd:yyh:0": 11
+"odd:yyh:0": 11,
+"num:HOW MANY FINGERS DOES SUKUNA HAVE?": 12,
+"num:HOW MANY SECONDS AFTER A NAME IN THE DEATH NOTE?": 12,
+"year:cardcaptor": 12,
+"year:gits": 12,
+"from:SHOTO TODOROKI": 13,
+"from:GENOS": 13,
+"from:FAYE VALENTINE": 13,
+"from:REIGEN ARATAKA": 13
 },
 "videos": [
 {
@@ -298,6 +343,28 @@
 "HISOKA",
 "onepiece",
 "yyh"
+]
+},
+{
+"id": "anime-quiz-0012",
+"kind": "number",
+"look": "neon",
+"who": [
+"HOW MANY FINGERS DOES SUKUNA HAVE?",
+"HOW MANY SECONDS AFTER A NAME IN THE DEATH NOTE?",
+"cardcaptor",
+"gits"
+]
+},
+{
+"id": "anime-quiz-0013",
+"kind": "origin",
+"look": "sakura",
+"who": [
+"FAYE VALENTINE",
+"GENOS",
+"REIGEN ARATAKA",
+"SHOTO TODOROKI"
 ]
 }
 ],
