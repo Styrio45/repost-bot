@@ -2,32 +2,6 @@
  "accounts": {
   "anime": [
    {
-    "id": "anime-quiz-0009",
-    "kind": "odd",
-    "title": "Trouve l'intrus",
-    "creator": "",
-    "caption": "Find the different one in 5 seconds 🔥 Send it to a friend with good eyes #anime #manga #animequiz #quiz #spotthedifference #otaku #animefan",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0009.mp4",
-    "sha256": "93bea0a6dd73e02732f008df0faa283df17bb63fe812115345ecfa44a0f9866f",
-    "bytes": 12733307,
-    "duration": 27,
-    "made": "2026-12-27T18:54:09+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0009.jpg"
-   },
-   {
-    "id": "anime-quiz-0010",
-    "kind": "count",
-    "title": "Combien en as-tu vu ?",
-    "creator": "",
-    "caption": "How many did you count? 🔥 Comment your score! #anime #manga #animequiz #quiz #braintest #animefan #trivia",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0010.mp4",
-    "sha256": "755587c724ec77313433803d77b1334dcf18d20ab9ad404d7657b0936a9b3ca0",
-    "bytes": 12962413,
-    "duration": 33,
-    "made": "2026-12-28T10:21:58+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0010.jpg"
-   },
-   {
     "id": "anime-quiz-0011",
     "kind": "cast",
     "title": "L'intrus",
@@ -78,35 +52,35 @@
     "duration": 36,
     "made": "2026-12-29T21:12:14+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0014.jpg"
+   },
+   {
+    "id": "anime-quiz-0015",
+    "kind": "ask",
+    "title": "Culture animé",
+    "creator": "",
+    "caption": "4 anime questions, 4 levels 🔥 No Google 👀 #anime #manga #animequiz #quiz #challenge #animefan #otaku",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0015.mp4",
+    "sha256": "8f00189646f097b54941c91fd787da159293a33871fad6f3bbb74366b8faf776",
+    "bytes": 29058698,
+    "duration": 34,
+    "made": "2026-12-30T09:53:20+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0015.jpg"
+   },
+   {
+    "id": "anime-quiz-0016",
+    "kind": "emoji",
+    "title": "Devine le héros avec 3 emojis",
+    "creator": "",
+    "caption": "Guess the anime hero with 3 emojis 🔥 How many did you get? #anime #manga #animequiz #quiz #guesstheanime #otaku #animetrivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0016.mp4",
+    "sha256": "ffce60ac0d945d7d0067b798d65d41e517d6d75833861edee471b4ffeb5cd039",
+    "bytes": 13842352,
+    "duration": 30,
+    "made": "2026-12-30T09:54:24+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0016.jpg"
    }
   ],
   "foot": [
-   {
-    "id": "foot-quiz-0009",
-    "kind": "count",
-    "title": "Combien en as-tu vu ?",
-    "creator": "",
-    "caption": "How many did you count? ⚽ Comment your score! #football #soccer #footballquiz #quiz #braintest #footballfans #footballtrivia",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0009.mp4",
-    "sha256": "48e0e3e465bfd5e1c2ee0b400c02dd28e331b409833cb0450b063561840b1ce8",
-    "bytes": 9361691,
-    "duration": 33,
-    "made": "2026-12-27T18:56:48+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0009.jpg"
-   },
-   {
-    "id": "foot-quiz-0010",
-    "kind": "gone",
-    "title": "Qui a disparu ?",
-    "creator": "",
-    "caption": "Look for 3 seconds: which one is gone? ⚽ Send it to a friend with good eyes #football #soccer #footballquiz #quiz #memorytest #trivia #footballfans",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0010.mp4",
-    "sha256": "2d848c7a03d47681d43361c5e5ba925e8a68d815d93a22ced54fed4e84b5ca55",
-    "bytes": 15998746,
-    "duration": 36,
-    "made": "2026-12-28T10:22:54+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0010.jpg"
-   },
    {
     "id": "foot-quiz-0011",
     "kind": "score",
@@ -158,8 +132,34 @@
     "duration": 34,
     "made": "2026-12-29T21:13:06+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0014.jpg"
+   },
+   {
+    "id": "foot-quiz-0015",
+    "kind": "titles",
+    "title": "Quel club a le plus de titres ?",
+    "creator": "",
+    "caption": "Which club was champion more often? ⚽ The last one is evil 😈 #football #soccer #footballquiz #quiz #challenge #trivia #ballknowledge",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0015.mp4",
+    "sha256": "eef9c34bdadbbddcd88474d87f1ac7d1a414ddc3f05959d9e122341a4734f224",
+    "bytes": 20125860,
+    "duration": 36,
+    "made": "2026-12-30T09:55:33+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0015.jpg"
+   },
+   {
+    "id": "foot-quiz-0016",
+    "kind": "record",
+    "title": "Le meilleur buteur de l'histoire",
+    "creator": "",
+    "caption": "Who is the best scorer ever? ⚽ Comment your score! #football #soccer #footballquiz #quiz #challenge #ballknowledge #trivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0016.mp4",
+    "sha256": "fe8f49f9c3e3829f109a937bd5e1c11b1aee18d16be3239d271b33af8edf260e",
+    "bytes": 13417813,
+    "duration": 34,
+    "made": "2026-12-30T09:56:25+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0016.jpg"
    }
   ]
  },
- "updated": "2026-12-29T21:13:07+00:00"
+ "updated": "2026-12-30T09:56:25+00:00"
 }

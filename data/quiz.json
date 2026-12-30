@@ -45,7 +45,16 @@
 "boot:2002": 14,
 "ballon:2024": 14,
 "ballon:1990": 14,
-"ballon:1971": 14
+"ballon:1971": 14,
+"titles:FEYENOORD:NEWCASTLE": 15,
+"titles:BENFICA:BOLOGNA": 15,
+"titles:NUREMBERG:REAL SOCIEDAD": 15,
+"titles:KAISERSLAUTERN:PARIS SG": 15,
+"titles:LAZIO:STUTTGART": 15,
+"record:mancity": 16,
+"record:napoli": 16,
+"record:liverpool": 16,
+"record:boca": 16
 },
 "videos": [
 {
@@ -202,6 +211,34 @@
 "RODRI",
 "RONALDO NAZARIO"
 ]
+},
+{
+"id": "foot-quiz-0015",
+"kind": "titles",
+"look": "ice",
+"who": [
+"BENFICA",
+"BOLOGNA",
+"FEYENOORD",
+"KAISERSLAUTERN",
+"LAZIO",
+"NEWCASTLE",
+"NUREMBERG",
+"PARIS SG",
+"REAL SOCIEDAD",
+"STUTTGART"
+]
+},
+{
+"id": "foot-quiz-0016",
+"kind": "record",
+"look": "board",
+"who": [
+"DRIES MERTENS",
+"IAN RUSH",
+"MARTIN PALERMO",
+"SERGIO AGUERO"
+]
 }
 ],
 "clips": {}
@@ -252,7 +289,14 @@
 "film:CASTLE IN THE SKY:WEATHERING WITH YOU": 14,
 "film:A SILENT VOICE:SUZUME": 14,
 "film:HOWL'S MOVING CASTLE:PRINCESS MONONOKE": 14,
-"film:GHOST IN THE SHELL:MY NEIGHBOR TOTORO": 14
+"film:GHOST IN THE SHELL:MY NEIGHBOR TOTORO": 14,
+"quiz:oscar1": 15,
+"quiz:six-eyes": 15,
+"quiz:ball-4": 15,
+"quiz:jenny": 15,
+"emoji:SASUKE UCHIHA": 16,
+"emoji:JOSUKE HIGASHIKATA": 16,
+"emoji:KURAMA": 16
 },
 "videos": [
 {
@@ -402,6 +446,27 @@
 "SUZUME",
 "THE BOY AND THE HERON",
 "WEATHERING WITH YOU"
+]
+},
+{
+"id": "anime-quiz-0015",
+"kind": "ask",
+"look": "manga",
+"who": [
+"4 STARS",
+"SIX EYES",
+"SPIRITED AWAY",
+"THE JENNY"
+]
+},
+{
+"id": "anime-quiz-0016",
+"kind": "emoji",
+"look": "torii",
+"who": [
+"JOSUKE HIGASHIKATA",
+"KURAMA",
+"SASUKE UCHIHA"
 ]
 }
 ],
