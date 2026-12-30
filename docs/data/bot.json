@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:35:17+01:00",
+ "updated": "2026-12-30T19:37:54+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -99,8 +99,8 @@
   },
   {
    "at": "2027-01-04T16:00:00+01:00",
-   "title": "Warhammer 40K Nightlords edit",
-   "creator": "averageduckenjoyer"
+   "title": "World Eaters animation",
+   "creator": "john.wolf.priest"
   },
   {
    "at": "2027-01-04T20:00:00+01:00",
@@ -438,15 +438,15 @@
   }
  ],
  "reserve": {
-  "ready": 142,
-  "later": 457,
-  "creators": 86
+  "ready": 114,
+  "later": 296,
+  "creators": 70
  },
  "aside": {
   "total": 336,
   "posted": 17,
-  "waiting": 35,
-  "left": 214,
+  "waiting": 34,
+  "left": 215,
   "held": 70,
   "computer": 222,
   "gone": 15

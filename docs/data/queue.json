@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:36:11+01:00",
+ "updated": "2026-12-30T19:37:49+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -579,6 +579,36 @@
    "fit_score": null,
    "added": "2026-12-25T14:44:25+00:00",
    "kind": "meme"
+  },
+  {
+   "id": "t7724527226703596807",
+   "at": "2027-01-04T16:00:00+01:00",
+   "ts": 1799074800,
+   "state": "ready",
+   "title": "World Eaters animation",
+   "creator": "john.wolf.priest",
+   "caption": "World Eaters animation\nAll credits to @john.wolf.priest\n#WorldEaters #Warhammer #Animation #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7724527226703596807.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7724527226703596807.jpg",
+   "bytes": 3174710,
+   "sha256": "a2285a875545aa57ad6e5036042be369d504667eb080e26e1bcb856f7f6ad4d5",
+   "duration": 11.4,
+   "source": "https://www.tiktok.com/@john.wolf.priest/video/7724527226703596807",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7724527226703596807",
+   "tags": "For those asking for a World Eater ver. Hope this is as successful as the others.  #WorldEaters #Warhammer #Warhammer40K #Animation #Chickenwing ",
+   "hashes": [
+    "e19a97c2981c99e7",
+    "e15a9aa799959e81",
+    "e59ac7189e656623",
+    "e15a9aa799959e81",
+    "e19a97c2981c99e7"
+   ],
+   "kind": "animation",
+   "label": "warhammer",
+   "fit_score": 100,
+   "added": "2026-12-30T18:37:49+00:00"
   },
   {
    "id": "t7642429629512371488",
