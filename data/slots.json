@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-30T15:23:53+00:00",
+ "updated": "2026-12-30T15:23:56+00:00",
  "slots": {
-  "2026-12-28T20:00:00+01:00": {
-   "state": "posted",
-   "updated": "2026-12-28T20:20:23+00:00",
-   "title": "oh Angron, you never tasted freedom, not even once",
-   "creator": "barbarina333",
-   "detail": "publié sur TikTok",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724432710588058913"
-  },
   "2026-12-28T22:00:00+01:00": {
    "state": "posted",
    "updated": "2026-12-28T22:48:53+00:00",
@@ -48,6 +40,14 @@
    "creator": "paul_the_geek",
    "detail": "publié sur TikTok",
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724834756147399969"
+  },
+  "2026-12-30T00:00:00+01:00": {
+   "state": "failed",
+   "updated": "2026-12-30T15:23:56+00:00",
+   "title": "Une vidéo a disparu de ton TikTok",
+   "creator": "waaghedits",
+   "detail": "« Abaddon the Despoiler edit » n'est plus en ligne. Par prudence, une partie de ta liste attend ton accord.",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724804089753701665"
   },
   "2026-12-30T13:00:00+01:00": {
    "state": "posted",
