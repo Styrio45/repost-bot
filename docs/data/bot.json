@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-30T15:43:48+01:00",
+ "updated": "2026-12-30T16:25:06+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-30T16:00:00+01:00",
-   "title": "Guilliman and The Cawl Inferior talk gods from \"Dark Imperium : Godblight\"",
-   "creator": "rufusjuice"
-  },
   {
    "at": "2026-12-30T20:00:00+01:00",
    "title": "False Gods | Origins of Evil",
@@ -188,6 +183,11 @@
    "creator": "curtisccoomber"
   },
   {
+   "at": "2027-01-08T20:00:00+01:00",
+   "title": "What Makes the Swarmlord So Dangerous?",
+   "creator": "paul_the_geek"
+  },
+  {
    "at": "2027-01-14T13:00:00+01:00",
    "title": "Erebus the hand of destiny",
    "creator": "carl_edits40k"
@@ -204,6 +204,14 @@
   }
  ],
  "recent": [
+  {
+   "at": "2026-12-30T16:06:30+01:00",
+   "title": "Guilliman and The Cawl Inferior talk gods from \"Dark Imperium : Godblight\"",
+   "creator": "rufusjuice",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725113767473728807",
+   "error": null
+  },
   {
    "at": "2026-12-30T13:05:48+01:00",
    "title": "Sanguinius vs Ka’Bandha REMATCH",
@@ -265,7 +273,7 @@
    "title": "Rise… my night lords",
    "creator": "carl_edits40k",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724371495220153639",
+   "link": null,
    "error": null
   },
   {
@@ -430,16 +438,16 @@
   }
  ],
  "reserve": {
-  "ready": 91,
-  "later": 236,
-  "creators": 63
+  "ready": 67,
+  "later": 247,
+  "creators": 62
  },
  "aside": {
   "total": 336,
   "posted": 17,
-  "waiting": 34,
-  "left": 285,
-  "held": 0,
+  "waiting": 35,
+  "left": 214,
+  "held": 70,
   "computer": 222,
   "gone": 15
  },
@@ -450,7 +458,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 28,
+  "posted_30d": 29,
   "failed_30d": 0
  }
 }

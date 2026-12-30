@@ -11195,6 +11195,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725067195897679143",
       "buffer": "6b3167ac65381f754b5604f2"
+    },
+    {
+      "key": "tiktok:7404117339110640928",
+      "url": "https://www.tiktok.com/@rufusjuice/video/7404117339110640928",
+      "title": "Guilliman and The Cawl Inferior talk gods from \"Dark Imperium : Godblight\"",
+      "uploader": "rufusjuice",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "f1cb12a50fb60f98",
+        "f9cb13a50db60e98",
+        "acb434b432b52c77",
+        "afb4349632b72435",
+        "acb434b632b52477"
+      ],
+      "posted_at": "2026-12-30T16:06:30+01:00",
+      "results": {
+        "tiktok": "7725113767473728807"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725113767473728807",
+      "buffer": "6b32750ffcf6738affb388a7"
     }
   ],
   "rejected": {
@@ -11471,7 +11493,8 @@
     "2026-12-29T16:00:00+01:00",
     "2026-12-29T20:00:00+01:00",
     "2026-12-29T22:00:00+01:00",
-    "2026-12-30T13:00:00+01:00"
+    "2026-12-30T13:00:00+01:00",
+    "2026-12-30T16:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
