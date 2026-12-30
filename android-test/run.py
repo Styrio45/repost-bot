@@ -860,9 +860,14 @@ def goes_out_alone() -> None:
           pref("k:" + stuck["id"]))
     check("not online: the phone does not claim it, and asks nothing", not posted(stuck, mark), showing(stuck))
     server.slots["new"] = {"state": "failed", "title": "Refused by TikTok", "detail": "video too long", "link": ""}
+    server.slots["midnight"] = {"state": "failed", "title": "Vidéo à supprimer", "head": "🗑️ Vidéo à supprimer", "detail": "Touche ici : elle s'ouvre dans TikTok.",
+                                "link": f"https://www.tiktok.com/@{ACCOUNT}/video/30"}
     run_job()
     check("not online: the bot's reason is announced", wait(lambda: any(
         n["title"] == "❌ Publication échouée" and "video too long" in n["text"] for n in notifications().values()), 30),
+        notifications())
+    check("a request in the comments: its own words, not a failed post", wait(lambda: any(
+        n["title"] == "🗑️ Vidéo à supprimer" and n["text"] == "Touche ici : elle s'ouvre dans TikTok." for n in notifications().values()), 30),
         notifications())
     check("not online: old failures are not announced", not any("Old failure" in n["text"] for n in notifications().values()))
     server.slots = {}
@@ -1202,7 +1207,7 @@ def real_page() -> None:
           and "lu sur ton téléphone" in seen_in_page("#account-strip"), 20), seen_in_page("#account-strip"))
     check("real page: notifications are allowed, no banner asks for them", info()["notifications"]
           and "notifications" not in seen_in_page("#banners"), seen_in_page("#banners"))
-    tabs, opened, drawn = ["publier", "stats", "bot", "archive"], [], {}
+    tabs, opened, drawn = ["publier", "stats", "avis", "bot", "archive"], [], {}
     for tab in tabs:
         touch_page("#tab-" + tab)
         time.sleep(3)

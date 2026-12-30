@@ -82,7 +82,11 @@ public class StatusJob extends JobService {
             now.add(key);
             if (first || seen.contains(key)) continue;
             boolean failed = state.equals("failed");
-            String detail = s.optString("detail");
+            String detail = s.optString("detail"), head = s.optString("head");      // its own words when it is no publication
+            if (!head.isEmpty() && !detail.isEmpty()) {
+                Notifier.show(c, key.hashCode(), head, detail, s.optString("link"));
+                continue;
+            }
             Notifier.show(c, key.hashCode(), failed ? "❌ Publication échouée" : "✅ Publié sur TikTok",
                     s.optString("title", "Post") + (failed && !detail.isEmpty() ? " — " + detail : ""),
                     s.optString("link"));

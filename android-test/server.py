@@ -32,7 +32,7 @@ show();
 LISTEN = """<script>
 var waiting = null;
 function ask(method, path, body, done) {
-  var x = new XMLHttpRequest(); x.open(method, path);
+  var x = new XMLHttpRequest(); x.open(method, path); x.timeout = 8000;
   x.onloadend = function () { done(x.status === 200 ? x.responseText : ""); }; x.send(body);
   return x;
 }
@@ -45,7 +45,8 @@ function loop() {
   });
 }
 loop();
-// Android 16 cuts the network of an app you left: what was on its way is lost, so ask again when you come back
+// Android 16 cuts the network of an app five seconds after you left it: what was on its way is lost, so ask again when
+// you come back (and after the timeout, if it was cut at that very moment)
 document.addEventListener("visibilitychange", function () { if (!document.hidden && waiting) waiting.abort(); });
 </script>"""
 
@@ -150,7 +151,7 @@ class Server(ThreadingHTTPServer):
         with self.page:
             turn = self.turn
             if self.code is None:
-                self.page.wait_for(lambda: self.turn != turn, 20)
+                self.page.wait_for(lambda: self.turn != turn, 5)
                 return ""
             return self.code                            # again if it asks again: Android cut its connection, the reply was lost
 
