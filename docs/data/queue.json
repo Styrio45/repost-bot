@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:27:50+01:00",
+ "updated": "2026-12-30T19:36:11+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -579,36 +579,6 @@
    "fit_score": null,
    "added": "2026-12-25T14:44:25+00:00",
    "kind": "meme"
-  },
-  {
-   "id": "t7708062139814038814",
-   "at": "2027-01-04T16:00:00+01:00",
-   "ts": 1799074800,
-   "state": "ready",
-   "title": "Warhammer 40K Nightlords edit",
-   "creator": "averageduckenjoyer",
-   "caption": "Warhammer 40K Nightlords edit\nAll credits to @averageduckenjoyer\n#warhammer40000 #warhammercommunity #astraquantinutum40k #warhammer40k #spacemarines",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7708062139814038814.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7708062139814038814.jpg",
-   "bytes": 16389526,
-   "sha256": "357a1293c3745fb63c15a84067ee4c57c23cd45f5d48524c8ce9ecb653c63cbd",
-   "duration": 33.7,
-   "source": "https://www.tiktok.com/@averageduckenjoyer/video/7708062139814038814",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7708062139814038814",
-   "tags": "Warhammer 40K Nightlords edit | Song: Tonight demo | #edit #warhammer40000 #warhammercommunity #fyp #foryoupage ",
-   "hashes": [
-    "b5de5a4952a1c713",
-    "c6f3305c92494db7",
-    "d83c07374cf0d92b",
-    "8cb456c5496b7353",
-    "98061fed8b58fb09"
-   ],
-   "label": "aside",
-   "fit_score": null,
-   "added": "2026-12-25T15:15:20+00:00",
-   "kind": "edit"
   },
   {
    "id": "t7642429629512371488",
