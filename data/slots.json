@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T18:44:27+00:00",
+ "updated": "2026-12-30T19:47:26+00:00",
  "slots": {
   "2026-12-29T13:00:00+01:00": {
    "state": "posted",
@@ -50,11 +50,12 @@
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725113767473728807"
   },
   "2026-12-30T20:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-28T18:00:54+00:00",
+   "state": "posted",
+   "updated": "2026-12-30T19:47:26+00:00",
    "title": "False Gods | Origins of Evil",
    "creator": "imm0rtalistenebris",
-   "detail": "programmé : part tout seul"
+   "detail": "publié sur TikTok",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725175165197290791"
   },
   "2026-12-30T22:00:00+01:00": {
    "state": "pending",
