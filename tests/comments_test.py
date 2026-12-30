@@ -130,6 +130,16 @@ def asks():
     for _ in range(5): T.run(w, hist, 120, prepare=False)
     check("you were quicker than the bot: nothing to do, no alarm", not alerts(w) and app()["todo"] == [] and app()["done"] == 1 and not aside.load().get("held") and variety.left_out(cfg, maker), app())
 
+    w, hist, q, maker, video = begin(); q, _ = T.run(w, hist, 60 * 24); second = w.videos[-1]["id"]      # two at the same time
+    for v in (video, second): say(w, v, "please delete my video", "owner" + v)
+    T.run(w, hist, 30); told = {x[1]: x for x in alerts(w)}; gone = lambda: [x[1] for x in w.log if x[2] == "clear"]
+    check("two videos: two warnings", second != video and len(told) == 2 and len(app()["todo"]) == 2, list(told))
+    w.videos[:] = [v for v in w.videos if v["id"] != video]
+    for _ in range(3): T.run(w, hist, 60, prepare=False)
+    first = gone(); w.videos[:] = [v for v in w.videos if v["id"] != second]
+    for _ in range(3): T.run(w, hist, 60, prepare=False)
+    check("...each one goes away with its video", len(first) == 1 and sorted(gone()) == sorted(told) and app()["todo"] == [] and app()["done"] == 2, (first, gone(), list(told)))
+
     w, hist, q, maker, video = begin(); q, _ = T.run(w, hist, 60 * 24)
     w.videos[:] = [v for v in w.videos if v["id"] != video]; a = aside.load(); a["clips"][2]["rank"] = 1; aside.save(a)
     for _ in range(5): T.run(w, hist, 120, prepare=False)

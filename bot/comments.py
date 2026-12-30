@@ -13,7 +13,7 @@ are left out are kept as a print (variety.hidden).
 
 data/comments.json: "org", "channel" (Buffer's numbers), "left" (its requests), "read" (last reading),
 "seen" {comment: [day, kind]} of these days, "videos" {video: {kind: how many}}, "asked" {video: "on" which
-day, "sure", "out": its creator is left out, "told" how many times, "done"}, "wishes" [[day, subject]], "out" {print: day}, "taste" {creator: points}.
+day, "sure", "out": its creator is left out, "told" how many times and in which "slot", "done"}, "wishes" [[day, subject]], "out" {print: day}, "taste" {creator: points}.
 docs/data/comments.json: what the app shows.
 """
 import json
@@ -177,14 +177,14 @@ def follow(cfg: dict, profile: dict | None, now: datetime) -> None:
         if not a["sure"] or a.get("done"):
             continue
         minute += 1
-        slot = midnight + timedelta(minutes=minute)         # (nothing is ever published at that time)
         if video in online:
             a["missed"] = 0
             a["title"] = a["title"] or online[video]["title"].split("\n")[0]
             days = (here.date() - datetime.fromisoformat(a["found"]).astimezone(here.tzinfo).date()).days
             told = sum(d <= days for d in REMIND)
             if told > a.get("told", 0) and (not a.get("told") or 9 <= here.hour < 22):      # (reminders: not at night)
-                a["told"] = told
+                slot = midnight + timedelta(minutes=minute)                     # (nothing is ever published at that time)
+                a.update(told=told, slot=slot.isoformat())
                 status.update(slot, "failed", "Vidéo à supprimer", link=online[video]["link"], head="🗑️ Vidéo à supprimer",
                               detail=f"On te demande d'enlever « {a['title'][:80]} ». Touche ici : elle s'ouvre dans TikTok, puis ••• et Supprimer.")
         elif online and int(video) > int(list(online)[-1]):                 # (the list was read far enough)
@@ -192,7 +192,8 @@ def follow(cfg: dict, profile: dict | None, now: datetime) -> None:
             if a["missed"] >= MISSED:
                 a["done"] = now.date().isoformat()
                 print(f"taken down: {video}")
-                status.clear(slot)
+                if a.get("slot"):
+                    status.clear(datetime.fromisoformat(a.pop("slot")))
     if json.dumps(c) != before:
         save(c)
 
