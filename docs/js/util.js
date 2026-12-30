@@ -78,6 +78,7 @@ const fullDateF = inParis({ day: "numeric", month: "long", year: "numeric" });
 const keyShortF = inUTC({ day: "numeric", month: "short" });
 const keyLongF = inUTC({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const keyMediumF = inUTC({ day: "numeric", month: "short", year: "numeric" });
+const keyDayF = inUTC({ day: "numeric", month: "long" });
 
 export const upperFirst = t => t.charAt(0).toLocaleUpperCase("fr-FR") + t.slice(1);
 export const fmtTime = d => timeF.format(d);
@@ -88,12 +89,36 @@ export const fmtFullDate = d => fullDateF.format(d);
 export const fmtKey = k => keyShortF.format(keyDate(k));
 export const fmtKeyLong = k => keyLongF.format(keyDate(k));
 export const fmtKeyMedium = k => keyMediumF.format(keyDate(k));
+export const fmtKeyDay = k => keyDayF.format(keyDate(k)).replace(/^1 /, "1er ").replace(" ", "\u00a0");
 export const MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 export const DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 export const fmtMonth = (ym, long) => {
   const [y, m] = ym.split("-").map(Number);
   return long ? `${MONTHS[m - 1]} ${y}` : `${MONTHS[m - 1]} ${String(y).slice(2)}`;
 };
+
+/* ---------- periods ---------- */
+/** The last row of a daily history on that day or before it. */
+export const lastAt = (rows, key) => { let found = null; for (const r of rows) { if (r.d > key) break; found = r; } return found; };
+
+/** A period cut in days, weeks or months, for a chart. */
+export function buckets(from, to, force) {
+  const days = daysBetween(from, to) + 1, unit = force || (days <= 35 ? "day" : days <= 190 ? "week" : "month"), list = [];
+  if (unit === "day") {
+    for (let i = 0; i < days; i++) { const k = addDays(from, i); list.push({ from: k, to: k, x: fmtKey(k), title: fmtKeyLong(k) }); }
+  } else if (unit === "week") {
+    for (let i = Math.ceil(days / 7) - 1; i >= 0; i--) {
+      const b = addDays(to, -7 * i), a = addDays(b, -6) < from ? from : addDays(b, -6);
+      list.push({ from: a, to: b, x: fmtKey(a), title: `Semaine du ${fmtKey(a)} au ${fmtKeyMedium(b)}` });
+    }
+  } else {
+    for (let ym = from.slice(0, 7); ym <= to.slice(0, 7); ym = addMonths(ym, 1)) {
+      const first = `${ym}-01`, last = addDays(`${addMonths(ym, 1)}-01`, -1);
+      list.push({ from: first < from ? from : first, to: last > to ? to : last, x: fmtMonth(ym), title: fmtMonth(ym, true) });
+    }
+  }
+  return { unit, list };
+}
 
 /** "il y a 3 min" for a past instant */
 export function ago(date, now = new Date()) {

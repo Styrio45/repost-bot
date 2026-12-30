@@ -12,6 +12,7 @@ import { statusPill, legendItems, whenText, countdownText, titleOf, clipMeta, th
 import * as notify from "./notify.js";
 import { createSteps, tiktokSteps, outLink, BUFFER, SECRETS } from "./steps.js";
 import { toRemove, HOW } from "./comments.js";
+import { growthLine } from "./growth.js";
 
 const DEFAULT_TIMES = ["13:00", "16:00", "20:00", "22:00"];
 const SEEN_DELAY = 2 * 3600_000;          // time the bot needs to see a post on the profile
@@ -34,7 +35,7 @@ export function createPublish() {
     toast(wait ? `File actualisée. Statut en direct dans ${wait} s.` : "Actualisé.");
   });
 
-  /* ---------- the challenge (top) and the account figures (orbit card) ---------- */
+  /* ---------- the challenge and the growth (top), the account figures (orbit card) ---------- */
   let shownAccount = null, ageNode = null;
   function renderChallenge(now) {
     const box = $("#challenge"), goal = data.queue?.goal;
@@ -59,11 +60,11 @@ export function createPublish() {
       else if (late > 0) [note, tone, iconName] = [`En retard de ${fmt(late)} post${late > 1 ? "s" : ""}`, "orange", "alert"];
       else [note, tone, iconName] = [late < 0 ? `En avance de ${fmt(-late)}` : "Dans les temps", "green", "check"];
     }
-    const key = JSON.stringify([goal, day, note, expected]);
+    const growth = growthLine(), key = JSON.stringify([goal, day, note, expected, growth?.key]);
     if (key === sig.challenge) return;
     sig.challenge = key;
     const share = v => `${Math.min(100, (v / total) * 100).toFixed(2)}%`;
-    box.replaceChildren(
+    box.replaceChildren(...[
       h("div", { class: "challenge-top" },
         h("p", { class: "eyebrow" }, `Défi ${goal.perDay} posts par jour`),
         h("span", { class: `pill tone-${tone}` }, icon(iconName), h("span", null, note))),
@@ -72,7 +73,8 @@ export function createPublish() {
         h("strong", { class: "posts" }, fmt(goal.done)), h("span", null, ` / ${fmt(total)} posts`)),
       h("div", { class: "meter", role: "progressbar", "aria-label": "Posts réalisés", "aria-valuemin": "0", "aria-valuemax": String(total), "aria-valuenow": String(goal.done) },
         h("i", { style: { width: share(goal.done) } }),
-        day ? h("b", { style: { left: share(expected) }, title: `Attendu à ce jour : ${fmt(expected)}` }) : null));
+        day ? h("b", { style: { left: share(expected) }, title: `Attendu à ce jour : ${fmt(expected)}` }) : null),
+      growth?.node].filter(Boolean));
   }
 
   function renderAccountStrip() {

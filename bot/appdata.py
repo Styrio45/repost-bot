@@ -24,6 +24,7 @@ BOT = ROOT / "docs" / "data" / "bot.json"
 QUEUE = ROOT / "docs" / "data" / "queue.json"      # the clips that wait (bot/phonequeue.py)
 POOL = ROOT / "data" / "pool.json"
 MAX_VIDEOS = 1000        # 4 posts a day for 190 days is under 800
+FINE = timedelta(days=10)                         # how long the hour of each reading is kept: the last week of the growth curve
 RECENT = 30
 COUNTERS = ("followers", "following", "likes", "videos")
 MISSED = "pas encore publié"
@@ -298,11 +299,19 @@ def write_tiktok(cfg: dict, profile: dict, posts: list, now: datetime) -> bool:
     if videos or not totals["videos"]:            # no row of zeros while its videos were never listed
         today = now.astimezone(tz).date().isoformat()
         last = rows.get(today, {})                # an earlier reading of today
+        moved = got.get("followers", 0) - known["followers"] if got.get("followers") and known.get("followers") else 0
         rows[today] = {"d": today,
                        **{k: got.get(k, last.get(k)) for k in ("followers", "likes")},
-                       "views": sum(v["views"] for v in videos), "videos": len(videos)}
-    return save(TIKTOK, {"account": {"username": new["username"], **totals},
-                         "history": [rows[d] for d in sorted(rows)], "videos": videos}, iso(now, tz))
+                       "views": sum(v["views"] for v in videos), "videos": len(videos),
+                       # followers won and lost, from one reading to the next: TikTok only gives the total
+                       "up": last.get("up", 0) + max(0, moved), "down": last.get("down", 0) + max(0, -moved)}
+    readings = [r for r in old.get("readings", []) if when(r["t"]) > now - FINE]
+    if got.get("followers"):
+        if [r["followers"] for r in readings[-2:]] == [got["followers"]] * 2:
+            readings.pop()                        # nothing moved: the two ends of a flat stretch are enough
+        readings.append({"t": iso(now, tz), "followers": got["followers"]})
+    return save(TIKTOK, {"account": {"username": new["username"], **totals}, "history": [rows[d] for d in sorted(rows)],
+                         "readings": readings, "videos": videos}, iso(now, tz))
 
 
 def reserve(old: dict) -> dict:

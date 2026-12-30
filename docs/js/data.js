@@ -37,8 +37,10 @@ function normTikTok(raw) {
     },
     history: list(raw.history)
       .filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r.d))
-      .map(r => ({ d: r.d, followers: num(r.followers), likes: num(r.likes), views: num(r.views), videos: num(r.videos) }))
+      .map(r => ({ d: r.d, followers: num(r.followers), likes: num(r.likes), views: num(r.views), videos: num(r.videos), up: num(r.up), down: num(r.down) }))
       .sort((a, b) => a.d.localeCompare(b.d)),
+    readings: list(raw.readings).map(r => ({ at: date(r.t), followers: num(r.followers) }))
+      .filter(r => r.at && r.followers != null).sort((a, b) => a.at - b.at),
     videos: list(raw.videos)
       .map(v => ({
         id: str(String(v.id ?? "")), at: date(v.t), title: str(v.title), link: str(v.link), creator: str(v.creator),

@@ -65,8 +65,9 @@ PROFILE[0] = {"account": {"username": "astraquantinutum40k", "followers": 10, "f
 pq.run(cfg, hist, prepare=False); b = {i["id"]: i for i in q()["items"]}
 ok("seen on the profile", b[its[0]["id"]]["state"] == "published" and b[its[0]["id"]]["link"].endswith("/111") and sum(i["state"] == "published" for i in b.values()) == 1)
 ok("history has it", len(hist["posted"]) == n0 + 1 and hist["posted"][-1]["results"] == {"tiktok": "111"} and SLOTS[-1][1] == "posted")
+room = min(1, len(pq.free_slots(cfg, hist, q(), datetime.now(timezone.utc), days=8)))       # late in the evening every time of these eight days has its clip
 pq.run(cfg, hist); c = q()["items"]
-ok("one new clip prepared, video of the published one deleted", len(c) == 22 and f"{its[0]['id']}.mp4" not in ASSETS and f"{its[0]['id']}.jpg" in ASSETS)
+ok("one new clip prepared, video of the published one deleted", len(c) == 21 + room and f"{its[0]['id']}.mp4" not in ASSETS and f"{its[0]['id']}.jpg" in ASSETS)
 ok("not confirmed twice", len(hist["posted"]) == n0 + 1)
 ok("app data", json.loads((state.ROOT / "docs/data/bot.json").read_text())["mode"] == "phone" and json.loads((state.ROOT / "docs/data/tiktok.json").read_text())["videos"][0]["bot"])
 def shift(item_id, hours, **more):
