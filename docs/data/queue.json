@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:49:50+01:00",
+ "updated": "2026-12-30T22:16:35+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -12,45 +12,13 @@
   "start": "2026-12-22",
   "days": 190,
   "per_day": 4,
-  "done": 30,
+  "done": 31,
   "before": {
    "until": "2026-12-27",
    "per_day": 3
   }
  },
  "items": [
-  {
-   "id": "t7704177818267077920",
-   "at": "2026-12-28T22:00:00+01:00",
-   "ts": 1798491600,
-   "state": "published",
-   "title": "Crazy boys",
-   "creator": "boris40k",
-   "caption": "Crazy boys\nAll credits to @boris40k\n#worldeaters #nightlords #astraquantinutum40k #warhammer40k #warhammer40000",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7704177818267077920.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7704177818267077920.jpg",
-   "bytes": 10259652,
-   "sha256": "2a3a399bf9e46549facdc98e592fbfdc283ace26520b69b72e4c9793bc2c7c41",
-   "duration": 21.1,
-   "source": "https://www.tiktok.com/@boris40k/video/7704177818267077920",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724463666162158887",
-   "published_at": "2026-12-28T22:03:59+01:00",
-   "key": "tiktok:7704177818267077920",
-   "tags": "Crazy boys #fyp #edit #warhammer40k #worldeaters #nightlords @✠ @dhitmt @checkers @🦭🇦🇶🇵🇱🇪🇺 @Carl_ @HELL5CREAM @Lorgar&CurzeApologist @Pilsberry Hoeboy @Tsorby27 @𝐕𝐢𝐨𝐥𝐢𝐭𝐳 ",
-   "hashes": [
-    "919e6c71396466ce",
-    "d09e03c578f03fc3",
-    "85181eaf70c76976",
-    "8cb3734c7625a58b",
-    "ccf187cc3358b136"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T05:19:05+00:00",
-   "auto": true,
-   "buffer": "6b2f17c09150bd720a7af59a",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7539146862155140374",
    "at": "2026-12-29T13:00:00+01:00",
@@ -279,6 +247,39 @@
    "buffer": "6b32a3cbb3ada3398675c09a",
    "channel": "6b2a8f2301be4a856cb2a7e7",
    "kind": "lore"
+  },
+  {
+   "id": "t7716642548994837790",
+   "at": "2026-12-30T22:00:00+01:00",
+   "ts": 1798664400,
+   "state": "published",
+   "title": "The World Eaters, gladiators and berserkers",
+   "creator": "kharn.13.7",
+   "caption": "The World Eaters, gladiators and berserkers\nAll credits to @kharn.13.7\n#warhammercommunity #40k #warhammer #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7716642548994837790.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7716642548994837790.jpg",
+   "bytes": 22347321,
+   "sha256": "b10c6921d1108d49dbf6142ea6904ec2f2121637cf106fe84fb3e4383264c62d",
+   "duration": 53.6,
+   "source": "https://www.tiktok.com/@kharn.13.7/video/7716642548994837790",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725205876646186273",
+   "published_at": "2026-12-30T22:03:55+01:00",
+   "key": "tiktok:7716642548994837790",
+   "tags": "The World Eaters,Gladiators and Berserkers, blood lusted hounds. #warhammercommunity #40k #warhammer #spacemarines #worldeaters ",
+   "hashes": [
+    "cd98266738ad9d70",
+    "d0c30db836dbe0a7",
+    "d0d6481b32e5c7e5",
+    "d40b279e1f6166cc",
+    "95975ec1332c6467"
+   ],
+   "label": "aside",
+   "fit_score": null,
+   "added": "2026-12-24T01:00:33+00:00",
+   "auto": true,
+   "buffer": "6b32c970fc98c37142517245",
+   "channel": "6b2a8f2301be4a856cb2a7e7",
+   "kind": "edit"
   },
   {
    "id": "t7717581414266342687",
@@ -1212,39 +1213,6 @@
   }
  ],
  "auto": [
-  {
-   "id": "t7716642548994837790",
-   "at": "2026-12-30T22:00:00+01:00",
-   "ts": 1798664400,
-   "state": "ready",
-   "title": "The World Eaters, gladiators and berserkers",
-   "creator": "kharn.13.7",
-   "caption": "The World Eaters, gladiators and berserkers\nAll credits to @kharn.13.7\n#warhammercommunity #40k #warhammer #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7716642548994837790.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7716642548994837790.jpg",
-   "bytes": 22347321,
-   "sha256": "b10c6921d1108d49dbf6142ea6904ec2f2121637cf106fe84fb3e4383264c62d",
-   "duration": 53.6,
-   "source": "https://www.tiktok.com/@kharn.13.7/video/7716642548994837790",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7716642548994837790",
-   "tags": "The World Eaters,Gladiators and Berserkers, blood lusted hounds. #warhammercommunity #40k #warhammer #spacemarines #worldeaters ",
-   "hashes": [
-    "cd98266738ad9d70",
-    "d0c30db836dbe0a7",
-    "d0d6481b32e5c7e5",
-    "d40b279e1f6166cc",
-    "95975ec1332c6467"
-   ],
-   "label": "aside",
-   "fit_score": null,
-   "added": "2026-12-24T01:00:33+00:00",
-   "auto": true,
-   "buffer": "6b32c970fc98c37142517245",
-   "channel": "6b2a8f2301be4a856cb2a7e7",
-   "kind": "edit"
-  },
   {
    "id": "t7714434887050087701",
    "at": "2026-12-31T13:00:00+01:00",
