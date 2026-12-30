@@ -2,8 +2,8 @@
  "org": "6b29e5875ed422e5af08aef1",
  "channel": "6b2a8f2301be4a856cb2a7e7",
  "left": {
-  "n": 707,
-  "until": "2027-01-21T15:10:15+00:00"
+  "n": 705,
+  "until": "2027-01-21T15:10:17+00:00"
  },
  "rules": 1,
  "seen": {
@@ -224,14 +224,15 @@
    "title": "Abaddon the Despoiler edit",
    "found": "2026-12-30T19:47:24+00:00",
    "out": true,
-   "missed": 1
+   "missed": 2,
+   "done": "2026-12-30"
   }
  },
  "out": {
   "4850c4980aa9e64d": "2026-12-30",
   "4768a7939aaebeae": "2026-12-30"
  },
- "read": "2026-12-30T19:47:24+00:00",
+ "read": "2026-12-30T19:52:28+00:00",
  "wishes": [],
  "taste": {
   "pilsberryhoeboy": 5
