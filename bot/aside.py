@@ -8,7 +8,10 @@ language) do not apply to them. What stays true for them too: never a creator yo
 (blocked_creators), never the same video twice on your TikTok, and a varied feed (styles and topics
 mixed; a creator once a week, more often only if they have more clips than there are weeks).
 
-rank: 0 goes first, then 1, then 2 (not about Warhammer). In a rank, your biggest hits go first.
+kind: what each clip is, sorted by eye on 30 December 2026: lore (a voice tells a story), voice-over (voices
+play a scene), animation, edit, game (a moment of a game), meme. A meme goes out every few days only.
+rank: 0 goes first, then 1, then 2 (not about Warhammer). In a rank, the stories, the scenes and the
+animations go first (config: variety.first), then your biggest hits.
 If one of your videos disappears from your TikTok, ranks 1 and 2 wait until you decide ("held").
 """
 import json
@@ -79,14 +82,17 @@ def counts(hist: dict, queue: dict) -> dict:
     return {"total": sum(s[k] for k in can), **{k: s[k] for k in can + ("computer", "gone")}}
 
 
-def in_order(clips: list[dict]) -> list[dict]:
-    """Rank by rank. In a rank, the videos that did best on your former account first, then the
-    creators with the most clips: they need the most weeks."""
+def in_order(clips: list[dict], cfg: dict) -> list[dict]:
+    """Rank by rank. In a rank: the styles you want most, then the videos that did best on your former
+    account, then the creators with the most clips: they need the most weeks (but the memes most seen
+    first: there are more of them than days for them)."""
     n = Counter(variety.creator(c.get("uploader")) for c in clips)
+    first = (cfg.get("variety") or {}).get("first") or []
 
     def place(c: dict) -> tuple:
-        hits = c.get("hits") or 0
-        return (c.get("rank", 0), -hits if hits >= HIT else 0, -n[variety.creator(c.get("uploader"))], -(c.get("views") or 0))
+        hits, st = c.get("hits") or 0, variety.kind(cfg, c)
+        many = 0 if st == "meme" else n[variety.creator(c.get("uploader"))]
+        return (c.get("rank", 0), st not in first, -hits if hits >= HIT else 0, -many, -(c.get("views") or 0))
     return sorted(clips, key=place)
 
 
@@ -121,10 +127,10 @@ def pick(cfg: dict, hist: dict, day: str, extra: list[dict], skip: set, only=Non
     """The next clip of the list that fits that day, downloaded, or None. extra: the clips that wait,
     as history entries; skip: their keys, and those that failed in this run; only: says which clips will do."""
     from .main import WORK
-    a, before, today = load(), hist["posted"] + extra, datetime.now(timezone.utc).date().isoformat()
+    a, before, today = load(), variety.nearest_last(hist["posted"] + extra, day), datetime.now(timezone.utc).date().isoformat()
     state = states(hist, {}, a)
     todo = in_order([c for c in a["clips"] if state[c["key"]] == "left" and c["key"] not in skip
-                     and c.get("tried") != today and not variety.unwanted(cfg, c) and (not only or only(c))])
+                     and c.get("tried") != today and not variety.unwanted(cfg, c) and (not only or only(c))], cfg)
     same_day = [p for p in before if str(p.get("posted_at", ""))[:10] == day]
     often = spacing(cfg, hist, [c for c in a["clips"] if state[c["key"]] == "left"], day)
     missed, changed, found = [], False, None

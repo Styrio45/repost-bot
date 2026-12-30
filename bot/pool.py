@@ -20,6 +20,7 @@ from .state import ROOT, load_config, load_history, save_history, seen_keys
 
 POOL = ROOT / "data" / "pool.json"
 REPORT = ROOT / "reports" / "pool.md"
+FILMED = 5          # clips of a creator refused for their pictures, none kept: enough to know
 KEEP_FIELDS = ("key", "platform", "url", "title", "uploader", "uploader_handle", "duration", "views",
                "timestamp", "source", "description")
 
@@ -122,11 +123,18 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
         it["status"], it["why"] = evaluate(cfg, hist, it, today_posts)
         it["checked"] = now_iso()
         it["score"] = round(preference_score(cfg, it, rng), 3) if it["status"] in ("waiting", "later") else None
+    # creators whose videos are all made of official pictures: the others are not worth a download
+    who = lambda i: variety.creator(i.get("uploader") or i.get("uploader_handle"))
+    filmed = Counter(who(i) for i in items.values() if "footage" in (i["why"] or ""))
+    fine = {who(i) for i in items.values() if i.get("kind") or i["status"] == "posted"}      # (kind: watched, and kept)
+    for it in items.values():
+        if it["status"] in ("waiting", "later") and filmed[who(it)] >= FILMED and who(it) not in fine:
+            it["status"], it["why"] = "rejected", "toutes ses vidéos regardées ont des images officielles"
     # diversity: at most N ready clips per creator, the rest waits ("later")
     cap = (cfg.get("pool") or {}).get("per_creator", 4)
     per = {}
     for it in sorted((i for i in items.values() if i["status"] == "waiting"), key=lambda i: -(i["score"] or 0)):
-        c = variety.creator(it.get("uploader") or it.get("uploader_handle"))
+        c = who(it)
         per[c] = per.get(c, 0) + 1
         if c and per[c] > cap:
             it["status"], it["why"] = "later", f"réserve : déjà {cap} clips de ce créateur (diversité)"
@@ -145,7 +153,8 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
 
 
 def candidates(cfg, hist) -> list[dict]:
-    """Clips to try at posting time: the reserve (refreshed when too old), best first."""
+    """Clips to try at posting time: the reserve (refreshed when too old), best first. Those that do not fit
+    today are there too: the times to fill are days ahead (pick_clips looks at the day)."""
     pc = cfg.get("pool") or {}
     p = load()
     if age_hours(p) > pc.get("refresh_hours", 3) or sum(
@@ -153,9 +162,17 @@ def candidates(cfg, hist) -> list[dict]:
         p = refresh(cfg, hist)
     else:
         p = refresh(cfg, hist, search=False)          # re-check statuses only (fast)
-    out = [dict(i) for i in p["items"].values() if i.get("status") == "waiting"]
+    out = [dict(i) for i in p["items"].values() if i.get("status") in ("waiting", "later")]
     out.sort(key=lambda i: -(i.get("score") or 0))
     return out
+
+
+def learn(key: str, kind: str) -> None:
+    """Remember what a clip is, now that it has been watched (variety.watched): it waits for the right day."""
+    p = load()
+    if key in p["items"] and p["items"][key].get("kind") != kind:
+        p["items"][key]["kind"] = kind
+        save(p)
 
 
 def note(key: str, status: str, why: str) -> None:

@@ -33,9 +33,12 @@ off_topic:
     - "#(minecraft\\w*|roblox\\w*|deeprockgalactic|helldivers\\w*|arma\\b|wuwa\\w*|wutheringwaves\\w*|warcraft\\b|worldofwarcraft|trenchcrusade\\w*)"
     - "#(dexter\\w*|brianmoser\\w*|skiing|dune\\d*\\b|kpopdemon\\w*|asoiaf|aknightofthesevenkingdoms|theodyssey)"
     - "#(warhammerfantasy|totalwar\\w*|warhammeraos|aos\\b|\\w*oldworld|flesheater\\w*|grandcathay|kislev|brettonia|vermintide\\w*|ogres\\b)|age\\s*of\\s*sigmar"
-    - "#(dawnofwar\\w*|dow\\d?\\b|\\w*gameplay|darktideedit)|boltgun edit|space\\s*marine\\s*2 edit"
+    - "boltgun edit|space\\s*marine\\s*2 edit"
     - "video isn.?t mine|not my video|#reaction\\b|non.?warhammer"
     - "#[а-яё]+|lindsay\\s*clancy"
+  # not asked of the creators of stories and animations (variety.makers): they put these hashtags under
+  # every video, and the bot looks at the pictures anyway
+  game_patterns: ["#(dawnofwar\\w*|dow\\d?\\b|\\w*gameplay|darktideedit)"]
 
 official_block:
   creators: ["warhammer", "warhammerofficial", "warhammer40000", "warhammer40k", "warhammerplus",
@@ -84,12 +87,12 @@ sources:
     # Channel / playlist / Shorts URLs, or searches like "ytsearch20:nba dunk highlights"
     # YouTube Shorts: channel Shorts tabs (https://www.youtube.com/@channel/shorts)
     # or searches. Anything longer than max_duration_sec is skipped.
-    # Memes / parodies / dubs first (best performers), then edits
-    - "ytsearch20:warhammer 40k meme #shorts"
-    - "ytsearch15:warhammer 40k parody dub #shorts"
-    - "ytsearch15:techpriest meme #shorts"
-    - "ytsearch10:imperial guard vs orks meme"
-    - "ytsearchdate15:warhammer 40k meme"
+    # Stories and animations first (since 30 December 2026), then edits
+    - "ytsearch20:warhammer 40k lore #shorts"
+    - "ytsearch15:warhammer 40k explained in 60 seconds"
+    - "ytsearch15:warhammer 40k story narration #shorts"
+    - "ytsearch15:warhammer 40k voice over #shorts"
+    - "ytsearchdate15:warhammer 40k lore #shorts"
     - "ytsearch10:primarch edit warhammer #shorts"
     - "ytsearch10:world eaters vs iron warriors #shorts"
     - "ytsearch10:world eaters vs iron hands #shorts"
@@ -97,12 +100,10 @@ sources:
     - "ytsearch15:horus heresy edit #shorts"
     - "ytsearch15:warhammer 40k edit #shorts"
     - "ytsearch15:warhammer 40k animation #shorts"
-    - "ytsearch10:warhammer 40k meme dub #shorts"
     - "ytsearch10:space marine edit #shorts"
     # Newest uploads first (fresh content nobody has reposted yet)
     - "ytsearchdate15:warhammer 40k edit #shorts"
     - "ytsearchdate15:primarch edit #shorts"
-    - "ytsearchdate10:warhammer 40k meme #shorts"
     - "ytsearchdate10:warhammer 40k animation #shorts"
     # Your best-performing topics (from your Instagram analysis)
     - "ytsearch8:sanguinius edit #shorts"
@@ -112,9 +113,9 @@ sources:
     - "ytsearch8:fulgrim edit #shorts"
     - "ytsearch8:horus lupercal edit #shorts"
     - "ytsearch8:guilliman edit #shorts"
-    - "ytsearch8:custodes meme #shorts"
-    - "ytsearch8:techpriest meme warhammer #shorts"
-    - "ytsearch8:alpha legion meme #shorts"
+    - "ytsearch8:custodes lore #shorts"
+    - "ytsearch8:adeptus mechanicus lore #shorts"
+    - "ytsearch8:alpha legion lore #shorts"
     - "ytsearch8:warhammer 40k animatic"
     - "ytsearch8:warhammer 40k fan animation #shorts"
     # Creators you credit most often (from your imported history)
@@ -126,7 +127,24 @@ sources:
     - "ytsearch8:Burial Goods warhammer"
     - "ytsearch8:Dogehammer Fortykay"
   tiktok:
-    # Meme / dub creators behind your best posts (full analysis) - tried first.
+    # Stories: a voice tells the lore, over artwork (their videos were looked at on 30 December 2026)
+    - https://www.tiktok.com/@holyterrawh
+    - https://www.tiktok.com/@thegrimdarkchronicles
+    - https://www.tiktok.com/@arslanfromnarnia
+    - https://www.tiktok.com/@morelore40k
+    - https://www.tiktok.com/@dingus40k
+    - https://www.tiktok.com/@warriortier
+    # Small animations, drawn or made in 3D by the creator
+    - https://www.tiktok.com/@king_amonggodz
+    - https://www.tiktok.com/@bkd_doshik
+    - https://www.tiktok.com/@jershc4
+    - https://www.tiktok.com/@abatilus
+    - https://www.tiktok.com/@slykxdraws_1
+    - https://www.tiktok.com/@animkeht
+    - https://www.tiktok.com/@mileo.studio
+    - https://www.tiktok.com/@gilgy
+    - https://www.tiktok.com/@geistdenpanzer
+    # Memes and funny dubs: only a few of them go out (variety.meme_every_days)
     - https://www.tiktok.com/@kieranbartonvo
     - https://www.tiktok.com/@lordbepismaximus
     - https://www.tiktok.com/@emwattnot
@@ -139,6 +157,7 @@ sources:
     - https://www.tiktok.com/@curtisccoomber
     # Voice-overs and dubs, by fans (you like them; more since Astartes II came out, 18 Dec 2026).
     # The bot also learns the other voice actors they name in their captions.
+    - https://www.tiktok.com/@voicesof40k
     - https://www.tiktok.com/@hanvoiceover
     - https://www.tiktok.com/@dreadanon
     - https://www.tiktok.com/@chrisnaturallyrp
@@ -148,10 +167,10 @@ sources:
     - https://www.tiktok.com/@cptcutlass
     - https://www.tiktok.com/@danielquintonvo
     - https://www.tiktok.com/@jmvoiceover
-    # Meme hashtags
-    - https://www.tiktok.com/tag/warhammermemes
-    - https://www.tiktok.com/tag/40kmemes
-    - https://www.tiktok.com/tag/warhammer40kmemes
+    # Hashtags of stories and animations
+    - https://www.tiktok.com/tag/40klore
+    - https://www.tiktok.com/tag/warhammer40klore
+    - https://www.tiktok.com/tag/warhammeranimation
     - https://www.tiktok.com/tag/worldeaters
     - https://www.tiktok.com/tag/horusheresy
     # Broad hashtags: used to DISCOVER new creators with content like yours
@@ -214,7 +233,7 @@ sources:
   per_source_limit: 25             # how many recent videos to look at per source
   max_profile_creators: 40         # + TikTok profiles of creators you credited (whole account)
   discovered_per_day: 60           # + a daily slice of creators the bot DISCOVERED on hashtags
-  voice_per_day: 25                # + those of them who make voice-overs
+  voice_per_day: 25                # + those of them who make voice-overs, stories or animations
   discovered_max: 1000             # size of the discovered-creators database
 
 # Official channels: their animations/cinematics are accepted even when the title
@@ -238,21 +257,17 @@ min_duration_sec: 5
 # What "my kind of content" means. Claude also learns from your last posts.
 style:
   description: >
-    Warhammer 40k repost account (73k followers, up to 25M views/month).
-    Full-history analysis (661 posts): MEMES / PARODIES / VOICE DUBS are the best
-    performers by far (+56 % vs average): "virgin vs chad", "X be like", sales pitches,
-    Imperial Guard vs Orks, Techpriest / Adeptus Mechanicus humour, Ultramarines jokes,
-    Ork and Tyranid gags. But the account's strength is VARIETY: keep a mix of memes,
-    cinematic edits, lore moments and animations, factions and characters.
+    Warhammer 40k repost account on TikTok. Serious content first (since 30 December 2026): stories
+    told by a voice (lore), scenes played by fans, small animations, cinematic edits; many factions
+    and characters. A meme from time to time only.
     No game trailers, ads, unboxings, painting tutorials or unrelated games.
   recent_posts_to_learn_from: 30
   # Ranking from your full Instagram analysis: clips are tried in this order of
   # preference (plus some randomness so the feed stays varied and new things get tested).
   prefer:
-    # The ranking is LEARNED from your whole account (data/account_profile.json, refreshed
-    # daily: styles, topics and creators you post, recent posts weighted more).
-    # Add your own notes here; they are added on top of what was learned.
-    styles: {}
+    # The styles, as you want them (30 December 2026); one that is not here has the score learned from
+    # your former account, like the topics and the creators (data/account_profile.json).
+    styles: {lore: 60, animation: 60, voice-over: 40, edit: 20, other: 0, game: -20, meme: -60}
     topics:
       world eater: 12    # your 22:46 post (World Eaters vs Iron ...): 12.6k likes in 13 h
       iron warrior: 8
@@ -325,20 +340,31 @@ variety:
   voice_min_sec: 25            # and to last this long: shorter ones are gags
   voice_max_sec: 240           # and may last this long (the other finds: max_duration_sec)
   # all their videos are voice-overs, even when the text does not say it
-  voice_creators: ["dreadanon", "idioticsynergy", "rufusjuice", "oruzekuvo", "chaoticvoices", "grayva", "cptcutlass",
+  voice_creators: ["voicesof40k", "dreadanon", "idioticsynergy", "rufusjuice", "oruzekuvo", "chaoticvoices", "grayva", "cptcutlass",
                    "kieranbartonvo", "hanvoiceover", "chrisnaturallyrp", "naturallyrpvoiceover", "aragon_va",
                    "alkacs.va", "danielquintonvo", "jmvoiceover", "kevinn7", "kvn7va",
                    "icarustalevo", "dvqo"]
-  # funny dubs: your list is full of them, they go out by themselves and do not count here
-  joke_creators: ["dreadanon", "idioticsynergy", "oruzekuvo"]
+  # The mix, since 30 December 2026: stories, scenes, small animations and edits, far fewer memes
+  meme_every_days: 3           # one meme every 3 days at most (your list keeps all its memes: they wait for their turn)
+  joke_limit: 0.35             # a clip found by the bot is a meme when its pictures look like one that much (0 to 1):
+                               # 8 memes in 10 are recognised, and 1 serious clip in 14 is taken for a meme
+  style_every_days: {lore: 1, animation: 2}      # a story every day, an animation every 2 days, as long as there are some
+  style_per_day: {lore: 2, edit: 2, animation: 2}    # at most, of the clips of a day (the other styles: one)
+  style_cooldown_days: {lore: 3, animation: 3}   # days before the same creator comes back; the others: creator_cooldown_days
+  first: [lore, voice-over, animation]           # these go out before the rest of your list
+  # What these creators always make, whatever the words under their videos
+  makers:
+    lore: ["deadliftsforthedarkgods", "paul_the_geek", "holyterrawh", "thegrimdarkchronicles", "arslanfromnarnia",
+           "astartesanonymous", "morelore40k", "dingus40k", "warriortier", "lore_blade"]
+    animation: ["king_amonggodz", "bkd_doshik", "jershc4", "abatilus", "slykxdraws_1", "animkeht", "mileo.studio",
+                "gilgy", "geistdenpanzer", "dukenuked"]
+    meme: ["dreadanon", "idioticsynergy", "oruzekuvo", "dogehammerfortykay", "lordbepismaximus", "curtisccoomber",
+           "barrywalts", "barrywaltsyoutube", "chronotheharlequin", "aegonsdream", "thugwaffle72"]
   creator_cooldown_days: 7     # same creator at most once a week
   scene_cooldown_days: 14      # the same two characters together (e.g. Dante and Guilliman, by another voice)
   topic_window_posts: 10       # look at the last 10 posts...
   topic_max_in_window: 2       # ...a specific topic (angron, custodes, necron...) max 2 times
   title_check_posts: 800       # same/near-same title as any of these posts = recycled
-  style_window_posts: 6        # in the last 6 posts...
-  style_max_in_window: 3       # ...one style (meme, edit, lore, animation) at most 3 times
-                               # and the clips of a day are never the same style
 
 # The bot looks at the pictures: a clip made of film, animation or game footage is refused, even
 # when its title does not say so (bot/footage.py)
@@ -346,6 +372,8 @@ footage:
   max_share: 0.25                  # whole clip: 0 = refuses everything, 1 = accepts everything
   max_part: 0.4                    # its worst quarter: a few seconds of an official video are enough
   max_rude: 0.35                   # drawings that are not for everybody (TikTok removes them, and warns the account)
+  # They make their 3D animations themselves (Blender, stop motion): these look like a film, and are theirs
+  own_work: ["animkeht", "mileo.studio", "gilgy"]
 
 # Duplicate detection (perceptual hash of 5 frames per clip)
 dedupe:

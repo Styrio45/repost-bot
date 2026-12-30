@@ -12,6 +12,7 @@ import re
 import shutil
 import sys
 import time
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -107,17 +108,17 @@ def account_profile() -> dict:
 
 
 def preference_score(cfg, c, rng) -> float:
-    """Higher = tried first. Mostly learned from your own account (styles, topics, creators
-    you post and how they perform), plus the clip's own views, the notes in config
-    (style.prefer) and some randomness."""
+    """Higher = tried first: the styles you want most (config: style.prefer.styles; the others as learned
+    from your own account), then the topics and creators that did best on it, the clip's own views, and
+    some randomness."""
     import re
     from . import variety as _v
     pref = cfg["style"].get("prefer") or {}
     prof = account_profile()
     text = f"{c.get('title', '')} {c.get('description', '')}".lower()
     score = 0.0
-    st = _v.style(text)
-    score += (prof.get("styles", {}).get(st) or {}).get("score", 0) + pref.get("styles", {}).get(st, 0)
+    st, wanted = _v.kind(cfg, c), pref.get("styles") or {}
+    score += wanted[st] if st in wanted else (prof.get("styles", {}).get(st) or {}).get("score", 0)
     tp = _v.topic(cfg, text)
     if tp:
         score += (prof.get("topics", {}).get(tp) or {}).get("score", 0)
@@ -136,11 +137,13 @@ def preference_score(cfg, c, rng) -> float:
 
 
 def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None = None,
-               day: str | None = None, cands: list | None = None, in_order: bool = False) -> list[dict]:
+               day: str | None = None, cands: list | None = None, in_order: bool = False, only=None) -> list[dict]:
+    """The best clips for that day, downloaded and checked. only: what they must be, also once they have
+    been watched (for example a narration)."""
     if n <= 0:
         return []
-    previous = hist["posted"] + (extra or [])
     today_s = day or datetime.now(ZoneInfo(cfg["timezone"])).date().isoformat()
+    previous = variety.nearest_last(hist["posted"] + (extra or []), today_s)
     posted_today = [p for p in previous if str(p.get("posted_at", ""))[:10] == today_s]   # incl. planned/PC clips of today
     footage.ready()         # fails when the pictures cannot be checked: nothing is queued unseen
     from .judge import is_trusted, judge, judge_free, judge_trusted
@@ -152,8 +155,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
     from . import pool
     # the reserve (100-200 clips), refreshed every few hours
     all_cands = pool.candidates(cfg, hist) if cands is None else cands
-    log(f"reserve: {len(all_cands)} clips ready to post")
-    cands = [c for c in all_cands if c["key"] not in seen and not variety.blocked(cfg, c)]
+    cands = [c for c in all_cands if c["key"] not in seen and not variety.blocked(cfg, c) and (not only or only(c))]
     # de-duplicate keys across sources, keep order (newest first per source)
     uniq, keys = [], set()
     for c in cands:
@@ -165,16 +167,16 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
     if not in_order:                                        # (the best ones are already first)
         rng.shuffle(uniq)
         uniq.sort(key=lambda c: -preference_score(cfg, c, rng))
-    log(f"{len(uniq)} new candidates (best-performing styles and topics first)")
+    log(f"reserve: {len(all_cands)} clips, {len(uniq)} candidates for {today_s}")
 
-    picked, judged, yt_blocked, filmed = [], 0, 0, []
+    picked, judged, yt_blocked, filmed, later = [], 0, 0, [], Counter()
     d = cfg["dedupe"]
     for c in uniq:
         if len(picked) >= n or judged >= cfg["style"]["max_clips_judged_per_day"]:
             break
         why = variety.check(cfg, c, previous, picked + posted_today, day=day)
         if why:            # not rejected forever: the same clip may fit another day
-            log(f"later {c['key']}: {why}")
+            later[re.sub(r"'(.*?)'.*", r"\1", why)] += 1
             continue
         trusted = is_trusted(cfg, c)
         lv = cfg.get("long_videos") or {}
@@ -238,7 +240,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
         if why:
             log(f"later {c['key']}: {why}")
             continue
-        why = footage.check(cfg, clip["path"])          # the pictures: never an official video
+        why = footage.check(cfg, clip["path"], clip)    # the pictures: never an official video
         filmed = filmed + [c["key"]] if why else []
         if len(filmed) >= 30:                           # not believable: these clips stay in the reserve
             for k in filmed:
@@ -252,6 +254,12 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
         if why:
             log(f"SKIP {c['key']}: not English ({why})")
             hist["rejected"][c["key"]] = f"not English: {why}"
+            continue
+        c["kind"] = clip["kind"] = c.get("kind") or variety.watched(cfg, clip, info["duration"])
+        pool.learn(c["key"], clip["kind"])              # (known without a download the next time)
+        why = variety.check(cfg, clip, previous, picked + posted_today, day=day)
+        if why or only and not only(clip):
+            log(f"later {c['key']}: {why or 'another style: ' + clip['kind']}")
             continue
         judged += 1
         if use_ai:
@@ -269,6 +277,8 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
             continue
         clip.update(verdict)
         picked.append(clip)
+    if later and not picked:
+        log("fit another day: " + ", ".join(f"{n} {why}" for why, n in later.most_common(6)))
     return picked
 
 
@@ -299,7 +309,7 @@ def build_caption(cfg, clip, platform: str = "") -> tuple[str, str]:
     # the creator's hashtags first, then yours, each once
     text = f"{clip.get('title', '')} {clip.get('description', '')}"
     own = list(cfg["caption"].get("hashtags", []))
-    if variety.style(f"{cap} {text}") == "meme":
+    if variety.kind(cfg, dict(clip, caption=cap)) == "meme":
         own += cfg["caption"].get("meme_hashtags", [])
     creator = clip.get("creator_tags") or sources.creator_tags(clip.get("title", ""), clip.get("description", ""))
     have = {t.lower() for t in sources.hashtags(cap)}

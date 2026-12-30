@@ -13,10 +13,15 @@ Le bot prépare tout à l'avance sur GitHub, Buffer publie. Aucun ordinateur à 
    et un dessin qui n'est pas tout public aussi.
    **Ta liste passe avant** : les clips que tu as mis de côté et les vidéos de ton ancien compte
    (`data/aside.json`, `bot/aside.py`) sortent d'abord, chacun une seule fois, avec la même légende et la
-   même variété ; celles qui avaient le mieux marché partent en premier. Une vidéo que tu donnes toi-même
+   même variété : les histoires, les scènes et les animations en premier, puis celles qui avaient le mieux
+   marché. Une vidéo que tu donnes toi-même
    (« file » dans la liste) attend son tour dans la branche `files`, ou dans un ZIP gardé dans une release.
    Si une de tes vidéos disparaît de ton TikTok, l'application te prévient et une partie de la liste
    attend ton accord.
+   **Le mélange** (depuis le 30 décembre 2026) : une histoire racontée par une voix chaque jour, une petite
+   animation tous les deux jours, des scènes et des edits ; un mème tous les trois jours au plus, et aucun de
+   ta liste n'est perdu. Le bot regarde et écoute chaque clip qu'il trouve pour savoir ce que c'est (section
+   `variety` de `config.yaml`).
    **Voiceovers** : au moins une scène jouée par un fan tous les deux jours, à une heure différente chaque
    fois (`voice_every_days` dans `config.yaml`). Les nouvelles passent d'abord, puis celles de ta liste.
    **Tes propres posts** : le bot note les vidéos que tu publies toi-même et ne les ressort jamais.

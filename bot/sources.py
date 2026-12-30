@@ -83,7 +83,7 @@ DISCOVERED = Path(__file__).resolve().parent.parent / "data" / "discovered_creat
 
 def discovered_creator_urls(cfg: dict) -> list[str]:
     """Each day: the best discovered creators + creators not tested yet + a random slice, and those
-    who make voice-overs."""
+    who make scenes with voices, stories or animations."""
     import json
     import random
     from datetime import date
@@ -136,7 +136,7 @@ def learn_creators(cfg: dict, candidates: list[dict]) -> int:
             st = seen_now.setdefault(h, {"ok": 0, "views": 0, "topics": set(), "voice": 0})
             if ok:
                 st["ok"] += 1
-                st["voice"] += variety.acted(cfg, c)
+                st["voice"] += variety.kind(cfg, c) in ("voice-over", "lore", "animation")
                 st["views"] = max(st["views"], int(c.get("views") or 0))
                 st["topics"].add(variety.topic(cfg, c.get("title", "")) or "général")
         if ok:   # creators mentioned in a fitting clip: new ones to test
@@ -162,7 +162,7 @@ def learn_creators(cfg: dict, candidates: list[dict]) -> int:
             row["views"] = max(row.get("views", 0), st["views"])
             row["topics"] = sorted(set(row.get("topics", [])) | st["topics"])[:8]
             if st["voice"]:
-                row["voice"] = st["voice"]             # scenes with voices among the videos just read
+                row["voice"] = st["voice"]             # scenes, stories and animations among the videos just read
             row["misses"] = 0
             row.pop("dead", None)
         else:

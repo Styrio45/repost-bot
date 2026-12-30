@@ -102,6 +102,7 @@ def check(cfg: dict, clip: dict, path: str | None = None) -> str | None:
         except Exception as e:
             print(f"[language] audio check skipped: {e}")
             return None
+        clip["speech"] = round(speech)              # somebody who talks all along tells a story (variety.watched)
         if lang and lang != want and p >= lc.get("audio_min_confidence", 0.6):
             return f"speech is in '{lang}' ({p:.0%}, {speech:.0f}s of speech)"
     return None

@@ -139,7 +139,7 @@ def trouble():
 def places():
     """phonequeue.choose: the list first, the reserve when the list has nothing that day."""
     seen = []; searched = {"key": "tiktok:500", "title": "found", "uploader": "zz"}
-    def pick_clips(c, h, n, extra=None, exclude=None, day=None, cands=None): seen.append(exclude); return [searched]
+    def pick_clips(c, h, n, extra=None, exclude=None, day=None, cands=None, only=None): seen.append(exclude); return [searched]
     old, main.pick_clips = main.pick_clips, pick_clips; slot = real(2027, 1, 1, 12, tzinfo=timezone.utc)
     h = setup(clip(1, "a"), clip(2, "b")); one, entry = REAL(cfg, h, [], slot); check("the list goes before the bot's finds", one["key"] == "tiktok:2" and one["label"] == "aside" and not seen)
     h = setup(clip(1, "a"), posted=[post("tiktok:7", "a", "2026-12-31")]); one, _ = REAL(cfg, h, [], slot); check("nothing in the list that day: the reserve fills the slot", one is searched and "tiktok:1" in seen[-1])

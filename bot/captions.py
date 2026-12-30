@@ -140,8 +140,9 @@ def fallback(clip: dict) -> str:
         who = " & ".join(factions)
     else:
         who = "Warhammer 40k"
-    kind = {"meme": "meme", "edit": "edit", "lore": "lore", "animation": "animation"}.get(variety.style(text), "")
-    if variety.VOICE.search(text) and not variety.JOKE.search(re.sub(r"#\S+", " ", text)):
+    known = clip.get("kind") or variety.style(text)
+    kind = {"meme": "meme", "edit": "edit", "lore": "lore", "animation": "animation", "voice-over": "voice over"}.get(known, "")
+    if not clip.get("kind") and variety.VOICE.search(text) and not variety.JOKE.search(re.sub(r"#\S+", " ", text)):
         kind = "voice over"
     if who == "Warhammer 40k":
         return f"{who} {kind or 'edit'}"

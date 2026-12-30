@@ -21,7 +21,7 @@ eyes = types.SimpleNamespace(probe=lambda p: {"duration": LENGTH.get(p, 60), "wi
 prints = types.SimpleNamespace(frame_hashes=hashes, is_duplicate=dedupe.is_duplicate)
 sources.download = download
 main.media = aside.media = eyes; main.dedupe = aside.dedupe = prints; media.frames, dedupe.frame_hashes = eyes.frames, hashes
-main.footage = types.SimpleNamespace(ready=ready, check=lambda c, p: "film, animation or game footage (80%)" if "official pictures" in PICTURES.get(p, "") else None, Unavailable=main.footage.Unavailable)
+main.footage = types.SimpleNamespace(ready=ready, check=lambda c, p, clip=None: "film, animation or game footage (80%)" if "official pictures" in PICTURES.get(p, "") else None, Unavailable=main.footage.Unavailable)
 main.language = types.SimpleNamespace(check=lambda *a: None); aside.datetime = Clock
 real_add, BROKEN = pq.add, [0]
 def add(cfg, q, rel, clip, slot):
