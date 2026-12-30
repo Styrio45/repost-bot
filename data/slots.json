@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:48:57+00:00",
+ "updated": "2026-12-30T19:49:51+00:00",
  "slots": {
   "2026-12-29T13:00:00+01:00": {
    "state": "posted",
@@ -272,6 +272,13 @@
    "updated": "2026-12-30T15:25:02+00:00",
    "title": "What Makes the Swarmlord So Dangerous?",
    "creator": "paul_the_geek",
+   "detail": "prêt : partira tout seul"
+  },
+  "2027-01-08T22:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-30T19:49:51+00:00",
+   "title": "Titus is fighting death itself",
+   "creator": "fanaticalvarez",
    "detail": "prêt : partira tout seul"
   },
   "2027-01-14T13:00:00+01:00": {
