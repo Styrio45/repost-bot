@@ -27,11 +27,14 @@ def words():
     check("watched: somebody talks from the beginning to the end", see("Astropaths" + tags, speech=58, joke=0.1) == "lore" and see("Astropaths", seconds=40, speech=20) != "lore" and see("Astropaths", seconds=20, speech=19) == "lore")
     check("watched: an edit with a speech stays an edit, a scene stays a scene", see("Sanguinius edit", speech=59) == "edit" and see("Dante meets Guilliman #voiceover", speech=59, joke=0.1) == "voice-over")
     check("watched: its creator is known", see("This is so funny", "holyterrawh", joke=0.9) == "lore" and see("The fall of Cadia", "dreadanon", speech=60) == "meme")
+    check("watched: a funny animation counts as a meme, a serious one does not", see("Spooky Squad", "animkeht", joke=0.8) == "meme" == see("A dancing marine #animation", joke=0.5) and see("Angrin vs Guilliman", "king_amonggodz", joke=0.1) == "animation")
     check("watched: a hashtag alone does not make a meme", see("Curze #40kmemes #edit", joke=0.1) == "edit" and see("Curze #40kmemes", joke=0.1) == "other" and see("Curze #40kmemes #animation", joke=0.1) == "animation")
     game = " #dawnofwar #dow #warhammer40k"
     check("the names of the games under every video: allowed to storytellers and animators only", not variety.off_topic(cfg, c("The Lamenters explained" + game, "astartesanonymous")) and not variety.off_topic(cfg, c("Boom" + game, "king_amonggodz")) and variety.off_topic(cfg, c("The Lamenters" + game)))
     check("the topic is what it speaks about, not its hashtags", variety.subject(cfg, c("Angron remembers #sanguinius #blood")) == variety.topic(cfg, "angron") != variety.topic(cfg, "sanguinius"))
-    from bot.captions import fallback
+    from bot.captions import clean, fallback
+    name = lambda text: clean({"platform": "tiktok", "title": text, "description": text})
+    check("a title does not speak in the creator's place, nor carries an advert", [name(x) for x in ("Perturabo. I'm slowly continuing to post old animatics #animatic", "Not great at animation but had to give this a shot! #warhammer40k", "Space Hulk in a Nutshell. Check out my affiliate link with Some Shop!", "WE HAVE COME FOR YOU Vocals and Lyrics by Someone", "Salamanders turn!  Give suggestions of what to do next!", "The order of Our Martyred Lady")] == ["Perturabo", "", "Space Hulk in a Nutshell", "WE HAVE COME FOR YOU", "Salamanders turn!", "The order of Our Martyred Lady"])
     check("a story without a title is not called an edit", fallback(c("#guilliman #warhammer40k", kind="lore")).lower().endswith("lore"), fallback(c("#guilliman #warhammer40k", kind="lore")))
 
 def pace():
@@ -70,6 +73,8 @@ def memory():
     check("the reserve proposes also what does not fit today: the times to fill are days ahead", {i["key"] for i in REAL_CANDIDATES(cfg, hist)} == {k for k, i in pool.load()["items"].items() if i["status"] in ("waiting", "later")})
     score = lambda kind: main.preference_score(cfg, clip(90, "z", kind=kind), random.Random(1)); order = sorted(("meme", "edit", "lore", "voice-over", "animation", "game"), key=score, reverse=True)
     check("in the reserve: stories and animations first, memes last", set(order[:2]) == {"lore", "animation"} and order[2:4] == ["voice-over", "edit"] and order[-1] == "meme", order)
+    ranks = [main.preference_score(cfg, clip(90, "z", kind="animation", joke=j), random.Random(1)) for j in (0, 0.1, 0.3)] + [main.preference_score(cfg, clip(90, "z", title="My animation of the 40k universe"), random.Random(1))]
+    check("among animations: the serious ones first, already watched before unknown", ranks[0] > ranks[1] > ranks[3] > ranks[2], ranks)
     mine = [c(f"t{n}", f"w{n}", key=f"tiktok:{n}", kind=k, rank=r, views=v, hits=h) for n, (k, r, v, h) in enumerate([("meme", 0, 9e6, 2e6), ("edit", 0, 5e6, 3e5), ("lore", 0, 100, 0), ("animation", 1, 9e6, 0), ("voice-over", 0, 900, 0), ("edit", 0, 9e5, 0)])]
     check("in your list: rank by rank, stories and scenes first, then your biggest hits", [x["title"] for x in aside.in_order(mine, cfg)] == ["t4", "t2", "t0", "t1", "t5", "t3"], [x["title"] for x in aside.in_order(mine, cfg)])
     # a clip watched for the first time

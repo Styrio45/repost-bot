@@ -133,6 +133,8 @@ def preference_score(cfg, c, rng) -> float:
     views = int(c.get("views") or 0)
     if views:          # a clip that already worked for its creator has better chances on your account
         score += max(-30, min(30, pref.get("views", 15) * math.log10(max(views, 100) / 10_000)))
+    if c.get("kind"):  # already watched: it will do. The more it looks like a joke, the later it goes
+        score += 20 - 80 * (c.get("joke") or 0)
     return score + rng.uniform(0, pref.get("randomness", 35))
 
 
@@ -256,7 +258,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
             hist["rejected"][c["key"]] = f"not English: {why}"
             continue
         c["kind"] = clip["kind"] = c.get("kind") or variety.watched(cfg, clip, info["duration"])
-        pool.learn(c["key"], clip["kind"])              # (known without a download the next time)
+        pool.learn(c["key"], clip["kind"], clip.get("joke", 0))     # (known without a download the next time)
         why = variety.check(cfg, clip, previous, picked + posted_today, day=day)
         if why or only and not only(clip):
             log(f"later {c['key']}: {why or 'another style: ' + clip['kind']}")
@@ -307,7 +309,6 @@ def build_caption(cfg, clip, platform: str = "") -> tuple[str, str]:
                 fmt = cfg["targets"].get("tiktok", {}).get("credit_format", "All credits to @{username}")
             credit = fmt.format(username=username)
     # the creator's hashtags first, then yours, each once
-    text = f"{clip.get('title', '')} {clip.get('description', '')}"
     own = list(cfg["caption"].get("hashtags", []))
     if variety.kind(cfg, dict(clip, caption=cap)) == "meme":
         own += cfg["caption"].get("meme_hashtags", [])

@@ -20,9 +20,13 @@ CHATTER = re.compile(
     r"(another|making|made|make|posting|posted) (this|another|an? edit)|banner update|not feeling|idk|ngl|lowkey tired|yaoi|"
     r"intro by|voiced? ?-?(by|over|act\w*)|thanks to|thank you|shout ?out|bit late|(didn'?t|haven'?t|not) post\w*|(got|was|been) removed|taken down|"
     r"(other|only|first|last|next|this|these|non-warhammer) edits?|this page|my youtube|thanksgiving|halloween|f+u+k+|"
-    r"smash|sorry (for|about)|hope (you|y'?all)|found (this|a|an|some)|give(ing)? credit|art(ist)? ?by|artists?:|i'?m back+|merry christmas|happy new year)\b", re.I)
+    r"smash|sorry (for|about)|hope (you|y'?all)|found (this|a|an|some)|give(ing)? credit|art(ist)? ?by|artists?:|i'?m back+|merry christmas|happy new year|"
+    r"suggestions?|i'?m (slowly|still|currently|continuing|working)|(i'?ve|i have) (been )?work(ed|ing)|"
+    r"had to (give|try)|not great at|old (animati(on|c)s?|videos?|edits?)|(what|not sure) (to|what to|if i should) (do|make) next|took (me )?(so|too|way) long|fun to make)\b", re.I)
 # where the credits of a voice-over begin, right after its title; a title between quotes, at the start
 CREDITS = re.compile(r"\s*\b(voiced? ?(acted|acting)? ?(over)? ?by|comics? credits?|image origins?|would you want|art(work)? by|(original )?comic (strip )?by|written by)\b", re.I)
+# where the credits of a song or an advert begin, after a title
+ADVERT = re.compile(r"\s*\b(vocals (and|&) lyrics|lyrics by|check out my|(my )?affiliate link|use (my |promo )?code)\b.*", re.I | re.S)
 QUOTED = re.compile(r"\s*([“\"][^“”\"]{3,60}[”\"])\s*(?=\w)")
 SPLIT = re.compile(r"\n+|\s*\|+\s*|\s+//+\s*|\s+\.\s+|\s+-\s+|[✧✦★☆•◆◇▪]+|[—–_=~]{3,}")
 
@@ -64,6 +68,7 @@ def _letters(text: str) -> int:
 def _part(text: str) -> str:
     """One piece of the description as a title, or "" when it is not one."""
     text = re.split(r"(?<!\w)@", text)[0]                       # tagged friends, and all that follows
+    text = ADVERT.sub("", text)
     text = re.sub(r"^\s*part \d+\s*(of|:|-|–)?\s+", "", text, flags=re.I)
     if CHATTER.search(text):                                    # keep the sentences before the chatter
         good = re.split(r"(?<=[.!?…)])\s+(?=[A-Z(])", text)
@@ -83,7 +88,7 @@ def _part(text: str) -> str:
     words = re.findall(r"[^\W\d_]+", text)
     if CHATTER.search(text) or _letters(text) < 5 or len(words) == 1 and len(words[0]) < 6:
         return ""
-    if re.search(r"\b(by|with|from|to|and|the|of|for|ft|feat|via)$", text, re.I):
+    if re.search(r"\b(by|with|from|to|into|and|the|of|for|ft|feat|via)$", text, re.I):
         return ""                                               # cut before a tagged friend: "Chibi by"
     if {w.lower() for w in words} <= {"warhammer", "wh", "k", "edit", "edits", "meme", "memes", "the", "a", "new", "an",
                                       "dramatic", "reading", "comic", "webcomic", "dub", "fan"}:

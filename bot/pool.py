@@ -180,13 +180,14 @@ def candidates(cfg, hist) -> list[dict]:
     return out
 
 
-def learn(key: str, kind: str) -> None:
-    """Remember what a clip is, now that it has been watched (variety.watched): it waits for the right day."""
+def learn(key: str, kind: str, joke: float = 0) -> None:
+    """Remember what a clip is, now that it has been watched (variety.watched), and how much its pictures
+    look like a meme: it waits for the right day."""
     p = load()
     if p.setdefault("kinds", {}).get(key) != kind:
         p["kinds"][key] = kind
         if key in p["items"]:
-            p["items"][key]["kind"] = kind
+            p["items"][key].update(kind=kind, joke=joke)
         save(p)
 
 

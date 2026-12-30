@@ -171,12 +171,13 @@ def kind(cfg: dict, clip: dict) -> str:
 
 def watched(cfg: dict, clip: dict, seconds: float) -> str:
     """What a clip is, once the bot has looked at its pictures (joke: 0 to 1, footage.rate) and listened to
-    its first minute (speech: seconds of voice, language.check). Its creator still counts first."""
+    its first minute (speech: seconds of voice, language.check). Its creator still counts first, but a funny
+    animation counts as a meme."""
     v, words = cfg.get("variety") or {}, re.sub(r"[#@]\S+", " ", _said(clip))
-    known, told = maker(cfg, clip), kind(cfg, clip)
-    if known:
+    known, told, funny = maker(cfg, clip), kind(cfg, clip), clip.get("joke", 0) >= v.get("joke_limit", 1)
+    if known and not (known == "animation" and funny):
         return known
-    if clip.get("joke", 0) >= v.get("joke_limit", 1) or told != "voice-over" and JOKE.search(words):
+    if funny or told != "voice-over" and JOKE.search(words):
         return "meme"
     if told not in ("voice-over", "animation") and not re.search(STYLE_RX["edit"], words, re.I) \
             and clip.get("speech", 0) >= 0.9 * max(min(seconds, 60), 1):
