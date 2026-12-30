@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:49:51+00:00",
+ "updated": "2026-12-30T19:49:55+00:00",
  "slots": {
   "2026-12-29T13:00:00+01:00": {
    "state": "posted",
@@ -32,6 +32,14 @@
    "creator": "paul_the_geek",
    "detail": "publié sur TikTok",
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724834756147399969"
+  },
+  "2026-12-30T00:01:00+01:00": {
+   "state": "failed",
+   "updated": "2026-12-30T19:49:55+00:00",
+   "title": "Vidéo à supprimer",
+   "detail": "On te demande d'enlever « oh Angron, you never tasted freedom, not even once ». Touche ici : elle s'ouvre dans TikTok, puis ••• et Supprimer.",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724432710588058913",
+   "head": "🗑️ Vidéo à supprimer"
   },
   "2026-12-30T13:00:00+01:00": {
    "state": "posted",
