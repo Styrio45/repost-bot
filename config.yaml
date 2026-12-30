@@ -16,7 +16,7 @@ timezone: Europe/Paris
 post_times: ["13:00", "16:00", "20:00", "22:00"]   # cron-job.org also wakes GitHub at 12:40, 15:40, 21:40
 
 # Creators never reposted, whatever their clips (names or @handles, any case)
-blocked_creators: ["LichkeanVO", "lichkean",
+blocked_creators: ["LichkeanVO", "lichkean", "waaghedits",
                    "kuyalawva", "lordquinneri"]     # comic dubs that are not for everybody
 
 # NEVER repost official content (Games Workshop / Warhammer+ / game publishers):
@@ -188,7 +188,6 @@ sources:
     - https://www.tiktok.com/@hood_guard
     - https://www.tiktok.com/@zabanen_pzdc
     - https://www.tiktok.com/@astrell1
-    - https://www.tiktok.com/@waaghedits
     - https://www.tiktok.com/@aegonsdream
     - https://www.tiktok.com/@primarch.on.top
     - https://www.tiktok.com/@the_barberik2.0
