@@ -11173,6 +11173,28 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724834756147399969",
       "buffer": "6b304e54b240e18b87295020"
+    },
+    {
+      "key": "tiktok:7687202700475305234",
+      "url": "https://www.tiktok.com/@abatilus/video/7687202700475305234",
+      "title": "Sanguinius vs Ka’Bandha REMATCH",
+      "uploader": "abatilus",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "9b96a4c99b625666",
+        "9b8da647ea624a59",
+        "eca8c318acec2fc5",
+        "ecede10ab8e43487",
+        "eceda338b0e4a8b2"
+      ],
+      "posted_at": "2026-12-30T13:05:48+01:00",
+      "results": {
+        "tiktok": "7725067195897679143"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725067195897679143",
+      "buffer": "6b3167ac65381f754b5604f2"
     }
   ],
   "rejected": {
@@ -11448,7 +11470,8 @@
     "2026-12-29T13:00:00+01:00",
     "2026-12-29T16:00:00+01:00",
     "2026-12-29T20:00:00+01:00",
-    "2026-12-29T22:00:00+01:00"
+    "2026-12-29T22:00:00+01:00",
+    "2026-12-30T13:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
