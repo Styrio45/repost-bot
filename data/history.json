@@ -11217,6 +11217,29 @@
       "errors": {},
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725113767473728807",
       "buffer": "6b32750ffcf6738affb388a7"
+    },
+    {
+      "key": "tiktok:7675358209393036575",
+      "url": "https://www.tiktok.com/@imm0rtalistenebris/video/7675358209393036575",
+      "title": "False Gods | Origins of Evil",
+      "uploader": "imm0rtalistenebris",
+      "label": "aside",
+      "fit_score": null,
+      "hashes": [
+        "9ef2b6c858496a65",
+        "d3d23c25cd3c31cc",
+        "d94427db1977c21c",
+        "b017bcb0cbc1d70b",
+        "9cb6b6a7c9c94941"
+      ],
+      "posted_at": "2026-12-30T20:04:49+01:00",
+      "results": {
+        "tiktok": "7725175165197290791"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725175165197290791",
+      "buffer": "6b32a3cbb3ada3398675c09a",
+      "kind": "lore"
     }
   ],
   "rejected": {
@@ -11767,7 +11790,8 @@
     "2026-12-29T20:00:00+01:00",
     "2026-12-29T22:00:00+01:00",
     "2026-12-30T13:00:00+01:00",
-    "2026-12-30T16:00:00+01:00"
+    "2026-12-30T16:00:00+01:00",
+    "2026-12-30T20:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
