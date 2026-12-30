@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T22:16:35+01:00",
+ "updated": "2026-12-30T22:35:26+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -181,6 +181,16 @@
    "at": "2027-01-08T22:00:00+01:00",
    "title": "Titus is fighting death itself",
    "creator": "fanaticalvarez"
+  },
+  {
+   "at": "2027-01-09T13:00:00+01:00",
+   "title": "Guilliman meets his Father the Emperor, or at least what's left of him",
+   "creator": "voicesof40k"
+  },
+  {
+   "at": "2027-01-09T16:00:00+01:00",
+   "title": "T'au Perspective On Space Marines",
+   "creator": "deadliftsforthedarkgods"
   },
   {
    "at": "2027-01-14T13:00:00+01:00",
@@ -441,15 +451,15 @@
   }
  ],
  "reserve": {
-  "ready": 111,
-  "later": 296,
-  "creators": 69
+  "ready": 174,
+  "later": 532,
+  "creators": 87
  },
  "aside": {
   "total": 324,
   "posted": 19,
-  "waiting": 33,
-  "left": 272,
+  "waiting": 34,
+  "left": 271,
   "held": 0,
   "computer": 222,
   "gone": 27
