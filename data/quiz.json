@@ -54,7 +54,12 @@
 "record:mancity": 16,
 "record:napoli": 16,
 "record:liverpool": 16,
-"record:boca": 16
+"record:boca": 16,
+"older:DAVID DE GEA:JOSKO GVARDIOL": 17,
+"older:JULIAN ALVAREZ:MARCO MATERAZZI": 17,
+"older:LUKAS PODOLSKI:NICOLAS ANELKA": 17,
+"older:HAKAN CALHANOGLU:IVAN RAKITIC": 17,
+"older:DECLAN RICE:FRENKIE DE JONG": 17
 },
 "videos": [
 {
@@ -239,6 +244,23 @@
 "MARTIN PALERMO",
 "SERGIO AGUERO"
 ]
+},
+{
+"id": "foot-quiz-0017",
+"kind": "older",
+"look": "beach",
+"who": [
+"DAVID DE GEA",
+"DECLAN RICE",
+"FRENKIE DE JONG",
+"HAKAN CALHANOGLU",
+"IVAN RAKITIC",
+"JOSKO GVARDIOL",
+"JULIAN ALVAREZ",
+"LUKAS PODOLSKI",
+"MARCO MATERAZZI",
+"NICOLAS ANELKA"
+]
 }
 ],
 "clips": {}
@@ -296,7 +318,11 @@
 "quiz:jenny": 15,
 "emoji:SASUKE UCHIHA": 16,
 "emoji:JOSUKE HIGASHIKATA": 16,
-"emoji:KURAMA": 16
+"emoji:KURAMA": 16,
+"creator:neverland": 17,
+"creator:drstone": 17,
+"creator:solo": 17,
+"studio:mashle": 17
 },
 "videos": [
 {
@@ -467,6 +493,17 @@
 "JOSUKE HIGASHIKATA",
 "KURAMA",
 "SASUKE UCHIHA"
+]
+},
+{
+"id": "anime-quiz-0017",
+"kind": "makers",
+"look": "sakura",
+"who": [
+"drstone",
+"mashle",
+"neverland",
+"solo"
 ]
 }
 ],

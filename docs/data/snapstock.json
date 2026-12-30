@@ -2,19 +2,6 @@
  "accounts": {
   "anime": [
    {
-    "id": "anime-quiz-0011",
-    "kind": "cast",
-    "title": "L'intrus",
-    "creator": "",
-    "caption": "Who is in this anime, and who is not? 🔥 The last one is evil 😈 #anime #manga #animequiz #quiz #challenge #animetrivia #otaku",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0011.mp4",
-    "sha256": "b16e6eda17fd52a03c2b1cc4fdae8310c6149edcc96f28d3bd31cedae0b89b98",
-    "bytes": 26769820,
-    "duration": 34,
-    "made": "2026-12-28T23:49:13+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0011.jpg"
-   },
-   {
     "id": "anime-quiz-0012",
     "kind": "number",
     "title": "Trouve le nombre",
@@ -78,22 +65,22 @@
     "duration": 30,
     "made": "2026-12-30T09:54:24+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0016.jpg"
+   },
+   {
+    "id": "anime-quiz-0017",
+    "kind": "makers",
+    "title": "Qui l'a créé ?",
+    "creator": "",
+    "caption": "Who created these anime? Only for experts 🔥 The last one is evil 😈 #anime #manga #animequiz #quiz #challenge #animefan #otaku",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0017.mp4",
+    "sha256": "0a4302db20db116fe11d19f401478b4f8d87cc96aa3c0ce2769a6b5dd9fc9784",
+    "bytes": 17286131,
+    "duration": 34,
+    "made": "2026-12-30T20:46:18+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0017.jpg"
    }
   ],
   "foot": [
-   {
-    "id": "foot-quiz-0011",
-    "kind": "score",
-    "title": "Trouve le score",
-    "creator": "",
-    "caption": "Do you remember the score? ⚽ How many did you get? #football #soccer #footballquiz #quiz #challenge #footballfans #trivia",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0011.mp4",
-    "sha256": "5c433cf2402c939a9a5d5295d41c7267611dbf503515bbdbd72f005c3ea6de91",
-    "bytes": 13635310,
-    "duration": 34,
-    "made": "2026-12-28T23:50:12+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0011.jpg"
-   },
    {
     "id": "foot-quiz-0012",
     "kind": "wc",
@@ -158,8 +145,21 @@
     "duration": 34,
     "made": "2026-12-30T09:56:25+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0016.jpg"
+   },
+   {
+    "id": "foot-quiz-0017",
+    "kind": "older",
+    "title": "Qui est le plus âgé ?",
+    "creator": "",
+    "caption": "Who is older? 5 duels ⚽ The last one is evil 😈 #football #soccer #footballquiz #quiz #challenge #footballtrivia #trivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0017.mp4",
+    "sha256": "e97f32e0260edf776365d6b52cc6e5de2290e8659097e7898415e52460b33001",
+    "bytes": 11913712,
+    "duration": 36,
+    "made": "2026-12-30T20:47:03+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0017.jpg"
    }
   ]
  },
- "updated": "2026-12-30T09:56:25+00:00"
+ "updated": "2026-12-30T20:47:04+00:00"
 }
