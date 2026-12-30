@@ -10,7 +10,8 @@ cd "$(dirname "$0")/.." || exit 1
 T=$PWD/tests; PY=${PYTHON:-python3}; W=$(mktemp -d); R=$W/results; mkdir "$R"
 FIRST=89053d9d8d74a63e22b052e6e27cba1ee1282edd       # 22/12/2026: 21 clips wait, the day automatic publishing starts
 FOUR=ad9569e6a40ca614c9841c6049573dfecd99f7ea        # 26/12/2026: the queue and Buffer the night before four posts a day
-for c in $FIRST $FOUR; do git cat-file -e "$c^{commit}" 2> /dev/null || git fetch -q --depth 1 origin "$c" || exit 1; done
+MIX=8eea2b9a72fa627094c8999c6c041aca8f43d24a         # 30/12/2026: 13 memes among the 40 clips that wait, the list sorted by eye
+for c in $FIRST $FOUR $MIX; do git cat-file -e "$c^{commit}" 2> /dev/null || git fetch -q --depth 1 origin "$c" || exit 1; done
 export IG_USER_ID=1 IG_ACCESS_TOKEN=EAGx OUT=$W/pictures; mkdir "$OUT"
 offline() { HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 https_proxy=http://127.0.0.1:9 http_proxy=http://127.0.0.1:9 "$@"; }
 copy() { local d; d=$(mktemp -d -p "$W" copy.XXXX); git ls-files -z -c -o --exclude-standard | xargs -0 cp --parents -t "$d"; echo "$d"; }
