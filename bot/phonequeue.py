@@ -93,7 +93,7 @@ def note_kinds(cfg: dict, hist: dict, q: dict) -> None:
     """What is known about the clips that wait or that went out these days (narration, meme...): in the
     reserve, in your list."""
     from . import pool
-    known = {c["key"]: c["kind"] for c in [*pool.load()["items"].values(), *aside.load()["clips"]] if c.get("kind")}
+    known = (pool.load().get("kinds") or {}) | {c["key"]: c["kind"] for c in aside.load()["clips"] if c.get("kind")}
     for x in q["items"] + hist["posted"][-60:]:
         if known.get(x["key"]):
             x["kind"] = known[x["key"]]

@@ -21,6 +21,7 @@ from .state import ROOT, load_config, load_history, save_history, seen_keys
 POOL = ROOT / "data" / "pool.json"
 REPORT = ROOT / "reports" / "pool.md"
 FILMED = 5          # clips of a creator refused for their pictures, none kept: enough to know
+UNSEEN = 10         # clips of one creator that wait to be watched: many creators rather than one
 KEEP_FIELDS = ("key", "platform", "url", "title", "uploader", "uploader_handle", "duration", "views",
                "timestamp", "source", "description")
 
@@ -114,6 +115,9 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
         p["searched"] = now_iso()
     for k in aside.keys():                              # your own list goes out by itself, before the reserve
         items.pop(k, None)
+    kinds = p.setdefault("kinds", {})                   # watched once, known for good (also when it is found again)
+    for k in kinds.keys() & items.keys():
+        items[k]["kind"] = kinds[k]
     tz = cfg["timezone"]
     from zoneinfo import ZoneInfo
     today = datetime.now(ZoneInfo(tz)).date().isoformat()
@@ -138,13 +142,22 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
         per[c] = per.get(c, 0) + 1
         if c and per[c] > cap:
             it["status"], it["why"] = "later", f"réserve : déjà {cap} clips de ce créateur (diversité)"
-    # keep the reserve to size: best open clips + recent history of decisions
-    size = (cfg.get("pool") or {}).get("size", 200)
+    # keep the reserve to size: the best of those already watched, then of the others (of each style, of many
+    # creators) + the history of decisions: first what was refused after a look at the clip
+    size, n, more = (cfg.get("pool") or {}).get("size", 200), Counter(), []
     open_ = sorted((i for i in items.values() if i["status"] in ("waiting", "later")), key=lambda i: -(i["score"] or 0))
-    open_ = open_[:size] + [i for i in open_[size:] if variety.good_voice(cfg, i)][:100]     # (they have times of their own)
+    watched = [i for i in open_ if i.get("kind")][:size]
+    for i in (i for i in open_ if not i.get("kind")):
+        of = ("creator", who(i)), ("style", variety.kind(cfg, i))
+        if n[of[0]] < UNSEEN and n[of[1]] < size // 3:
+            more.append(i)
+            n.update(of)
+    voices = [i for i in open_ if variety.good_voice(cfg, i)][:100]                         # (they have times of their own)
     cutoff = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
     closed = [i for i in items.values() if i["status"] in ("posted", "rejected") and i.get("checked", "") >= cutoff]
-    p["items"] = {i["key"]: i for i in open_ + closed[-1000:]}
+    looked = [i for i in closed if i["key"] in hist["rejected"]]
+    p["items"] = {i["key"]: i for i in watched + more + voices + looked + [i for i in closed if i["key"] not in hist["rejected"]][-1000:]}
+    p["kinds"] = dict(list(kinds.items())[-5000:])
     p["updated"] = now_iso()
     save(p)
     save_history(hist)
@@ -170,8 +183,10 @@ def candidates(cfg, hist) -> list[dict]:
 def learn(key: str, kind: str) -> None:
     """Remember what a clip is, now that it has been watched (variety.watched): it waits for the right day."""
     p = load()
-    if key in p["items"] and p["items"][key].get("kind") != kind:
-        p["items"][key]["kind"] = kind
+    if p.setdefault("kinds", {}).get(key) != kind:
+        p["kinds"][key] = kind
+        if key in p["items"]:
+            p["items"][key]["kind"] = kind
         save(p)
 
 
