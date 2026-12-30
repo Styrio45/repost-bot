@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:37:54+01:00",
+ "updated": "2026-12-30T19:44:31+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -99,8 +99,8 @@
   },
   {
    "at": "2027-01-04T16:00:00+01:00",
-   "title": "World Eaters animation",
-   "creator": "john.wolf.priest"
+   "title": "Black Templars animation",
+   "creator": "king_amonggodz"
   },
   {
    "at": "2027-01-04T20:00:00+01:00",
@@ -438,8 +438,8 @@
   }
  ],
  "reserve": {
-  "ready": 114,
-  "later": 296,
+  "ready": 111,
+  "later": 297,
   "creators": 70
  },
  "aside": {

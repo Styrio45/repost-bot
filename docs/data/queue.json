@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:42:41+01:00",
+ "updated": "2026-12-30T19:44:27+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -579,6 +579,36 @@
    "fit_score": null,
    "added": "2026-12-25T14:44:25+00:00",
    "kind": "meme"
+  },
+  {
+   "id": "t7421236536680664362",
+   "at": "2027-01-04T16:00:00+01:00",
+   "ts": 1799074800,
+   "state": "ready",
+   "title": "Black Templars animation",
+   "creator": "king_amonggodz",
+   "caption": "Black Templars animation\nAll credits to @king_amonggodz\n#blacktemplars40k #spacemarine2 #spacemarinesart #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7421236536680664362.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7421236536680664362.jpg",
+   "bytes": 2443286,
+   "sha256": "354e36ca85f325cd524eda587457d903d4227dd858542d7f8ecf51ff9d5310b8",
+   "duration": 12.6,
+   "source": "https://www.tiktok.com/@king_amonggodz/video/7421236536680664362",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7421236536680664362",
+   "tags": "Tiktok inspired by #@GeistDenPanzer #blacktemplars40k  #spacemarine2 #spacemarinesart #wh40kmemes #blacktemplars #wh40kfanart #wh40kmeme #wh40klore #40klore #astartesmemes #adeptusartartes #wh40kart",
+   "hashes": [
+    "b38e853b4e72a18d",
+    "b38e853b4e72a18d",
+    "b69bcc2c33cc8c93",
+    "fbe5918e9a84233a",
+    "fbe5918e9a84233a"
+   ],
+   "kind": "animation",
+   "label": "40k",
+   "fit_score": 80,
+   "added": "2026-12-30T18:44:27+00:00"
   },
   {
    "id": "t7642429629512371488",
