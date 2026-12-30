@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T14:43:44+00:00",
+ "updated": "2026-12-30T15:23:53+00:00",
  "slots": {
   "2026-12-28T20:00:00+01:00": {
    "state": "posted",
@@ -58,11 +58,12 @@
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725067195897679143"
   },
   "2026-12-30T16:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-28T14:41:20+00:00",
+   "state": "posted",
+   "updated": "2026-12-30T15:23:53+00:00",
    "title": "Guilliman and The Cawl Inferior talk gods from \"Dark Imperium : Godblight\"",
    "creator": "rufusjuice",
-   "detail": "programmé : part tout seul"
+   "detail": "publié sur TikTok",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725113767473728807"
   },
   "2026-12-30T20:00:00+01:00": {
    "state": "pending",
