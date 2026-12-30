@@ -3,7 +3,7 @@
 TikTok only lets an app it has audited post publicly. Buffer is one: it publishes each clip by
 itself at its time. Its free plan keeps 10 waiting posts at most, so every run gives it the next
 clips, about 3 days ahead: a late or missed run changes nothing. It also allows about 33 requests
-a day: a run makes 3, plus one per clip.
+a day: a run makes 2, plus one per clip. The comments come with them (bot/comments.py).
 
 A clip in Buffer's hands has "auto": true and "buffer", its number there. A clip that Buffer does
 not take stays with the phone, which reminds you at its time.
@@ -13,7 +13,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from . import incidents, status
+from . import comments, incidents, status
 from . import phonequeue as pq
 from .posters import buffer
 from .state import save_history
@@ -48,7 +48,7 @@ def stop(cfg: dict, q: dict, now: datetime, why: str, title: str = "Publication 
     if step:                                                # this one of your steps is to do again
         q["setup"] = {**q.get("setup", {}), "given": bool(os.environ.get("GITHUB_ACTIONS")),
                       **({"account": True, "key": True} if step == "tiktok" else {}), step: False, "problem": step}
-    status.update(_midnight(cfg, now), "failed", title, detail=q["stopped"])
+    status.update(_midnight(cfg, now), "failed", title, detail=q["stopped"], head="⚠️ " + title)
 
 
 def connect(cfg: dict, q: dict, now: datetime) -> dict | None:
@@ -56,8 +56,8 @@ def connect(cfg: dict, q: dict, now: datetime) -> dict | None:
     q["stopped"] tells the app what you have to repair."""
     q["mode"] = "auto"
     try:
-        ch = buffer.tiktok_channel(cfg["targets"]["tiktok"].get("account", ""))
-        found = buffer.posts(ch["organizationId"], ch["id"], now - timedelta(days=3))
+        ch = buffer.tiktok_channel(cfg["targets"]["tiktok"].get("account", ""), comments.known().get("org", ""))
+        found, said = buffer.look(ch["organizationId"], ch["id"], now - timedelta(days=3), comments.since(now))
     except Exception as e:
         print(f"::warning::Buffer does not publish: {str(e)[:300]}")
         q["silent"] = q.get("silent", 0) + 1
@@ -73,7 +73,7 @@ def connect(cfg: dict, q: dict, now: datetime) -> dict | None:
              "Publication automatique en pause")
     elif q.pop("stopped", None):
         status.clear(_midnight(cfg, now))
-    return {"org": ch["organizationId"], "channel": ch["id"], "posts": {x["id"]: x for x in found}, "full": False}
+    return {"org": ch["organizationId"], "channel": ch["id"], "posts": {x["id"]: x for x in found}, "comments": said, "full": False}
 
 
 def soon(q: dict, now: datetime) -> datetime:

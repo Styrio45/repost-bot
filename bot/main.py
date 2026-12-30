@@ -112,7 +112,7 @@ def preference_score(cfg, c, rng) -> float:
     from your own account), then the topics and creators that did best on it, the clip's own views, and
     some randomness."""
     import re
-    from . import variety as _v
+    from . import comments, variety as _v
     pref = cfg["style"].get("prefer") or {}
     prof = account_profile()
     text = f"{c.get('title', '')} {c.get('description', '')}".lower()
@@ -133,6 +133,7 @@ def preference_score(cfg, c, rng) -> float:
     views = int(c.get("views") or 0)
     if views:          # a clip that already worked for its creator has better chances on your account
         score += max(-30, min(30, pref.get("views", 15) * math.log10(max(views, 100) / 10_000)))
+    score += comments.points(c)     # what people say and ask for under your videos
     if c.get("kind"):  # already watched: it will do. The more it looks like a joke, the later it goes
         score += 20 - 80 * (c.get("joke") or 0)
     return score + rng.uniform(0, pref.get("randomness", 35))

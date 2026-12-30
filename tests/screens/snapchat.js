@@ -25,7 +25,7 @@ const WV = 'Mozilla/5.0 (Linux; Android 14; Pixel 7; wv) AppleWebKit/537.36 (KHT
     const text = async sel => (await p.locator(sel).allInnerTexts()).join(' | ').replace(/\s+/g, ' ').trim();
     await p.goto(base); await p.waitForTimeout(1200);
     let s = await state();
-    check('opens on TikTok, with its 4 tabs only', s.tab === 'publier' && s.space === 'tiktok' && s.nav === 'publier,stats,bot,archive' && s.wide <= 0, s);
+    check('opens on TikTok, with its 5 tabs only', s.tab === 'publier' && s.space === 'tiktok' && s.nav === 'publier,stats,avis,bot,archive' && s.wide <= 0, s);
     await p.screenshot({ path: `${out}/${name}-tiktok.png` });
     await p.click('[data-space=snap]'); await p.waitForTimeout(700); s = await state();
     check('Snapchat opens the anime account, with 2 tabs only', s.tab === 'anime' && s.hash === '#anime' && s.space === 'snap' && s.nav === 'anime,foot' && s.panels === 'panel-anime' && s.selected === 'anime' && s.wide <= 0, s);
@@ -58,7 +58,7 @@ const WV = 'Mozilla/5.0 (Linux; Android 14; Pixel 7; wv) AppleWebKit/537.36 (KHT
     await p.click('#tab-stats'); await p.waitForTimeout(500); await p.click('[data-space=snap]'); await p.waitForTimeout(300); s = await state();
     check('Snapchat reopens the account you left', s.tab === 'anime', s);
     await p.click('[data-space=tiktok]'); await p.waitForTimeout(500); s = await state();
-    check('TikTok reopens the tab you left', s.tab === 'stats' && s.nav === 'publier,stats,bot,archive', s);
+    check('TikTok reopens the tab you left', s.tab === 'stats' && s.nav === 'publier,stats,avis,bot,archive', s);
     await p.click('.brand'); await p.waitForTimeout(300); check('the logo opens Publier', (await state()).tab === 'publier', await state());
     // what the bot ticks later
     const go = async (setup, more = {}, accounts = null, keep = false) => { snap = { client_id: '7eacd8be-d6ac-41df-9129-c0f75a2c642d', accounts: accounts || [{ id: 'anime', title: 'Animé', icon: 'star', name: '@anime.zone', followers: 38211, linked: false }, { id: 'foot', title: 'Football', icon: 'ball', name: 'foot.zone', linked: false }], setup, ...more }; if (!keep) await p.evaluate(() => localStorage.clear()); await p.goto(base + '#anime'); await p.reload(); await p.waitForTimeout(900); return text('#panel-anime'); };

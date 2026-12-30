@@ -1,6 +1,6 @@
 // First screen: the publishing queue. Next video on top with its countdown (and the big "publish"
 // button when it does not go out by itself), today's orbit, the week, then every video by day.
-import { h, $, paris, addDays, daysBetween, keyDate, parisDate, fmtTime, fmtDayLong, fmtKeyLong, fmtKeyMedium, upperFirst, ago, fmt, compact, countUp, store, toast } from "./util.js";
+import { h, $, paris, addDays, daysBetween, keyDate, parisDate, fmtTime, fmtDayLong, fmtKeyLong, fmtKeyMedium, upperFirst, ago, fmt, compact, countUp, plural, store, toast } from "./util.js";
 import { icon } from "./icons.js";
 import { data, refreshNow, accountReading } from "./data.js";
 import { native } from "./native.js";
@@ -11,6 +11,7 @@ import { openClip } from "./sheet.js";
 import { statusPill, legendItems, whenText, countdownText, titleOf, clipMeta, thumbnail, captionEditor, clipActions, fileState, stepsBar, inApp } from "./ui.js";
 import * as notify from "./notify.js";
 import { createSteps, tiktokSteps, outLink, BUFFER, SECRETS } from "./steps.js";
+import { toRemove, HOW } from "./comments.js";
 
 const DEFAULT_TIMES = ["13:00", "16:00", "20:00", "22:00"];
 const SEEN_DELAY = 2 * 3600_000;          // time the bot needs to see a post on the profile
@@ -117,7 +118,11 @@ export function createPublish() {
       banner("stopped " + stopped, "red", "alert", `Publication automatique arrêtée. ${stopped[0].toUpperCase() + stopped.slice(1)}. En attendant, publie d'ici.`,
         ...(/clé/.test(stopped) ? [outLink("1. Nouvelle clé", BUFFER + "api"), outLink("2. La coller", SECRETS + "BUFFER_API_KEY")]
           : [outLink("Ouvrir Buffer", BUFFER + "channels")]));
-    const alert = (data.live?.slots || []).find(e => isBotAlert(e) && paris(e.at).key === paris(now).key);
+    const asked = toRemove();                              // (bot/comments.py, with the same words as on your phone)
+    for (const v of asked.slice(0, 2))
+      banner("remove " + v.id, "red", "trash", `On te demande de supprimer « ${titleOf(v)} ». ${HOW}`, outLink("Ouvrir la vidéo", v.link, "primary"));
+    if (asked.length > 2) banner("remove more " + asked.length, "red", "trash", `Et ${plural(asked.length - 2, "autre vidéo", "autres vidéos")} : onglet Avis.`);
+    const alert = (data.live?.slots || []).find(e => isBotAlert(e) && e.title !== "Vidéo à supprimer" && paris(e.at).key === paris(now).key);
     if (alert && !(stopped && /^Publication automatique/.test(alert.title)))
       banner("bot " + alert.detail, "orange", "alert", [alert.title, alert.detail].filter(Boolean).join(" : "));
     const updated = data.queue?.updated;

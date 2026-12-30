@@ -8,10 +8,11 @@ import { createPublish } from "./publish.js";
 import { createStats } from "./stats.js";
 import { createBot } from "./bot.js";
 import { createSnap } from "./snap.js";
+import { createComments, toRemove } from "./comments.js";
 import { refreshClip } from "./sheet.js";
 import * as notify from "./notify.js";
 
-const SPACES = { tiktok: ["publier", "stats", "bot", "archive"], snap: ["anime", "foot"] };
+const SPACES = { tiktok: ["publier", "stats", "avis", "bot", "archive"], snap: ["anime", "foot"] };
 const TABS = Object.values(SPACES).flat(), spaceOf = tab => Object.keys(SPACES).find(s => SPACES[s].includes(tab));
 const last = {};                                // the tab you left in each space (a new Snapchat account adds its own)
 let current = null, deferredInstall = null;
@@ -32,7 +33,7 @@ addEventListener("appinstalled", () => { deferredInstall = null; update(); });
 
 fillIcons();
 const publish = createPublish();
-const bot = createBot({ install }), snap = createSnap();
+const bot = createBot({ install }), snap = createSnap(), comments = createComments($("#panel-avis"));
 let tiktok = null, archive = null;
 
 /* ---------- statistics views (built on first visit) ---------- */
@@ -62,6 +63,8 @@ function update() {
     queued = 0;
     if (current === "publier") publish.render();
     if (current === "bot") bot.render();
+    if (current === "avis") comments.render();
+    $("#tab-avis").classList.toggle("todo", toRemove().length > 0);
     if (spaceOf(current) === "snap") snap.render(current);
     refreshClip();
   }, 0);
@@ -74,7 +77,7 @@ subscribe(kind => {
   if (kind === "tiktok") feedTikTok();
   if (kind === "insta") feedArchive();
   if (kind === "snap") addAccounts();
-  if (kind === "snap" || kind === "stock") update();
+  if (["snap", "stock", "comments"].includes(kind)) update();
   if (["queue", "bot", "live", "app", "tiktok"].includes(kind)) {
     if (kind === "queue") prune();
     if (!native.available) { notify.check(data); reminders(); }   // the app notifies by itself
@@ -119,6 +122,7 @@ function show(tab) {
     loadArchive();
   } else archive?.setActive(false);
   if (tab === "bot") bot.render();
+  if (tab === "avis") comments.render();
   if (space === "snap") snap.render(tab);
   enter($("#panel-" + tab));
   scrollTo(0, 0);

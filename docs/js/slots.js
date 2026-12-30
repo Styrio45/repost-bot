@@ -21,6 +21,7 @@ export const STATES = {
   skipped: { label: "Passé", short: "Passé", tone: "grey", icon: "skip", blink: false },
   sent: { label: "Envoyé, pas confirmé", short: "Envoyé", tone: "grey", icon: "question", blink: false },
   unknown: { label: "Aucune nouvelle", short: "Rien", tone: "grey", icon: "question", blink: false },
+  alert: { label: "À voir", short: "À voir", tone: "orange", icon: "alert", blink: false },
   empty: { label: "Aucun clip prévu", short: "Vide", tone: "grey", icon: "clock", blink: false },
 };
 export const TONE_HEX = { orange: "#f59e0b", green: "#22c55e", red: "#ef4444", grey: "#8b93a3" };
@@ -30,9 +31,9 @@ export const CLIP_STATE = { published: "posted", seen: "seen", checking: "checki
 const FROM_RECENT = { published: "posted", scheduled: "scheduled", failed: "failed" };
 const MATCH_MS = 30 * 60_000;
 
-/** The bot's own warnings ("the queue is running low") arrive as a failure dated midnight,
- *  when nothing is ever posted: they are shown as a warning, not counted as a post. */
-export const isBotAlert = x => x.state === "failed" && paris(x.at).h === 0 && paris(x.at).min === 0;
+/** The bot's own warnings ("the queue is running low") arrive as a failure dated midnight, or some minutes
+ *  later, when nothing is ever posted: they are shown as a warning, not counted as a post. */
+export const isBotAlert = x => x.state === "failed" && paris(x.at).h === 0 && paris(x.at).min < 20;
 
 export function liveState(entry) {
   if (!entry || !STATES[entry.state]) return "unknown";
@@ -97,7 +98,7 @@ export function outcomes({ live, bot, queue }) {
   const seen = at => out.some(o => Math.abs(o.at - at) < MATCH_MS);
   for (const e of live?.slots || []) {
     const state = liveState(e);
-    if ((state === "posted" || state === "failed") && !seen(e.at)) out.push({ at: e.at, state, title: e.title, detail: e.detail, updated: e.updated });
+    if ((state === "posted" || state === "failed") && (isBotAlert(e) || !seen(e.at))) out.push({ at: e.at, state, title: e.title, detail: e.detail, updated: e.updated });
   }
   for (const r of bot?.recent || []) {
     const state = FROM_RECENT[r.state];

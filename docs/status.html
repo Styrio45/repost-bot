@@ -28,6 +28,7 @@
 <link rel="modulepreload" href="js/stats.js">
 <link rel="modulepreload" href="js/bot.js">
 <link rel="modulepreload" href="js/snap.js">
+<link rel="modulepreload" href="js/comments.js">
 <script>
   // A slow network in the middle of an update: an old file among the new ones, and nothing starts. Once more, they are all here.
   addEventListener("error", function (e) {
@@ -50,6 +51,7 @@
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button type="button" role="tab" id="tab-publier" data-tab="publier" aria-controls="panel-publier" aria-selected="true"><svg data-icon="send"></svg><span>Publier</span></button>
     <button type="button" role="tab" id="tab-stats" data-tab="stats" aria-controls="panel-stats" aria-selected="false" tabindex="-1"><svg data-icon="chart"></svg><span>Stats</span></button>
+    <button type="button" role="tab" id="tab-avis" data-tab="avis" aria-controls="panel-avis" aria-selected="false" tabindex="-1"><svg data-icon="chat"></svg><span>Avis</span></button>
     <button type="button" role="tab" id="tab-bot" data-tab="bot" aria-controls="panel-bot" aria-selected="false" tabindex="-1"><svg data-icon="robot"></svg><span>Bot</span></button>
     <button type="button" role="tab" id="tab-archive" data-tab="archive" aria-controls="panel-archive" aria-selected="false" tabindex="-1"><svg data-icon="archive"></svg><span>Archive</span></button>
     <button type="button" role="tab" id="tab-anime" data-tab="anime" aria-controls="panel-anime" aria-selected="false" tabindex="-1" hidden><svg data-icon="star"></svg><span>Animé</span></button>
@@ -105,6 +107,9 @@
     <h1 class="sr-only">Statistiques TikTok</h1>
     <div id="stats-root"></div>
   </section>
+
+  <!-- ===== Commentaires ===== -->
+  <section class="panel" id="panel-avis" role="tabpanel" aria-labelledby="tab-avis" hidden></section>
 
   <!-- ===== Bot ===== -->
   <section class="panel" id="panel-bot" role="tabpanel" aria-labelledby="tab-bot" hidden>

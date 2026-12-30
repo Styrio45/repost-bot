@@ -42,8 +42,9 @@ def clear(slot) -> None:
 
 
 def update(slot, state: str, title: str = "", creator: str = "", detail: str = "", link: str = "",
-           upcoming: list | None = None) -> None:
-    """Set the state of one slot (and add today's upcoming slots as pending). Never raises."""
+           upcoming: list | None = None, head: str = "") -> None:
+    """Set the state of one slot (and add today's upcoming slots as pending). Never raises.
+    head: the first line of the notification on your phone, when it is not about a publication."""
     try:
         r = _remote()
         if r is None:
@@ -59,12 +60,12 @@ def update(slot, state: str, title: str = "", creator: str = "", detail: str = "
                 slots.setdefault(k, {"state": "pending", "updated": now})
             e = slots.setdefault(key, {})
             e.update({"state": state, "updated": now})
-            for f, v in (("title", title), ("creator", creator), ("detail", detail), ("link", link)):
+            for f, v in (("title", title), ("creator", creator), ("detail", detail), ("link", link), ("head", head)):
                 if v:
                     e[f] = v
             if state in ("working", "pending") and not detail:
                 e.pop("detail", None)
-            data["slots"] = dict(sorted(slots.items())[-40:])
+            data["slots"] = dict(sorted(slots.items())[-60:])          # ten days of clips, and the last days
             data["updated"] = now
             return (json.dumps(data, indent=1, ensure_ascii=False) + "\n").encode()
 

@@ -1,10 +1,11 @@
 name: Refresh app data (TikTok)
 
-# Every 30 minutes: reads your TikTok profile, confirms the posts that are really online, moves
-# the ones that are not (bot/phonequeue.py) and refreshes the app's numbers (bot/appdata.py).
+# All day long: reads your TikTok profile and the comments (bot/comments.py), confirms the posts that are
+# really online, moves the ones that are not (bot/phonequeue.py) and refreshes the app's numbers (bot/appdata.py).
 on:
-  schedule:
-    - cron: "13,43 * * * *"     # every 30 minutes; GitHub starts these "as soon as it can", often later
+  schedule:                      # GitHub starts these "as soon as it can", often hours later:
+    - cron: "13,43 * * * *"      # most of these are dropped,
+    - cron: "37 1,4,7,10,13,16,19,22 * * *"      # not the rarer ones
   workflow_dispatch:
 
 concurrency:
@@ -27,9 +28,10 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -q -r requirements.txt
-      - name: Read your TikTok account and check the queue
+      - name: Read your TikTok account and the comments, check the queue
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python -m bot.phonequeue --check
       - name: Save
         if: ${{ !cancelled() }}                   # keeps what was read even if one file had a problem

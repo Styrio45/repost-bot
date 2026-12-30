@@ -171,9 +171,10 @@ def pick(cfg: dict, hist: dict, day: str, extra: list[dict], skip: set, only=Non
 
 # ---------- the alarm: one of your videos is no longer on your TikTok ----------
 
-def lost_videos(hist: dict, profile: dict | None, now: datetime) -> list[dict]:
+def lost_videos(hist: dict, profile: dict | None, now: datetime, expected: set = frozenset()) -> list[dict]:
     """Your videos that were on your profile, are not any more, while older ones still are (so the
     profile was read far enough). Returned once, after GONE checks in a row without them.
+    expected: those somebody asked you to take down (bot/comments.py): never an alarm.
     "watch" in the file: {video: checks in a row without it, or the time it was declared lost}"""
     ids = [str(v["id"]) for v in (profile or {}).get("videos", [])]
     if len(ids) <= PINNED:
@@ -192,11 +193,24 @@ def lost_videos(hist: dict, profile: dict | None, now: datetime) -> list[dict]:
             watch[vid] = n + 1
             if n + 1 >= GONE:
                 watch[vid] = now.isoformat(timespec="seconds")
-                out.append(p)
+                if vid not in expected:
+                    out.append(p)
     watch = {v: n for v, n in watch.items() if v in mine}
     if watch != (a.get("watch") or {}):
         save(a | {"watch": watch})
     return out
+
+
+def leave_out(cfg: dict) -> None:
+    """The clips of a creator who is left out do not go out any more."""
+    a, n = load(), 0
+    for c in a["clips"]:
+        if not c.get("gone") and variety.unwanted(cfg, c):
+            c["gone"] = "creator left out"
+            n += 1
+    if n:
+        save(a)
+        print(f"your list: {n} clips left out with their creator")
 
 
 def hold(title: str, now: datetime) -> bool:

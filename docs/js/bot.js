@@ -5,7 +5,7 @@ import { data } from "./data.js";
 import { native } from "./native.js";
 import { autoMode } from "./clips.js";
 import { givenUntil } from "./steps.js";
-import { STATES, reportedSlots, liveState } from "./slots.js";
+import { STATES, reportedSlots, liveState, isBotAlert } from "./slots.js";
 import { statusPill, legendItems, whenText, titleOf } from "./ui.js";
 import * as notify from "./notify.js";
 
@@ -58,7 +58,7 @@ export function createBot({ install }) {
   }
 
   const postRow = ({ state, time, title, creator, link, detail }) => h("li", { class: `post tone-edge-${STATES[state].tone}` },
-    h("div", { class: "post-top" }, h("b", null, time), statusPill(state, false)),
+    h("div", { class: "post-top" }, time ? h("b", null, time) : null, statusPill(state, false)),
     h("p", { class: "post-title" }, titleOf({ title })),
     creator ? h("p", { class: "clip-meta" }, "Crédit : @" + creator.replace(/^@/, "")) : null,
     detail ? h("p", { class: "clip-meta" }, detail) : null,
@@ -68,7 +68,7 @@ export function createBot({ install }) {
     const now = new Date(), today = paris(now).key;
     const slots = reportedSlots(today, data.live);
     if (changed("live", [today, slots.map(s => [s.key, s.state, s.title, s.detail])])) {
-      $("#live-list").replaceChildren(...slots.map(s => postRow({ ...s, time: fmtTime(s.at), detail: s.state === "sent" ? "" : s.detail })));
+      $("#live-list").replaceChildren(...slots.map(s => postRow(isBotAlert(s) ? { ...s, state: "alert" } : { ...s, time: fmtTime(s.at), detail: s.state === "sent" ? "" : s.detail })));
       if (!slots.length) $("#live-list").replaceChildren(h("li", { class: "empty" }, "Le bot n'a rien signalé aujourd'hui."));
     }
     liveStatus(now);
@@ -105,6 +105,7 @@ export function createBot({ install }) {
       h("h3", null, upperFirst(fmtDayLong(list[0].at))),
       h("ul", { class: "list" }, list.reverse().map(e => {
         const state = liveState(e);
+        if (isBotAlert(e)) return postRow({ ...e, state: "alert" });
         return postRow({ state: state === "unknown" ? "unknown" : state, time: fmtTime(e.at), title: e.title, creator: e.creator, link: e.link, detail: state === "sent" ? "" : e.detail });
       })))));
     if (!days.size) box.replaceChildren(h("p", { class: "empty" }, "Rien à afficher."));

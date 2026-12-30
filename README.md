@@ -36,6 +36,13 @@ Le bot prépare tout à l'avance sur GitHub, Buffer publie. Aucun ordinateur à 
    Sans cette clé, ou si Buffer s'arrête, l'application te prévient à l'heure exacte et ouvre TikTok
    avec la vidéo ; la légende est déjà copiée.
 5. **Vérification** : le téléphone, puis le bot, regardent ton profil public. Vu en ligne = confirmé.
+6. **Commentaires** : une douzaine de fois par jour, le bot lit les commentaires de tes vidéos (Buffer les donne),
+   les compte et les trie en une dizaine de langues (`bot/comments.py`, `bot/sayings.py`). L'onglet « Avis » de
+   l'application montre les totaux, ce que les gens réclament et les vidéos à regarder. Il en tient compte :
+   les créateurs qui plaisent et les sujets réclamés passent plus souvent. Si un créateur demande de retirer sa
+   vidéo, il n'est plus jamais reposté, ses autres clips sortent de la file et de ta liste, et ton téléphone te
+   prévient : TikTok ne laisse aucun programme supprimer une vidéo en ligne, ce geste reste pour toi.
+   Ce dépôt est public : aucun mot d'un commentaire, ni le nom de son auteur, n'y est écrit.
 
 ## Snapchat
 

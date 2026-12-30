@@ -1,0 +1,40 @@
+// The comments: totals, what people say, the videos somebody asks to take down, on a small phone, a phone and a computer.
+const { chromium, devices } = require('playwright'); const out = process.env.OUT || __dirname, base = 'http://127.0.0.1:8123/status.html';
+const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10), link = id => `https://www.tiktok.com/@astraquantinutum40k/video/${id}`;
+const SOME = { updated: new Date(Date.now() - 2 * 3600e3).toISOString(), total: 41, week: 23, kinds: { ask: 2, maybe: 1, wish: 6, question: 4, bad: 2, nice: 11, other: 5, sticker: 10 }, wishes: { necron: 4, sanguinius: 1 }, videos: {},
+  todo: [{ id: '1', title: 'Oh Angron, you never tasted freedom', link: link(1), on: day(2), sure: true, out: true }, { id: '2', title: 'The Emperor explains his foresight', link: link(2), on: day(1), sure: false }], done: 1 };
+(async () => { let bad = 0; const browser = await chromium.launch();
+  const views = { small: { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }, phone: { ...devices['Pixel 7'], deviceScaleFactor: 1.5 }, computer: { viewport: { width: 1280, height: 860 } } };
+  await Promise.all(Object.entries(views).map(async ([name, view]) => {
+    const check = (what, ok, d = '') => { if (!ok) bad++; console.log(ok ? 'PASS' : 'FAIL', name + ': ' + what, ok ? '' : JSON.stringify(d)); };
+    const ctx = await browser.newContext({ ...view, locale: 'fr-FR', timezoneId: 'Europe/Paris', serviceWorkers: 'block' }), p = await ctx.newPage(), errors = []; p.setDefaultTimeout(6000); p.on('pageerror', e => errors.push(e.message));
+    let comments = null, slots = {}; await p.route('https://api.github.com/**', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ updated: new Date().toISOString(), slots }) }));
+    await p.route('**/data/comments.json*', r => comments ? r.fulfill({ contentType: 'application/json', body: JSON.stringify(comments) }) : r.fulfill({ status: 404, body: '' }));
+    const text = async sel => (await p.locator(sel).innerText().catch(e => 'ERROR ' + e.message)).replace(/\s+/g, ' ').trim(), wide = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    const again = async (hash = '') => { await p.goto('about:blank'); await p.goto(base + hash); await p.waitForTimeout(1300); };
+    await again('#avis'); check('nothing read yet: it says so', /Bientôt ici/.test(await text('#panel-avis')) && !(await p.locator('#tab-avis.todo').count()), await text('#panel-avis'));
+    const titles = await p.evaluate(async () => (await (await fetch('data/tiktok.json')).json()).videos.slice(-3).map(v => [v.id, v.title]));
+    comments = { ...SOME, videos: { [titles[0][0]]: { nice: 9, ask: 1 }, [titles[1][0]]: { sticker: 4 }, 99: { nice: 1 } } };
+    const midnight = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Paris' })); const key = `${midnight.getFullYear()}-${String(midnight.getMonth() + 1).padStart(2, 0)}-${String(midnight.getDate()).padStart(2, 0)}`;
+    const zone = new Date().toLocaleString('en-US', { timeZone: 'Europe/Paris', timeZoneName: 'longOffset' }).match(/GMT([+-]\d\d:\d\d)/)[1];
+    slots = { [`${key}T00:01:00${zone}`]: { state: 'failed', title: 'Vidéo à supprimer', detail: "On te demande d'enlever « Oh Angron ».", link: link(1), updated: new Date().toISOString() } };
+    await p.evaluate(() => localStorage.clear()); await again();
+    const banners = p.locator('#banners .banner'), first = await text('#banners');
+    check('first screen: one red line that opens the video', (await banners.filter({ hasText: 'supprimer' }).count()) === 1 && /Oh Angron/.test(first) && /•••/.test(first) && (await banners.locator('a', { hasText: 'Ouvrir la vidéo' }).getAttribute('href')) === link(1) && !/foresight/.test(first), first);
+    const nav = await p.evaluate(() => [...document.querySelectorAll('.tabs button')].filter(b => !b.hidden).map(b => { const s = b.querySelector('span'), r = b.getBoundingClientRect(); return [s.textContent, s.scrollWidth <= r.width && s.getBoundingClientRect().right <= r.right + .5]; }));
+    check('five tabs that fit, a red dot on Avis', nav.length === 5 && nav.every(x => x[1]) && (await p.locator('#tab-avis.todo').count()) === 1 && await wide() <= 0, nav); await p.screenshot({ path: `${out}/${name}-asked.png` });
+    await p.click('#tab-avis'); await p.waitForTimeout(900); const page = await text('#panel-avis');
+    check('to take down, to look at, totals', /1 vidéo à supprimer/.test(page) && /À vérifier/i.test(page) && /foresight/.test(page) && /plus jamais reposté/.test(page) && /41/.test(page) && /23/.test(page) && /Lus il y a 2 h/.test(page) && !/\.\./.test(page), page);
+    const bars = await p.evaluate(() => [...document.querySelectorAll('.bars li')].map(li => [li.querySelector('span').textContent, li.querySelector('b').textContent, Math.round(li.querySelector('i').getBoundingClientRect().width / li.querySelector('.meter').getBoundingClientRect().width * 100)]));
+    check('what they say: the most frequent first, the rest last, bars to scale', bars.length === 8 && bars[0].join() === 'Ils aiment,11,100' && /^Ils en veulent plus,6,5[45]$/.test(bars[1].join()) && bars.at(-2).join() === 'Stickers et images,10,91' && bars.at(-1)[0] === 'Autres', bars);
+    check('what they want; the videos with the most comments', /Necron × 4/.test(page) && /Sanguinius/.test(page) && (await p.locator('.top-list li').count()) === 2, page); check('nothing too wide', await wide() <= 0, await wide());
+    await p.screenshot({ path: `${out}/${name}-avis.png`, fullPage: true });
+    await p.locator('#panel-avis button', { hasText: "C'est vu" }).click(); await p.waitForTimeout(200); const after = await text('#panel-avis'); check('"C\'est vu" puts the doubtful one away, the request stays', !/foresight/.test(after) && /Oh Angron/.test(after), after);
+    await p.locator('#panel-avis button', { hasText: 'Pas une demande' }).click(); await p.waitForTimeout(300); const none = await text('#panel-avis');
+    check('"Pas une demande": no more red anywhere', /Rien à supprimer/.test(none) && !/Oh Angron/.test(none) && !(await p.locator('#tab-avis.todo').count()), none);
+    await p.click('#tab-publier'); await p.waitForTimeout(400); check('...nor on the first screen', !(await banners.filter({ hasText: 'supprimer' }).count()));
+    await p.click('#tab-bot'); await p.waitForTimeout(600); const today = await text('#live-list'); check('Bot page: a warning, not a failed post', /À voir/.test(today) && !/Échec|00:01/.test(today) && /Vidéo à supprimer/.test(today), today);
+    comments = { ...comments, todo: [], done: 2 }; slots = {}; await p.evaluate(() => localStorage.clear()); await again('#avis'); const calm = await text('#panel-avis');
+    check('deleted: nothing left to do', /Rien à supprimer/.test(calm) && /Retirées 2/.test(calm) && !(await p.locator('#tab-avis.todo').count()), calm); await p.screenshot({ path: `${out}/${name}-calm.png`, fullPage: true });
+    check('no error', !errors.length, errors.slice(0, 3)); await ctx.close();
+  })); await browser.close(); process.exit(bad ? 1 : 0); })();

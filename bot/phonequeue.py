@@ -23,7 +23,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import aside, campaign, dedupe, incidents, manual, media, planned, status, variety
+from . import aside, campaign, comments, dedupe, incidents, manual, media, planned, status, variety
 from .posters import buffer
 from .state import ROOT, load_config, load_history, save_history
 from .storage import Release
@@ -497,6 +497,20 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
     return failures
 
 
+def hear(cfg: dict, hist: dict, q: dict, link: dict | None, prepare: bool, now: datetime) -> set:
+    """Reads the new comments under your videos. Returns the clips that must not go out because of them."""
+    try:
+        if link:
+            comments.take(cfg, hist, link["comments"], now, link)
+        elif not prepare and buffer.enabled():
+            comments.take(cfg, hist, comments.ask(now), now)
+        aside.leave_out(cfg)
+        return comments.unwanted(cfg, waiting(q))
+    except Exception as e:                                  # the clips go out all the same
+        print(f"::warning::the comments were not read: {str(e)[:200]}")
+        return set()
+
+
 def alarm(cfg: dict, q: dict, lost: list[dict], now: datetime) -> None:
     """One of your videos is no longer on your TikTok: you are told, and a part of your list stops
     going out until you decide (bot/aside.py)."""
@@ -508,7 +522,7 @@ def alarm(cfg: dict, q: dict, lost: list[dict], now: datetime) -> None:
     status.update(now.astimezone(ZoneInfo(cfg["timezone"])).replace(hour=0, minute=0, second=0, microsecond=0), "failed",
                   "Une vidéo a disparu de ton TikTok", lost[0].get("uploader") or "",
                   detail=f"« {title} » n'est plus en ligne." + (" Par prudence, une partie de ta liste attend ton accord." if held else ""),
-                  link=lost[0].get("link") or "")
+                  link=lost[0].get("link") or "", head="⚠️ Une vidéo a disparu de ton TikTok")
 
 
 def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None:
@@ -520,7 +534,9 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
     confirm(cfg, hist, q, profile, now)
     note_kinds(cfg, hist, q)
     yours, echo, memes = set(), set(), too_many_memes(cfg, hist, q, now) if prepare else set()
-    q["items"] = [i for i in q["items"] if i.get("auto") or i["key"] not in memes]
+    link, failures = autopilot.connect(cfg, q, now) if prepare and buffer.enabled() else None, 0
+    left = hear(cfg, hist, q, link, prepare, now)
+    q["items"] = [i for i in q["items"] if i.get("auto") or i["key"] not in memes | left]
     try:
         if prepare:                                         # what you published yourself never comes back
             manual.learn(hist, q, profile, now)
@@ -530,23 +546,23 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
     except Exception as e:
         print(f"::warning::your own videos were not noted: {str(e)[:200]}")
     try:
-        lost = aside.lost_videos(hist, profile, now)
+        lost = aside.lost_videos(hist, profile, now, comments.expected())
         if lost:
             alarm(cfg, q, lost, now)
     except Exception as e:                                  # the clips go out all the same
         print(f"::warning::your videos were not watched this time: {str(e)[:200]}")
-    link, failures = None, 0
-    if prepare and buffer.enabled():
-        link = autopilot.connect(cfg, q, now)
-        if link:
-            autopilot.check(cfg, hist, q, now, link, bool(profile))
-            autopilot.take_back(q, link, aside.risky() | yours | memes)
-            autopilot.take_back(q, link, echo, keep=True)
-            plan = planned.load()                           # a clip you planned takes its time
-            if autopilot.take_back(q, link, in_the_way(q, plan, now), keep=True):
-                make_room(cfg, hist, q, plan, now)
-            autopilot.bring_forward(cfg, hist, q, now, now_count, most=99)      # "now": clips that are ready
-            now_count = 0
+    if link:
+        autopilot.check(cfg, hist, q, now, link, bool(profile))
+        autopilot.take_back(q, link, aside.risky() | yours | memes | left)
+        autopilot.take_back(q, link, echo, keep=True)
+        plan = planned.load()                               # a clip you planned takes its time
+        if autopilot.take_back(q, link, in_the_way(q, plan, now), keep=True):
+            make_room(cfg, hist, q, plan, now)
+        autopilot.bring_forward(cfg, hist, q, now, now_count, most=99)          # "now": clips that are ready
+        now_count = 0
+    elif buffer.enabled():
+        if left and not prepare:                            # (their times are filled at the next full run)
+            autopilot.take_back(q, {"posts": {}}, left & {i["key"] for i in waiting(q) if when(i["at"]) > now + timedelta(minutes=5)})
     elif prepare:
         q["mode"] = "phone"                                 # (clips given to Buffer from elsewhere still go out)
         q.pop("stopped", None), q.pop("silent", None)
@@ -565,17 +581,18 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
     if prepare and len(waiting(q)) < 2 * len(cfg["post_times"]):      # less than two days ahead
         print(f"::warning::only {len(waiting(q))} clips left in the queue")
         status.update(now.astimezone(ZoneInfo(cfg["timezone"])).replace(hour=0, minute=0, second=0), "failed",
-                      "La file se vide", detail=f"{len(waiting(q))} clips prêts seulement")
+                      "La file se vide", detail=f"{len(waiting(q))} clips prêts seulement", head="⚠️ La file se vide")
         failures += 1
     try:
         if prepare:
             Release().clean(files(q))
     except Exception as e:                                  # only housekeeping
         print(f"old videos not deleted: {str(e)[:150]}")
-    try:
-        appdata.write(cfg, hist, profile, load())
-    except Exception as e:                                  # the app keeps its last numbers
-        print(f"::warning::app data not refreshed: {str(e)[:200]}")
+    for part in (lambda: comments.follow(cfg, profile, now), lambda: comments.show(cfg, now), lambda: appdata.write(cfg, hist, profile, load())):
+        try:
+            part()
+        except Exception as e:                              # the app keeps its last numbers
+            print(f"::warning::app data not refreshed: {str(e)[:200]}")
     if failures:
         sys.exit(1)                                         # red run on GitHub so it is noticed
 

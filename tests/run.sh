@@ -1,10 +1,11 @@
 #!/bin/bash
 # The tests of the bot, each in its own copy of the project: no network, the real data is never touched.
-#   bash tests/run.sh           the bot: posting times, Buffer, waiting list, voice-overs, mix of styles, phone queue, Snapchat (about a minute)
+#   bash tests/run.sh           the bot: posting times, Buffer, waiting list, voice-overs, mix of styles, comments, phone queue, Snapchat (about a minute)
 #   bash tests/run.sh videos    the factory of Snapchat videos (needs: npm ci --prefix quiz, and Playwright's Chromium)
 #   bash tests/run.sh quiz      the quiz questions and their pictures (same needs)
 #   bash tests/run.sh instagram the reader of the Instagram file, with two false ones (needs ffmpeg)
 #   bash tests/run.sh screens   the app on a phone and on a computer (needs Playwright's Chromium; PNG files in the folder shown at the end)
+#   ONLY="comments|mix" bash tests/run.sh    only the parts with these names
 # Python: pip install -r requirements.txt scipy zstandard   (another Python: PYTHON=/path/to/python bash tests/run.sh)
 cd "$(dirname "$0")/.." || exit 1
 T=$PWD/tests; PY=${PYTHON:-python3}; W=$(mktemp -d); R=$W/results; mkdir "$R"
@@ -20,7 +21,7 @@ drawing() {                                                                     
   [ -d "${MODULES:=$PWD/quiz/node_modules}" ] || { echo "first: npm ci --prefix quiz   (or MODULES=/folder/node_modules)" >&2; return 1; }
   local d; d=$(copy); ln -s "$MODULES" "$d/quiz/node_modules"; echo "$d"
 }
-go() { local name=$1 dir=$2; shift 2; (cd "$dir" && offline timeout 110 "$@" > "$R/$name" 2>&1; echo "exit $?" >> "$R/$name") & }
+go() { local name=$1 dir=$2; shift 2; [[ $name =~ ${ONLY:-.} ]] || return 0; (cd "$dir" && offline timeout 110 "$@" > "$R/$name" 2>&1; echo "exit $?" >> "$R/$name") & }
 
 case ${1:-bot} in
   bot)
@@ -34,6 +35,7 @@ case ${1:-bot} in
     for part in now late refused; do D=$(since $FOUR data docs/data); go "four a day: $part" "$D" "$PY" "$T/four_test.py" $part; done
     for part in "kinds times shortage" fortnight by_hand; do D=$(since $FOUR data docs/data); cp data/footage.npz "$D/data/"; go "voice-overs: $part" "$D" "$PY" "$T/voice_test.py" $part; done
     for part in "words pace" memory first weeks; do D=$(since $MIX data docs/data); go "mix: $part" "$D" "$PY" "$T/mix_test.py" $part; done
+    for part in words asks counts trouble; do D=$(since $FIRST data docs/data); echo '{"clips": []}' > "$D/data/aside.json"; go "comments: $part" "$D" "$PY" "$T/comments_test.py" $part; done
     D=$(copy); SNAPTMP=$D go "snapchat" "$D" "$PY" "$T/snap_test.py" ;;
   videos)
     export PW=playwright
@@ -56,7 +58,7 @@ case ${1:-bot} in
     (js "two spaces: phones" snapchat.js '^(phone|small)$'; js "3D and tabs" tabs.js; js "3D at rest" calm.js) & A=$!              # three at a time: more would be too slow
     (js "two spaces: app, computer" snapchat.js '^(app|computer)$'; js "3D and touch" touch.js) & B=$!
     (js "challenge" challenge.js; js "modes: app" modes.js '^app31'; js "modes: others" modes.js '^(web|app20|app30)'
-     js "waiting list tile" tile.js; js "player: foot" reels.js foot; js "player: anime" reels.js anime; js "slow network" slow.js) & C=$!
+     js "comments" comments.js; js "waiting list tile" tile.js; js "player: foot" reels.js foot; js "player: anime" reels.js anime; js "slow network" slow.js) & C=$!
     go "offline copy" "$PWD" "$PY" "$T/offline_test.py"
     wait $A $B $C; kill $WEB ;;
 esac

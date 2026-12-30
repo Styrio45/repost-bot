@@ -55,8 +55,8 @@ def _extract(url: str, opts: dict):
 
 
 def _blocked_handle(cfg: dict, h: str) -> bool:
-    from .variety import creator
-    return creator(h) in {creator(b) for b in cfg.get("blocked_creators") or []}
+    from .variety import left_out
+    return left_out(cfg, h)
 
 
 def profile_creator_urls(cfg: dict) -> list[str]:

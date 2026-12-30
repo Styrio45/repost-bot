@@ -53,6 +53,7 @@ class World:
         w.refuse = {}                                       # caption -> error message
         w.channel, w.down, w.link = "c1", False, None
         w.rights = "all"                                    # what the key may do
+        w.comments, w.no_comments, w.deleted, w.left = [], False, [], None      # newest first; Buffer refuses them; posts taken back; requests left
 
     def tick(w):
         """Buffer publishes what is due."""
@@ -80,8 +81,17 @@ class World:
             done = len(data) == w.uploads[aid][1]
             return R(201, {"id": aid} if done else None, {"Location": f"/uploads/{aid}", "Upload-Offset": str(len(data))})
         q, v = json["query"], json["variables"]
-        kind = next(k for k in ("createPost(", "posts(after", "channels(input", "account") if k in q)
+        kind = next(k for k in ("createPost(", "deletePost(", "posts(after", "engagementInbox", "channels(input", "account") if k in q)
         w.asks.append((Clock.T, kind))
+        said = None
+        if "engagementInbox" in q:
+            if w.no_comments:
+                return R(200, {"errors": [{"message": "Missing required scope engagements:read"}]})
+            i, start = v["inbox"], int(v["next"] or 0)
+            assert i["organizationId"] == "org1" and i["channelIds"] == [w.channel] and i["engagementType"] == "comment"
+            found = [c for c in w.comments if iso(c["publishedAt"]) >= iso(i["filters"]["publishedAt"]["from"]) and iso(c["publishedAt"]) <= Clock.T]
+            said = {"edges": [{"node": c} for c in found[start:start + 100]], "pageInfo": {"hasNextPage": start + 100 < len(found), "endCursor": str(start + 100)}}
+        limits = {"RateLimit": f'"15m"; r=146; t=900, "24h"; r=568; t=70464, "30d"; r={w.left}; t=1886572'} if w.left is not None else {}
         if w.down:
             return R(503)
         if not w.key:
@@ -101,8 +111,14 @@ class World:
             page = found[start:start + v["first"]]
             fields = ("id", "status", "text", "dueAt", "sentAt", "externalLink", "error")
             assert all(x in q for x in fields)
-            return R(200, {"data": {"posts": {"edges": [{"node": {k: p.get(k) for k in fields}} for p in page],
-                     "pageInfo": {"hasNextPage": start + len(page) < len(found), "endCursor": str(start + len(page))}}}})
+            posts = {"edges": [{"node": {k: p.get(k) for k in fields}} for p in page],
+                     "pageInfo": {"hasNextPage": start + len(page) < len(found), "endCursor": str(start + len(page))}}
+            return R(200, {"data": {"posts": posts} | ({"engagementInboxByChannelIds": said} if said else {})}, limits)
+        if kind == "engagementInbox":
+            return R(200, {"data": {"engagementInboxByChannelIds": said}}, limits)
+        if kind == "deletePost(":
+            w.deleted.append(w.posts.pop(v["input"]["id"])["text"])
+            return R(200, {"data": {"deletePost": {"__typename": "DeletePostSuccess", "id": v["input"]["id"]}}})
         if w.rights == "no posts":
             return R(200, {"errors": [{"message": "Missing required scope posts:write", "extensions": {"code": "FORBIDDEN"}}]})
         if w.rights == "refused":
@@ -159,7 +175,7 @@ def fresh(w):
     buffer.requests = type("rq", (), {"post": staticmethod(w.post), "patch": staticmethod(w.patch)})
     storage.requests = type("rq", (), {"get": staticmethod(w.get)})
     appdata.read_profile = w.profile
-    status.update = lambda slot, st, title="", creator="", detail="", link="", upcoming=None: \
+    status.update = lambda slot, st, title="", creator="", detail="", link="", upcoming=None, head="": \
         w.log.append((Clock.T, str(slot)[:16], st, title, detail))
     status.clear = lambda slot: w.log.append((Clock.T, str(slot)[:16], "clear", "", ""))
     return hist
@@ -263,11 +279,11 @@ def cases():
     check("switch: 45 minutes at least between two posts", min(b - a for a, b in zip(gaps, gaps[1:])) >= 2700)
     n = len(w.asks)
     q, _ = run(w, hist, 2)
-    check("next run: nothing given twice, 3 requests", len(w.creates) == 9 and len(w.asks) - n == 3, len(w.asks) - n)
+    check("next run: nothing given twice, 2 requests", len(w.creates) == 9 and len(w.asks) - n == 2, len(w.asks) - n)
     n = len(w.asks)
     q, _ = run(w, hist, 60, prepare=False)
     pub = [i for i in q["items"] if i["state"] == "published"]
-    check("published: seen on the profile, without asking Buffer", ids(pub) == [first["id"]] and "/video/" in pub[0]["link"] and len(w.asks) == n, len(pub))
+    check("published: seen on the profile; Buffer is only asked for the comments", ids(pub) == [first["id"]] and "/video/" in pub[0]["link"] and [k for _, k in w.asks[n:]] == ["engagementInbox"], w.asks[n:])
     check("published: in the history, with its slot", any(p["key"] == first["key"] and p["results"]["tiktok"].isdigit() for p in hist["posted"]) and late["at"] in hist["post_slots"])
     check("check only: Buffer keeps its clips", len(q["auto"]) == 8 and q["mode"] == "auto", (len(q["auto"]), q["mode"]))
     q, _ = run(w, hist, 30)

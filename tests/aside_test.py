@@ -70,7 +70,8 @@ def hits():
     one = clip(1, "a", hits=5, was=["x"], caption="My title"); h = setup(one); c = aside.pick(cfg, h, D(1), [], set()); check("the title of the former account is kept", main.build_caption(cfg, c, "tiktok")[0] == "My title" and c["label"] == "aside" if "label" in (c or {}) else main.build_caption(cfg, c, "tiktok")[0] == "My title")
     real_ = json.loads((__import__("pathlib").Path(os.getcwd()) / "data" / "real_aside.json").read_text())["clips"]; ks = [c["key"] for c in real_]
     check("the real list: nothing twice, every clip complete", len(ks) == len(set(ks)) and all((c["url"].startswith("https://") or c.get("file")) and c["uploader"] and c["rank"] in (0, 1, 2) for c in real_))
-    check("the real list: nobody you do not want", not [c for c in real_ if variety.unwanted(cfg, c) or "lichkean" in json.dumps(c).lower()], [c["key"] for c in real_ if variety.unwanted(cfg, c)][:5])
+    aside.save({"clips": real_}); aside.leave_out(cfg); out = [c for c in aside.load()["clips"] if c.get("gone") == "creator left out"]
+    check("the real list: nobody you do not want, and a creator who is left out later leaves it", len(out) == 6 and len({c["uploader"] for c in out}) == 1 and not [c for c in real_ if "lichkean" in json.dumps(c).lower()], [c["key"] for c in out])
     bad = [c["key"] for c in real_ if (c["platform"] == "tiktok" or c.get("file")) and not c.get("gone") and (lambda l: len(l) != 3 or not l[1].startswith("All credits to @" if "tiktok.com" in c["url"] else "All credits to ") or l[2].count("#") > 5 or len(l[0]) < 5)(main.build_caption(cfg, c, "tiktok")[1].split("\n"))]
     check("the real list: title, credit and five hashtags at most, for every clip", not bad, bad[:5])
     old_ = {i for c in real_ for i in c.get("was", [])}; check("the real list: a former video is there once", sum(len(c.get("was", [])) for c in real_) == len(old_) and len(old_) >= 270, len(old_))

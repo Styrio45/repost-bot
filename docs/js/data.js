@@ -9,7 +9,7 @@ const FILES_EVERY = 5 * 60_000;
 
 /** undefined = not loaded yet, null = not available */
 export const data = {
-  tiktok: undefined, bot: undefined, insta: undefined, queue: undefined, app: undefined, snap: undefined, stock: undefined,
+  tiktok: undefined, bot: undefined, insta: undefined, queue: undefined, app: undefined, snap: undefined, stock: undefined, comments: undefined,
   live: null, liveAt: 0, liveError: null, liveNextAt: 0,
 };
 
@@ -94,6 +94,19 @@ function normQueue(raw) {
       }))
       .filter(x => x.at && /^[A-Za-z0-9_-]+$/.test(x.id))
       .sort((a, b) => a.at - b.at),
+  };
+}
+
+/** What people write under your videos: numbers only. "todo": the videos to look at; sure: somebody
+ *  asks to take them down; out: their creator will not be reposted. */
+function normComments(raw) {
+  const counts = v => Object.fromEntries(Object.entries(obj(v)).map(([k, n]) => [k, num(n) ?? 0]));
+  return {
+    updated: date(raw.updated), total: num(raw.total) ?? 0, week: num(raw.week) ?? 0, done: num(raw.done) ?? 0,
+    kinds: counts(raw.kinds), wishes: Object.entries(counts(raw.wishes)),
+    videos: Object.entries(obj(raw.videos)).map(([id, k]) => ({ id, n: Object.values(counts(k)).reduce((a, b) => a + b, 0) })).sort((a, b) => b.n - a.n),
+    todo: list(raw.todo).map(v => ({ id: str(v.id), title: str(v.title), link: https(v.link), on: str(v.on), sure: v.sure === true, out: v.out === true }))
+      .filter(v => v.link && /^\d{4}-\d{2}-\d{2}$/.test(v.on)),
   };
 }
 
@@ -199,7 +212,7 @@ export function refreshFiles() {
   filesAt = Date.now();
   const files = [loadFile("queue", "data/queue.json", normQueue), loadFile("bot", "data/bot.json", normBot),
     loadFile("tiktok", "data/tiktok.json", normTikTok), loadFile("snap", "data/snap.json", normSnap),
-    loadFile("stock", "data/snapstock.json", normStock)];
+    loadFile("stock", "data/snapstock.json", normStock), loadFile("comments", "data/comments.json", normComments)];
   // only the Android app cares about its own updates (avoids a 404 in browsers)
   if (native.available || native.inWebView) files.push(loadFile("app", "data/app.json", normApp));
   return Promise.all(files);

@@ -17,6 +17,7 @@ import requests
 API = "https://api.buffer.com/graphql"
 UPLOADS = "https://uploads.buffer.com/uploads"
 CHUNK = 8 * 1024 * 1024
+LEFT: dict = {}         # what Buffer said last: "n" requests left in these 30 days, which end in "seconds"
 RIGHTS = re.compile(r"scope|permission|forbidden|unauthori[sz]ed|unauthenticated|token is not valid", re.I)
 BAD_KEY = "Buffer refuse la clé : crées-en une nouvelle, avec toutes les permissions"
 
@@ -53,6 +54,9 @@ def _send(method, url: str, **options):
 
 def gql(query: str, variables: dict | None = None) -> dict:
     r = _send(requests.post, API, headers=_auth(), json={"query": query, "variables": variables or {}}, timeout=60)
+    left = re.search(r'"30d";\s*r=(\d+);\s*t=(\d+)', str(r.headers.get("RateLimit") or ""))
+    if left:
+        LEFT.update(n=int(left.group(1)), seconds=int(left.group(2)))
     try:
         j = r.json()
     except ValueError:                                      # a page of its network: only for a while
@@ -66,14 +70,14 @@ def gql(query: str, variables: dict | None = None) -> dict:
     return j["data"]
 
 
-def channels() -> list[dict]:
-    """Every channel the key can use, with its organization id."""
+def channels(org: str = "") -> list[dict]:
+    """Every channel the key can use, with its organization id. org: only this one (one request less)."""
     out = []
-    for org in gql("query { account { organizations { id } } }")["account"]["organizations"]:
+    for one in [org] if org else [o["id"] for o in gql("query { account { organizations { id } } }")["account"]["organizations"]]:
         data = gql("query Channels($input: ChannelsInput!) { channels(input: $input) "
                    "{ id name displayName externalLink service isDisconnected isLocked isQueuePaused } }",
-                   {"input": {"organizationId": org["id"]}})
-        out += [dict(c, organizationId=org["id"]) for c in data["channels"]]
+                   {"input": {"organizationId": one}})
+        out += [dict(c, organizationId=one) for c in data["channels"]]
     return out
 
 
@@ -89,9 +93,19 @@ def short(name) -> str:
     return f"{name[:4]}…{name[-2:]}"
 
 
-def tiktok_channel(wanted: str) -> dict:
-    """The TikTok channel of `wanted` (your account): never post on another one by mistake."""
-    tiktoks = [c for c in channels() if str(c.get("service")).lower() == "tiktok"]
+def tiktok_channel(wanted: str, org: str = "") -> dict:
+    """The TikTok channel of `wanted` (your account): never post on another one by mistake.
+    org: the organization it was in last time."""
+    if org:
+        try:
+            return _yours(wanted, channels(org))
+        except RuntimeError:                                # not there any more, or a problem: the long way says which
+            pass
+    return _yours(wanted, channels())
+
+
+def _yours(wanted: str, found: list[dict]) -> dict:
+    tiktoks = [c for c in found if str(c.get("service")).lower() == "tiktok"]
     if not tiktoks:
         raise Stopped("TikTok n'est pas encore ajouté dans Buffer", "tiktok")
     for c in tiktoks:
@@ -104,23 +118,62 @@ def tiktok_channel(wanted: str) -> dict:
                   + f" et pas à @{wanted}", "tiktok")
 
 
-def posts(org_id: str, channel_id: str, since: datetime, pages: int = 3) -> list[dict]:
-    """The channel's posts due after `since`: waiting, sent or refused."""
-    query = ("query Posts($after: String, $first: Int, $input: PostsInput!) "
-             "{ posts(after: $after, first: $first, input: $input) "
-             "{ edges { node { id status text dueAt sentAt externalLink error { message rawError } } } "
-             "pageInfo { hasNextPage endCursor } } }")
-    out, after = [], None
-    for _ in range(pages):
-        data = gql(query, {"first": 50, "after": after, "input": {
-            "organizationId": org_id, "sort": [{"field": "dueAt", "direction": "desc"}],
-            "filter": {"channelIds": [channel_id], "status": ["scheduled", "sending", "sent", "error"],
-                       "dueAt": {"start": _time(since)}}}})["posts"]
+POSTS = ("posts(after: $after, first: $first, input: $input) "
+         "{ edges { node { id status text dueAt sentAt externalLink error { message rawError } } } "
+         "pageInfo { hasNextPage endCursor } }")
+COMMENTS = ("engagementInboxByChannelIds(after: $next, first: 100, input: $inbox) "
+            "{ edges { node { id isOwnEngagement parentId publicUrl publishedAt text author { username } } } "
+            "pageInfo { hasNextPage endCursor } }")
+
+
+def _posts(org_id: str, channel_id: str, since: datetime, after: str | None = None) -> dict:
+    return {"first": 50, "after": after, "input": {
+        "organizationId": org_id, "sort": [{"field": "dueAt", "direction": "desc"}],
+        "filter": {"channelIds": [channel_id], "status": ["scheduled", "sending", "sent", "error"],
+                   "dueAt": {"start": _time(since)}}}}
+
+
+def _inbox(org_id: str, channel_id: str, since: datetime, after: str | None = None) -> dict:
+    return {"next": after, "inbox": {"organizationId": org_id, "channelIds": [channel_id], "engagementType": "comment",
+                                     "filters": {"publishedAt": {"from": _time(since)}}}}
+
+
+def _pages(ask, data: dict | None, pages: int) -> list[dict]:
+    """Every node, from page to page. data: the first page, if it is already there."""
+    out = []
+    for n in range(pages):
+        data = data or ask(None)
         out += [e["node"] for e in data["edges"]]
-        if not data["pageInfo"]["hasNextPage"]:
+        if not data["pageInfo"]["hasNextPage"] or n + 1 == pages:
             break
-        after = data["pageInfo"]["endCursor"]
+        data = ask(data["pageInfo"]["endCursor"])
     return out
+
+
+def posts(org_id: str, channel_id: str, since: datetime, pages: int = 3, first: dict | None = None) -> list[dict]:
+    """The channel's posts due after `since`: waiting, sent or refused."""
+    query = f"query Posts($after: String, $first: Int, $input: PostsInput!) {{ {POSTS} }}"
+    return _pages(lambda after: gql(query, _posts(org_id, channel_id, since, after))["posts"], first, pages)
+
+
+def comments(org_id: str, channel_id: str, since: datetime, pages: int = 5, first: dict | None = None) -> list[dict]:
+    """The comments under the videos that Buffer published, newest first, those that TikTok hides too."""
+    query = f"query Comments($next: String, $inbox: EngagementInboxByChannelIdsInput!) {{ {COMMENTS} }}"
+    return _pages(lambda after: gql(query, _inbox(org_id, channel_id, since, after))["engagementInboxByChannelIds"], first, pages)
+
+
+def look(org_id: str, channel_id: str, posts_since: datetime, comments_since: datetime | None) -> tuple[list, list | None]:
+    """Posts and comments in one request. No comments (None) if Buffer does not give them: publishing goes on."""
+    data, said = {}, None
+    if comments_since:
+        try:
+            data = gql(f"query Look($after: String, $first: Int, $input: PostsInput!, $next: String, $inbox: "
+                       f"EngagementInboxByChannelIdsInput!) {{ {POSTS} {COMMENTS} }}",
+                       _posts(org_id, channel_id, posts_since) | _inbox(org_id, channel_id, comments_since))
+            said = comments(org_id, channel_id, comments_since, first=data["engagementInboxByChannelIds"])
+        except Exception as e:
+            print(f"::warning::comments not read: {str(e)[:200]}")
+    return posts(org_id, channel_id, posts_since, first=data.get("posts")), said
 
 
 def _time(t: datetime) -> str:

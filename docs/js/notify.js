@@ -34,11 +34,12 @@ export function check(data) {
   if (data.bot === undefined || data.queue === undefined) return;   // wait for the first load
   const seen = store.get(SEEN);                               // [[time, state], ...]
   const current = outcomes(data).map(o => ({ ...o, t: o.at.getTime() }));
+  const near = (o, t) => Math.abs(t - o.t) < (isBotAlert(o) ? 1 : WINDOW);      // (its warnings follow each other by a minute)
   const fresh = seen ? current.filter(o =>
-    !seen.some(([t, state]) => Math.abs(t - o.t) < WINDOW && state === o.state) &&
+    !seen.some(([t, state]) => near(o, t) && state === o.state) &&
     Date.now() - (o.updated || o.at) < FRESH) : [];           // first visit: only record
   const merged = current.map(o => [o.t, o.state]);
-  for (const [t, state] of seen || []) if (!current.some(o => Math.abs(o.t - t) < WINDOW)) merged.push([t, state]);
+  for (const [t, state] of seen || []) if (!current.some(o => near(o, t))) merged.push([t, state]);
   store.set(SEEN, merged.sort((a, b) => b[0] - a[0]).slice(0, 200));
   if (!enabled()) return;
   for (const o of fresh.slice(0, 3)) {

@@ -1,0 +1,190 @@
+"""The comments: what they say, what they ask, and what the bot does with them, with a fake Buffer and a clock we move.
+usage: comments_test.py words|asks|counts|trouble (in a copy of the repo with the data of 22/12/2026: tests/run.sh)"""
+import json, os, random, sys, types
+sys.path.insert(0, os.getcwd()); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.environ.update(IG_USER_ID="1", IG_ACCESS_TOKEN="EAGx")
+from bot import aside, comments, manual, sayings, variety, main, state
+T = types.ModuleType("auto_test"); T.__file__ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "auto_test.py")
+exec(compile(open(T.__file__).read().split('{"cases": cases')[0], T.__file__, "exec"), T.__dict__)      # its fake world, without its own tests
+Clock, World, check, cfg, timedelta, pq, appdata, buffer, ok = (getattr(T, n) for n in "Clock World check cfg timedelta pq appdata buffer ok".split())
+comments.datetime = aside.datetime = Clock
+manual.learn = lambda *a, **k: None                       # (it would look at your old videos: voice_test.py does that)
+SAY = {
+"ask": """please delete this video|Please take this down, this is my edit|can you remove my video please|this is my animation, take it down|you stole my video|hey this is my edit, you didn't ask for permission
+DELETE MY VIDEO|Delete my video or I will report you|remove this video|take my video down right now|pls delete this|plz remove it|could you please remove this? I'm the original creator|Reposted without my permission. Remove it.
+I made this edit, please take it down|copyright strike incoming, delete the video|I want this video removed|I'd like this to be taken down please|you need to take this down|this is stolen content, take it down|if you don't delete my video I'll report you
+my edit was posted without permission|I never gave you permission to post my video|Kindly remove my content from your page|stop reposting my videos|hi, i'm the creator of this video, could you delete it?|get my video off your page|remove it now
+This is my content. Please remove it or I will report.|hey man can you take this off your page|Take this down or I'll file a copyright claim|this should be taken down please|You don't have my permission to share my work|please delete|delete this stolen edit please
+supprime cette vidéo stp|enlève ma vidéo|Tu peux supprimer s'il te plaît ?|c'est mon edit, retire le|vous avez volé ma vidéo|c'est ma vidéo, tu n'as pas demandé, supprime|vidéo postée sans mon autorisation, c'est mon montage|arrête de reposter mes vidéos
+borra mi video por favor|elimina este video|quita mi video|robaste mi edit|apaga meu video|por favor apague esse video|remova meu vídeo|você roubou meu edit|bitte löschen|lösch mein Video|Das ist mein Edit, bitte entfernen|bitte nimm das Video runter
+rimuovi il video per favore|cancella il mio video|togli il mio video|удали моё видео|удалите видео пожалуйста|убери это пожалуйста|usuń ten film proszę|tolong hapus video ini|この動画を削除してください|삭제해주세요|请删除我的视频|pleaseeeee deleteeee this video|𝓹𝓵𝓮𝓪𝓼𝓮 𝓭𝓮𝓵𝓮𝓽𝓮 𝓽𝓱𝓲𝓼""",
+"maybe": """your page says message for removals but nobody can write to you|make your own videos|stop reposting|fais tes propres vidéos|HERESY! DELETE THIS|Delete this before the Inquisition sees it|delete this 😂|Delete this|take it down lol|delete ts 💀|Bro delete this video 😭😭|stolen|you stole this|that's my edit lol|this was reuploaded|supprime ça hérétique|delete
+Take this down, coward|PLEASE DELETE THIS SLAANESH VIDEO|who gave you permission|give credit to the owner, stolen video|I'm reporting this|reported for heresy|please delete this, the Emperor would be ashamed|I made this|borra esto hereje|удали это ересь""",
+"wish": """more please|More Necrons please|part 2?|Part two when|do Salamanders next|please do one on the Night Lords|we need more of this|can you do Mortarion next?|more|waiting for part 2|la suite !|fais une vidéo sur Vulkan|parte 2 por favor|need more Tau videos""",
+"question": """what's the song?|Song name|who is this?|where is this from|Which book is this from?|source?|c'est quoi la musique ?|donde sale esto|How tall is he?|did you delete the other one?|why did they delete the emperor scene?|can he retire?
+can you take down a Warlord titan with a knife?|can you eliminate a primarch?|credit?|why was this video removed from youtube?|откуда это""",
+"bad": """this is trash|AI slop|cringe|boring|worst edit ever|this is not canon|👎|it's bad|c'est nul|stop posting ai|clickbait|unfollowed|basura|🤮""",
+"nice": """Awesome!|love this|🔥🔥🔥|❤️|goated edit|peak|W|this goes hard|FOR THE EMPEROR|trop bien|j'adore|increible|geil|круто|Ave Dominus Nox|not bad at all, great work|Magnifique !|keep it up|can't wait for this movie
+don't ever delete this masterpiece|please never delete this, it's perfect""",
+"other": """Horus|Sanguinius was right|first|delete this heretic|EMPEROR PROTECTS, please delete this xenos filth|please let Dante retire|I want the tau removed from the game|the Tau must be deleted|Exterminate and eliminate|this video will be deleted soon
+He is taking down a titan|this is my video game character|my work here is done|Horus stole the show|He stole the Emperor's throne|they deleted that scene in the book|He took down three titans|Remove the helmet|delete my comment|delete this app|before they delete it""",
+"sticker": "| ‎ "}
+
+
+def words():
+    for name, said in SAY.items():
+        wrong = [(t, k) for t in "|".join(said.splitlines()).split("|") if (k := sayings.kind(t)) != name]
+        check(f"{name}: understood", not wrong, wrong[:5])
+    mine = {"ask": "remove this|delete this bro 😂|why did you repost without permission|HERESY DELETE THIS|reported|supprime|how do I ask for a removal, your messages are closed|great, now make your own videos|people should stop stealing my work",
+            "maybe": "yo that's my edit, thanks for the credit!|please credit me|where did you find it?|hmm|this is cringe", "nice": "thanks for sharing!|🔥🔥", "wish": "you should post part 2"}
+    wrong = [(t, k) for name, said in mine.items() for t in said.split("|") if (k := sayings.kind(t, mine=True)) != name]
+    check("the creator of the video: asked for, even as a joke; thanks stay thanks; the rest is to look at", not wrong, wrong)
+    reply = {"maybe": "please delete this video", "ask": "this is my video, please delete it", "other": "delete your comment|delete this comment"}
+    wrong = [(t, k) for name, said in reply.items() for t in said.split("|") if (k := sayings.kind(t, reply=True)) != name]
+    check("an answer to another comment is about that comment", not wrong, wrong)
+    check("a name is recognised by its print, written in any way", variety.left_out({"left_out": {variety.hidden("some.maker_1")}}, "@SomeMaker1") and not variety.left_out({"left_out": {variety.hidden("some")}}, "somemaker"))
+
+
+# ---------- the fake world ----------
+def say(w, video, text, who="viewer", minutes=0, own=False, parent=None):
+    """Somebody writes under a video, `minutes` ago."""
+    w.comments.insert(0, {"id": f"c{len(w.comments) + 1}", "isOwnEngagement": own, "parentId": parent, "publicUrl": f"https://www.tiktok.com/@astraquantinutum40k/video/{video}",
+                          "publishedAt": (Clock.T - timedelta(minutes=minutes)).isoformat(), "text": text, "author": {"username": who}})
+    w.comments.sort(key=lambda c: c["publishedAt"], reverse=True)
+
+
+def begin():
+    """22/12, 13:45: 9 clips in Buffer; an hour later the first one is online. A second one by the same creator waits
+    in Buffer, a third in the queue, two in your list."""
+    for f in (comments.FILE, comments.APP):
+        f.unlink(missing_ok=True)
+    cfg["left_out"] = set(); buffer.LEFT.clear()
+    w, hist = T.start(); appdata.read_profile = lambda cfg=None: (p := w.profile()) and p | {"videos": p["videos"][::-1]}        # newest first, like TikTok
+    q = json.loads(pq.QUEUE.read_text()); every = sorted(q["items"], key=lambda i: i["ts"])
+    for i in (every[4], every[15]):
+        i.update(creator=every[0]["creator"], source=every[0]["source"].replace("video/", "video/1"))
+    pq.QUEUE.write_text(json.dumps(q))
+    maker = every[0]["creator"]
+    aside.save({"clips": [{"key": f"tiktok:{n}", "platform": "tiktok", "url": f"https://www.tiktok.com/@{who}/video/{n}", "title": f"t{n}", "uploader": who, "rank": 0, "kind": "lore"} for n, who in ((1, maker), (2, maker), (3, "somebody"))]})
+    w.videos += [{"id": str(7400000000000000000 + n), "t": f"2025-01-0{n}T12:00:00+01:00", "title": f"old {n}", "views": 5, "likes": 1, "comments": 0, "shares": 0, "saves": 0, "duration": 9,
+                  "link": f"https://www.tiktok.com/@astraquantinutum40k/video/{7400000000000000000 + n}"} for n in range(1, 6)]        # what you had posted long before
+    q, _ = T.run(w, hist); q, _ = T.run(w, hist, 60)
+    video = w.videos[-1]["id"]
+    assert any((p.get("results") or {}).get("tiktok") == video for p in hist["posted"])
+    return w, hist, q, maker, video
+
+
+def queue(q): return q["items"] + q["auto"]
+def waiting(q, maker): return [i for i in queue(q) if i["state"] == "ready" and i["creator"] == maker]
+def alerts(w): return [x for x in w.log if len(x) > 3 and x[3] == "Vidéo à supprimer"]
+def app(): return json.loads(comments.APP.read_text())
+
+
+def asks():
+    w, hist, q, maker, video = begin()
+    check("before: two more clips of this creator wait, one of them in Buffer", len(waiting(q, maker)) == 2 and sum(bool(i.get("auto")) for i in waiting(q, maker)) == 1, len(waiting(q, maker)))
+    say(w, video, "Hey, I made this. Please take it down 🙏", maker.upper())
+    n, texts = len(w.asks), {i["caption"] for i in waiting(q, maker) if i.get("auto")}
+    q, code = T.run(w, hist, 30)
+    a = app()["todo"]
+    check("its creator asks: seen, with the link of the video", len(a) == 1 and a[0]["sure"] and a[0]["out"] and a[0]["id"] == video and a[0]["link"].endswith(video) and a[0]["title"], a)
+    check("no request more to read it", [k for _, k in w.asks[n:]].count("posts(after") == 1 and "engagementInbox" not in [k for _, k in w.asks[n:]] and "account" not in [k for _, k in w.asks[n:]], w.asks[n:])
+    check("their clips leave Buffer, the queue and your list; 21 clips again", not waiting(q, maker) and set(w.deleted) == texts and sum(i["state"] == "ready" for i in queue(q)) == 21 and [c.get("gone") for c in aside.load()["clips"]] == ["creator left out"] * 2 + [None], (w.deleted, code))
+    check("your phone is told once, with what to do", len(alerts(w)) == 1 and "TikTok" in alerts(w)[0][4] and alerts(w)[0][1].endswith("00:01"), alerts(w))
+    check("never again: nothing of them can be chosen", variety.unwanted(state.load_config(), {"url": f"https://www.tiktok.com/@{maker}/video/5", "title": "x"}) and variety.unwanted(cfg, {"uploader": "other", "caption": f"voice by @{maker}"}))
+    said = comments.FILE.read_text() + comments.APP.read_text()
+    check("nothing of what was said is written, nor by whom", "take it down" not in said and maker not in said.replace(json.dumps(app()["todo"][0]["title"]), ""), said[:300])
+    day0 = Clock.T
+    for h in range(3, 24 * 9, 3):
+        T.run(w, hist, (day0 + timedelta(hours=h) - Clock.T).total_seconds() / 60, prepare=h % 6 == 0)
+    here = [x[0].astimezone(pq.ZoneInfo("Europe/Paris")) for x in alerts(w)]; told = [(t.date() - here[0].date()).days for t in here]
+    check("told again after 1, 3 and 7 days, never at night, then left alone", told == [0, 1, 3, 7] and all(9 <= t.hour < 22 for t in here), [str(t) for t in here])
+    check("still in the app", [x["id"] for x in app()["todo"]] == [video])
+    w.videos[:] = [v for v in w.videos if v["id"] != video]                 # you delete it
+    q, _ = T.run(w, hist, 180, prepare=False); once = app()
+    q, _ = T.run(w, hist, 180, prepare=False)
+    check("deleted: out of the app at once, counted after two looks at your profile", once["todo"] == app()["todo"] == [] and (once["done"], app()["done"]) == (0, 1), app())
+    for _ in range(4): T.run(w, hist, 180, prepare=False)
+    check("...and no alarm: the list goes on", not aside.load().get("held") and not any("disparu" in str(x) for x in w.log))
+
+    w, hist, q, maker, video = begin()
+    say(w, video, "HERESY!! DELETE THIS 😂", "joker"); say(w, video, "Erebus: delete this", "joker2")
+    q, _ = T.run(w, hist, 30)
+    check("a joke: to look at in the app, nothing else", [x["sure"] for x in app()["todo"]] == [False] and not alerts(w) and len(waiting(q, maker)) == 2 and not cfg["left_out"], app()["todo"])
+    say(w, video, "please delete this video", "stranger"); q, _ = T.run(w, hist, 30)
+    check("a stranger who really asks: you are told; the creator did not ask anything, their clips stay", len(alerts(w)) == 1 and [(x["sure"], x["out"]) for x in app()["todo"]] == [(True, False)] and len(waiting(q, maker)) == 2, app()["todo"])
+    say(w, video, "this is MY video, you stole it from me. remove it", "real.owner"); q, _ = T.run(w, hist, 30)
+    check("...then its real owner: not told twice the same day", len(alerts(w)) == 1)
+    check("...both are left out", variety.left_out(cfg, "real.owner") and variety.left_out(cfg, maker) and not waiting(q, maker), cfg["left_out"])
+
+    w, hist, q, maker, video = begin()                                       # the runs between two full ones
+    say(w, video, "delete my video", maker); n = len(w.asks)
+    q, _ = T.run(w, hist, 30, prepare=False)
+    check("between two full runs: one request to read, one to take a clip back", [k for _, k in w.asks[n:]] == ["engagementInbox", "deletePost("] and not waiting(q, maker) and len(alerts(w)) == 1, w.asks[n:])
+    q, _ = T.run(w, hist, 30)
+    check("...and the next full run fills their times", sum(i["state"] == "ready" for i in queue(q)) == 21)
+
+    w, hist, q, maker, video = begin()                                       # already gone when the bot reads it
+    q, _ = T.run(w, hist, 60 * 24)
+    say(w, video, "please delete this, it's my video", maker); w.videos[:] = [v for v in w.videos if v["id"] != video]
+    for _ in range(5): T.run(w, hist, 120, prepare=False)
+    check("you were quicker than the bot: nothing to do, no alarm", not alerts(w) and app()["todo"] == [] and app()["done"] == 1 and not aside.load().get("held") and variety.left_out(cfg, maker), app())
+
+    w, hist, q, maker, video = begin(); q, _ = T.run(w, hist, 60 * 24)
+    w.videos[:] = [v for v in w.videos if v["id"] != video]; a = aside.load(); a["clips"][2]["rank"] = 1; aside.save(a)
+    for _ in range(5): T.run(w, hist, 120, prepare=False)
+    check("a video that disappears without a word: still an alarm", any("disparu" in str(x) for x in w.log) and bool(aside.load().get("held")))
+
+
+def counts():
+    w, hist, q, maker, video = begin(); other = "7000000000000000001"
+    for n in range(130):
+        say(w, video if n % 2 else other, ("🔥🔥", "what song is this?", "", "More Necrons please", "cringe")[n % 5], f"v{n}", minutes=n)
+    say(w, video, "thanks everyone!", "me", own=True)
+    q, _ = T.run(w, hist, 5); a = app()
+    check("130 comments, two pages: all counted, yours left aside", a["total"] == 130 and a["kinds"] == {"wish": 26, "question": 26, "bad": 26, "nice": 26, "sticker": 26}, a["kinds"])
+    check("for each video", sum(a["videos"][video].values()) == sum(a["videos"][other].values()) == 65, a["videos"])
+    q, _ = T.run(w, hist, 120); q, _ = T.run(w, hist, 60 * 24, prepare=False)
+    check("read again: nothing counted twice", app()["total"] == 130 and app()["week"] == 130, app()["total"])
+    for _ in range(12): T.run(w, hist, 60 * 24, prepare=False)
+    c = comments.load(); check("two weeks later: the totals stay, the details go", app()["total"] == 130 and app()["week"] == 0 and not c["seen"] and app()["wishes"] == {"necron": 26}, (app()["total"], len(c["seen"]), app()["wishes"]))
+    say(w, video, "wow", "late"); T.run(w, hist, 60, prepare=False); check("a new one is added", app()["total"] == 131)
+    for _ in range(3): T.run(w, hist, 60 * 24, prepare=False)
+    check("a wish counts for two weeks", app()["wishes"] == {}, app()["wishes"])
+    comments.RULES += 1; T.run(w, hist, 60, prepare=False)
+    check("better rules: every comment sorted again, nothing lost", app()["total"] == 131 and comments.load()["rules"] == comments.RULES, app()["total"]); comments.RULES -= 1
+
+    w, hist, q, maker, video = begin()
+    score = lambda: main.preference_score(cfg, {"title": "x", "description": "", "uploader": maker, "views": 1000}, random.Random(1)); base = score()
+    clip = lambda **k: {"title": "x", "description": "", "uploader": "nobody"} | k
+    for n in range(3): say(w, video, "love this 🔥", f"a{n}")
+    say(w, video, "More Necrons please", "b"); T.run(w, hist, 5)
+    check("a creator people like: a few points more", score() - base == 15, score() - base)
+    check("people want Necrons: clips about them first", comments.points(clip(title="How Necrons wake up")) == 25 and comments.points(clip(title="Orks")) == 0)
+    for n in range(4): say(w, video, "this is trash", f"d{n}")
+    T.run(w, hist, 5); check("a creator people do not like: some points less, never too many", score() - base == -20, score() - base)
+
+
+def trouble():
+    w, hist, q, maker, video = begin(); w.no_comments = True; n, given = len(w.asks), len(w.creates)
+    say(w, video, "delete my video", maker); q, code = T.run(w, hist, 60 * 9)
+    check("Buffer refuses the comments: the posts go out all the same", code == 0 and not q.get("stopped") and sum(bool(i.get("auto")) for i in queue(q) if i["state"] == "ready") == 9 and len(w.creates) > given, (code, q.get("stopped")))
+    check("...one request more, once", [k for _, k in w.asks[n:]].count("posts(after") == 2); n = len(w.asks)
+    T.run(w, hist, 60); T.run(w, hist, 60, prepare=False); check("...then not asked again for six hours", [k for _, k in w.asks[n:]].count("posts(after") == 1 and "engagementInbox" not in [k for _, k in w.asks[n:]], w.asks[n:])
+    w.no_comments = False; T.run(w, hist, 60 * 6); check("...and read as soon as it gives them", [x["id"] for x in app()["todo"]] == [video])
+
+    w, hist, q, maker, video = begin(); w.left = 400; T.run(w, hist, 30); n = len(w.asks); T.run(w, hist, 60, prepare=False)
+    check("few requests left this month: kept for publishing", len(w.asks) == n, w.asks[n:])
+    say(w, video, "delete my video", maker); T.run(w, hist, 60); check("...the full runs still read them, for nothing", [x["id"] for x in app()["todo"]] == [video])
+    w.left = 800; T.run(w, hist, 60); n = len(w.asks); T.run(w, hist, 60, prepare=False); check("enough left: read every time", [k for _, k in w.asks[n:]] == ["engagementInbox"], w.asks[n:])
+
+    w, hist, q, maker, video = begin(); w.readable = False; say(w, video, "delete my video", maker)
+    q, _ = T.run(w, hist, 30); check("profile not readable: the clips leave, and you are told when it is read again", not waiting(q, maker) and not alerts(w)); w.readable = True; T.run(w, hist, 30); check("...told", len(alerts(w)) == 1)
+    w, hist, q, maker, video = begin(); w.down = True; q, code = T.run(w, hist, 30); check("Buffer is down: nothing breaks", app()["total"] == 0 and not cfg["left_out"])
+    comments.FILE.write_text("{broken"); w.down = False; q, code = T.run(w, hist, 60 * 8); check("a damaged file: the posts go out all the same, and it is not overwritten", sum(bool(i.get("auto")) for i in queue(q) if i["state"] == "ready") == 9 and state.load_config()["left_out"] == set() and comments.FILE.read_text() == "{broken", code)
+
+
+for part in sys.argv[1:] or ["words", "asks", "counts", "trouble"]:
+    {"words": words, "asks": asks, "counts": counts, "trouble": trouble}[part]()
+print(f"{ok[0]} passed, {ok[1]} failed")
+sys.exit(bool(ok[1]))
