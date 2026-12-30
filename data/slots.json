@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-30T14:41:57+00:00",
+ "updated": "2026-12-30T14:43:44+00:00",
  "slots": {
-  "2026-12-28T16:00:00+01:00": {
-   "state": "posted",
-   "updated": "2026-12-28T18:00:14+00:00",
-   "title": "Rise… my night lords",
-   "creator": "carl_edits40k",
-   "detail": "publié sur TikTok",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724371495220153639"
-  },
   "2026-12-28T20:00:00+01:00": {
    "state": "posted",
    "updated": "2026-12-28T20:20:23+00:00",
@@ -280,6 +272,13 @@
    "updated": "2026-12-29T21:57:29+00:00",
    "title": "The Adeptus Custodes the Guardians of the Emperor and his Wrath ✍️",
    "creator": "kharn.13.7",
+   "detail": "prêt : partira tout seul"
+  },
+  "2027-01-08T16:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-30T14:43:44+00:00",
+   "title": "Why Do Girls Live Longer Than Boys?",
+   "creator": "curtisccoomber",
    "detail": "prêt : partira tout seul"
   },
   "2027-01-14T13:00:00+01:00": {
