@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T16:25:02+01:00",
+ "updated": "2026-12-30T19:27:50+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -49,7 +49,8 @@
    "added": "2026-12-26T23:33:52+00:00",
    "auto": true,
    "buffer": "6b3123a9becfa982017d12d7",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
+   "channel": "6b2a8f2301be4a856cb2a7e7",
+   "kind": "edit"
   },
   {
    "id": "t7704177818267077920",
@@ -113,7 +114,8 @@
    "added": "2026-12-22T14:42:43+00:00",
    "auto": true,
    "buffer": "6b2fcdb01190b2fe840f9254",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
+   "channel": "6b2a8f2301be4a856cb2a7e7",
+   "kind": "meme"
   },
   {
    "id": "t7677342253353880854",
@@ -145,7 +147,8 @@
    "added": "2026-12-27T19:32:24+00:00",
    "auto": true,
    "buffer": "6b3168f0becfa98201999b51",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
+   "channel": "6b2a8f2301be4a856cb2a7e7",
+   "kind": "lore"
   },
   {
    "id": "t7699590766988922144",
@@ -177,7 +180,8 @@
    "added": "2026-12-26T23:34:42+00:00",
    "auto": true,
    "buffer": "6b31546c7b4f623d928b2307",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
+   "channel": "6b2a8f2301be4a856cb2a7e7",
+   "kind": "edit"
   },
   {
    "id": "t7713961848390896927",
@@ -241,7 +245,8 @@
    "added": "2026-12-23T15:03:53+00:00",
    "auto": true,
    "buffer": "6b3167ac65381f754b5604f2",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
+   "channel": "6b2a8f2301be4a856cb2a7e7",
+   "kind": "animation"
   },
   {
    "id": "t7404117339110640928",
@@ -302,7 +307,8 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-27T19:21:54+00:00"
+   "added": "2026-12-27T19:21:54+00:00",
+   "kind": "voice-over"
   },
   {
    "id": "t7717581414266342687",
@@ -331,36 +337,38 @@
    ],
    "label": "warhammer",
    "fit_score": 100,
-   "added": "2026-12-22T03:40:03+00:00"
+   "added": "2026-12-22T03:40:03+00:00",
+   "kind": "edit"
   },
   {
-   "id": "t7425068590484688136",
+   "id": "t7659523141164616982",
    "at": "2027-01-02T16:00:00+01:00",
    "ts": 1798902000,
    "state": "ready",
-   "title": "When You Make a Mistake at Work",
-   "creator": "bazingagamingvideos",
-   "caption": "When You Make a Mistake at Work\nAll credits to @bazingagamingvideos\n#spacemarine2 #astraquantinutum40k #warhammer40k #warhammer40000 #spacemarines",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7425068590484688136.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7425068590484688136.jpg",
-   "bytes": 11478279,
-   "sha256": "30d17d1dd9db894ae7ca4ce67754abcbc7924c41601cbb14f5f5ee2ab57b9066",
-   "duration": 30.7,
-   "source": "https://www.tiktok.com/@bazingagamingvideos/video/7425068590484688136",
+   "title": "WORST FATE in 40k",
+   "creator": "lore_blade",
+   "caption": "WORST FATE in 40k\nAll credits to @lore_blade\n#warhammer40klore #dreadnought #40klore #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7659523141164616982.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7659523141164616982.jpg",
+   "bytes": 6011461,
+   "sha256": "a36919a9d6ee0e15e88bdf446f43b30c869a2eccba528652b0978a1bc2ef49ac",
+   "duration": 36.3,
+   "source": "https://www.tiktok.com/@lore_blade/video/7659523141164616982",
    "link": null,
    "published_at": null,
-   "key": "tiktok:7425068590484688136",
-   "tags": "When You Make a Mistake at Work... #warhammer40k #spacemarine2",
+   "key": "tiktok:7659523141164616982",
+   "tags": "WORST FATE in 40k #warhammer40k #warhammer40klore #dreadnought #40klore #helbrute ",
    "hashes": [
-    "f08f07607c9f3878",
-    "e94621707a951afd",
-    "ff82207c3c9c187b",
-    "fc81017e2e909d3f",
-    "fe0302791c9b3b78"
+    "be4bc1b43f4bd090",
+    "edb5d2c03a25cc74",
+    "ba4bc4b43f4bd0b0",
+    "bd9fc0602f1db0c3",
+    "bebaa3333aa0a607"
    ],
+   "kind": "animation",
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-24T01:53:25+00:00"
+   "added": "2026-12-30T18:23:29+00:00"
   },
   {
    "id": "t7700025892197698847",
@@ -389,36 +397,38 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-26T23:38:12+00:00"
+   "added": "2026-12-26T23:38:12+00:00",
+   "kind": "lore"
   },
   {
-   "id": "t7429133775549795615",
+   "id": "t7212280647514148102",
    "at": "2027-01-02T22:00:00+01:00",
    "ts": 1798923600,
    "state": "ready",
-   "title": "The Gene Seed no one wanted but got",
-   "creator": "norths006",
-   "caption": "The Gene Seed no one wanted but got\nAll credits to @norths006\n#fyoupage #fyoupagetiktok #brothers #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7429133775549795615.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7429133775549795615.jpg",
-   "bytes": 8889635,
-   "sha256": "082867e986a7dd6dd9bbd86adc28f158793739f47a8e81d848466afa296c2ffd",
-   "duration": 16.7,
-   "source": "https://www.tiktok.com/@norths006/video/7429133775549795615",
+   "title": "The Imperium’s Faction of Battle Nuns Explained!",
+   "creator": "morelore40k",
+   "caption": "The Imperium’s Faction of Battle Nuns Explained!\nAll credits to @morelore40k\n#sistersofbattle #astraquantinutum40k #warhammer40k #warhammer40000 #spacemarines",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7212280647514148102.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7212280647514148102.jpg",
+   "bytes": 19474088,
+   "sha256": "49dc4ff782b5c2bc54158fd46f61cf83f8405e9d034f169449d95a9f8bb874cf",
+   "duration": 56.3,
+   "source": "https://www.tiktok.com/@morelore40k/video/7212280647514148102",
    "link": null,
    "published_at": null,
-   "key": "tiktok:7429133775549795615",
-   "tags": "The Gene Seed no one wanted but got. #fyoupage #fyoupagetiktok #fypシ #fypage #fyp #brothers #brotherhood #bro #brother #spacemarines #spacemarine2 #spacemarine #warhammer #wahrhammer40k #warhammercomm",
+   "key": "tiktok:7212280647514148102",
+   "tags": "The Imperium’s Faction of Battle Nuns Explained! #warhammer40k #sistersofbattle ",
    "hashes": [
-    "9571688e706ab66d",
-    "865669a97b72268e",
-    "9151448f6bba3b66",
-    "8e5260bd73622f3c",
-    "9c71759e62235738"
+    "ccccded32ad63031",
+    "d2b81d1b68c37974",
+    "c2ec9b1f20823f3d",
+    "c7a6f2846cd648ad",
+    "c5bba6f4da413c11"
    ],
+   "kind": "lore",
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-24T01:53:40+00:00"
+   "added": "2026-12-30T18:24:08+00:00"
   },
   {
    "id": "t7691383481498078486",
@@ -447,7 +457,8 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-25T01:31:47+00:00"
+   "added": "2026-12-25T01:31:47+00:00",
+   "kind": "edit"
   },
   {
    "id": "t7670988233785822477",
@@ -476,36 +487,38 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-24T19:03:38+00:00"
+   "added": "2026-12-24T19:03:38+00:00",
+   "kind": "lore"
   },
   {
-   "id": "iDg53k2Agst8",
+   "id": "t7361831785891663136",
    "at": "2027-01-03T20:00:00+01:00",
    "ts": 1799002800,
    "state": "ready",
-   "title": "Moth Mortarion Tries Showing Off To Snake Fulgrim",
-   "creator": "idioticsynergy",
-   "caption": "Moth Mortarion Tries Showing Off To Snake Fulgrim\nAll credits to @idioticsynergy\n#warhammer40k #warhammer40000 #spacemarines #warhammercommunity #astraquantinutum40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/iDg53k2Agst8.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/iDg53k2Agst8.jpg",
-   "bytes": 1288681,
-   "sha256": "7a867b25e0bb966fb0fdfb36f0eb9b3d372d96ae1beeb1914fad7270a62ac6a5",
-   "duration": 15.4,
-   "source": "https://www.tiktok.com/@idioticsynergy",
+   "title": "Vulkan keeps on evading the fraud allegation",
+   "creator": "astartesanonymous",
+   "caption": "Vulkan keeps on evading the fraud allegation\nAll credits to @astartesanonymous\n#40klore #horusheresy #magnusthered #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7361831785891663136.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7361831785891663136.jpg",
+   "bytes": 35752768,
+   "sha256": "11f4a773d0dfb2ee75ae37fe1c09c4d5c3825d4bf45ca0c322ff13e5a79b7075",
+   "duration": 59.4,
+   "source": "https://www.tiktok.com/@astartesanonymous/video/7361831785891663136",
    "link": null,
    "published_at": null,
-   "key": "instagram:Dg53k2Agst8",
-   "tags": "",
+   "key": "tiktok:7361831785891663136",
+   "tags": "Vulkan SCOLDS Magnus #40klore #horusheresy #magnusthered #vulkan #salamanders40k #thousandsons  Karl Casey @ White Bat Audio Additional Music by Karl Casey @ White Bat Audio – released under CC-BY 4.0",
    "hashes": [
-    "d17eb08fc31eb881",
-    "d57eb087d316b881",
-    "b0d3c32ed0d9c36c",
-    "d1deb087d716b881",
-    "f9e9c8b3c2b14c92"
+    "91ca3c34740f3b73",
+    "85587884cf1d6dd3",
+    "965cc21b49cfb546",
+    "999adf196213b436",
+    "8868a7752376386f"
    ],
+   "kind": "lore",
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-26T23:38:17+00:00"
+   "added": "2026-12-30T18:25:17+00:00"
   },
   {
    "id": "t7641718164593609997",
@@ -534,7 +547,8 @@
    ],
    "label": "warhammer",
    "fit_score": 100,
-   "added": "2026-12-27T19:47:40+00:00"
+   "added": "2026-12-27T19:47:40+00:00",
+   "kind": "voice-over"
   },
   {
    "id": "t7225767097891130629",
@@ -563,7 +577,8 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-25T14:44:25+00:00"
+   "added": "2026-12-25T14:44:25+00:00",
+   "kind": "meme"
   },
   {
    "id": "t7708062139814038814",
@@ -592,7 +607,8 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-25T15:15:20+00:00"
+   "added": "2026-12-25T15:15:20+00:00",
+   "kind": "edit"
   },
   {
    "id": "t7642429629512371488",
@@ -621,7 +637,8 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-26T23:38:37+00:00"
+   "added": "2026-12-26T23:38:37+00:00",
+   "kind": "lore"
   },
   {
    "id": "t7175538541622086954",
@@ -650,36 +667,38 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-26T01:28:21+00:00"
+   "added": "2026-12-26T01:28:21+00:00",
+   "kind": "lore"
   },
   {
-   "id": "t7455054624115002667",
+   "id": "t7398303287524543749",
    "at": "2027-01-05T13:00:00+01:00",
    "ts": 1799150400,
    "state": "ready",
-   "title": "SPOILERS FOR THE END AND THE DEATH!",
-   "creator": "hoodguard",
-   "caption": "SPOILERS FOR THE END AND THE DEATH!\nAll credits to @hoodguard\n#warhammer #warhammercommunity #40k #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7455054624115002667.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7455054624115002667.jpg",
-   "bytes": 3182175,
-   "sha256": "a1386e801408756a5b5aa9af3e32f4e384a75ba36000a3b13db672c4bc82013e",
-   "duration": 10.0,
-   "source": "https://www.tiktok.com/@hoodguard/video/7455054624115002667",
+   "title": "Loyalist Emperor's Children?! Sons Of The Phoenix Explained",
+   "creator": "deadliftsforthedarkgods",
+   "caption": "Loyalist Emperor's Children?! Sons Of The Phoenix Explained\nAll credits to @deadliftsforthedarkgods\n#warhammer #warhammercommunity #warhammer40000 #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7398303287524543749.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7398303287524543749.jpg",
+   "bytes": 18495739,
+   "sha256": "e301449775425d632e8a4d13e96c28f49dd92b5ce1fe7a97cf7959fd24d64cc1",
+   "duration": 56.5,
+   "source": "https://www.tiktok.com/@deadliftsforthedarkgods/video/7398303287524543749",
    "link": null,
    "published_at": null,
-   "key": "tiktok:7455054624115002667",
-   "tags": "I know this is spoilers and I’m sorry. Happy New Year! #warhammer #warhammer40k #warhammercommunity #40k #lore #funny #gaming #hoodguard #indeed #greenscreen ",
+   "key": "tiktok:7398303287524543749",
+   "tags": "LOYALIST EMPEROR'S CHILDREN?! - Sons Of The Phoenix EXPLAINED #warhammer #warhammer40k #warhammercommunity #warhammer40000 #warhammertitan #warhammertok #warhammer40kmeme #spacemarine #spacemarines #s",
    "hashes": [
-    "c4cc3f4b6bb0d065",
-    "84dc58a77bf0a439",
-    "de19b94017c2a6cf",
-    "db1df04016caa5de",
-    "d93df0404c96e3cd"
+    "e1326a497e14933f",
+    "9ad595948c9b9d98",
+    "96996a6a74859d8d",
+    "9693b632bc858f31",
+    "94b3567665829cd9"
    ],
+   "kind": "lore",
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-26T14:23:51+00:00"
+   "added": "2026-12-30T18:26:00+00:00"
   },
   {
    "id": "t7539337027230256406",
@@ -708,7 +727,8 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-26T17:49:28+00:00"
+   "added": "2026-12-26T17:49:28+00:00",
+   "kind": "edit"
   },
   {
    "id": "t7689818113021447455",
@@ -737,7 +757,8 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-26T23:39:32+00:00"
+   "added": "2026-12-26T23:39:32+00:00",
+   "kind": "voice-over"
   },
   {
    "id": "t7715491967651613985",
@@ -766,36 +787,38 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-26T23:40:01+00:00"
+   "added": "2026-12-26T23:40:01+00:00",
+   "kind": "edit"
   },
   {
-   "id": "t7166368026206407942",
+   "id": "t7714891825198140703",
    "at": "2027-01-06T13:00:00+01:00",
    "ts": 1799236800,
    "state": "ready",
-   "title": "The Grey Seer passes you the boof",
-   "creator": "dreadanon",
-   "caption": "The Grey Seer passes you the boof\nAll credits to @dreadanon\n#quieres #passtheboof #warhammercommunity #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7166368026206407942.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7166368026206407942.jpg",
-   "bytes": 573589,
-   "sha256": "de230bfc85f20bc9c76b5603a79dae8549a4552e008279a666cef29a42f25ca5",
-   "duration": 6.9,
-   "source": "https://www.tiktok.com/@dreadanon/video/7166368026206407942",
+   "title": "There are no HAPPY ENDINGS in Warhammer 40k",
+   "creator": "accentandattitude",
+   "caption": "There are no HAPPY ENDINGS in Warhammer 40k\nAll credits to @accentandattitude\n#streamer #gaming #spacemarine2 #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7714891825198140703.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7714891825198140703.jpg",
+   "bytes": 88692315,
+   "sha256": "6438568e9be27e656d2da3b15f087d52bd5b6d5fb2b4a74f691406bb02010e53",
+   "duration": 179.7,
+   "source": "https://www.tiktok.com/@accentandattitude/video/7714891825198140703",
    "link": null,
    "published_at": null,
-   "key": "tiktok:7166368026206407942",
-   "tags": "Well, do you? 🐀 🚬 🌱 #quieres #passtheboof #warhammercommunity #warhammertok #skaven #warhammer #totalwarwarhammer3 #vermintide2 ",
+   "key": "tiktok:7714891825198140703",
+   "tags": "There are not HAPPY ENDINGS in #warhammer40k #streamer #gaming #spacemarine2 #reaction ",
    "hashes": [
-    "944ea317a39e5a4e",
-    "944ea317a39e5a4e",
-    "944ea317a39e5a4e",
-    "944ea317a39e5a4e",
-    "944ea317a39e5a4e"
+    "b1b31bb3b585a505",
+    "84a3bbb9b1958dc4",
+    "aabbba93b08485f8",
+    "9faabbafa1909091",
+    "91b26a993db6c1c5"
    ],
+   "kind": "lore",
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-27T14:42:53+00:00"
+   "added": "2026-12-30T18:27:10+00:00"
   },
   {
    "id": "t7321397127920340257",
@@ -824,7 +847,8 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-27T18:11:28+00:00"
+   "added": "2026-12-27T18:11:28+00:00",
+   "kind": "animation"
   },
   {
    "id": "t7705339328213372182",
@@ -853,7 +877,8 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-27T19:18:29+00:00"
+   "added": "2026-12-27T19:18:29+00:00",
+   "kind": "voice-over"
   },
   {
    "id": "t7444721435844644118",
@@ -882,7 +907,8 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-26T23:35:14+00:00"
+   "added": "2026-12-26T23:35:14+00:00",
+   "kind": "edit"
   },
   {
    "id": "t7394899490559364385",
@@ -911,7 +937,8 @@
    ],
    "label": "warhammer",
    "fit_score": 100,
-   "added": "2026-12-27T19:36:01+00:00"
+   "added": "2026-12-27T19:36:01+00:00",
+   "kind": "voice-over"
   },
   {
    "id": "t7650934592488181014",
@@ -940,7 +967,8 @@
    ],
    "label": "warhammer",
    "fit_score": 100,
-   "added": "2026-12-23T19:16:25+00:00"
+   "added": "2026-12-23T19:16:25+00:00",
+   "kind": "edit"
   },
   {
    "id": "t7704495387528219912",
@@ -969,7 +997,8 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-24T01:53:06+00:00"
+   "added": "2026-12-24T01:53:06+00:00",
+   "kind": "meme"
   },
   {
    "id": "t7691056539720764703",
@@ -998,7 +1027,8 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-29T21:57:28+00:00"
+   "added": "2026-12-29T21:57:28+00:00",
+   "kind": "edit"
   },
   {
    "id": "t7643244312066592030",
@@ -1027,36 +1057,38 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-27T19:46:08+00:00"
+   "added": "2026-12-27T19:46:08+00:00",
+   "kind": "edit"
   },
   {
-   "id": "t7040820549689347334",
+   "id": "t7718653382059248926",
    "at": "2027-01-08T16:00:00+01:00",
    "ts": 1799420400,
    "state": "ready",
-   "title": "Why Do Girls Live Longer Than Boys?",
-   "creator": "curtisccoomber",
-   "caption": "Why Do Girls Live Longer Than Boys?\nAll credits to @curtisccoomber\n#warhammer40kmeme #warhammer40khumor #astraquantinutum40k #warhammer40k #warhammer40000",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7040820549689347334.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7040820549689347334.jpg",
-   "bytes": 1038910,
-   "sha256": "5a794c04311e38a10fa671d822de15635fe3663862276fb287bb138c468966d7",
-   "duration": 18.0,
-   "source": "https://www.tiktok.com/@curtisccoomber/video/7040820549689347334",
+   "title": "I know he was in one scene but I got too attached to him already..",
+   "creator": "d.d.crazy",
+   "caption": "I know he was in one scene but I got too attached to him already..\nAll credits to @d.d.crazy\n#spaceking #spacekingflashgitz #random #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7718653382059248926.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7718653382059248926.jpg",
+   "bytes": 3981348,
+   "sha256": "b2e9f685248506cd4c084cf1131912fe6be0b6a683067b0bac35cc313db8b3e3",
+   "duration": 12.7,
+   "source": "https://www.tiktok.com/@d.d.crazy/video/7718653382059248926",
    "link": null,
    "published_at": null,
-   "key": "tiktok:7040820549689347334",
-   "tags": "Why Do Girls Live Longer Than Boys? #warhammer40k #warhammer40kmeme #warhammer40khumor",
+   "key": "tiktok:7718653382059248926",
+   "tags": "I know he was in one scene but I got too attached to him already.. I knew they reminded me of the world eaters #spaceking #spacekingflashgitz #random  #backgroundcharacters #Warhammer40k ",
    "hashes": [
-    "cbebe10d1d9416e4",
-    "cbebe10d1d9416b4",
-    "c07a3f85c07a3f85",
-    "cfb0671e00e3355b",
-    "cfb0671e00e3355b"
+    "c4533bac407aef0b",
+    "c5043adb45e5fa0e",
+    "c8423fef40b0b74b",
+    "d16c2e93214cddb9",
+    "cc0237bd48d0f70f"
    ],
+   "kind": "animation",
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-30T14:43:44+00:00"
+   "added": "2026-12-30T18:27:29+00:00"
   },
   {
    "id": "t7704766106673712414",
@@ -1085,7 +1117,8 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-30T15:25:02+00:00"
+   "added": "2026-12-30T15:25:02+00:00",
+   "kind": "lore"
   },
   {
    "id": "t7601983586497039638",
@@ -1114,7 +1147,8 @@
    ],
    "label": "warhammer",
    "fit_score": 100,
-   "added": "2026-12-27T19:37:17+00:00"
+   "added": "2026-12-27T19:37:17+00:00",
+   "kind": "voice-over"
   },
   {
    "id": "t7370107152364555552",
@@ -1143,7 +1177,8 @@
    ],
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-24T14:43:03+00:00"
+   "added": "2026-12-24T14:43:03+00:00",
+   "kind": "meme"
   },
   {
    "id": "t7706426016050334998",
@@ -1172,7 +1207,8 @@
    ],
    "label": "warhammer",
    "fit_score": 100,
-   "added": "2026-12-22T15:31:02+00:00"
+   "added": "2026-12-22T15:31:02+00:00",
+   "kind": "voice-over"
   }
  ],
  "auto": [
@@ -1206,7 +1242,8 @@
    "added": "2026-12-27T19:34:37+00:00",
    "auto": true,
    "buffer": "6b32a3cbb3ada3398675c09a",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
+   "channel": "6b2a8f2301be4a856cb2a7e7",
+   "kind": "lore"
   },
   {
    "id": "t7716642548994837790",
@@ -1238,38 +1275,40 @@
    "added": "2026-12-24T01:00:33+00:00",
    "auto": true,
    "buffer": "6b32c970fc98c37142517245",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
+   "channel": "6b2a8f2301be4a856cb2a7e7",
+   "kind": "edit"
   },
   {
-   "id": "t7184501118460841222",
+   "id": "t7714434887050087701",
    "at": "2026-12-31T13:00:00+01:00",
    "ts": 1798718400,
    "state": "ready",
-   "title": "Day in the Life of a True Ogryn",
-   "creator": "dreadanon",
-   "caption": "Day in the Life of a True Ogryn\nAll credits to @dreadanon\n#warhammercommunity #ogryn #darktide #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7184501118460841222.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7184501118460841222.jpg",
-   "bytes": 4198797,
-   "sha256": "573412cd03cdfc112b3d35b47c0e8bfe53fc40507666910e4da4240d15d1dfb0",
-   "duration": 47.6,
-   "source": "https://www.tiktok.com/@dreadanon/video/7184501118460841222",
+   "title": "The Emperor Explains His Foresight",
+   "creator": "deadliftsforthedarkgods",
+   "caption": "The Emperor Explains His Foresight\nAll credits to @deadliftsforthedarkgods\n#warhammer #warhammercommunity #warhammer40000 #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7714434887050087701.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7714434887050087701.jpg",
+   "bytes": 41506879,
+   "sha256": "b4f0a606f1bacfb47c2a3c7430fde17a0ab7771bdba8e7bc0c4b034246e1321d",
+   "duration": 171.9,
+   "source": "https://www.tiktok.com/@deadliftsforthedarkgods/video/7714434887050087701",
    "link": null,
    "published_at": null,
-   "key": "tiktok:7184501118460841222",
-   "tags": "ONLY TRUE OGRYNS WILL GET THIS #warhammercommunity #ogryn #darktide #darktide40k #warhammer #warhammer40k #warhammer40kmeme #dayinthelife #truebrexitgeezer ",
+   "key": "tiktok:7714434887050087701",
+   "tags": "The Emperor Explains His Forsight #warhammer40k #warhammer #warhammercommunity #warhammer40000 #warhammerlore #warhammertiktok #warhammertitan #warhammer40kmeme #warhammer40klore #fyp #fy #lore #scifi",
    "hashes": [
-    "ab95556a7d362119",
-    "913b32e4ee8d5929",
-    "ce83317e0681faa7",
-    "effbd3c18104169c",
-    "fc81527e2b703366"
+    "f9a68af956887518",
+    "dcc8e2f0072770f3",
+    "92cdf2a59a8e9c92",
+    "bbfaf4a246852466",
+    "cdcc00fbf3013373"
    ],
+   "kind": "lore",
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-24T01:01:12+00:00",
+   "added": "2026-12-30T18:21:33+00:00",
    "auto": true,
-   "buffer": "6b32e75af01cea63a0b5fb8d",
+   "buffer": "6b354d192d966fc1e3c22e7d",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
@@ -1302,7 +1341,8 @@
    "added": "2026-12-24T01:01:59+00:00",
    "auto": true,
    "buffer": "6b33c69c83506ddaddc501c3",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
+   "channel": "6b2a8f2301be4a856cb2a7e7",
+   "kind": "edit"
   },
   {
    "id": "t7694649429189545246",
@@ -1334,38 +1374,40 @@
    "added": "2026-12-26T23:36:07+00:00",
    "auto": true,
    "buffer": "6b33d7dbee76f8b08e03e59b",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
+   "channel": "6b2a8f2301be4a856cb2a7e7",
+   "kind": "voice-over"
   },
   {
-   "id": "t7421368812424957192",
+   "id": "t7704792235459529997",
    "at": "2026-12-31T22:00:00+01:00",
    "ts": 1798750800,
    "state": "ready",
-   "title": "This Is Why We Need to Follow the Sacred Rites of Ladder Safety",
-   "creator": "cyberpizzatv",
-   "caption": "This Is Why We Need to Follow the Sacred Rites of Ladder Safety\nAll credits to @cyberpizzatv\n#spacemarine2 #astraquantinutum40k #warhammer40k #warhammer40000 #spacemarines",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7421368812424957192.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7421368812424957192.jpg",
-   "bytes": 4454330,
-   "sha256": "0f8611862f4df2a93953d36b47850da3d47e35cf4999a031c36671cbbcdf00ed",
-   "duration": 11.4,
-   "source": "https://www.tiktok.com/@cyberpizzatv/video/7421368812424957192",
+   "title": "Amazon Warhammer updates! Mike Flanagan’s “Unexpected on-ramp”?",
+   "creator": "hoodguard",
+   "caption": "Amazon Warhammer updates! Mike Flanagan’s “Unexpected on-ramp”?\nAll credits to @hoodguard\n#warhammer #news #hoodguard #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7704792235459529997.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7704792235459529997.jpg",
+   "bytes": 30223417,
+   "sha256": "a8fcd082f03c58b67fa14ff61473731729de07b187aba3f54fb317f8ec9f3aa6",
+   "duration": 112.5,
+   "source": "https://www.tiktok.com/@hoodguard/video/7704792235459529997",
    "link": null,
    "published_at": null,
-   "key": "tiktok:7421368812424957192",
-   "tags": "This Is Why We Need to Follow the Sacred Rites of Ladder Safety #warhammer40k#spacemarine2",
+   "key": "tiktok:7704792235459529997",
+   "tags": "Amazon Warhammer updates! Mike Flanagan’s “Unexpected on-ramp”? #warhammer #warhammer40k #news #hoodguard #indeed ",
    "hashes": [
-    "d4f01584dd1d6f23",
-    "d2df12d3d7022fc0",
-    "d2df12c3d7026fc0",
-    "f5d584950d19ab33",
-    "f5d595850d093b33"
+    "8f58e50edc259c65",
+    "d04cb304bf36c9f2",
+    "d14ebb059b2659e2",
+    "d158e6159b2759e2",
+    "d558ee059e6719c2"
    ],
+   "kind": "lore",
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-24T01:51:53+00:00",
+   "added": "2026-12-30T18:22:18+00:00",
    "auto": true,
-   "buffer": "6b3414c3f825697b226a8fc0",
+   "buffer": "6b354d21efeef029ca31a930",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
@@ -1398,38 +1440,40 @@
    "added": "2026-12-24T01:52:22+00:00",
    "auto": true,
    "buffer": "6b342c072a68e87cc68af0a7",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
+   "channel": "6b2a8f2301be4a856cb2a7e7",
+   "kind": "meme"
   },
   {
-   "id": "t7411601316960603434",
+   "id": "t7420215306095742213",
    "at": "2027-01-01T16:00:00+01:00",
    "ts": 1798815600,
    "state": "ready",
-   "title": "Imposter Check 🤨",
-   "creator": "burkeblack",
-   "caption": "Imposter Check 🤨\nAll credits to @burkeblack\n#Warhammer40000SpaceMarine2 #SpaceMarine2 #Imposter #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7411601316960603434.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7411601316960603434.jpg",
-   "bytes": 25364188,
-   "sha256": "d1a7be823b7813e0b0663e063dedaa2ddc7837e9429e7796bff0aaca39ed4cac",
-   "duration": 29.0,
-   "source": "https://www.tiktok.com/@burkeblack/video/7411601316960603434",
+   "title": "You NEED to Choose The Salamanders in Warhammer 40K",
+   "creator": "operatordraco",
+   "caption": "You NEED to Choose The Salamanders in Warhammer 40K\nAll credits to @operatordraco\n#spacemarine2 #salamanders #astraquantinutum40k #warhammer40k #warhammer40000",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7420215306095742213.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7420215306095742213.jpg",
+   "bytes": 22761048,
+   "sha256": "25c57619e1c748abd33c55c905283dbf83ea7a7a0b83f2d3474e32b2a636d676",
+   "duration": 59.7,
+   "source": "https://www.tiktok.com/@operatordraco/video/7420215306095742213",
    "link": null,
    "published_at": null,
-   "key": "tiktok:7411601316960603434",
-   "tags": "Imposter Check 🤨 GAME - Warhammer 40,000: Space Marine 2 FEATURING - @CRREAM @GassyMexican  TAGS - #Warhammer40000SpaceMarine2 #SpaceMarine2 #Imposter #Warhammer40KSpaceMarine2 #Warhammer40000 #Warham",
+   "key": "tiktok:7420215306095742213",
+   "tags": "You NEED to Choose The Salamanders in Warhammer 40K #warhammer40k #spacemarine2 #salamanders",
    "hashes": [
-    "cc991f5f0c926327",
-    "d8496db60973a66c",
-    "d9594d9219df222e",
-    "8c4d1c8ec3737333",
-    "cdc841371e8ec3d3"
+    "baaa29698e16a66b",
+    "9bd9f8a460a1e4d5",
+    "9ab029b997a7384b",
+    "eb5dd46906a105be",
+    "c3c760c7c73a3c1c"
    ],
+   "kind": "lore",
    "label": "aside",
    "fit_score": null,
-   "added": "2026-12-24T01:52:51+00:00",
+   "added": "2026-12-30T18:23:14+00:00",
    "auto": true,
-   "buffer": "6b3518346fcef7f14c029e00",
+   "buffer": "6b354d266fcef7f14c1c34d4",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
@@ -1462,7 +1506,8 @@
    "added": "2026-12-26T23:36:49+00:00",
    "auto": true,
    "buffer": "6b3522110ddb17bb3eec82e2",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
+   "channel": "6b2a8f2301be4a856cb2a7e7",
+   "kind": "edit"
   }
  ],
  "setup": {
