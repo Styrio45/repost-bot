@@ -5,38 +5,6 @@
    "linked": false,
    "items": [
     {
-     "id": "anime-quiz-0003",
-     "kind": "clues",
-     "title": "3 indices, un héros",
-     "creator": "",
-     "caption": "3 clues, 1 hero. How many points do you get? 🔥 No Google 👀 #anime #manga #animequiz #quiz #guesstheanime #animefan #animetrivia",
-     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0003.mp4",
-     "sha256": "5a3481e253dc2f0552d0652ad3b76cac6c7d2529a1674670edc246ddde182c5e",
-     "bytes": 29513832,
-     "duration": 33,
-     "made": "2026-12-25T00:18:16+00:00",
-     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0003.jpg",
-     "state": "hand",
-     "at": "2026-12-28T16:00:00+01:00",
-     "ts": 1798470000
-    },
-    {
-     "id": "anime-quiz-0004",
-     "kind": "truth",
-     "title": "Vrai ou faux",
-     "creator": "",
-     "caption": "True or false? 5 anime facts 🔥 The last one is evil 😈 #anime #manga #animequiz #quiz #challenge #animetrivia #animefan",
-     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0004.mp4",
-     "sha256": "f60a437d19f52954b9b09b1114ab92bb1331ac76a18abb0eb8d850f3a3bb5209",
-     "bytes": 17753983,
-     "duration": 36,
-     "made": "2026-12-25T00:19:05+00:00",
-     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0004.jpg",
-     "state": "hand",
-     "at": "2026-12-28T22:00:00+01:00",
-     "ts": 1798491600
-    },
-    {
      "id": "anime-quiz-0005",
      "kind": "top",
      "title": "Trouve les 5",
@@ -147,6 +115,38 @@
      "state": "hand",
      "at": "2026-12-31T13:00:00+01:00",
      "ts": 1798718400
+    },
+    {
+     "id": "anime-quiz-0012",
+     "kind": "number",
+     "title": "Trouve le nombre",
+     "creator": "",
+     "caption": "Guess the number: the closest one wins 🔥 The last one is evil 😈 #anime #manga #animequiz #quiz #challenge #animefan #trivia",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0012.mp4",
+     "sha256": "e556f6aae57ce8d3a2af677bcab61b2ce7fc281f141d52dffcecfa03e239da21",
+     "bytes": 17260430,
+     "duration": 34,
+     "made": "2026-12-29T10:00:52+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0012.jpg",
+     "state": "hand",
+     "at": "2026-12-31T16:00:00+01:00",
+     "ts": 1798729200
+    },
+    {
+     "id": "anime-quiz-0013",
+     "kind": "origin",
+     "title": "De quel anime vient ce héros ?",
+     "creator": "",
+     "caption": "Which anime is this hero from? 🔥 How many did you get? #anime #manga #animequiz #quiz #challenge #animefan #otaku",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0013.mp4",
+     "sha256": "463ff01cd1db84bbf099e031e688eeebe0f9b7b4db32a7593ba8c558169f9ae7",
+     "bytes": 17164890,
+     "duration": 34,
+     "made": "2026-12-29T10:01:39+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0013.jpg",
+     "state": "hand",
+     "at": "2026-12-31T22:00:00+01:00",
+     "ts": 1798750800
     }
    ],
    "id": "anime",
@@ -239,38 +239,6 @@
    "name": "foot2rue2026",
    "linked": false,
    "items": [
-    {
-     "id": "foot-quiz-0003",
-     "kind": "truth",
-     "title": "Vrai ou faux",
-     "creator": "",
-     "caption": "True or false? 5 football facts ⚽ Comment your score! #football #soccer #footballquiz #quiz #challenge #footballfans #ballknowledge",
-     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0003.mp4",
-     "sha256": "4d7c987780ea4f6c3c848e4e8042a3ae5756a79ba943a24dd9588c556b1a2d54",
-     "bytes": 18904437,
-     "duration": 36,
-     "made": "2026-12-25T00:23:16+00:00",
-     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0003.jpg",
-     "state": "hand",
-     "at": "2026-12-28T16:00:00+01:00",
-     "ts": 1798470000
-    },
-    {
-     "id": "foot-quiz-0004",
-     "kind": "letters",
-     "title": "Complète le nom du joueur",
-     "creator": "",
-     "caption": "Can you complete the name of the player? ⚽ Send it to a friend who thinks they know everything #football #soccer #footballquiz #quiz #guesstheplayer #trivia",
-     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0004.mp4",
-     "sha256": "c50c133f55ed29d6ca880c2cffb5770512f86ae63f1e1181ba3f4a49fc313362",
-     "bytes": 13885812,
-     "duration": 30,
-     "made": "2026-12-25T00:24:04+00:00",
-     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0004.jpg",
-     "state": "hand",
-     "at": "2026-12-28T22:00:00+01:00",
-     "ts": 1798491600
-    },
     {
      "id": "foot-quiz-0005",
      "kind": "rank",
@@ -382,6 +350,38 @@
      "state": "hand",
      "at": "2026-12-31T13:00:00+01:00",
      "ts": 1798718400
+    },
+    {
+     "id": "foot-quiz-0012",
+     "kind": "wc",
+     "title": "Qui a gagné la Coupe du monde ?",
+     "creator": "",
+     "caption": "Who won the World Cup that year? ⚽ The last one is evil 😈 #football #soccer #footballquiz #quiz #worldcup #ballknowledge #footballfans",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0012.mp4",
+     "sha256": "539211ea909b258a3efb8ce05c993b054d6a445cf3c640b7122ac0ac7f341975",
+     "bytes": 15374006,
+     "duration": 34,
+     "made": "2026-12-29T10:02:24+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0012.jpg",
+     "state": "hand",
+     "at": "2026-12-31T16:00:00+01:00",
+     "ts": 1798729200
+    },
+    {
+     "id": "foot-quiz-0013",
+     "kind": "goals",
+     "title": "Qui a marqué le plus en Coupe du monde ?",
+     "creator": "",
+     "caption": "Who scored more at the World Cup? ⚽ The last one is evil 😈 #football #soccer #footballquiz #quiz #challenge #ballknowledge #trivia",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0013.mp4",
+     "sha256": "e5c23dc0a4d37c63bdeb61392d28224bbb46fd085db8ac94d99657950b6d7260",
+     "bytes": 19614209,
+     "duration": 36,
+     "made": "2026-12-29T10:03:19+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0013.jpg",
+     "state": "hand",
+     "at": "2026-12-31T22:00:00+01:00",
+     "ts": 1798750800
     }
    ],
    "id": "foot",
@@ -478,6 +478,6 @@
   "given": true,
   "asked": true
  },
- "updated": "2026-12-30T12:49:27+00:00",
+ "updated": "2026-12-30T22:46:13+00:00",
  "client_id": "5af3ed85-92ed-42a7-af4a-d0d4b0d4679a"
 }
