@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T21:28:45+00:00",
+ "updated": "2026-12-31T21:28:55+00:00",
  "slots": {
   "2026-12-29T13:00:00+01:00": {
    "state": "posted",
@@ -155,10 +155,10 @@
   },
   "2027-01-03T13:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-31T15:35:57+00:00",
+   "updated": "2026-12-31T21:28:55+00:00",
    "title": "World Eater RAGE",
    "creator": "gilgy",
-   "detail": "prêt : partira tout seul"
+   "detail": "programmé : part tout seul"
   },
   "2027-01-03T16:00:00+01:00": {
    "state": "pending",
