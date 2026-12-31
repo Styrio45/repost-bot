@@ -5,38 +5,6 @@
    "linked": false,
    "items": [
     {
-     "id": "anime-quiz-0006",
-     "kind": "rank",
-     "title": "Remets-les dans l'ordre",
-     "creator": "",
-     "caption": "Can you put these 5 in the right order? 🔥 Send it to a friend who thinks they know everything #anime #manga #animequiz #quiz #challenge #trivia #animefan",
-     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0006.mp4",
-     "sha256": "1e159282e845b6ba1abfb9669be0401c93110d158cbf65a91049c3ea7362f92c",
-     "bytes": 9974678,
-     "duration": 28,
-     "made": "2026-12-25T00:20:24+00:00",
-     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0006.jpg",
-     "state": "hand",
-     "at": "2026-12-29T16:00:00+01:00",
-     "ts": 1798556400
-    },
-    {
-     "id": "anime-quiz-0007",
-     "kind": "under",
-     "title": "Suis-le des yeux : où est-il ?",
-     "creator": "",
-     "caption": "Follow it with your eyes. Where is it now? 🔥 Send it to a friend with good eyes #anime #manga #animequiz #quiz #braintest #trivia #otaku",
-     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0007.mp4",
-     "sha256": "804ae008a1ed33618e24df2a7cc14e6da03d4e6c3d69a7789140a569e2e6b8da",
-     "bytes": 10921868,
-     "duration": 33,
-     "made": "2026-12-27T18:52:06+00:00",
-     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0007.jpg",
-     "state": "hand",
-     "at": "2026-12-29T22:00:00+01:00",
-     "ts": 1798578000
-    },
-    {
      "id": "anime-quiz-0008",
      "kind": "gone",
      "title": "Qui a disparu ?",
@@ -147,6 +115,38 @@
      "state": "hand",
      "at": "2027-01-01T13:00:00+01:00",
      "ts": 1798804800
+    },
+    {
+     "id": "anime-quiz-0015",
+     "kind": "ask",
+     "title": "Culture animé",
+     "creator": "",
+     "caption": "4 anime questions, 4 levels 🔥 No Google 👀 #anime #manga #animequiz #quiz #challenge #animefan #otaku",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0015.mp4",
+     "sha256": "8f00189646f097b54941c91fd787da159293a33871fad6f3bbb74366b8faf776",
+     "bytes": 29058698,
+     "duration": 34,
+     "made": "2026-12-30T09:53:20+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0015.jpg",
+     "state": "hand",
+     "at": "2027-01-01T16:00:00+01:00",
+     "ts": 1798815600
+    },
+    {
+     "id": "anime-quiz-0016",
+     "kind": "emoji",
+     "title": "Devine le héros avec 3 emojis",
+     "creator": "",
+     "caption": "Guess the anime hero with 3 emojis 🔥 How many did you get? #anime #manga #animequiz #quiz #guesstheanime #otaku #animetrivia",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0016.mp4",
+     "sha256": "ffce60ac0d945d7d0067b798d65d41e517d6d75833861edee471b4ffeb5cd039",
+     "bytes": 13842352,
+     "duration": 30,
+     "made": "2026-12-30T09:54:24+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0016.jpg",
+     "state": "hand",
+     "at": "2027-01-01T22:00:00+01:00",
+     "ts": 1798837200
     }
    ],
    "id": "anime",
@@ -239,38 +239,6 @@
    "name": "foot2rue2026",
    "linked": false,
    "items": [
-    {
-     "id": "foot-quiz-0006",
-     "kind": "top",
-     "title": "Trouve les 5 premiers",
-     "creator": "",
-     "caption": "Can you name all 5 before they appear? ⚽ Comment your score! #football #soccer #footballquiz #quiz #challenge #ballknowledge #footballtrivia",
-     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0006.mp4",
-     "sha256": "8bd7e1978933f1ae3a35658c35eb1d4537c939adbf0ad6d33240318735e21f8c",
-     "bytes": 9222509,
-     "duration": 28,
-     "made": "2026-12-25T00:25:10+00:00",
-     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0006.jpg",
-     "state": "hand",
-     "at": "2026-12-29T16:00:00+01:00",
-     "ts": 1798556400
-    },
-    {
-     "id": "foot-quiz-0007",
-     "kind": "under",
-     "title": "Suis-le des yeux : où est-il ?",
-     "creator": "",
-     "caption": "Follow it with your eyes. Where is it now? ⚽ Comment your score! #football #soccer #footballquiz #quiz #braintest #ballknowledge #trivia",
-     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0007.mp4",
-     "sha256": "11ba190b6fadfab7ab205d364b2471ff1b9132d68129c9727651c17650baf0cb",
-     "bytes": 16647499,
-     "duration": 33,
-     "made": "2026-12-27T18:55:09+00:00",
-     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0007.jpg",
-     "state": "hand",
-     "at": "2026-12-29T22:00:00+01:00",
-     "ts": 1798578000
-    },
     {
      "id": "foot-quiz-0008",
      "kind": "odd",
@@ -382,6 +350,38 @@
      "state": "hand",
      "at": "2027-01-01T13:00:00+01:00",
      "ts": 1798804800
+    },
+    {
+     "id": "foot-quiz-0015",
+     "kind": "titles",
+     "title": "Quel club a le plus de titres ?",
+     "creator": "",
+     "caption": "Which club was champion more often? ⚽ The last one is evil 😈 #football #soccer #footballquiz #quiz #challenge #trivia #ballknowledge",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0015.mp4",
+     "sha256": "eef9c34bdadbbddcd88474d87f1ac7d1a414ddc3f05959d9e122341a4734f224",
+     "bytes": 20125860,
+     "duration": 36,
+     "made": "2026-12-30T09:55:33+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0015.jpg",
+     "state": "hand",
+     "at": "2027-01-01T16:00:00+01:00",
+     "ts": 1798815600
+    },
+    {
+     "id": "foot-quiz-0016",
+     "kind": "record",
+     "title": "Le meilleur buteur de l'histoire",
+     "creator": "",
+     "caption": "Who is the best scorer ever? ⚽ Comment your score! #football #soccer #footballquiz #quiz #challenge #ballknowledge #trivia",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0016.mp4",
+     "sha256": "fe8f49f9c3e3829f109a937bd5e1c11b1aee18d16be3239d271b33af8edf260e",
+     "bytes": 13417813,
+     "duration": 34,
+     "made": "2026-12-30T09:56:25+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0016.jpg",
+     "state": "hand",
+     "at": "2027-01-01T22:00:00+01:00",
+     "ts": 1798837200
     }
    ],
    "id": "foot",
@@ -478,6 +478,6 @@
   "given": true,
   "asked": true
  },
- "updated": "2026-12-31T13:05:03+00:00",
+ "updated": "2026-12-31T22:39:30+00:00",
  "client_id": "5af3ed85-92ed-42a7-af4a-d0d4b0d4679a"
 }
