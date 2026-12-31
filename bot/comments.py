@@ -8,13 +8,15 @@ Buffer, which publishes the videos, also gives their comments, even those that T
   A wish ("more Necrons please"): clips about them go first for two weeks.
   A creator whose videos please gets a few points when the bot chooses; the others lose some.
 
-This repository is public: never write the words of a comment, nor the name of who wrote it. The names that
-are left out are kept as a print (variety.hidden).
+This repository is public: never write the words of a comment, nor the name of who wrote it, where anybody can
+read them. The names that are left out are kept as a print (variety.hidden). The comments themselves, for you to
+read in the app, are closed one by one: only your code opens them (bot/vault.py).
 
 data/comments.json: "org", "channel" (Buffer's numbers), "left" (its requests), "read" (last reading),
 "seen" {comment: [day, kind]} of these days, "videos" {video: {kind: how many}}, "asked" {video: "on" which
 day, "sure", "out": its creator is left out, "told" how many times and in which "slot", "done"}, "wishes" [[day, subject]], "out" {print: day}, "taste" {creator: points}.
-docs/data/comments.json: what the app shows.
+docs/data/comments.json: the numbers that the app shows. docs/data/words.json: the last comments, closed: "for"
+(whose code), "boxes" [{"id", "at", "box"}].
 """
 import json
 import re
@@ -22,14 +24,15 @@ from collections import Counter
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from . import sayings, status, variety
+from . import sayings, status, variety, vault
 from .posters import buffer
 from .state import COMMENTS as FILE, ROOT
 
-APP = ROOT / "docs" / "data" / "comments.json"
+APP, WORDS = (ROOT / "docs" / "data" / f"{name}.json" for name in ("comments", "words"))
 RULES = 1               # +1 when the rules change: every comment is read and sorted again
 AGAIN = 3               # days read again each time: a comment can reach Buffer late
 KEPT = 10               # days a comment stays in "seen"
+LAST = 500              # comments you can read in the app
 SILENT = 6              # hours without asking, after Buffer refused to give the comments
 PUBLISHING = 22         # requests a day kept for publishing: Buffer's free plan gives 1,000 in 30 days
 MISSED = 2              # readings of your profile in a row without the video: you have deleted it
@@ -62,14 +65,27 @@ def save(c: dict) -> None:
     FILE.write_text(json.dumps(c, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def closed() -> dict | None:
+    """{comment: its box}. None: no file yet, or a damaged one, or one for another code. Then Buffer gives them all again."""
+    try:
+        w = json.loads(WORDS.read_text(encoding="utf-8"))
+        return {b["id"]: b for b in w["boxes"] if b["at"] and b["box"]} if w["for"] == vault.READER else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def _fresh(c: dict) -> datetime | None:
+    """The comments written before that day are counted. None: none of them, they are all sorted again."""
+    if c.get("rules") == RULES and c.get("read"):
+        return datetime.fromisoformat(c["read"]) - timedelta(days=AGAIN)
+
+
 def since(now: datetime) -> datetime | None:
     """The day from which to ask Buffer for comments, None: not now, it has just refused."""
     c = known()
     if c.get("silent") and now - datetime.fromisoformat(c["silent"]) < timedelta(hours=SILENT):
         return None
-    if c.get("rules") == RULES and c.get("read"):
-        return datetime.fromisoformat(c["read"]) - timedelta(days=AGAIN)
-    return now - timedelta(days=360)                        # (it keeps a year)
+    return closed() is not None and _fresh(c) or now - timedelta(days=360)      # (it keeps a year)
 
 
 def ask(now: datetime) -> list[dict] | None:
@@ -96,7 +112,7 @@ def _makers(post: dict) -> set:
 
 
 def take(cfg: dict, hist: dict, new: list[dict] | None, now: datetime, link: dict | None = None) -> None:
-    """Counts the comments that were not known yet, and notes what they ask. link: what autopilot.connect found."""
+    """Counts the comments that were not known yet, notes what they ask, and keeps them for you. link: what autopilot.connect found."""
     asked_buffer, c = since(now), load()
     if link:
         c.update(org=link["org"], channel=link["channel"])
@@ -106,20 +122,28 @@ def take(cfg: dict, hist: dict, new: list[dict] | None, now: datetime, link: dic
         c["left"] = {"n": buffer.LEFT["n"], "until": (now + timedelta(seconds=buffer.LEFT["seconds"])).isoformat(timespec="seconds")}
     if new is None:
         return save(c) if c != load() else None
-    if c.get("rules") != RULES:                             # all of them again
-        c = {k: v for k, v in c.items() if k in ("org", "channel", "left", "asked", "out")} | {"rules": RULES}
+    boxes, fresh = closed() or {}, _fresh(c)
+    if not fresh:                                           # all of them again
+        boxes, c = {}, {k: v for k, v in c.items() if k in ("org", "channel", "left", "asked", "out")} | {"rules": RULES}
     c.pop("silent", None)
     seen, videos, asked = c.setdefault("seen", {}), c.setdefault("videos", {}), c.setdefault("asked", {})
     posts, today, said = {str((p.get("results") or {}).get("tiktok")): p for p in hist["posted"]}, now.date().isoformat(), Counter()
     for x in sorted(new, key=lambda x: str(x.get("publishedAt"))):
         video = re.search(r"/(?:video|photo)/(\d+)", x.get("publicUrl") or "")
-        if x["id"] in seen or x.get("isOwnEngagement") or not video:
+        if x["id"] in seen and x["id"] in boxes or x.get("isOwnEngagement") or not video:
             continue
-        video, text, by = video.group(1), sayings.plain(x.get("text")), variety.creator((x.get("author") or {}).get("username"))
+        name, at = str((x.get("author") or {}).get("username") or ""), str(x.get("publishedAt") or now.isoformat())
+        video, text, by = video.group(1), sayings.plain(x.get("text")), variety.creator(name)
         post = posts.get(video) or {}
         makers = _makers(post)
         k = sayings.kind(text, mine=by in makers, reply=bool(x.get("parentId")))
-        day = str(x.get("publishedAt") or today)[:10]
+        if x["id"] not in boxes:
+            boxes[x["id"]] = {"id": x["id"], "at": at, "box": vault.close({
+                "video": video, "title": post.get("title") or "", "by": name, "maker": by in makers, "kind": k,
+                "reply": bool(x.get("parentId")), "text": str(x.get("text") or "")[:1000]})}
+        if x["id"] in seen or fresh and at[:19] < fresh.isoformat()[:19]:       # (counted before)
+            continue
+        day = at[:10]
         seen[x["id"]] = [day, k]
         videos.setdefault(video, {}).setdefault(k, 0)
         videos[video][k] += 1
@@ -137,6 +161,8 @@ def take(cfg: dict, hist: dict, new: list[dict] | None, now: datetime, link: dic
              wishes=[w for w in c.get("wishes", []) if w[0] >= wished], taste=taste(videos, posts))
     print("comments: " + (", ".join(f"{n} {k}" for k, n in said.most_common()) or "nothing new"))
     save(c)
+    if boxes != closed():
+        WORDS.write_text(json.dumps({"for": vault.READER, "boxes": sorted(boxes.values(), key=lambda b: b["at"])[-LAST:]}, indent=1) + "\n", encoding="utf-8")
     cfg["left_out"] = set(c.get("out", {}))
 
 

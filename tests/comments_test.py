@@ -3,11 +3,12 @@ usage: comments_test.py words|asks|counts|trouble (in a copy of the repo with th
 import json, os, random, sys, types
 sys.path.insert(0, os.getcwd()); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.update(IG_USER_ID="1", IG_ACCESS_TOKEN="EAGx")
-from bot import aside, comments, manual, sayings, variety, main, state
+from bot import aside, comments, manual, sayings, variety, vault, main, state
 T = types.ModuleType("auto_test"); T.__file__ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "auto_test.py")
 exec(compile(open(T.__file__).read().split('{"cases": cases')[0], T.__file__, "exec"), T.__dict__)      # its fake world, without its own tests
 Clock, World, check, cfg, timedelta, pq, appdata, buffer, ok = (getattr(T, n) for n in "Clock World check cfg timedelta pq appdata buffer ok".split())
 comments.datetime = aside.datetime = Clock
+CODE = "TEST-C0DE-F0RM-EXAM"; vault.READER = vault.reader(CODE)
 manual.learn = lambda *a, **k: None                       # (it would look at your old videos: voice_test.py does that)
 SAY = {
 "ask": """please delete this video|Please take this down, this is my edit|can you remove my video please|this is my animation, take it down|you stole my video|hey this is my edit, you didn't ask for permission
@@ -56,7 +57,7 @@ def say(w, video, text, who="viewer", minutes=0, own=False, parent=None):
 def begin():
     """22/12, 13:45: 9 clips in Buffer; an hour later the first one is online. A second one by the same creator waits
     in Buffer, a third in the queue, two in your list."""
-    for f in (comments.FILE, comments.APP):
+    for f in (comments.FILE, comments.APP, comments.WORDS):
         f.unlink(missing_ok=True)
     cfg["left_out"] = set(); buffer.LEFT.clear()
     w, hist = T.start(); appdata.read_profile = lambda cfg=None: (p := w.profile()) and p | {"videos": p["videos"][::-1]}        # newest first, like TikTok
@@ -78,6 +79,7 @@ def queue(q): return q["items"] + q["auto"]
 def waiting(q, maker): return [i for i in queue(q) if i["state"] == "ready" and i["creator"] == maker]
 def alerts(w): return [x for x in w.log if len(x) > 3 and x[3] == "Vidéo à supprimer"]
 def app(): return json.loads(comments.APP.read_text())
+def mine(code=CODE): return [vault.look(b["box"], code) | {"at": b["at"]} for b in json.loads(comments.WORDS.read_text())["boxes"]]        # what your app shows
 
 
 def asks():
@@ -92,8 +94,9 @@ def asks():
     check("their clips leave Buffer, the queue and your list; 21 clips again", not waiting(q, maker) and set(w.deleted) == texts and sum(i["state"] == "ready" for i in queue(q)) == 21 and [c.get("gone") for c in aside.load()["clips"]] == ["creator left out"] * 2 + [None], (w.deleted, code))
     check("your phone is told once, with what to do", len(alerts(w)) == 1 and "TikTok" in alerts(w)[0][4] and alerts(w)[0][1].endswith("00:01"), alerts(w))
     check("never again: nothing of them can be chosen", variety.unwanted(state.load_config(), {"url": f"https://www.tiktok.com/@{maker}/video/5", "title": "x"}) and variety.unwanted(cfg, {"uploader": "other", "caption": f"voice by @{maker}"}))
-    said = comments.FILE.read_text() + comments.APP.read_text()
-    check("nothing of what was said is written, nor by whom", "take it down" not in said and maker not in said.replace(json.dumps(app()["todo"][0]["title"]), ""), said[:300])
+    said = comments.FILE.read_text() + comments.APP.read_text() + comments.WORDS.read_text()
+    check("nobody can read what was said, nor by whom", "take it down" not in said and maker.lower() not in said.lower().replace(json.dumps(app()["todo"][0]["title"]).lower(), ""), said[:300])
+    m = mine(); check("...but you can, with your code", len(m) == 1 and (m[0]["by"], m[0]["text"], m[0]["video"], m[0]["kind"], m[0]["maker"], m[0]["reply"]) == (maker.upper(), "Hey, I made this. Please take it down 🙏", video, "ask", True, False) and m[0]["title"] == a[0]["title"], m)
     day0 = Clock.T
     for h in range(3, 24 * 9, 3):
         T.run(w, hist, (day0 + timedelta(hours=h) - Clock.T).total_seconds() / 60, prepare=h % 6 == 0)
@@ -152,17 +155,23 @@ def counts():
         say(w, video if n % 2 else other, ("🔥🔥", "what song is this?", "", "More Necrons please", "cringe")[n % 5], f"v{n}", minutes=n)
     say(w, video, "thanks everyone!", "me", own=True)
     q, _ = T.run(w, hist, 5); a = app()
+    m = mine(); check("...all there for you to read, the oldest first, each one once", len(m) == 130 and len({x["by"] for x in m}) == 130 and m == sorted(m, key=lambda x: x["at"]) and "me" not in {x["by"] for x in m}, len(m)); boxes = comments.WORDS.read_text()
     check("130 comments, two pages: all counted, yours left aside", a["total"] == 130 and a["kinds"] == {"wish": 26, "question": 26, "bad": 26, "nice": 26, "sticker": 26}, a["kinds"])
     check("for each video", sum(a["videos"][video].values()) == sum(a["videos"][other].values()) == 65, a["videos"])
     q, _ = T.run(w, hist, 120); q, _ = T.run(w, hist, 60 * 24, prepare=False)
-    check("read again: nothing counted twice", app()["total"] == 130 and app()["week"] == 130, app()["total"])
+    check("read again: nothing counted twice, nothing closed again", app()["total"] == 130 and app()["week"] == 130 and comments.WORDS.read_text() == boxes, app()["total"])
     for _ in range(12): T.run(w, hist, 60 * 24, prepare=False)
     c = comments.load(); check("two weeks later: the totals stay, the details go", app()["total"] == 130 and app()["week"] == 0 and not c["seen"] and app()["wishes"] == {"necron": 26}, (app()["total"], len(c["seen"]), app()["wishes"]))
-    say(w, video, "wow", "late"); T.run(w, hist, 60, prepare=False); check("a new one is added", app()["total"] == 131)
+    say(w, video, "wow", "late"); T.run(w, hist, 60, prepare=False); check("a new one is added, the others stay as they are", app()["total"] == 131 and mine()[-1]["by"] == "late" and json.loads(comments.WORDS.read_text())["boxes"][:-1] == json.loads(boxes)["boxes"])
     for _ in range(3): T.run(w, hist, 60 * 24, prepare=False)
     check("a wish counts for two weeks", app()["wishes"] == {}, app()["wishes"])
     comments.RULES += 1; T.run(w, hist, 60, prepare=False)
-    check("better rules: every comment sorted again, nothing lost", app()["total"] == 131 and comments.load()["rules"] == comments.RULES, app()["total"]); comments.RULES -= 1
+    check("better rules: every comment sorted again, nothing lost", app()["total"] == 131 and comments.load()["rules"] == comments.RULES and len(mine()) == 131, app()["total"])
+    first, before = vault.READER, comments.load(); vault.READER = vault.reader("AN0T-HER0-NE00-0000"); T.run(w, hist, 60, prepare=False); same = lambda: all(comments.load()[k] == before[k] for k in ("videos", "seen", "taste"))
+    check("a new code: all of them closed again for it, nothing counted twice", len(mine("AN0T-HER0-NE00-0000")) == 131 and same(), app()["total"])
+    vault.READER = first; comments.WORDS.write_text('{"for": "' + first + '", "boxes": [{"id"'); T.run(w, hist, 60, prepare=False); check("a damaged file: written again", len(mine()) == 131 and same())
+    comments.LAST = 50; say(w, video, "x" * 5000, "last"); T.run(w, hist, 60, prepare=False); m, boxes = mine(), comments.WORDS.read_text(); T.run(w, hist, 60, prepare=False)
+    check("very many comments: the last ones, all of them counted", len(m) == 50 and (m[-1]["by"], len(m[-1]["text"])) == ("last", 1000) and app()["total"] == 132 and comments.WORDS.read_text() == boxes, len(m)); comments.LAST = 500; comments.RULES -= 1
 
     w, hist, q, maker, video = begin()
     score = lambda: main.preference_score(cfg, {"title": "x", "description": "", "uploader": maker, "views": 1000}, random.Random(1)); base = score()

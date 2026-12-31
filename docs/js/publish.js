@@ -11,7 +11,7 @@ import { openClip } from "./sheet.js";
 import { statusPill, legendItems, whenText, countdownText, titleOf, clipMeta, thumbnail, captionEditor, clipActions, fileState, stepsBar, inApp } from "./ui.js";
 import * as notify from "./notify.js";
 import { createSteps, tiktokSteps, outLink, BUFFER, SECRETS } from "./steps.js";
-import { toRemove, HOW } from "./comments.js";
+import { toRemove, whoAsks, HOW } from "./comments.js";
 import { growthLine } from "./growth.js";
 
 const DEFAULT_TIMES = ["13:00", "16:00", "20:00", "22:00"];
@@ -121,8 +121,10 @@ export function createPublish() {
         ...(/clé/.test(stopped) ? [outLink("1. Nouvelle clé", BUFFER + "api"), outLink("2. La coller", SECRETS + "BUFFER_API_KEY")]
           : [outLink("Ouvrir Buffer", BUFFER + "channels")]));
     const asked = toRemove();                              // (bot/comments.py, with the same words as on your phone)
-    for (const v of asked.slice(0, 2))
-      banner("remove " + v.id, "red", "trash", `On te demande de supprimer « ${titleOf(v)} ». ${HOW}`, outLink("Ouvrir la vidéo", v.link, "primary"));
+    for (const v of asked.slice(0, 2)) {
+      const who = whoAsks(v)[0];
+      banner(`remove ${v.id} ${who?.id}`, "red", "trash", `On te demande de supprimer « ${titleOf(v)} ». ${who ? `${who.name} : « ${who.short} ». ` : ""}${HOW}`, outLink("Ouvrir la vidéo", v.link, "primary"));
+    }
     if (asked.length > 2) banner("remove more " + asked.length, "red", "trash", `Et ${plural(asked.length - 2, "autre vidéo", "autres vidéos")} : onglet Avis.`);
     const alert = (data.live?.slots || []).find(e => isBotAlert(e) && e.title !== "Vidéo à supprimer" && paris(e.at).key === paris(now).key);
     if (alert && !(stopped && /^Publication automatique/.test(alert.title)))

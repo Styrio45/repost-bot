@@ -42,7 +42,8 @@ Le bot prépare tout à l'avance sur GitHub, Buffer publie. Aucun ordinateur à 
    les créateurs qui plaisent et les sujets réclamés passent plus souvent. Si un créateur demande de retirer sa
    vidéo, il n'est plus jamais reposté, ses autres clips sortent de la file et de ta liste, et ton téléphone te
    prévient : TikTok ne laisse aucun programme supprimer une vidéo en ligne, ce geste reste pour toi.
-   Ce dépôt est public : aucun mot d'un commentaire, ni le nom de son auteur, n'y est écrit.
+   Ce dépôt est public : les pseudos et les messages y sont fermés à clé, un par un (`docs/data/words.json`,
+   `bot/vault.py`). Ton code, à coller une fois dans l'onglet « Avis », les ouvre sur ton appareil et nulle part ailleurs.
 
 ## Snapchat
 
