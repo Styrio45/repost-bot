@@ -93,8 +93,9 @@ youtube:
 # Where clips come from. Newest videos are checked first.
 sources:
   youtube:
-    # Searches, or pages (https://www.youtube.com/@channel/shorts). They are read once a day, with the pages of the
-    # creators who have already given several good videos; what fits goes to your computer (youtube, below).
+    # Searches, or pages (https://www.youtube.com/@channel/videos). They are read once a day, with the pages of the
+    # creators who have already given several good videos; what fits goes to your computer (youtube, above).
+    # "sp=EgYIBBABGAE%3D" at the end of a page: the videos of the month, shorter than 4 minutes.
     # Scenes of the novels, read or played by fans
     - "ytsearch25:warhammer 40k book excerpt voice over #shorts"
     - "ytsearch25:warhammer 40k novel dramatic reading"
@@ -106,20 +107,20 @@ sources:
     - "ytsearch20:night lords novel excerpt voice over"
     - "ytsearch20:angron lorgar betrayer dramatic reading"
     - "ytsearch20:fulgrim emperors children book excerpt voice over"
-    - "ytsearchdate20:warhammer 40k book voice over"
+    - "https://www.youtube.com/results?search_query=warhammer+40k+voice+acting&sp=EgYIBBABGAE%3D"
     # Stories told by a voice
     - "ytsearch25:warhammer 40k lore #shorts"
     - "ytsearch15:warhammer 40k story narration #shorts"
     - "ytsearch15:warhammer 40k explained in 60 seconds"
-    - "ytsearchdate15:warhammer 40k lore #shorts"
+    - "https://www.youtube.com/results?search_query=warhammer+40k+lore&sp=EgYIBBABGAE%3D"
     # Animations
     - "ytsearch25:warhammer 40k animation #shorts"
     - "ytsearch20:warhammer 40k animatic"
     - "ytsearch20:warhammer 40k fan animation"
-    - "ytsearchdate15:warhammer 40k animation #shorts"
+    - "https://www.youtube.com/results?search_query=warhammer+40k+animation&sp=EgYIBBABGAE%3D"
     # Edits: the newest, and the topics that do best for you
     - "ytsearch25:warhammer 40k edit #shorts"
-    - "ytsearchdate15:warhammer 40k edit #shorts"
+    - "https://www.youtube.com/results?search_query=warhammer+40k+edit&sp=EgYIBBABGAE%3D"
     - "ytsearch15:primarch edit warhammer #shorts"
     - "ytsearch15:horus heresy edit #shorts"
     - "ytsearch15:world eaters angron edit #shorts"

@@ -67,10 +67,24 @@ def reserve():
     check("YouTube is searched from GitHub; what fits is asked for, the rest is refused before any download", st == {"1": "wanted", "2": "rejected", "3": "rejected", "4": "wanted", "5": "rejected", "6": "wanted", "7": "rejected"} and "durée" in got["youtube:" + vid(2)]["why"], {k: (i["status"], i["why"]) for k, i in got.items()})
     check("...with the searches of the settings", asked[0] == cfg["sources"]["youtube"]); check("a video that is only wanted is never tried", TRY(hist) == [] and len(asked) == 1, (TRY(hist), len(asked)))
     p = pool.load(); p["searched"] = "2020-01-01T00:00:00+00:00"; pool.save(p); pool.refresh(cfg, hist); check("once a day, not at each search of TikTok", asked[-1] == [], asked[-1])
-    p = pool.load(); p["youtube"] = "2020-01-01T00:00:00+00:00"; pool.save(p); pool.refresh(cfg, hist); check("the day after: also the pages of those who gave several good videos", set(asked[-1]) - set(cfg["sources"]["youtube"]) == {"https://www.youtube.com/@maker/shorts", "https://www.youtube.com/@maker/videos"}, asked[-1][-3:])
+    p = pool.load(); p["youtube"] = "2020-01-01T00:00:00+00:00"; pool.save(p); pool.refresh(cfg, hist); check("the day after: also the pages of those who gave several good videos", set(asked[-1]) - set(cfg["sources"]["youtube"]) == {"https://www.youtube.com/@maker/videos"}, asked[-1][-3:])
+    found[2]["duration"] = 60; p = pool.load(); p["youtube"] = "2020-01-01T00:00:00+00:00"; pool.save(p); got = pool.refresh(cfg, hist)["items"]; check("a video whose length was not known: found again with it, it is asked for", got["youtube:" + vid(3)]["status"] == "wanted" and got["youtube:" + vid(1)]["duration"] == 90, got["youtube:" + vid(3)])
+    check("the pages of the month are in the settings, no search that YouTube has given up", sum("&sp=" in s for s in cfg["sources"]["youtube"]) == 4 and not any("ytsearchdate" in s for s in cfg["sources"]["youtube"]))
     yt.FILES["youtube:" + vid(1)] = {"url": "x"}; pool.refresh(cfg, hist, search=False); got = pool.load()["items"]; check("its file is there: it can be tried, the others still wait", [k[-1] for k, i in got.items() if i["status"] in ("waiting", "later")] == ["1"] and TRY(hist) == ["1"], ({k: i["status"] for k, i in got.items()}, TRY(hist)))
     crowd = [tube(n, f"r{n}") for n in range(100, 400)]; pool.save({"items": {i["key"]: i for i in crowd}, "updated": pool.now_iso()}); yt.FILES.clear(); yt.FILES.update({c["key"]: {} for c in crowd[:5]}); got = collections.Counter(i["status"] for i in pool.refresh(cfg, hist, search=False)["items"].values())
     check("the reserve stays small, and keeps all that your computer has given", got["wanted"] == 150 and got["waiting"] + got["later"] == 5, got); sources.list_candidates, sources.learn_creators = old; yt.FILES.clear(); del os.environ["GITHUB_ACTIONS"]
+
+def heard():
+    """A video of the computer is listened to: whose voice reads the novel?"""
+    old = main.footage, main.language, sources.download, F.download, main.WORK; F.download, sources.download = None, lambda x, w: dict(x, path=x["key"]); os.environ["GITHUB_ACTIONS"] = "true"
+    main.footage = types.SimpleNamespace(ready=lambda: None, check=lambda g, path, clip=None: clip.update(joke=0.05) or "", Unavailable=old[0].Unavailable); main.language = types.SimpleNamespace(check=lambda g, clip, path=None: clip.update(speech=40, scene=0.9) if path else None)
+    new = [tube(1, "unknown", "Lorgar before Armatura"), tube(2, "reader", "Lorgar before Armatura", description="Voice acting by me #warhammer40k"), tube(3, "voicesof40k", "Angron before Armatura"), tube(4, "unknown", "Lorgar before Armatura") | {"key": "tiktok:71", "platform": "tiktok"}]
+    F.LENGTH.update({i["key"]: 40 for i in new}); yt.FILES.update({i["key"]: {} for i in new}); got = {}
+    for i in new:
+        pool.save({"items": {i["key"]: dict(i)}, "updated": pool.now_iso()}); hist = {"posted": [], "rejected": {}}; out = main.pick_clips(cfg, hist, 1, day="2027-01-10", cands=[dict(i)], in_order=True); got[i["key"]] = (bool(out), hist["rejected"].get(i["key"], ""))
+    check("a novel read aloud, and nothing says by whom: maybe the official audiobook, refused for good", not got["youtube:" + vid(1)][0] and "by whom" in got["youtube:" + vid(1)][1], got)
+    check("...a fan who says it is their voice, or a known one: it goes", got["youtube:" + vid(2)] == got["youtube:" + vid(3)] == (True, ""), got); check("...on TikTok nothing changes", got["tiktok:71"] == (True, ""), got)
+    main.footage, main.language, sources.download, F.download, main.WORK = old; yt.FILES.clear(); del os.environ["GITHUB_ACTIONS"]
 
 def ask():
     """Which videos the computer is asked for."""
@@ -111,6 +125,6 @@ def life():
     yt.FILES.clear()
 
 if __name__ == "__main__":
-    for f in (box, reserve, ask, life):
+    for f in (box, reserve, heard, ask, life):
         if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]: f()
     print("%d passed, %d failed" % tuple(T.ok)); sys.exit(bool(T.ok[1]))

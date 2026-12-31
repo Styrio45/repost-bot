@@ -104,10 +104,11 @@ def enough(cfg: dict, day: str, posts: list[dict]) -> bool:
 
 
 def channels(items: dict) -> list[str]:
-    """The pages of the creators who have already given several videos that fit: their other videos are worth a look."""
+    """The pages of the creators who have already given several videos that fit: their other videos are worth a look.
+    (Not their page of Shorts: it says neither how long they are nor how much they were seen.)"""
     n = Counter(i["uploader_handle"] for i in items.values() if is_one(i) and i.get("status") in ("wanted", "waiting", "later", "posted")
                 and str(i.get("uploader_handle")).startswith("@"))
-    return [f"https://www.youtube.com/{who}/{tab}" for who, k in n.most_common(12) if k >= 2 for tab in ("shorts", "videos")]
+    return [f"https://www.youtube.com/{who}/videos" for who, k in n.most_common(12) if k >= 2]
 
 
 def note(cfg: dict, hist: dict) -> None:

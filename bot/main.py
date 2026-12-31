@@ -265,6 +265,10 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
             continue
         c["kind"] = clip["kind"] = c.get("kind") or variety.watched(cfg, clip, info["duration"])
         pool.learn(c["key"], clip["kind"], clip.get("joke", 0))     # (known without a download the next time)
+        if tube.is_one(c) and clip["kind"] == "voice-over" and not variety.voice(cfg, clip):
+            log(f"SKIP {c['key']}: a novel read aloud, and nothing says by whom")
+            hist["rejected"][c["key"]] = "a novel read aloud, and nothing says by whom (the official audiobook?)"
+            continue
         why = variety.check(cfg, clip, previous, picked + posted_today, day=day)
         if why or only and not only(clip):
             log(f"later {c['key']}: {why or 'another style: ' + clip['kind']}")

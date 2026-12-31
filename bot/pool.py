@@ -118,6 +118,7 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
                 new += 1
             elif c["key"] in items:                    # fresher view counts
                 items[c["key"]]["views"] = c.get("views") or items[c["key"]].get("views")
+                items[c["key"]]["duration"] = items[c["key"]].get("duration") or c.get("duration")
         print(f"[pool] {len(cands)} clips seen, {new} new in the reserve")
         p["searched"] = now_iso()
     for k in aside.keys():                              # your own list goes out by itself, before the reserve
