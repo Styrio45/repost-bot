@@ -9,6 +9,8 @@ def api(method, path, body=None, raw=False):
     r = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body is not None else None, headers={"Authorization": f"Bearer {KEY}", "Accept": "application/octet-stream" if raw else "application/vnd.github+json", "User-Agent": "lab"})
     with urllib.request.urlopen(r, timeout=60) as x: data = x.read()
     return data if raw else json.loads(data) if data else None
+for r in api("GET", "/releases?per_page=100"):
+    if r["draft"] and r["tag_name"] == "youtube-test": api("DELETE", f"/releases/{r['id']}"); print("a draft of an earlier test is gone")
 box = api("POST", "/releases", {"tag_name": "youtube-test", "name": "test", "draft": True})["id"]
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
@@ -52,7 +54,7 @@ try:
     check("the key is never shown nor kept readable", KEY not in out and not any(KEY.encode() in f.read_bytes() for f in LOCAL.rglob("*") if f.is_file() and f.stat().st_size < 1e6))
     check("two videos given, the third is not there", {"AAAAAAAAAA1.zip", "AAAAAAAAAA2.zip", "pc.json"} == set(have), list(have))
     one, two = (zipfile.ZipFile(io.BytesIO(api("GET", have[f"AAAAAAAAAA{n}.zip"]["url"], raw=True))) for n in (1, 2))
-    info = json.loads(one.read("info.json").decode("utf-8-sig")); check("pictures and sound apart, with what the page says", sorted(one.namelist()) == ["info.json", "sound.m4a", "video.mp4"] and info["id"] == "AAAAAAAAAA1" and "duration" in info, (one.namelist(), info))
+    info = json.loads(one.read("info.json").decode("utf-8-sig")); check("pictures and sound apart, with what the page says", sorted(one.namelist()) == ["info.json", "sound.m4a", "video.mp4"] and info["id"] == "AAAAAAAAAA1" and info["title"], (one.namelist(), info))
     check("a video in one piece", sorted(two.namelist()) == ["info.json", "video.mp4"], two.namelist())
     pc = json.loads(api("GET", have["pc.json"]["url"], raw=True).decode("utf-8-sig")); check("it says that it came", pc["given"] == 2 and pc["say"] == "ok" and pc["no"] == {} and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+00:00", pc["seen"]), pc)
     (ROOT / "lab" / "one.zip").write_bytes(api("GET", have["AAAAAAAAAA1.zip"]["url"], raw=True))
@@ -72,7 +74,7 @@ try:
     check("asked for once more, not again and again", 3 <= ASKED.count("AAAAAAAAAA3.mpd") <= 14, ASKED.count("AAAAAAAAAA3.mpd"))
     # no key: GitHub's own sign-in
     for p in loops(): subprocess.run(["taskkill", "/F", "/PID", p], capture_output=True)
-    (old / "local_secrets.env").unlink(); code, out = paste("powershell", 60); check("without a key: the sign-in of GitHub opens", "one-time code" in out and "connecte-toi une fois" in out, out[-600:])
+    (old / "local_secrets.env").unlink(); code, out = paste("powershell", 60); check("without a key: the sign-in of GitHub opens", "one-time code" in out.lower() and "connecte-toi une fois" in out, out[-600:])
     print(subprocess.run([r"C:\Program Files\Windows Defender\MpCmdRun.exe", "-Scan", "-ScanType", "3", "-File", str(LOCAL)], capture_output=True, text=True).stdout[-600:])
 finally:
     api("DELETE", f"/releases/{box}")

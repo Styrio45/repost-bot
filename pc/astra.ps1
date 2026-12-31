@@ -140,14 +140,14 @@ function Invoke-Pass {
         $s.updated = $today
     }
     $given = Get-Given $box
-    $todo = @($want.wanted | Where-Object { $_.id -match '^[\w-]{11}$' -and -not $given["$($_.id).zip"] -and -not $s.no[$_.id] })
+    $todo = @($want.wanted | Where-Object { $_.id -match '^[\w-]{11}$' -and $given["$($_.id).zip"].state -ne 'uploaded' -and -not $s.no[$_.id] })
     $note, $done = 'ok', 0
     if ($s.until -and [DateTime]::UtcNow -lt [DateTime]::Parse($s.until).ToUniversalTime()) { $todo, $note = @(), 'pause' }
     foreach ($v in $todo) {
         if ($done -ge $Most) { break }
         $got = Get-Video $v.id
         if ($got.zip) {
-            Give $box "$($v.id).zip" $got.zip 'application/zip' $null
+            Give $box "$($v.id).zip" $got.zip 'application/zip' $given["$($v.id).zip"]             # (an upload that was cut: again)
             $done++
             $s.given++
             $s.fails.Remove($v.id)
