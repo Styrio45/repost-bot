@@ -26,10 +26,12 @@ class H(http.server.BaseHTTPRequestHandler):
         if code == 302: s.send_header("Location", "/AAAAAAAAAA2.mp4")
         s.end_headers()
         if not head: s.wfile.write(data)
-srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8200), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
+class Quiet(http.server.ThreadingHTTPServer):
+    def handle_error(s, *a): pass
+srv = Quiet(("127.0.0.1", 8200), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
 def check(what, good, more=""):
     global failed; failed += not good; print("PASS" if good else "FAIL", what, "" if good else more, flush=True)
-env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_TOKEN", "GH_TOKEN")} | {"ASTRA_RAW": "http://127.0.0.1:8200", "ASTRA_WATCH": "http://127.0.0.1:8200/{0}.mpd"}
+env = {k: v for k, v in os.environ.items() if k.upper() not in ("GITHUB_TOKEN", "GH_TOKEN", "PSMODULEPATH")} | {"ASTRA_RAW": "http://127.0.0.1:8200", "ASTRA_WATCH": "http://127.0.0.1:8200/{0}.mpd"}
 def paste(shell, seconds=400, give=None):
     t = time.time()
     try: r = subprocess.run([shell, "-NoProfile", "-Command", "irm http://127.0.0.1:8200/pc/installer.ps1 | iex"], env=env, capture_output=True, timeout=seconds, input=give); out, code = r.stdout + r.stderr, r.returncode

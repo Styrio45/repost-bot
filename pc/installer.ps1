@@ -8,6 +8,7 @@
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
     $repo, $dir = 'Styrio45/repost-bot', "$env:LOCALAPPDATA\AstraPC"
     $ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
     $raw = if ($env:ASTRA_RAW) { $env:ASTRA_RAW } else { "https://raw.githubusercontent.com/$repo/main" }
@@ -18,6 +19,13 @@
         try { $web.DownloadString($url) } finally { $web.Dispose() }
     }
     function Get-File([string]$url, [string]$to) { Invoke-WebRequest $url -OutFile $to -UseBasicParsing }
+    function Get-Program([string]$url, [string]$name) {                            # one program out of a ZIP
+        Get-File $url "$dir\neuf.zip"
+        Remove-Item "$dir\neuf" -Recurse -Force -ErrorAction SilentlyContinue
+        [IO.Compression.ZipFile]::ExtractToDirectory("$dir\neuf.zip", "$dir\neuf")
+        Move-Item (Get-ChildItem "$dir\neuf" -Filter $name -Recurse | Select-Object -First 1).FullName "$dir\$name" -Force
+        Remove-Item "$dir\neuf", "$dir\neuf.zip" -Recurse -Force
+    }
     function Test-Key([string]$key, [string]$box) {                                # a draft: only somebody who may write in the repository sees it
         try { [string](Invoke-RestMethod "https://api.github.com/repos/$repo/releases/$box" -UserAgent AstraPC -Headers @{ Authorization = "Bearer $key" }).id -eq $box } catch { $false }
     }
@@ -36,12 +44,9 @@
         Write-Host '      Je ne trouve pas ta clé GitHub : connecte-toi une fois.' -ForegroundColor Yellow
         Write-Host '      Appuie sur Entrée : la page de GitHub s''ouvre. Colle le code (il est déjà copié), puis clique sur le bouton vert.' -ForegroundColor Yellow
         $name = (Invoke-RestMethod 'https://api.github.com/repos/cli/cli/releases/latest' -UserAgent AstraPC).assets | Where-Object { $_.name -like '*_windows_amd64.zip' } | Select-Object -First 1
-        Get-File $name.browser_download_url "$dir\gh.zip"
-        Expand-Archive "$dir\gh.zip" "$dir\gh" -Force
-        Remove-Item "$dir\gh.zip"
-        $gh = (Get-ChildItem "$dir\gh" -Filter gh.exe -Recurse | Select-Object -First 1).FullName
-        & $gh auth login --hostname github.com --git-protocol https --skip-ssh-key --web --clipboard | Out-Host
-        ([string](& $gh auth token)).Trim()
+        Get-Program $name.browser_download_url 'gh.exe'
+        & "$dir\gh.exe" auth login --hostname github.com --git-protocol https --skip-ssh-key --web --clipboard | Out-Host
+        ([string](& "$dir\gh.exe" auth token)).Trim()
     }
 
     Write-Host ''
@@ -52,9 +57,7 @@
         Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $_.CommandLine -match 'AstraPC\\astra\.ps1' } |
             ForEach-Object { Stop-Process -Id $_.ProcessId -Force }                 # (an earlier Astra: this one takes its place)
         Get-File 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe' "$dir\yt-dlp.exe"
-        Get-File 'https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip' "$dir\deno.zip"
-        Expand-Archive "$dir\deno.zip" $dir -Force
-        Remove-Item "$dir\deno.zip"
+        Get-Program 'https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip' 'deno.exe'
         $version = & "$dir\yt-dlp.exe" --version
         if ($LASTEXITCODE -ne 0 -or -not $version) { throw 'Windows ne laisse pas démarrer yt-dlp.' }
         [IO.File]::WriteAllText("$dir\astra.ps1", (Get-Text "$raw/pc/astra.ps1"), (New-Object Text.UTF8Encoding $true))
