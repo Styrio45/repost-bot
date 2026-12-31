@@ -32,11 +32,15 @@ srv = Quiet(("127.0.0.1", 8200), H); threading.Thread(target=srv.serve_forever, 
 def check(what, good, more=""):
     global failed; failed += not good; print("PASS" if good else "FAIL", what, "" if good else more, flush=True)
 env = {k: v for k, v in os.environ.items() if k.upper() not in ("GITHUB_TOKEN", "GH_TOKEN", "PSMODULEPATH")} | {"ASTRA_RAW": "http://127.0.0.1:8200", "ASTRA_WATCH": "http://127.0.0.1:8200/{0}.mpd"}
-def paste(shell, seconds=400, give=None):
-    t = time.time()
-    try: r = subprocess.run([shell, "-NoProfile", "-Command", "irm http://127.0.0.1:8200/pc/installer.ps1 | iex"], env=env, capture_output=True, timeout=seconds, input=give); out, code = r.stdout + r.stderr, r.returncode
-    except subprocess.TimeoutExpired as e: out, code = (e.stdout or b"") + (e.stderr or b""), "timeout"
-    out = out.decode("utf-8", "replace") if b"\xc3" in out else out.decode("cp437", "replace"); print(f"----- {shell}: {code}, {time.time() - t:.0f} s\n{out}\n-----", flush=True); return code, out
+def paste(shell, seconds=150, give=None):
+    """The output goes to a file: the program that stays in the background would keep a pipe open."""
+    t, log = time.time(), ROOT / "lab" / "window.txt"
+    with open(log, "wb") as f:
+        p = subprocess.Popen([shell, "-NoProfile", "-Command", "irm http://127.0.0.1:8200/pc/installer.ps1 | iex"], env=env, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.PIPE)
+        if give: p.stdin.write(give); p.stdin.flush()
+        try: code = p.wait(seconds)
+        except subprocess.TimeoutExpired: code = "timeout"; print(subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'powershell|pwsh|yt-dlp|deno|gh|conhost' } | ForEach-Object { '{0} {1} {2}' -f $_.ProcessId, $_.ParentProcessId, $_.CommandLine }"], capture_output=True, text=True).stdout); subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
+    out = log.read_bytes(); out = out.decode("utf-8", "replace") if b"\xc3" in out else out.decode("cp437", "replace"); print(f"----- {shell}: {code}, {time.time() - t:.0f} s\n{out}\n-----", flush=True); return code, out
 def files(): return {a["name"]: a for a in api("GET", f"/releases/{box}/assets?per_page=100")}
 def loops(): return [l for l in subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -match 'AstraPC\\\\astra\\.ps1' } | ForEach-Object { $_.ProcessId }"], capture_output=True, text=True).stdout.split() if l.isdigit()]
 def journal(): return (LOCAL / "journal.txt").read_text("utf-8-sig") if (LOCAL / "journal.txt").exists() else ""
