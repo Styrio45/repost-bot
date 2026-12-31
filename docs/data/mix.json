@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:33:35+00:00",
+ "updated": "2026-12-31T14:41:14+00:00",
  "days": 42,
  "posts": 28,
  "videos": 30,
@@ -42,24 +42,24 @@
   {
    "kind": "animation",
    "videos": 1,
-   "attraction": 1.3,
+   "attraction": 1.31,
    "trend": null,
-   "views": 477,
-   "reactions": 82,
+   "views": 479,
+   "reactions": 83,
    "week": 5,
    "usual": 4,
-   "ready": 5,
+   "ready": 6,
    "best": {
     "title": "Sanguinius vs Ka’Bandha REMATCH All credits to @abatilus #sanguinius #chaosdemon #horusheresy #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725067195897679143",
-    "views": 477,
-    "reactions": 82
+    "views": 479,
+    "reactions": 83
    }
   },
   {
    "kind": "edit",
    "videos": 15,
-   "attraction": 1.03,
+   "attraction": 1.04,
    "trend": "same",
    "views": 280,
    "reactions": 19,
@@ -69,7 +69,7 @@
    "best": {
     "title": "Warhammer Emperor’s Children edit but flippin evil edition All credits to @averageduckenjoyer #warhammer #warhammercommunity #astraquantinutum40k #wa…",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722886862121094433",
-    "views": 612,
+    "views": 614,
     "reactions": 80
    }
   },
@@ -86,7 +86,7 @@
    "best": {
     "title": "Blood angels namemog All credits to @gleephammer #warhammer #40k #warhammercommunity #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722979147076701473",
-    "views": 667,
+    "views": 668,
     "reactions": 70
    }
   },
@@ -107,7 +107,7 @@
    "videos": 5,
    "attraction": 0.83,
    "trend": null,
-   "views": 42,
+   "views": 43,
    "reactions": 7,
    "week": 0,
    "usual": 0,
@@ -116,7 +116,7 @@
     "title": "I own a Laslock for home defense All credits to @dogehammerfortykay #dogehammer #dogehammerfortykay #dogehammer40k #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723211460846931233",
     "views": 16300,
-    "reactions": 2824
+    "reactions": 2825
    }
   }
  ],

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T14:33:39+01:00",
+ "updated": "2026-12-31T15:42:43+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -186,6 +186,11 @@
    "at": "2027-01-09T16:00:00+01:00",
    "title": "T'au Perspective On Space Marines",
    "creator": "deadliftsforthedarkgods"
+  },
+  {
+   "at": "2027-01-09T20:00:00+01:00",
+   "title": "Warhammer 40k animation",
+   "creator": "bkd_doshik"
   },
   {
    "at": "2027-01-14T13:00:00+01:00",
@@ -441,9 +446,9 @@
   }
  ],
  "reserve": {
-  "ready": 195,
-  "later": 421,
-  "creators": 82
+  "ready": 198,
+  "later": 418,
+  "creators": 79
  },
  "aside": {
   "total": 226,
