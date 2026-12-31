@@ -11263,6 +11263,29 @@
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725205876646186273",
       "buffer": "6b32c970fc98c37142517245",
       "kind": "edit"
+    },
+    {
+      "key": "tiktok:7714434887050087701",
+      "url": "https://www.tiktok.com/@deadliftsforthedarkgods/video/7714434887050087701",
+      "title": "The Emperor Explains His Foresight",
+      "uploader": "deadliftsforthedarkgods",
+      "label": "aside",
+      "fit_score": null,
+      "hashes": [
+        "f9a68af956887518",
+        "dcc8e2f0072770f3",
+        "92cdf2a59a8e9c92",
+        "bbfaf4a246852466",
+        "cdcc00fbf3013373"
+      ],
+      "posted_at": "2026-12-31T13:02:37+01:00",
+      "results": {
+        "tiktok": "7725437433927503143"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725437433927503143",
+      "buffer": "6b354d192d966fc1e3c22e7d",
+      "kind": "voice-over"
     }
   ],
   "rejected": {
@@ -11817,7 +11840,8 @@
     "2026-12-30T13:00:00+01:00",
     "2026-12-30T16:00:00+01:00",
     "2026-12-30T20:00:00+01:00",
-    "2026-12-30T22:00:00+01:00"
+    "2026-12-30T22:00:00+01:00",
+    "2026-12-31T13:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {

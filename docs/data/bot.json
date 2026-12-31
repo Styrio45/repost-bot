@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-31T09:19:03+01:00",
+ "updated": "2026-12-31T13:40:48+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-31T13:00:00+01:00",
-   "title": "The Emperor Explains His Foresight",
-   "creator": "deadliftsforthedarkgods"
-  },
   {
    "at": "2026-12-31T16:00:00+01:00",
    "title": "The Hateful Eighth",
@@ -205,6 +200,14 @@
  ],
  "recent": [
   {
+   "at": "2026-12-31T13:02:37+01:00",
+   "title": "The Emperor Explains His Foresight",
+   "creator": "deadliftsforthedarkgods",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725437433927503143",
+   "error": null
+  },
+  {
    "at": "2026-12-30T22:03:55+01:00",
    "title": "The World Eaters, gladiators and berserkers",
    "creator": "kharn.13.7",
@@ -265,7 +268,7 @@
    "title": "Chad Emprah does what Chad Emprah wants",
    "creator": "royalke.40k",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724695999716789537",
+   "link": null,
    "error": null
   },
   {
@@ -435,14 +438,6 @@
    "state": "published",
    "link": null,
    "error": null
-  },
-  {
-   "at": "2026-12-22T16:17:45+01:00",
-   "title": "Fulgrim edit",
-   "creator": "primarchs.on.top",
-   "state": "published",
-   "link": null,
-   "error": null
   }
  ],
  "reserve": {
@@ -452,8 +447,8 @@
  },
  "aside": {
   "total": 226,
-  "posted": 19,
-  "waiting": 29,
+  "posted": 20,
+  "waiting": 28,
   "left": 178,
   "held": 0,
   "apart": 234,
@@ -467,7 +462,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 31,
+  "posted_30d": 32,
   "failed_30d": 0
  }
 }

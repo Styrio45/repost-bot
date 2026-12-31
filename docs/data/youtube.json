@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:18:49+00:00",
+ "updated": "2026-12-31T12:40:42+00:00",
  "release": 505074495,
  "ready": 0,
  "waiting": 0,
@@ -23,20 +23,20 @@
    "list": true
   },
   {
-   "id": "MTF8B4Z0XNM",
-   "title": "EMPEROR of MANKIND explained in 60 SECONDS - Warhammer 40k Lore",
-   "by": "dingus40k",
-   "sec": 60,
-   "kind": "lore",
-   "list": false
-  },
-  {
    "id": "sbO8BGr0Tgs",
    "title": "40k Titan Sound Animated | Warhammer 40000 Animation",
    "by": "TheDiamondMan3",
    "sec": 63,
    "kind": "animation",
    "list": true
+  },
+  {
+   "id": "MTF8B4Z0XNM",
+   "title": "EMPEROR of MANKIND explained in 60 SECONDS - Warhammer 40k Lore",
+   "by": "dingus40k",
+   "sec": 60,
+   "kind": "lore",
+   "list": false
   },
   {
    "id": "Kjr2RUITDTM",
@@ -71,6 +71,14 @@
    "list": false
   },
   {
+   "id": "El9etWatke4",
+   "title": "Tech-priest sales pitch | Space Marine II animation",
+   "by": "Spud",
+   "sec": 43,
+   "kind": "animation",
+   "list": true
+  },
+  {
    "id": "fRh2G_9ysrw",
    "title": "MALUM CAEDO - Sternguard Crusader - #Shorts | Warhammer 40k Lore",
    "by": "The Remembrancer",
@@ -87,19 +95,19 @@
    "list": false
   },
   {
-   "id": "El9etWatke4",
-   "title": "Tech-priest sales pitch | Space Marine II animation",
-   "by": "Spud",
-   "sec": 43,
-   "kind": "animation",
-   "list": true
-  },
-  {
    "id": "1mOj3b60HAU",
    "title": "MARINES (Warhammer Edit)",
    "by": "Jäger",
    "sec": 96,
    "kind": "edit",
+   "list": true
+  },
+  {
+   "id": "shTQ77fmDQM",
+   "title": "WARHAMMER 40K Astra Militarum vs Ork Army Battle Scene Cinematic 4K",
+   "by": "AFGuidesHD",
+   "sec": 120,
+   "kind": "game",
    "list": true
   },
   {
@@ -111,11 +119,11 @@
    "list": false
   },
   {
-   "id": "shTQ77fmDQM",
-   "title": "WARHAMMER 40K Astra Militarum vs Ork Army Battle Scene Cinematic 4K",
-   "by": "AFGuidesHD",
-   "sec": 120,
-   "kind": "game",
+   "id": "7zV665ELbnc",
+   "title": "Blood Raven vs Ultramarine",
+   "by": "FoxGear",
+   "sec": 24,
+   "kind": "animation",
    "list": true
   },
   {
@@ -143,10 +151,10 @@
    "list": false
   },
   {
-   "id": "7zV665ELbnc",
-   "title": "Blood Raven vs Ultramarine",
-   "by": "FoxGear",
-   "sec": 24,
+   "id": "qhpwENnbFvc",
+   "title": "Creed's Last Stand - A Warhammer 40k Imperial Guard Animation",
+   "by": "DukeNuked",
+   "sec": 17,
    "kind": "animation",
    "list": true
   },
@@ -191,6 +199,14 @@
    "list": true
   },
   {
+   "id": "6NF8cJnLgLM",
+   "title": "Returning to Cadia - A Warhammer 40k Animation",
+   "by": "DukeNuked",
+   "sec": 81,
+   "kind": "animation",
+   "list": true
+  },
+  {
    "id": "G6lfrEx2bw4",
    "title": "Sanguinius vs Angron | Judas [AMV]",
    "by": "Arg8sha",
@@ -205,14 +221,6 @@
    "sec": 189,
    "kind": "voice-over",
    "list": false
-  },
-  {
-   "id": "qhpwENnbFvc",
-   "title": "Creed's Last Stand - A Warhammer 40k Imperial Guard Animation",
-   "by": "DukeNuked",
-   "sec": 17,
-   "kind": "animation",
-   "list": true
   },
   {
    "id": "v23WN_Y_NVk",
@@ -239,20 +247,20 @@
    "list": true
   },
   {
+   "id": "nYJmQ29-2-Y",
+   "title": "The Last Krieger (Warhammer 40K Animation)",
+   "by": "Ghost of Youtube",
+   "sec": 88,
+   "kind": "animation",
+   "list": true
+  },
+  {
    "id": "HUDQKYNaIr8",
    "title": "EPIK VOICE ACTING: Keeping People Safe | LION EL'JOHNSON",
    "by": "EPÏKUS",
    "sec": 121,
    "kind": "voice-over",
    "list": false
-  },
-  {
-   "id": "6NF8cJnLgLM",
-   "title": "Returning to Cadia - A Warhammer 40k Animation",
-   "by": "DukeNuked",
-   "sec": 81,
-   "kind": "animation",
-   "list": true
   },
   {
    "id": "E6GVwtK-uOg",
@@ -279,6 +287,14 @@
    "list": false
   },
   {
+   "id": "aeNvLRrQnaQ",
+   "title": "Terminus Decree In Practice | Warhammer 40000 animation",
+   "by": "TheDiamondMan3",
+   "sec": 35,
+   "kind": "animation",
+   "list": true
+  },
+  {
    "id": "HrTWHvyCqqk",
    "title": "Warhammer 40k Battles be like",
    "by": "MasterofRoflness",
@@ -301,22 +317,6 @@
    "sec": 69,
    "kind": "edit",
    "list": true
-  },
-  {
-   "id": "nYJmQ29-2-Y",
-   "title": "The Last Krieger (Warhammer 40K Animation)",
-   "by": "Ghost of Youtube",
-   "sec": 88,
-   "kind": "animation",
-   "list": true
-  },
-  {
-   "id": "3VF2j5lOwOQ",
-   "title": "Talos Valcoran's Monologue Voiceover (from Aaron Dembski-Bowden's Night Lords Series)",
-   "by": "GantuVoices",
-   "sec": 116,
-   "kind": "voice-over",
-   "list": false
   },
   {
    "id": "6HJdU9GkscM",

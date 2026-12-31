@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T08:28:10+01:00",
+ "updated": "2026-12-31T13:40:48+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -12,46 +12,13 @@
   "start": "2026-12-22",
   "days": 190,
   "per_day": 4,
-  "done": 31,
+  "done": 32,
   "before": {
    "until": "2026-12-27",
    "per_day": 3
   }
  },
  "items": [
-  {
-   "id": "t7539146862155140374",
-   "at": "2026-12-29T13:00:00+01:00",
-   "ts": 1798545600,
-   "state": "published",
-   "title": "Chad Emprah does what Chad Emprah wants",
-   "creator": "royalke.40k",
-   "caption": "Chad Emprah does what Chad Emprah wants\nAll credits to @royalke.40k\n#warhammer #warhammer40000 #godemperorofmankind #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7539146862155140374.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7539146862155140374.jpg",
-   "bytes": 19049684,
-   "sha256": "1bdd9a9eb300c81894fa167654c3ac93e5aa405a9d43fe6166c52e2fef3b0afe",
-   "duration": 25.0,
-   "source": "https://www.tiktok.com/@royalke.40k/video/7539146862155140374",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724695999716789537",
-   "published_at": "2026-12-29T13:05:31+01:00",
-   "key": "tiktok:7539146862155140374",
-   "tags": "Chad Emprah does what Chad Emprah wants | #warhammer#warhammer40k#warhammer40000#godemperorofmankind#emperorofmankind @✠𝕭𝖔𝖗𝖎𝖘✠  @Carl_ @𝕬𝖑𝖊𝖏𝖆𝖓𝖉𝖗𝖔 ♰ @checkers @Clan vizsla’s top guy🇮🇹🇻🇦 @𝔊𝔞𝔩𝔞𝔠𝔱𝔦𝔠 𝔈𝔪𝔭𝔦𝔯",
-   "hashes": [
-    "e0a30fd67107676a",
-    "849679671ef05c59",
-    "c3d15ece086970f3",
-    "c0d71e194bccad74",
-    "c99c3e26b06363b6"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-22T14:42:43+00:00",
-   "auto": true,
-   "buffer": "6b2fcdb01190b2fe840f9254",
-   "channel": "6b2a8f2301be4a856cb2a7e7",
-   "kind": "edit"
-  },
   {
    "id": "t7677342253353880854",
    "at": "2026-12-29T16:00:00+01:00",
@@ -282,6 +249,39 @@
    "buffer": "6b32c970fc98c37142517245",
    "channel": "6b2a8f2301be4a856cb2a7e7",
    "kind": "edit"
+  },
+  {
+   "id": "t7714434887050087701",
+   "at": "2026-12-31T13:00:00+01:00",
+   "ts": 1798718400,
+   "state": "published",
+   "title": "The Emperor Explains His Foresight",
+   "creator": "deadliftsforthedarkgods",
+   "caption": "The Emperor Explains His Foresight\nAll credits to @deadliftsforthedarkgods\n#warhammer #warhammercommunity #warhammer40000 #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7714434887050087701.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7714434887050087701.jpg",
+   "bytes": 41506879,
+   "sha256": "b4f0a606f1bacfb47c2a3c7430fde17a0ab7771bdba8e7bc0c4b034246e1321d",
+   "duration": 171.9,
+   "source": "https://www.tiktok.com/@deadliftsforthedarkgods/video/7714434887050087701",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725437433927503143",
+   "published_at": "2026-12-31T13:02:37+01:00",
+   "key": "tiktok:7714434887050087701",
+   "tags": "The Emperor Explains His Forsight #warhammer40k #warhammer #warhammercommunity #warhammer40000 #warhammerlore #warhammertiktok #warhammertitan #warhammer40kmeme #warhammer40klore #fyp #fy #lore #scifi",
+   "hashes": [
+    "f9a68af956887518",
+    "dcc8e2f0072770f3",
+    "92cdf2a59a8e9c92",
+    "bbfaf4a246852466",
+    "cdcc00fbf3013373"
+   ],
+   "kind": "voice-over",
+   "label": "aside",
+   "fit_score": null,
+   "added": "2026-12-30T18:21:33+00:00",
+   "auto": true,
+   "buffer": "6b354d192d966fc1e3c22e7d",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
    "id": "t7705765225429077270",
@@ -1248,39 +1248,6 @@
   }
  ],
  "auto": [
-  {
-   "id": "t7714434887050087701",
-   "at": "2026-12-31T13:00:00+01:00",
-   "ts": 1798718400,
-   "state": "ready",
-   "title": "The Emperor Explains His Foresight",
-   "creator": "deadliftsforthedarkgods",
-   "caption": "The Emperor Explains His Foresight\nAll credits to @deadliftsforthedarkgods\n#warhammer #warhammercommunity #warhammer40000 #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7714434887050087701.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7714434887050087701.jpg",
-   "bytes": 41506879,
-   "sha256": "b4f0a606f1bacfb47c2a3c7430fde17a0ab7771bdba8e7bc0c4b034246e1321d",
-   "duration": 171.9,
-   "source": "https://www.tiktok.com/@deadliftsforthedarkgods/video/7714434887050087701",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7714434887050087701",
-   "tags": "The Emperor Explains His Forsight #warhammer40k #warhammer #warhammercommunity #warhammer40000 #warhammerlore #warhammertiktok #warhammertitan #warhammer40kmeme #warhammer40klore #fyp #fy #lore #scifi",
-   "hashes": [
-    "f9a68af956887518",
-    "dcc8e2f0072770f3",
-    "92cdf2a59a8e9c92",
-    "bbfaf4a246852466",
-    "cdcc00fbf3013373"
-   ],
-   "kind": "voice-over",
-   "label": "aside",
-   "fit_score": null,
-   "added": "2026-12-30T18:21:33+00:00",
-   "auto": true,
-   "buffer": "6b354d192d966fc1e3c22e7d",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7700237257801846037",
    "at": "2026-12-31T16:00:00+01:00",
