@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:41:16+00:00",
+ "updated": "2026-12-31T21:28:40+00:00",
  "release": 505074495,
  "ready": 0,
  "waiting": 0,
@@ -40,10 +40,10 @@
    "list": true
   },
   {
-   "id": "COgcKLx47xA",
-   "title": "TYRANIDS and the OCTARIUS WAR explained in 60 SECONDS - Warhammer 40k Lore",
-   "by": "dingus40k",
-   "sec": 59,
+   "id": "V5slncal0aY",
+   "title": "The Story of Warhammer 40k in less than 3 minutes",
+   "by": "GrimDark Sun",
+   "sec": 152,
    "kind": "lore",
    "list": false
   },
@@ -96,10 +96,10 @@
    "list": true
   },
   {
-   "id": "v23WN_Y_NVk",
-   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
-   "by": "The Remembrancer",
-   "sec": 155,
+   "id": "COgcKLx47xA",
+   "title": "TYRANIDS and the OCTARIUS WAR explained in 60 SECONDS - Warhammer 40k Lore",
+   "by": "dingus40k",
+   "sec": 59,
    "kind": "lore",
    "list": false
   },
@@ -152,10 +152,10 @@
    "list": false
   },
   {
-   "id": "9wQQ07VH-bU",
-   "title": "ADEPTUS MECHANICUS and the QUEST FOR KNOWLEDGE explained in 60s - Warhammer 40k Lore",
-   "by": "dingus40k",
-   "sec": 60,
+   "id": "kKMcxgwb0J8",
+   "title": "IGNIS - Slumbered Vengeance - #Shorts | Warhammer 40k Lore",
+   "by": "The Remembrancer",
+   "sec": 68,
    "kind": "lore",
    "list": false
   },
@@ -192,10 +192,10 @@
    "list": true
   },
   {
-   "id": "V5slncal0aY",
-   "title": "The Story of Warhammer 40k in less than 3 minutes",
-   "by": "GrimDark Sun",
-   "sec": 152,
+   "id": "fRh2G_9ysrw",
+   "title": "MALUM CAEDO - Sternguard Crusader - #Shorts | Warhammer 40k Lore",
+   "by": "The Remembrancer",
+   "sec": 116,
    "kind": "lore",
    "list": false
   },
@@ -248,10 +248,10 @@
    "list": false
   },
   {
-   "id": "6HJdU9GkscM",
-   "title": "LORE - Warhammer 40k Lore in a Minute!",
-   "by": "RacsoDeadly",
-   "sec": 76,
+   "id": "v23WN_Y_NVk",
+   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
+   "by": "The Remembrancer",
+   "sec": 155,
    "kind": "lore",
    "list": false
   },
@@ -288,20 +288,20 @@
    "list": false
   },
   {
-   "id": "Gg6PSABeLaA",
-   "title": "MERCUTIAN - Morose High-Born | Warhammer 40k Lore",
-   "by": "The Remembrancer",
-   "sec": 176,
-   "kind": "lore",
-   "list": false
-  },
-  {
    "id": "k3UhLEtc08w",
    "title": "Warhammer 40k: Enemies of The Imperium Hear Me Speech",
    "by": "Just Garbage",
    "sec": 42,
    "kind": "edit",
    "list": true
+  },
+  {
+   "id": "9wQQ07VH-bU",
+   "title": "ADEPTUS MECHANICUS and the QUEST FOR KNOWLEDGE explained in 60s - Warhammer 40k Lore",
+   "by": "dingus40k",
+   "sec": 60,
+   "kind": "lore",
+   "list": false
   },
   {
    "id": "shI0Yca37j0",
@@ -328,11 +328,11 @@
    "list": false
   },
   {
-   "id": "aeNvLRrQnaQ",
-   "title": "Terminus Decree In Practice | Warhammer 40000 animation",
-   "by": "TheDiamondMan3",
-   "sec": 35,
-   "kind": "animation",
+   "id": "ChEKLrBexy4",
+   "title": "Night Lord reflecting on his life in the 8th legion.",
+   "by": "A Night Lord",
+   "sec": 90,
+   "kind": "edit",
    "list": true
   }
  ]

@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-31T21:04:12+01:00",
+ "updated": "2026-12-31T22:31:42+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-31T22:00:00+01:00",
-   "title": "Amazon Warhammer updates! Mike Flanagan’s “Unexpected on-ramp”?",
-   "creator": "hoodguard"
-  },
   {
    "at": "2027-01-01T13:00:00+01:00",
    "title": "Fulgrim and Konrad Curze discuss each of their own methods with each other!",
@@ -189,8 +184,13 @@
   },
   {
    "at": "2027-01-10T13:00:00+01:00",
-   "title": "Night Lords edit",
-   "creator": "doodxyy"
+   "title": "Erebus the hand of destiny",
+   "creator": "carl_edits40k"
+  },
+  {
+   "at": "2027-01-10T16:00:00+01:00",
+   "title": "first captains",
+   "creator": "primarchs.on.top"
   },
   {
    "at": "2027-01-14T13:00:00+01:00",
@@ -204,6 +204,14 @@
   }
  ],
  "recent": [
+  {
+   "at": "2026-12-31T22:02:49+01:00",
+   "title": "Amazon Warhammer updates! Mike Flanagan’s “Unexpected on-ramp”?",
+   "creator": "hoodguard",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725576640469765415",
+   "error": null
+  },
   {
    "at": "2026-12-31T20:05:17+01:00",
    "title": "Konrad rebukes his brother Sanguinius by reminding him of what they were bred to be",
@@ -265,7 +273,7 @@
    "title": "What Happens After a Necron Victory?",
    "creator": "paul_the_geek",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724834756147399969",
+   "link": null,
    "error": null
   },
   {
@@ -435,25 +443,17 @@
    "state": "published",
    "link": null,
    "error": null
-  },
-  {
-   "at": "2026-12-23T16:03:58+01:00",
-   "title": "XII Legion",
-   "creator": "couldbekharn",
-   "state": "published",
-   "link": null,
-   "error": null
   }
  ],
  "reserve": {
-  "ready": 178,
-  "later": 441,
+  "ready": 181,
+  "later": 436,
   "creators": 80
  },
  "aside": {
   "total": 226,
-  "posted": 22,
-  "waiting": 25,
+  "posted": 23,
+  "waiting": 24,
   "left": 179,
   "held": 0,
   "apart": 234,
@@ -467,7 +467,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 34,
+  "posted_30d": 35,
   "failed_30d": 0
  }
 }

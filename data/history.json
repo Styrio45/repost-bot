@@ -11332,6 +11332,29 @@
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725546368785272097",
       "buffer": "6b33d7dbee76f8b08e03e59b",
       "kind": "voice-over"
+    },
+    {
+      "key": "tiktok:7704792235459529997",
+      "url": "https://www.tiktok.com/@hoodguard/video/7704792235459529997",
+      "title": "Amazon Warhammer updates! Mike Flanagan’s “Unexpected on-ramp”?",
+      "uploader": "hoodguard",
+      "label": "aside",
+      "fit_score": null,
+      "hashes": [
+        "8f58e50edc259c65",
+        "d04cb304bf36c9f2",
+        "d14ebb059b2659e2",
+        "d158e6159b2759e2",
+        "d558ee059e6719c2"
+      ],
+      "posted_at": "2026-12-31T22:02:49+01:00",
+      "results": {
+        "tiktok": "7725576640469765415"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725576640469765415",
+      "buffer": "6b354d21efeef029ca31a930",
+      "kind": "other"
     }
   ],
   "rejected": {
@@ -11889,7 +11912,8 @@
     "2026-12-30T22:00:00+01:00",
     "2026-12-31T13:00:00+01:00",
     "2026-12-31T16:00:00+01:00",
-    "2026-12-31T20:00:00+01:00"
+    "2026-12-31T20:00:00+01:00",
+    "2026-12-31T22:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
