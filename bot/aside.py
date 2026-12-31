@@ -119,7 +119,7 @@ def _unfit(cfg: dict, clip: dict, online: list[dict], work) -> str:
         return f"too long for TikTok ({seconds / 60:.0f} min)"
     frames, d = media.frames(clip["path"], work / "frames"), cfg["dedupe"]
     clip["hashes"], mirrored = dedupe.frame_hashes(frames), dedupe.frame_hashes(frames, mirrored=True)
-    if variety.unwanted(cfg, clip) or leftout.same(cfg, clip["hashes"], mirrored):          # somebody else's copy
+    if variety.unwanted(cfg, clip) or leftout.same(cfg, clip["hashes"]):                    # somebody else's copy
         return OUT
     same = dedupe.is_duplicate(clip["hashes"], online, d["frame_distance"], d["matching_frames"], mirror_hashes=mirrored)
     return f"same video as {same['key']}" if same else ""

@@ -15,9 +15,10 @@ timezone: Europe/Paris
 # In New York they are 10 am, 7 am, 4 pm and 2 pm.
 post_times: ["13:00", "16:00", "20:00", "22:00"]   # cron-job.org also wakes GitHub at 12:40, 15:40, 21:40
 
-# Creators never reposted, whatever their clips (names or @handles, any case)
-blocked_creators: ["LichkeanVO", "lichkean", "waaghedits",
-                   "kuyalawva", "lordquinneri"]     # comic dubs that are not for everybody
+# The blacklist: creators never reposted, whatever their clips (names or @handles, any case).
+# Those who ask for it in a comment are added by the bot itself (bot/leftout.py).
+blocked_creators: ["LichkeanVO", "lichkean", "waaghedits", "kuyalawva", "lordquinneri"]
+adult_creators: ["kuyalawva", "lordquinneri"]       # why, for these: comic dubs that are not for everybody
 
 # NEVER repost official content (Games Workshop / Warhammer+ / game publishers):
 # it is what got the Instagram account disabled on 18 Dec 2026. A clip is refused if its

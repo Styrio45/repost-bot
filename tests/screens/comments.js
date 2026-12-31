@@ -1,4 +1,4 @@
-// The comments: totals, what people say, who wrote what (opened with your code), the videos somebody asks to take down, on a small phone, a phone and a computer.
+// The comments: totals, what people say, who wrote what (opened with your code), the videos somebody asks to take down, the blacklist; on a small phone, a phone and a computer.
 const { chromium, devices } = require('playwright'); const crypto = require('crypto'); const out = process.env.OUT || __dirname, base = 'http://127.0.0.1:8123/status.html';
 const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10), link = id => `https://www.tiktok.com/@astraquantinutum40k/video/${id}`;
 const SOME = { updated: new Date(Date.now() - 2 * 3600e3).toISOString(), total: 41, week: 23, kinds: { ask: 2, maybe: 1, wish: 6, question: 4, bad: 2, nice: 11, other: 5, sticker: 10 }, wishes: { necron: 4, sanguinius: 1 }, videos: {},
@@ -11,14 +11,18 @@ const PYTHON = 'BNHa9yCyfkkRSpDzAkBYy8T25wNT+qWZ6lqBRVV/YOvAs5AlSLm0fWP8h7qRgX2C
 const wordsFor = (code, video) => { const lock = lockOf(code), box = (id, h, by, text, kind, more = {}) => ({ id, at: AT(h), box: close({ video, title: 'A video', by, text, kind, maker: false, reply: false, ...more }, lock) });
   return { for: lock, boxes: [...Array.from({ length: 30 }, (_, i) => box('v' + i, 200 + i, 'viewer' + i, 'number ' + i, 'other')).reverse(), ...(code === CODE ? [{ id: 'py', at: AT(50), box: PYTHON }] : []), box('n', 30, 'lore.reader', 'More Necrons please', 'wish'), box('gone', 28, 'old_viewer', 'hello', 'other', { video: '7000000000000000009', title: 'A video that is gone #tag' }),
     box('2', 26, 'joker', 'HERESY! DELETE THIS', 'maybe', { video: '2' }), box('q', 20, 'who_knows_40k', "what's the song?", 'question', { reply: true }), { id: 'broken', at: AT(19), box: 'AAAA' }, box('s', 9, 'sticker_fan', '\u200b', 'sticker'), box('x', 3, 'evil"><b>x', '<img src=x onerror="window.hacked=1"><b>bold</b>', 'other')] }; };
+const blackFor = code => { const lock = lockOf(code), one = (id, n, names, why, on = '') => ({ id, n, box: close({ names, why, on }, lock) });
+  return { for: lock, who: [one('a', 0, ['NeverThisOne'], 'you'), one('b', 169, ['closed_by_python'], 'asked', '2026-12-30'), { id: 'broken', n: 3, box: 'AAAA' }, one('c', 23, ['New.Name', 'old_name'], 'asked', '2026-12-31'),
+    one('d', 0, ['<img src=x onerror="window.hacked=1">'], 'copy', '2026-12-29'), one('e', 1, ['a.very_long_pseudonym_40k'], 'adult'), one('f', 2, ['second'], 'adult'), one('g', 2, ['third'], 'something new')] }; };
 (async () => { let bad = 0; const browser = await chromium.launch();
   const views = { small: { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }, phone: { ...devices['Pixel 7'], deviceScaleFactor: 1.5 }, computer: { viewport: { width: 1280, height: 860 } } };
   await Promise.all(Object.entries(views).map(async ([name, view]) => {
     const check = (what, ok, d = '') => { if (!ok) bad++; console.log(ok ? 'PASS' : 'FAIL', name + ': ' + what, ok ? '' : JSON.stringify(d)); };
     const ctx = await browser.newContext({ ...view, locale: 'fr-FR', timezoneId: 'Europe/Paris', serviceWorkers: 'block' }), p = await ctx.newPage(), errors = []; p.setDefaultTimeout(6000); p.on('pageerror', e => errors.push(e.message));
-    let comments = null, words = null, slots = {}; await p.route('https://api.github.com/**', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ updated: new Date().toISOString(), slots }) }));
+    let comments = null, words = null, black = null, slots = {}; await p.route('https://api.github.com/**', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ updated: new Date().toISOString(), slots }) }));
     await p.route('**/data/comments.json*', r => comments ? r.fulfill({ contentType: 'application/json', body: JSON.stringify(comments) }) : r.fulfill({ status: 404, body: '' }));
     await p.route('**/data/words.json*', r => words ? r.fulfill({ contentType: 'application/json', body: typeof words === 'string' ? words : JSON.stringify(words) }) : r.fulfill({ status: 404, body: '' }));
+    await p.route('**/data/left_out.json*', r => black ? r.fulfill({ contentType: 'application/json', body: typeof black === 'string' ? black : JSON.stringify(black) }) : r.fulfill({ status: 404, body: '' }));
     const text = async sel => (await p.locator(sel).innerText().catch(e => 'ERROR ' + e.message)).replace(/\s+/g, ' ').trim(), wide = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     const again = async (hash = '') => { await p.goto('about:blank'); await p.goto(base + hash); await p.waitForTimeout(1300); };
     await again('#avis'); check('nothing read yet: it says so', /Bientôt ici/.test(await text('#panel-avis')) && !(await p.locator('#tab-avis.todo').count()), await text('#panel-avis'));
@@ -60,6 +64,19 @@ const wordsFor = (code, video) => { const lock = lockOf(code), box = (id, h, by,
     await p.fill('#code', 'an0t-her0-ne00-0000'); await p.waitForTimeout(500); check('...and opens with it', (await rows.count()) === 20);
     comments = { ...comments, updated: AT(0.5), out: [print('closedbypython'), print('joker'), print('somebodyelse')] }; words = wordsFor(CODE, titles[0][0]); await p.evaluate(() => localStorage['astra.code'] = JSON.stringify('TESTC0DEF0RMEXAM')); await again('#avis'); const chip = async who => (await rows.filter({ hasText: who }).locator('.who').allInnerTexts()).join();
     check('who is not reposted any more: written next to their name', (await chip('closed_by_python')) === 'créateur bloqué' && (await chip('joker')) === 'bloqué' && (await chip('lore.reader')) === '' && (await p.locator('.who.out').count()) === 2 && await wide() <= 0, [await chip('closed_by_python'), await chip('joker')]); await p.screenshot({ path: `${out}/${name}-out.png`, fullPage: true });
+    /* the blacklist */
+    const people = p.locator('.people li'), its_card = '#panel-avis .card:has(h2:text-is("Ta liste noire"))', its_more = p.locator(its_card).locator('.more'); check('no blacklist yet: no card', !(await p.locator(its_card).count()));
+    black = blackFor(CODE); await p.evaluate(() => localStorage.removeItem('astra.code')); await again('#avis'); const hidden = await text(its_card);
+    check('closed: how many, not who', /^8 comptes pour toujours Ta liste noire/i.test(hidden) && /Colle ton code juste au-dessus/.test(hidden) && !(await people.count()) && !/closed_by_python|New\.Name|NeverThisOne/.test(await text('#panel-avis')), hidden);
+    await p.fill('#code', CODE); await p.waitForSelector('.people li'); const list = await text('.people');
+    check('open with the same code, the last one first: why, since when, how many videos, their other names', (await people.count()) === 5 && (await rows.count()) === 20 && !(await p.locator('#code').count()) &&
+      /^@New\.Name depuis le 31 déc\. A demandé le retrait · 23 vidéos reconnues Autres pseudos : @old_name @closed_by_python depuis le 30 déc\. A demandé le retrait · 169 vidéos reconnues @<img/.test(list), list);
+    check('their page; a name is never run nor trusted', (await people.first().locator('a').getAttribute('href')) === 'https://www.tiktok.com/@New.Name' && !(await p.evaluate(() => window.hacked)) && !(await p.locator('.people img, .people li:nth-child(3) a').count())); check('nothing too wide', await wide() <= 0, await wide());
+    await its_more.click(); const every = await text('.people'); check('the others', (await people.count()) === 7 && !(await its_more.count()) && /@NeverThisOne Tu n'en veux pas · reconnu à son nom/.test(every) && /@a\.very_long_pseudonym_40k Pas pour tout public · 1 vidéo reconnue/.test(every) && /@third 2 vidéos reconnues/.test(every) && await wide() <= 0, every);
+    await p.screenshot({ path: `${out}/${name}-black.png`, fullPage: true });
+    words = null; await p.evaluate(() => localStorage.removeItem('astra.code')); await again('#avis'); await p.fill('#code', CODE); await p.waitForTimeout(500); check('no comment to read: the code still opens the list', (await people.count()) === 5 && !(await rows.count()) && !(await p.locator('#code').count()));
+    black = '{"who'; await again('#avis'); check('a damaged list: no card, the page is there', !(await p.locator(its_card).count()) && /41/.test(await text('#panel-avis'))); black = null;
+
     words = '{"for'; await again('#avis'); check('a damaged file: the numbers are still there', /41/.test(await text('#panel-avis')) && !(await rows.count())); words = null; await again('#avis');
 
     await p.locator('#panel-avis button', { hasText: "C'est vu" }).click(); await p.waitForTimeout(200); const after = await text('#panel-avis'); check('"C\'est vu" puts the doubtful one away, the request stays', !/foresight/.test(after) && /Oh Angron/.test(after), after);

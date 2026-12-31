@@ -233,7 +233,7 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
             log(f"skipped {c['key']}: unreadable file ({str(e)[:150]})")
             incidents.record("video", str(e)[:200], "handled")
             continue
-        if variety.unwanted(cfg, clip) or leftout.same(cfg, clip["hashes"], mirrored):      # somebody else's copy
+        if variety.unwanted(cfg, clip) or leftout.same(cfg, clip["hashes"]):                # somebody else's copy
             log(f"SKIP {c['key']}: its creator is left out")
             hist["rejected"][c["key"]] = "creator left out"
             continue
@@ -532,6 +532,9 @@ def single_url(cfg, hist, url: str, publish: bool) -> None:
     d = cfg["dedupe"]
     dup = dedupe.is_duplicate(hashes, hist["posted"], d["frame_distance"], d["matching_frames"],
                               mirror_hashes=dedupe.frame_hashes(frames, mirrored=True))
+    if variety.unwanted(cfg, clip) or leftout.same(cfg, hashes):
+        report(["- **Not published: this creator is on the blacklist.**"])
+        return
     lines.append(f"- Already posted before: {'YES, same as ' + dup['key'] + ' (' + dup.get('title','') + ')' if dup else 'no'}")
     lang = language.check(cfg, clip, clip["path"])
     lines.append(f"- English check: {lang or 'OK'}")

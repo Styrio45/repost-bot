@@ -1,5 +1,6 @@
-// Who wrote under your videos, and what. The bot's files are public, so it closes each comment (bot/vault.py)
-// and your code opens them. You give it once; it stays on this device and is never sent anywhere.
+// Who wrote under your videos, and what; who is on your blacklist. The bot's files are public, so it closes each
+// comment and each name (bot/vault.py), and your code opens them. You give it once; it stays on this device and is
+// never sent anywhere.
 import { store } from "./util.js";
 import { data, subscribe } from "./data.js";
 
@@ -31,32 +32,44 @@ async function printOf(name) {
   return who && [...await sha(new TextEncoder().encode(who))].slice(0, 8).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function look(key, { id, at, box }) {
+/** What stands in a closed box. */
+async function unbox(key, box) {
   const raw = bytes(box), once = raw.slice(0, 65);
   const shared = await crypto.subtle.deriveBits({ name: "ECDH", public: await crypto.subtle.importKey("raw", once, EC, false, []) }, key, 256);
   const lock = await crypto.subtle.importKey("raw", await sha(new Uint8Array([...new Uint8Array(shared), ...once])), "AES-GCM", false, ["decrypt"]);
-  const x = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(12) }, lock, raw.slice(65))));
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(12) }, lock, raw.slice(65))));
+}
+async function comment(key, { id, at, box }) {
+  const x = await unbox(key, box);
   return { id, at, video: str(x.video), title: str(x.title), by: str(x.by), print: await printOf(str(x.by)), text: str(x.text).trim(), kind: str(x.kind), maker: x.maker === true, reply: x.reply === true };
 }
 
-/** list: the comments, newest first; null as long as nothing is open. wrong: this device's code opens nothing. n: changes with them. */
-export const said = { list: null, wrong: false, n: 0 };
+async function account(key, { id, box, n }) {
+  const x = await unbox(key, box), names = (Array.isArray(x.names) ? x.names : []).map(str).filter(Boolean);
+  return names.length ? { id, n, names, why: str(x.why), on: str(x.on) } : null;
+}
+/** What the code opens of a file, null if that is nothing. */
+async function all(code, file, boxes, read) {
+  const key = code && boxes?.length ? await keyOf(code, file.for).catch(() => null) : null;
+  const open = key ? (await Promise.all(boxes.map(b => read(key, b).catch(() => null)))).filter(Boolean) : [];
+  return open.length ? open : null;
+}
+
+/** list: the comments, newest first; black: those of your blacklist, the last one first; null as long as they are not
+ *  open. wrong: this device's code opens nothing. n: changes with them. */
+export const said = { list: null, black: null, wrong: false, n: 0 };
 let turn = 0;
 async function open() {
-  const mine = ++turn, file = data.words, code = str(store.get(CODE));
-  let list = null;
-  if (file && code) {
-    const key = await keyOf(code, file.for).catch(() => null);
-    const all = key ? await Promise.all(file.boxes.map(b => look(key, b).catch(() => null))) : [];
-    if (all.some(Boolean)) list = all.filter(Boolean).sort((a, b) => b.at - a.at);
-  }
+  const mine = ++turn, { words, black } = data, code = str(store.get(CODE));
+  const [list, who] = await Promise.all([all(code, words, words?.boxes, comment), all(code, black, black?.who, account)]);
   if (mine === turn) {                                        // (otherwise a newer file is being opened)
-    Object.assign(said, { list, wrong: !!(file?.boxes.length && code && !list), n: said.n + 1 });
+    Object.assign(said, { list: list?.sort((a, b) => b.at - a.at) ?? null, black: who?.sort((a, b) => b.on.localeCompare(a.on)) ?? null,
+      wrong: !!(code && (words?.boxes.length || black?.who.length) && !list && !who), n: said.n + 1 });
     dispatchEvent(new CustomEvent("astra:clips"));
   }
-  return !!list;
+  return !!(list || who);
 }
-subscribe(kind => { if (kind === "words") open(); });
+subscribe(kind => { if (kind === "words" || kind === "black") open(); });
 
 /** Tries a code. Kept on this device if it opens something. */
 export async function give(code) {

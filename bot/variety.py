@@ -71,8 +71,12 @@ def hidden(name: str) -> str:
     return hashlib.sha256(creator(name).encode()).hexdigest()[:16]
 
 
+# somebody who gets the credit without an @: "edit by some.maker", "credits: some.maker"
+CREDITED = re.compile(r"\b(?:by|via|credits?|cr|creator|owner|source|original)\b(?:\s+(?:goes\s+)?to\b)?\s*[:=>-]?\s*([\w.]{3,})", re.I)
+
+
 def left_out(cfg: dict, name: str) -> bool:
-    """You do not want this creator (config: blocked_creators), or they asked for it (bot/comments.py)."""
+    """This name, or number, is on the blacklist (bot/leftout.py; config: blocked_creators)."""
     who = creator(name)
     return bool(who) and (who in {creator(b) for b in cfg.get("blocked_creators") or []} or hidden(who) in cfg.get("left_out", ()))
 
@@ -82,7 +86,7 @@ def unwanted(cfg: dict, clip: dict) -> bool:
     video with their voice or their work in it ("names": those of the whole text, sources.download)."""
     said = _said(clip)
     names = {clip.get("uploader"), clip.get("uploader_handle"), clip.get("credit"), *(clip.get("names") or ()),
-             *re.findall(r"@([\w.]+)", f"{clip.get('url') or ''} {said}")}
+             *re.findall(r"@([\w.]+)", f"{clip.get('url') or ''} {said}"), *CREDITED.findall(said)}
     bad = {creator(b) for b in cfg.get("blocked_creators") or []}
     return any(left_out(cfg, n) for n in names) or any(len(b) >= 6 and b in creator(said) for b in bad)
 

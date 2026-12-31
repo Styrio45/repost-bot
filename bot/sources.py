@@ -9,6 +9,7 @@ import requests
 
 from yt_dlp import YoutubeDL
 
+from .variety import CREDITED, left_out
 
 GIVEN = "files"      # branch of this repository with the videos you gave yourself
 LAST_ERROR = ""
@@ -54,15 +55,10 @@ def _extract(url: str, opts: dict):
     return info
 
 
-def _blocked_handle(cfg: dict, h: str) -> bool:
-    from .variety import left_out
-    return left_out(cfg, h)
-
-
 def _blocked_page(cfg: dict, url: str) -> bool:
     """The page of a creator who is left out: no reason to visit it."""
     who = re.search(r"/@([^/?]+)", url)
-    return bool(who) and _blocked_handle(cfg, who.group(1))
+    return bool(who) and left_out(cfg, who.group(1))
 
 
 def profile_creator_urls(cfg: dict) -> list[str]:
@@ -79,7 +75,7 @@ def profile_creator_urls(cfg: dict) -> list[str]:
     for name, _ in ranked:
         h = name.strip().lstrip("@").strip(".")
         if re.fullmatch(r"[a-z0-9._]{3,24}", h) and h not in have and h not in ("warhammer", "og", "creator") \
-                and not _blocked_handle(cfg, h):
+                and not left_out(cfg, h):
             urls.append(f"https://www.tiktok.com/@{h}")
     return urls[: cfg["sources"].get("max_profile_creators", 40)]
 
@@ -96,7 +92,7 @@ def discovered_creator_urls(cfg: dict) -> list[str]:
     if not DISCOVERED.exists():
         return []
     found = {h: r for h, r in json.loads(DISCOVERED.read_text(encoding="utf-8")).items()
-             if not r.get("dead") and not _blocked_handle(cfg, h)}
+             if not r.get("dead") and not left_out(cfg, h)}
     n = cfg["sources"].get("discovered_per_day", 20)
     ranked = sorted(found.items(), key=lambda kv: -kv[1].get("score", 0))
     untested = [kv for kv in ranked if not kv[1].get("tested")]
@@ -139,7 +135,7 @@ def learn_creators(cfg: dict, candidates: list[dict]) -> int:
         ok = judge_free(cfg, c)["fit_score"] >= cfg["style"]["min_fit_score"] and not language.check(cfg, c) \
             and not variety.blocked(cfg, c)
         h = _handle(c)
-        if re.fullmatch(r"[a-z0-9._]{3,24}", h) and h not in known and not _blocked_handle(cfg, h):
+        if re.fullmatch(r"[a-z0-9._]{3,24}", h) and h not in known and not left_out(cfg, h):
             st = seen_now.setdefault(h, {"ok": 0, "views": 0, "topics": set(), "voice": 0})
             if ok:
                 st["ok"] += 1
@@ -150,7 +146,7 @@ def learn_creators(cfg: dict, candidates: list[dict]) -> int:
             text, voice = f"{c.get('title', '')} {c.get('description', '')}".lower(), variety.voice(cfg, c)
             for m in re.findall(r"@([a-z0-9._]{3,24})", text):
                 m = m.strip(".")
-                if len(m) >= 3 and m not in known and m not in found and not _blocked_handle(cfg, m):
+                if len(m) >= 3 and m not in known and m not in found and not left_out(cfg, m):
                     # voice actors name the others in their captions: these are read first
                     found[m] = {"clips": 0, "views": 0, "score": 2 if voice else 1, "first_seen": today, "via": "mention",
                                 "tested": False, "misses": 0}
@@ -366,7 +362,7 @@ def download(cand: dict, workdir: Path) -> dict | None:
     # read before the description is shortened: the tags, and everybody it names
     said = info.get("description") or cand["description"] or ""
     cand["creator_tags"] = creator_tags(cand["title"], said)
-    cand["names"] = sorted(set(re.findall(r"@([\w.]+)", f"{cand['title']} {said}")))
+    cand["names"] = sorted({*re.findall(r"@([\w.]+)", f"{cand['title']} {said}"), *CREDITED.findall(said)})
     cand["description"] = said[:500]
     cand["uploader"] = info.get("uploader") or info.get("channel") or cand["uploader"]
     cand["uploader_handle"] = info.get("uploader_id") or cand["uploader_handle"]

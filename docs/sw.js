@@ -1,7 +1,7 @@
 // Offline reading: the app and the last data are kept on the device.
 // Online, the network always wins. When it does not answer in time, the whole app comes from the device at once.
 // VERSION is the fingerprint of the files of SHELL, which change together: python3 tests/offline_test.py fix
-const VERSION = "astra-637e4029";
+const VERSION = "astra-a6c8908c";
 const SHELL = [
   "status.html", "app.css", "manifest.json",
   "js/main.js", "js/util.js", "js/icons.js", "js/data.js", "js/native.js", "js/clips.js", "js/slots.js", "js/notify.js",
@@ -10,7 +10,7 @@ const SHELL = [
   "app-icon-192.png", "app-icon-512.png", "app-icon-180.png",
 ];
 // may not exist yet: cached only when they do
-const DATA = ["data/queue.json", "data/bot.json", "data/tiktok.json", "data/snap.json", "data/snapstock.json", "data/comments.json", "data/words.json", "stats.json"];
+const DATA = ["data/queue.json", "data/bot.json", "data/tiktok.json", "data/snap.json", "data/snapstock.json", "data/comments.json", "data/words.json", "data/left_out.json", "stats.json"];
 const START = 2500, TIMEOUT = 5000, SLOW = 700;     // how long the page itself, then a file, may take (ms)
 const kept = new Set();                            // the pages whose files come from the device
 

@@ -9,7 +9,7 @@ const FILES_EVERY = 5 * 60_000;
 
 /** undefined = not loaded yet, null = not available */
 export const data = {
-  tiktok: undefined, bot: undefined, insta: undefined, queue: undefined, app: undefined, snap: undefined, stock: undefined, comments: undefined, words: undefined,
+  tiktok: undefined, bot: undefined, insta: undefined, queue: undefined, app: undefined, snap: undefined, stock: undefined, comments: undefined, words: undefined, black: undefined,
   live: null, liveAt: 0, liveError: null, liveNextAt: 0,
 };
 
@@ -116,6 +116,9 @@ function normComments(raw) {
 /** The comments themselves, closed: words.js opens them. */
 const normWords = raw => ({ for: str(raw.for), boxes: list(raw.boxes).map(b => ({ id: str(b.id), at: date(b.at), box: str(b.box) })).filter(b => b.at && b.box) });
 
+/** The blacklist. Who it is: closed too. n: how many of their videos the bot would recognise. */
+const normBlack = raw => ({ for: str(raw.for), who: list(raw.who).map(w => ({ id: str(w.id), box: str(w.box), n: num(w.n) ?? 0 })).filter(w => w.id) });
+
 const normApp = raw => ({ version: num(raw.version), url: safeUrl(raw.url) || "" });
 
 /** What the videos already on a Snapchat account say (read once, on a given day). */
@@ -219,7 +222,7 @@ export function refreshFiles() {
   const files = [loadFile("queue", "data/queue.json", normQueue), loadFile("bot", "data/bot.json", normBot),
     loadFile("tiktok", "data/tiktok.json", normTikTok), loadFile("snap", "data/snap.json", normSnap),
     loadFile("stock", "data/snapstock.json", normStock), loadFile("comments", "data/comments.json", normComments),
-    loadFile("words", "data/words.json", normWords)];
+    loadFile("words", "data/words.json", normWords), loadFile("black", "data/left_out.json", normBlack)];
   // only the Android app cares about its own updates (avoids a 404 in browsers)
   if (native.available || native.inWebView) files.push(loadFile("app", "data/app.json", normApp));
   return Promise.all(files);

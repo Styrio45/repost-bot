@@ -5,17 +5,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY = ROOT / "data" / "history.json"
 COMMENTS = ROOT / "data" / "comments.json"
+LEFT_OUT = ROOT / "data" / "left_out.json"
 CONFIG = ROOT / "config.yaml"
 
 
 def load_config() -> dict:
-    """config.yaml, and in "left_out" the creators whose videos somebody asked you to take down (bot/comments.py)."""
+    """config.yaml, and in "left_out" the prints of everybody on the blacklist (bot/leftout.py). It stands in two
+    files: if one is damaged, the other one still counts."""
     import yaml
-    try:
-        out = json.loads(COMMENTS.read_text(encoding="utf-8")).get("out", {})
-    except (OSError, ValueError):                   # no comment read yet, or a damaged file: no reason to stop
-        out = {}
-    return yaml.safe_load(CONFIG.read_text(encoding="utf-8")) | {"left_out": set(out)}
+    out = set()
+    for file, theirs in ((COMMENTS, lambda c: c.get("out", {})), (LEFT_OUT, lambda c: [x for p, w in c["who"].items() for x in (p, *w["same"])])):
+        try:
+            out |= set(theirs(json.loads(file.read_text(encoding="utf-8"))))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):       # nothing yet, or damaged: no reason to stop
+            pass
+    return yaml.safe_load(CONFIG.read_text(encoding="utf-8")) | {"left_out": out}
 
 
 def load_history() -> dict:

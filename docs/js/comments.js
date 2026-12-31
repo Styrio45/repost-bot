@@ -1,5 +1,5 @@
-// "Avis" screen: what people write under your videos, read and counted by the bot (bot/comments.py).
-// The numbers are for everybody. Who wrote what is for you only: words.js opens it with your code.
+// "Avis" screen: what people write under your videos, read and counted by the bot (bot/comments.py), and your
+// blacklist (bot/leftout.py). The numbers are for everybody. Who it is, is for you only: words.js opens it with your code.
 import { h, ago, cleanTitle, fmt, fmtKey, plural, store, toast, upperFirst } from "./util.js";
 import { icon } from "./icons.js";
 import { data } from "./data.js";
@@ -11,6 +11,8 @@ const KINDS = { nice: "Ils aiment", wish: "Ils en veulent plus", question: "Ques
 const REST = { other: "Autres", sticker: "Stickers et images" };
 const ONE = { nice: ["Compliment", "green"], wish: ["En redemande", "blue"], question: ["Question", "blue"], bad: ["Critique", "grey"], ask: ["Demande la suppression", "red"], maybe: ["À vérifier", "orange"] };
 const MORE = 20;                                  // comments shown at a time
+const WHY = { asked: "A demandé le retrait", copy: "Avait pris la vidéo de quelqu'un d'autre", you: "Tu n'en veux pas", adult: "Pas pour tout public" };
+const FEW = 5;                                    // accounts of the blacklist shown at first
 const AWAY = "astra.putAway";                     // [video, ...]: those you have looked at on this device
 export const HOW = "Dans TikTok, touche ••• puis « Supprimer ».";
 
@@ -18,6 +20,8 @@ const todo = sure => { const seen = store.get(AWAY) || []; return (data.comments
 /** The videos somebody asks you to take down. */
 export const toRemove = () => todo(true);
 
+/** Something of your code's is still closed on this device. */
+const closed = () => !!(data.words?.boxes.length && !said.list || data.black?.who.length && !said.black);
 const nameOf = x => (x.by ? "@" + x.by : "Quelqu'un"), away = (text, href) => h("a", { href, target: "_blank", rel: "noopener" }, text);
 /** A name that opens their TikTok page. */
 const person = x => (/^[\w.]{1,40}$/.test(x.by) ? away(nameOf(x), "https://www.tiktok.com/@" + x.by) : h("b", null, nameOf(x)));
@@ -26,7 +30,7 @@ export const whoAsks = v => (said.list || []).filter(x => x.video === v.id && x.
   .map(x => ({ ...x, name: nameOf(x), short: x.text.length > 90 ? x.text.slice(0, 88).trim() + "…" : x.text }));
 
 export function createComments(root) {
-  let shown = "", filter = "words", many = MORE;
+  let shown = "", filter = "words", many = MORE, everybody = false;
   const card = (over, title, ...body) => h("article", { class: "card" }, h("header", { class: "card-head" }, h("div", null, h("p", { class: "eyebrow" }, over), h("h2", null, title))), body);
   const tile = (label, value, note) => h("div", { class: "tile" }, h("span", { class: "k" }, label), h("strong", { class: "v" }, value), h("span", { class: "s" }, note));
   const row = (v, tone, text, open, kind, done) => h("li", { class: `post tone-edge-${tone}` }, h("p", { class: "post-title" }, titleOf(v)),
@@ -47,6 +51,19 @@ export function createComments(root) {
     const code = codeIn(field.value), open = code && await give(code);
     if (open) { field.blur(); field.value = trouble.textContent = ""; toast("C'est ouvert. Ton code ne te sera plus demandé ici."); render(); }
     else trouble.textContent = code ? "Ce code n'ouvre rien. Copie-le encore une fois, en entier." : "Il manque quelque chose : le code a 4 groupes de 4 signes.";
+  }
+
+  /* ---------- who is never reposted ---------- */
+  function blacklist() {
+    const n = data.black.who.length, who = said.black || [], more = who.length > FEW + 1 && !everybody;
+    return card(`${plural(n, "compte", "comptes")} pour toujours`, "Ta liste noire",
+      h("p", null, "Le bot ne reposte plus jamais leurs vidéos, même s'ils changent de pseudo ou si quelqu'un d'autre les remet en ligne."),
+      who.length ? h("ul", { class: "list people" }, (more ? who.slice(0, FEW) : who).map(x => h("li", { class: "post" },
+        h("div", { class: "post-top" }, person({ by: x.names[0] }), /^\d{4}-\d{2}-\d{2}$/.test(x.on) ? h("time", { datetime: x.on }, `depuis le ${fmtKey(x.on)}`) : null),
+        h("p", { class: "clip-meta" }, [WHY[x.why], x.n ? plural(x.n, "vidéo reconnue", "vidéos reconnues") : "reconnu à son nom"].filter(Boolean).join(" · ")),
+        x.names.length > 1 ? h("p", { class: "clip-meta" }, `Autres pseudos : ${x.names.slice(1).map(a => "@" + a).join(", ")}`) : null))) : null,
+      more ? h("button", { type: "button", class: "btn more", onclick: () => { everybody = true; render(); } }, `Voir les ${fmt(who.length - FEW)} autres`) : null,
+      h("p", { class: "sub" }, who.length ? "Tu veux y mettre quelqu'un ? Donne son pseudo à Claude." : "Colle ton code juste au-dessus pour voir qui c'est."));
   }
 
   /* ---------- the comments ---------- */
@@ -72,8 +89,8 @@ export function createComments(root) {
 
   function render() {
     const c = data.comments, titles = data.tiktok?.videos || [], ask = toRemove(), check = todo(false);
-    const key = JSON.stringify([c && [+c.updated, c.total, c.gone.length], c === undefined, ask.length, check.length, titles.length, Math.floor(Date.now() / 60_000), said.n, filter, many, data.words?.boxes.length]);
-    if (key === shown || document.activeElement === field && !said.list) return;       // (you are typing your code)
+    const key = JSON.stringify([c && [+c.updated, c.total, c.gone.length], c === undefined, ask.length, check.length, titles.length, Math.floor(Date.now() / 60_000), said.n, filter, many, everybody, data.words?.boxes.length, data.black?.who.length]);
+    if (key === shown || document.activeElement === field && closed()) return;       // (you are typing your code)
     shown = key;
     if (!c) return root.replaceChildren(h("article", { class: "card" }, h("div", { class: "empty-state" }, icon("chat", "big-ico"),
       h("h2", null, c === undefined ? "Chargement…" : "Bientôt ici"), h("p", null, c === undefined ? "" : "Le bot va lire les commentaires de tes vidéos à son prochain passage."))));
@@ -86,12 +103,13 @@ export function createComments(root) {
         h("div", null, h("p", { class: "eyebrow" }, "Commentaires"),
           h("h2", null, ask.length ? `${plural(ask.length, "vidéo", "vidéos")} à supprimer` : "Rien à supprimer"),
           h("p", null, ask.length ? `On te le demande en commentaire. TikTok ne laisse aucun robot supprimer une vidéo : ce dernier geste est pour toi. ${HOW}`
-            : "Le bot lit tes commentaires toute la journée. Si quelqu'un demande de retirer une vidéo, tu es prévenu, et son créateur n'est plus jamais reposté."),
-          ask.length ? h("ul", { class: "list" }, ask.map(v => row(v, "red", `Demandé le ${fmtKey(v.on)}${v.out ? " · créateur bloqué, plus jamais reposté" : ""}`, "Ouvrir la vidéo", "primary", "Pas une demande"))) : null,
+            : "Le bot lit tes commentaires toute la journée. Si quelqu'un demande de retirer une vidéo, tu es prévenu, et son créateur va sur ta liste noire."),
+          ask.length ? h("ul", { class: "list" }, ask.map(v => row(v, "red", `Demandé le ${fmtKey(v.on)}${v.out ? " · créateur sur ta liste noire, plus jamais reposté" : ""}`, "Ouvrir la vidéo", "primary", "Pas une demande"))) : null,
           h("p", { class: "sub" }, `Lus ${ago(c.updated)}`))),
-      !said.list && data.words?.boxes.length ? lock : null,
+      closed() ? lock : null,
       check.length && card("À vérifier", "Peut-être une demande, peut-être une blague", h("ul", { class: "list" },
         check.map(v => row(v, "orange", `Commentaire du ${fmtKey(v.on)}`, whoAsks(v).length ? "Ouvrir la vidéo" : "Aller le lire", "", "C'est vu")))),
+      data.black?.who.length ? blacklist() : null,
       said.list && list(titles),
       h("div", { class: "tiles three" }, tile("En tout", fmt(c.total), "commentaires"), tile("7 jours", fmt(c.week), "commentaires"), tile("Retirées", fmt(c.gone.length), "à la demande")),
       h("div", { class: "two" },

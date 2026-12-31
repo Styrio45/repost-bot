@@ -21,6 +21,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+from . import variety
 from .posters import snapchat
 from .posters.snapchat import Refused, Stopped, Unsure
 from .state import ROOT, load_config
@@ -40,6 +41,9 @@ def load(cfg: dict) -> dict:
     known = {a["id"]: a for a in d.get("accounts", [])}
     d["accounts"] = [{"name": "", "linked": False, "items": [], **known.get(a["id"], {}), **a}
                      for a in cfg["snapchat"]["accounts"]]
+    for a in d["accounts"]:
+        if "creators" in a:                                 # nobody from the blacklist (bot/leftout.py), even if they had said yes
+            a["creators"] = [c for c in a["creators"] if not variety.left_out(cfg, c["name"])]
     d.setdefault("setup", {})
     return d
 
@@ -121,11 +125,13 @@ def link(d: dict, title: str, body: str) -> str:
     return f"@{a['name']} est relié ✅ Le bot peut publier dessus."
 
 
-def agree(d: dict, ident: str, name: str) -> str:
+def agree(cfg: dict, d: dict, ident: str, name: str) -> str:
     """A creator told you yes: their videos may go out on this account."""
     a = next((a for a in d["accounts"] if a["id"] == ident), None)
     if not a:
         raise Refused("lien", "ce compte n'existe pas : recommence avec le bouton de l'application")
+    if variety.left_out(cfg, name):
+        raise Refused("lien", "cet accord ne peut pas être noté, demande à Claude pourquoi")      # (this answer is public)
     known = a.setdefault("creators", [])
     c = next((c for c in known if c["name"].lower() == name.lower()), None)
     if not c:
@@ -299,7 +305,7 @@ def main(what: str) -> tuple[str, bool]:
             check(d)
             said = "Les deux clés sont bonnes ✅ Reviens dans l'application dans une minute : l'étape sera cochée."
         elif what == "link" and (yes := re.search(r":\s*accord ([a-z][a-z0-9-]*) @?([\w.]{2,24})\s*$", title)):
-            said = agree(d, *yes.groups())
+            said = agree(cfg, d, *yes.groups())
         elif what == "link" and (done := re.search(r":\s*postée ([a-z][a-z0-9-]*) ([\w-]{2,60})\s*$", title)):
             said = posted(d, *done.groups())
         elif what == "link":

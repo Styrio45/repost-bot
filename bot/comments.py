@@ -2,8 +2,8 @@
 into account.
 
 Buffer, which publishes the videos, also gives their comments, even those that TikTok hides.
-  A request to take a video down: its creator is left out for good; their clips leave the queue, Buffer and
-  your list. You are told, with the link of the video, until it is no longer on your profile: TikTok lets no
+  A request to take a video down: its creator goes on the blacklist (bot/leftout.py); their clips leave the
+  queue, Buffer and your list. You are told, with the link of the video, until it is no longer on your profile: TikTok lets no
   program delete a video that is online, so the last tap is yours.
   A wish ("more Necrons please"): clips about them go first for two weeks.
   A creator whose videos please gets a few points when the bot chooses; the others lose some.
@@ -14,7 +14,7 @@ read in the app, are closed one by one: only your code opens them (bot/vault.py)
 
 data/comments.json: "org", "channel" (Buffer's numbers), "left" (its requests), "read" (last reading),
 "seen" {comment: [day, kind]} of these days, "videos" {video: {kind: how many}}, "asked" {video: "on" which
-day, "sure", "out": its creator is left out, "told" how many times and in which "slot", "done"}, "wishes" [[day, subject]], "out" {print: day}, "taste" {creator: points}.
+day, "sure", "out": its creator is on the blacklist, "told" how many times and in which "slot", "done"}, "wishes" [[day, subject]], "out" {print: day}, "taste" {creator: points}.
 docs/data/comments.json: the numbers that the app shows. docs/data/words.json: the last comments, closed: "for"
 (whose code), "boxes" [{"id", "at", "box"}].
 """
@@ -24,7 +24,7 @@ from collections import Counter
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from . import leftout, sayings, status, variety, vault
+from . import leftout, manual, sayings, status, variety, vault
 from .posters import buffer
 from .state import COMMENTS as FILE, ROOT
 
@@ -105,10 +105,10 @@ def ask(now: datetime) -> list[dict] | None:
     return None
 
 
-def _makers(post: dict) -> set:
-    """The names of a video's creator."""
-    found = re.search(r"tiktok\.com/@([\w.]+)", post.get("url") or "")
-    return {variety.creator(x) for x in (post.get("uploader"), found and found.group(1))} - {""}
+def _makers(post: dict) -> list:
+    """The names of a video's creator. For a video you posted by hand, the one you credit in its text."""
+    found = re.search(r"tiktok\.com/@([\w.]+)", "" if post.get("source") else post.get("url") or "")
+    return [x for x in dict.fromkeys((found and found.group(1), post.get("uploader"))) if variety.creator(x)]
 
 
 def take(cfg: dict, hist: dict, new: list[dict] | None, now: datetime, link: dict | None = None) -> None:
@@ -127,7 +127,8 @@ def take(cfg: dict, hist: dict, new: list[dict] | None, now: datetime, link: dic
         boxes, c = {}, {k: v for k, v in c.items() if k in ("org", "channel", "left", "asked", "out")} | {"rules": RULES}
     c.pop("silent", None)
     seen, videos, asked = c.setdefault("seen", {}), c.setdefault("videos", {}), c.setdefault("asked", {})
-    posts, today, said = {str((p.get("results") or {}).get("tiktok")): p for p in hist["posted"]}, now.date().isoformat(), Counter()
+    posts = {i["key"].split(":")[-1]: i for i in manual.load()} | {str((p.get("results") or {}).get("tiktok")): p for p in hist["posted"]}
+    today, said = now.date().isoformat(), Counter()
     for x in sorted(new, key=lambda x: str(x.get("publishedAt"))):
         video = re.search(r"/(?:video|photo)/(\d+)", x.get("publicUrl") or "")
         if x["id"] in seen and x["id"] in boxes or x.get("isOwnEngagement") or not video:
@@ -136,10 +137,11 @@ def take(cfg: dict, hist: dict, new: list[dict] | None, now: datetime, link: dic
         video, text, by = video.group(1), sayings.plain(x.get("text")), variety.creator(name)
         post = posts.get(video) or {}
         makers = _makers(post)
-        k = sayings.kind(text, mine=by in makers, reply=bool(x.get("parentId")))
+        theirs = by in map(variety.creator, makers)
+        k = sayings.kind(text, mine=theirs, reply=bool(x.get("parentId")))
         if x["id"] not in boxes:
             boxes[x["id"]] = {"id": x["id"], "at": at, "box": vault.close({
-                "video": video, "title": post.get("title") or "", "by": name, "maker": by in makers, "kind": k,
+                "video": video, "title": post.get("title") or "", "by": name, "maker": theirs, "kind": k,
                 "reply": bool(x.get("parentId")), "text": str(x.get("text") or "")[:1000]})}
         if x["id"] in seen or fresh and at[:19] < fresh.isoformat()[:19]:       # (counted before)
             continue
@@ -152,10 +154,15 @@ def take(cfg: dict, hist: dict, new: list[dict] | None, now: datetime, link: dic
             c["wishes"] = c.get("wishes", []) + [[day, w] for w in dict.fromkeys(SUBJECT.findall(text))]
         if k in ("ask", "maybe") and not asked.get(video, {}).get("sure"):
             asked[video] = {"on": day, "sure": k == "ask", "title": post.get("title") or "", "found": now.isoformat(timespec="seconds")}
-        if k == "ask" and (by in makers or sayings.OWN.search(text)):       # not only a stranger's opinion
-            asked[video]["out"] = True
-            for name in (makers | {by}) - {""}:
-                c.setdefault("out", {}).setdefault(variety.hidden(name), today)
+        if k == "ask" and (theirs or sayings.OWN.search(text)):             # not only a stranger's opinion
+            asked[video]["out"], shown = True, {"number": post.get("number"), "video": post.get("key", ""), "hashes": post.get("hashes")}
+            if theirs:
+                leftout.add(cfg, [name, *makers], "asked", today, **shown)
+            else:                                           # it is theirs, you had it from somebody else: both
+                leftout.add(cfg, [name], "asked", today, **shown | {"number": ""})
+                leftout.add(cfg, makers, "copy", today, post.get("number"))
+            for who in [name, *makers]:                     # (written twice: see state.load_config)
+                c.setdefault("out", {}).setdefault(variety.hidden(who), today)
     first, wished = ((now - timedelta(days=d)).date().isoformat() for d in (KEPT, WISHES))
     c.update(read=now.isoformat(timespec="seconds"), seen={i: s for i, s in seen.items() if s[0] >= first},
              wishes=[w for w in c.get("wishes", []) if w[0] >= wished], taste=taste(videos, posts))
@@ -163,7 +170,7 @@ def take(cfg: dict, hist: dict, new: list[dict] | None, now: datetime, link: dic
     save(c)
     if boxes != closed():
         WORDS.write_text(json.dumps({"for": vault.READER, "boxes": sorted(boxes.values(), key=lambda b: b["at"])[-LAST:]}, indent=1) + "\n", encoding="utf-8")
-    cfg["left_out"] = set(c.get("out", {}))
+    cfg["left_out"] = set(cfg.get("left_out", ())) | set(c.get("out", {}))
 
 
 def taste(videos: dict, posts: dict) -> dict:
@@ -185,7 +192,7 @@ def points(clip: dict) -> int:
 
 def unwanted(cfg: dict, items: list[dict]) -> set:
     """The clips of the queue whose creator is left out, whoever put them online."""
-    said = lambda i: {"uploader": i.get("creator"), "url": i.get("source"), "caption": i.get("caption"), "names": i.get("names")}
+    said = lambda i: {"uploader": i.get("creator"), "url": i.get("source"), "caption": i.get("caption"), "names": i.get("names"), "uploader_handle": i.get("number")}
     return {i["key"] for i in items if variety.unwanted(cfg, said(i)) or leftout.same(cfg, i.get("hashes") or [])}
 
 
@@ -240,5 +247,5 @@ def show(cfg: dict, now: datetime) -> None:
     out = {"updated": c["read"], "total": sum(kinds.values()), "week": sum(s[0] > week for s in c.get("seen", {}).values()),
            "kinds": {k: kinds[k] for k in sayings.KINDS if kinds[k]}, "wishes": dict(Counter(w for _, w in c.get("wishes", [])).most_common(5)),
            "videos": {v: n for v, n in c.get("videos", {}).items()}, "todo": todo, "gone": [v for v, a in asked.items() if a.get("done")],
-           "out": sorted({variety.hidden(b) for b in cfg.get("blocked_creators") or []} | set(c.get("out", {})))}
+           "out": sorted({variety.hidden(b) for b in cfg.get("blocked_creators") or []} | set(cfg.get("left_out", ())))}
     APP.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

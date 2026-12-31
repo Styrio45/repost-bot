@@ -16,7 +16,7 @@ for c in $FIRST $FOUR $MIX; do git cat-file -e "$c^{commit}" 2> /dev/null || git
 export IG_USER_ID=1 IG_ACCESS_TOKEN=EAGx OUT=$W/pictures; mkdir "$OUT"
 offline() { HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 https_proxy=http://127.0.0.1:9 http_proxy=http://127.0.0.1:9 "$@"; }
 copy() {                                                                        # without what the real Buffer said: its numbers, its comments
-  local d; d=$(mktemp -d -p "$W" copy.XXXX); git ls-files -z -c -o --exclude-standard -- . ':!data/comments.json' ':!docs/data/comments.json' ':!docs/data/words.json' ':!data/left_out.json' | xargs -0 cp --parents -t "$d"; echo "$d"
+  local d; d=$(mktemp -d -p "$W" copy.XXXX); git ls-files -z -c -o --exclude-standard -- . ':!data/comments.json' ':!docs/data/comments.json' ':!docs/data/words.json' ':!data/left_out.json' ':!docs/data/left_out.json' | xargs -0 cp --parents -t "$d"; echo "$d"
 }
 since() { local d; d=$(copy); git archive "$1" "${@:2}" | tar -x -C "$d"; echo "$d"; }           # a copy with the data of that day
 drawing() {                                                                     # a copy that can draw the quizzes
@@ -37,7 +37,7 @@ case ${1:-bot} in
     for part in now late refused; do D=$(since $FOUR data docs/data); go "four a day: $part" "$D" "$PY" "$T/four_test.py" $part; done
     for part in "kinds times shortage" fortnight by_hand; do D=$(since $FOUR data docs/data); cp data/footage.npz "$D/data/"; go "voice-overs: $part" "$D" "$PY" "$T/voice_test.py" $part; done
     for part in "words pace" memory first weeks; do D=$(since $MIX data docs/data); go "mix: $part" "$D" "$PY" "$T/mix_test.py" $part; done
-    for part in words asks copies counts trouble; do D=$(since $FIRST data docs/data); echo '{"clips": []}' > "$D/data/aside.json"; go "comments: $part" "$D" "$PY" "$T/comments_test.py" $part; done
+    for part in words asks copies people reposters counts trouble; do D=$(since $FIRST data docs/data); echo '{"clips": []}' > "$D/data/aside.json"; go "comments: $part" "$D" "$PY" "$T/comments_test.py" $part; done
     D=$(copy); go "growth" "$D" "$PY" "$T/growth_test.py"
     D=$(copy); SNAPTMP=$D go "snapchat" "$D" "$PY" "$T/snap_test.py" ;;
   videos)

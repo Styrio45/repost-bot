@@ -156,7 +156,7 @@ def published(cfg: dict, hist: dict, i: dict, at: datetime, link: str | None, vi
         "key": i["key"], "url": i["source"], "title": i["title"], "uploader": i["creator"],
         "label": i.get("label"), "fit_score": i.get("fit_score"), "hashes": i.get("hashes", []),
         "posted_at": i["published_at"], "results": {"tiktok": video_id}, "errors": {}, "link": link,
-        **{k: i[k] for k in ("buffer", "kind") if i.get(k)}})
+        **{k: i[k] for k in ("buffer", "kind", "number") if i.get(k)}})
     hist.setdefault("post_slots", []).append(i["at"])
     status.update(when(i["at"]).astimezone(tz), "posted", i["title"], i["creator"],
                   detail="publié sur TikTok", link=link or "")
@@ -432,7 +432,7 @@ def add(cfg: dict, q: dict, rel: "Release", clip: dict, slot: datetime) -> dict:
         "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
         "duration": round(media.probe(video)["duration"], 1), "source": clip["url"], "link": None, "published_at": None,
         "key": clip["key"], "tags": (clip.get("description") or "")[:200], "names": clip.get("names") or [], "hashes": clip["hashes"], "kind": variety.kind(cfg, clip),
-        "label": clip.get("label"), "fit_score": clip.get("fit_score"),
+        "label": clip.get("label"), "fit_score": clip.get("fit_score"), "number": str(clip.get("uploader_handle") or ""),
         "added": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     q["items"].append(item)
@@ -498,19 +498,21 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
 
 
 def hear(cfg: dict, hist: dict, q: dict, link: dict | None, prepare: bool, now: datetime) -> set:
-    """Reads the new comments under your videos. Returns the clips that must not go out because of them."""
-    try:
+    """Reads the new comments under your videos, and keeps the blacklist. Returns the clips that must not go out
+    because of it."""
+    def read():
         if link:
             comments.take(cfg, hist, link["comments"], now, link)
         elif not prepare and buffer.enabled():
             comments.take(cfg, hist, comments.ask(now), now)
-        aside.leave_out(cfg)
-        if prepare:
-            leftout.learn(cfg)
-        return comments.unwanted(cfg, waiting(q))
-    except Exception as e:                                  # the clips go out all the same
-        print(f"::warning::the comments were not read: {str(e)[:200]}")
-        return set()
+    out = set()
+    for part in (read, lambda: leftout.refresh(cfg, hist, comments.known().get("out", {})), lambda: aside.leave_out(cfg),
+                 lambda: prepare and leftout.learn(cfg), lambda: out.update(comments.unwanted(cfg, waiting(q)))):
+        try:                                                # one that fails does not stop the others, nor the posts
+            part()
+        except Exception as e:
+            print(f"::warning::comments and blacklist: {type(e).__name__} {str(e)[:200]}")
+    return out
 
 
 def alarm(cfg: dict, q: dict, lost: list[dict], now: datetime) -> None:
@@ -590,7 +592,7 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
             Release().clean(files(q))
     except Exception as e:                                  # only housekeeping
         print(f"old videos not deleted: {str(e)[:150]}")
-    for part in (lambda: comments.follow(cfg, profile, now), lambda: comments.show(cfg, now), lambda: appdata.write(cfg, hist, profile, load())):
+    for part in (lambda: comments.follow(cfg, profile, now), lambda: comments.show(cfg, now), leftout.show, lambda: appdata.write(cfg, hist, profile, load())):
         try:
             part()
         except Exception as e:                              # the app keeps its last numbers

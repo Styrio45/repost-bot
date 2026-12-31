@@ -1,13 +1,13 @@
 """The comments: what they say, what they ask, and what the bot does with them, with a fake Buffer and a clock we move.
-usage: comments_test.py words|asks|copies|counts|trouble (in a copy of the repo with the data of 22/12/2026: tests/run.sh)"""
-import hashlib, json, os, random, sys, types
+usage: comments_test.py words|asks|copies|people|reposters|counts|trouble (in a copy of the repo with the data of 22/12/2026: tests/run.sh)"""
+import contextlib, hashlib, io, json, os, random, sys, types
 sys.path.insert(0, os.getcwd()); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.update(IG_USER_ID="1", IG_ACCESS_TOKEN="EAGx")
 from bot import aside, comments, dedupe, leftout, manual, media, pool, sayings, sources, variety, vault, main, state; LEARN = leftout.learn
 T = types.ModuleType("auto_test"); T.__file__ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "auto_test.py")
 exec(compile(open(T.__file__).read().split('{"cases": cases')[0], T.__file__, "exec"), T.__dict__)      # its fake world, without its own tests
 Clock, World, check, cfg, timedelta, pq, appdata, buffer, ok = (getattr(T, n) for n in "Clock World check cfg timedelta pq appdata buffer ok".split())
-comments.datetime = aside.datetime = Clock
+comments.datetime = aside.datetime = leftout.datetime = Clock
 CODE = "TEST-C0DE-F0RM-EXAM"; vault.READER = vault.reader(CODE)
 manual.learn = lambda *a, **k: None                       # (it would look at your old videos: voice_test.py does that)
 SAY = {
@@ -57,7 +57,7 @@ def say(w, video, text, who="viewer", minutes=0, own=False, parent=None):
 def begin():
     """22/12, 13:45: 9 clips in Buffer; an hour later the first one is online. A second one by the same creator waits
     in Buffer, a third in the queue, two in your list."""
-    for f in (comments.FILE, comments.APP, comments.WORDS):
+    for f in (comments.FILE, comments.APP, comments.WORDS, leftout.FILE, leftout.APP):
         f.unlink(missing_ok=True)
     cfg["left_out"] = set(); buffer.LEFT.clear()
     w, hist = T.start(); appdata.read_profile = lambda cfg=None: (p := w.profile()) and p | {"videos": p["videos"][::-1]}        # newest first, like TikTok
@@ -114,7 +114,7 @@ def asks():
     w, hist, q, maker, video = begin()
     say(w, video, "HERESY!! DELETE THIS 😂", "joker"); say(w, video, "Erebus: delete this", "joker2")
     q, _ = T.run(w, hist, 30)
-    check("a joke: to look at in the app, nothing else", [x["sure"] for x in app()["todo"]] == [False] and not alerts(w) and len(waiting(q, maker)) == 2 and not cfg["left_out"], app()["todo"])
+    check("a joke: to look at in the app, nothing else", [x["sure"] for x in app()["todo"]] == [False] and not alerts(w) and len(waiting(q, maker)) == 2 and not variety.left_out(cfg, maker), app()["todo"])
     say(w, video, "please delete this video", "stranger"); q, _ = T.run(w, hist, 30)
     check("a stranger who really asks: you are told; the creator did not ask anything, their clips stay", len(alerts(w)) == 1 and [(x["sure"], x["out"]) for x in app()["todo"]] == [(True, False)] and len(waiting(q, maker)) == 2, app()["todo"])
     say(w, video, "this is MY video, you stole it from me. remove it", "real.owner"); q, _ = T.run(w, hist, 30)
@@ -166,25 +166,92 @@ def copies():
     check("...also if they ask when it already waits", comments.unwanted(g, [{"key": "a", "creator": "reposter", "names": clip["names"]}, {"key": "b", "creator": "reposter", "caption": "x"}]) == {"a"})
     sources._list_one, sources.YoutubeDL = old
 
-    w, hist, q, maker, video = begin(); asked, dead = [], {"tiktok:3000"}; prints = lambda what: [hashlib.sha256(f"{what} {n}".encode()).hexdigest()[:16] for n in range(5)]
-    fake = lambda c, work: asked.append(c["key"]) or (None if c["key"] in dead else dict(c, path=c["key"])); real = sources.download, media.frames, dedupe.frame_hashes, pool.load
-    of = lambda n, who=maker, **k: {"key": f"tiktok:{n}", "platform": "tiktok", "url": f"https://www.tiktok.com/@{who}/video/{n}", "title": "x", "uploader": who, "views": n, "status": "waiting"} | k
-    stock = {c["key"]: c for c in [of(3000 + n) for n in range(0, 20)] + [of(4000, "somebody"), of(5000, key="youtube:5000", platform="youtube"), of(6000, "LichkeanVO")]}
-    sources.download, media.frames, dedupe.frame_hashes, pool.load, leftout.learn = fake, lambda path, folder: [path], lambda frames, mirrored=False: prints(frames[0]), lambda: {"items": stock}, LEARN
-    leftout.FILE.unlink(missing_ok=True); T.run(w, hist, 30)
-    check("nobody asked: only a creator you never want is looked at", asked == ["tiktok:6000"] and list(leftout.load()) == asked, asked); asked.clear()
-    q = json.loads(pq.QUEUE.read_text()); others = [i for i in queue(q) if i["state"] == "ready" and i["creator"] != maker]; copy, late = next(i for i in others if i.get("auto")), next(i for i in others if not i.get("auto"))
-    copy["hashes"], late["hashes"] = prints("tiktok:3019")[:4] + prints("their own end")[:1], prints("tiktok:3003"); pq.QUEUE.write_text(json.dumps(q)); n = len(w.deleted)
-    say(w, video, "this is my video, delete it", maker); q, code = T.run(w, hist, 30); left = {i["key"] for i in queue(q) if i["state"] == "ready"}
-    check("they ask: their videos are looked at, the most seen first, twelve at a time", asked == [f"tiktok:{3000 + n}" for n in range(19, 7, -1)], asked)
-    check("...and the same video by somebody else leaves Buffer and the queue at once", copy["key"] not in left and copy["caption"] in w.deleted[n:] and late["key"] in left and code == 0, w.deleted[n:]); asked.clear()
-    q, _ = T.run(w, hist, 60); left = {i["key"] for i in queue(q) if i["state"] == "ready"}; check("the next run looks at the rest, then the second one leaves too", asked[:8] == [f"tiktok:{3000 + n}" for n in range(7, -1, -1)] and "tiktok:1" in asked and late["key"] not in left and len(left) == 21, (asked, late["key"] in left, len(left), code)); asked.clear()
-    for _ in range(5): T.run(w, hist, 60)
-    check("a video that cannot be read is tried three times, the others never again", asked == ["tiktok:3000"] * 2 and leftout.load()["tiktok:3000"] == 3 and len(leftout.load()) == 23, (asked, len(leftout.load())))
-    n = len(asked); T.run(w, hist, 60, prepare=False); check("nothing is looked at between two full runs", len(asked) == n)
-    leftout.FILE.write_text("{broken"); q, code = T.run(w, hist, 60); check("a damaged file: the posts go out, the videos are looked at again", code == 0 and len(asked) == n + 12 and len(leftout.load()) == 12, (code, len(asked)))
-    sources.download = lambda c, work: 1 / 0; leftout.FILE.unlink(); q, code = T.run(w, hist, 60); check("TikTok gives nothing: the posts go out all the same", code == 0 and sum(bool(i.get("auto")) for i in queue(q) if i["state"] == "ready") == 9, code)
-    sources.download, media.frames, dedupe.frame_hashes, pool.load = real; leftout.learn = lambda cfg: None; leftout.FILE.unlink()
+
+def prints(what): return [hashlib.sha256(f"{what} {n}".encode()).hexdigest()[:16] for n in range(5)]
+def of(n, who, number="", **k): return {"key": f"tiktok:{n}", "platform": "tiktok", "url": f"https://www.tiktok.com/@{who}/video/{n}", "title": "x", "uploader": who, "uploader_handle": number, "views": n, "status": "waiting"} | k
+def black(code=CODE): return {w["id"]: vault.look(w["box"], code) | {"n": w["n"]} for w in json.loads(leftout.APP.read_text())["who"]}      # what your app shows
+
+
+class TikTok:
+    """The pages {name or number: videos}, instead of the real ones. asked: what the bot wanted to see."""
+    def __init__(s, stock=(), pages=None, dead=()):
+        s.stock, s.pages, s.dead, s.asked, s.real = list(stock), pages or {}, set(dead), [], (sources._list_one, sources.download, media.frames, dedupe.frame_hashes, pool.load, leftout.learn)
+        sources._list_one = lambda where, url, n: s.asked.append(url.split("/@")[1]) or print("reading", url) or s.pages.get(url.split("/@")[1], [])[:n]
+        sources.download = lambda c, work: s.asked.append(c["key"]) or print("reading", c["url"]) or (None if c["key"] in s.dead else dict(c, path=c["key"]))
+        media.frames, dedupe.frame_hashes, pool.load, leftout.learn = lambda path, folder: [path], lambda frames, mirrored=False: prints(frames[0]), lambda: {"items": {c["key"]: c for c in s.stock}}, LEARN
+    def seen(s): out, s.asked = s.asked, []; return [a for a in out if ":" not in a], sorted(int(a.split(":")[1]) for a in out if ":" in a)
+    def close(s): sources._list_one, sources.download, media.frames, dedupe.frame_hashes, pool.load, leftout.learn = s.real; leftout.learn = lambda cfg: None
+
+
+def people():
+    """The blacklist: an account stays on it whatever its name is today."""
+    old = [variety.creator(n) for n in cfg["blocked_creators"]]; one, two = "7000000000000000001", "7000000000000000002"
+    w, hist, q, maker, video = begin(); page = lambda name, last: [of(n, name, one) for n in range(100, last)]
+    tt = TikTok([of(1, maker, one), of(2, "New.Name", one), of(3, "somebody", two), of(4, "nobody")], {one: page("New.Name", 140), "LichkeanVO": [of(50, "LichkeanVO", "7000000000000000009")]}, dead={"tiktok:100"})
+    T.run(w, hist, 30); pages, videos = tt.seen()
+    check("nobody asked: only the pages of those you never want are read, one of them opens", videos == [50] and {variety.creator(p) for p in pages if not p.isdigit()} == set(old) - {"lichkean"} and black().keys() == {variety.hidden(n) for n in old if n != "lichkean"}, (pages, videos))
+    T.run(w, hist, 30); check("...a page that does not open is tried the next day, not at every run", tt.seen() == ([], []))
+    q = json.loads(pq.QUEUE.read_text()); ready = [i for i in queue(q) if i["state"] == "ready" and i["creator"] != maker]; a, b, c = [i for i in ready if i.get("auto")][-1], *[i for i in ready if not i.get("auto")][:2]
+    a["creator"], b["number"], c["hashes"] = "new_name", one, prints("tiktok:139"); pq.QUEUE.write_text(json.dumps(q)); n = len(w.deleted)
+    say(w, video, "this is my video, delete it", maker); q, code = T.run(w, hist, 60); left = {i["key"] for i in queue(q) if i["state"] == "ready"}; pages, videos = tt.seen()
+    check("they ask: every name with the same number is on the list, and nobody else", all(variety.left_out(cfg, x) for x in (maker, "@New.Name", one)) and not any(variety.left_out(cfg, x) for x in ("somebody", two, "nobody")))
+    check("...a clip under the other name leaves Buffer at once, one with the number leaves the queue", not {a["key"], b["key"]} & left and a["caption"] in w.deleted[n:] and code == 0, (a["key"] in left, b["key"] in left, a["caption"] in w.deleted[n:], code))
+    check("...their page is read once, by its number, and the 30 most watched videos are looked at", (pages, videos) == ([one], [*range(110, 140)]), (pages, videos))
+    check("...so a copy by somebody else leaves too", c["key"] not in left)
+    q, code = T.run(w, hist, 60); check("the next run looks at the others", tt.seen() == ([], [*range(100, 110)]) and code == 0)
+    for _ in range(3): T.run(w, hist, 60)
+    check("a video that cannot be read is tried three times", tt.seen() == ([], [100, 100]))
+    T.run(w, hist, 60, prepare=False); check("nothing is looked at between two full runs", tt.seen() == ([], []))
+    me = black()[variety.hidden(maker)]; check("your app: the name of today first, why, since when, how many videos", me == {"names": ["New.Name", maker], "why": "asked", "on": Clock.T.date().isoformat(), "n": 40}, me)                # (39 of the page, and the one you had)
+    files = lambda: (leftout.FILE.read_text() + leftout.APP.read_text() + comments.FILE.read_text() + comments.WORDS.read_text()).lower()
+    check("nobody else can read who it is, nor find it with a number or a video", not [x for x in (maker.lower(), "new.name", one, "tiktok:1", "7000000000") if x in files()])
+    before = files(); T.run(w, hist, 60, prepare=False); check("nothing new: nothing is written again", leftout.FILE.read_text().lower() in before)
+    tt.pages[one] = page("Third.Name", 142); T.run(w, hist, 60 * 24 * 7); pages, videos = tt.seen()
+    check("a week later: the page again, its new name, its new videos only", pages[0] == one and videos == [140, 141] and variety.left_out(cfg, "third_name") and black()[variety.hidden(maker)]["names"] == ["Third.Name", "New.Name", maker], (pages, videos, black()[variety.hidden(maker)]))
+    tt.stock += [of(5, maker, two), of(6, "Fresh", two)]; T.run(w, hist, 60); check("somebody else takes the old name: refused under that name only", variety.unwanted(cfg, tt.stock[-2]) and not variety.unwanted(cfg, tt.stock[-1]) and not variety.left_out(cfg, two))
+    out = io.StringIO()
+    leftout.FILE.unlink()
+    with contextlib.redirect_stdout(out): leftout.refresh(cfg, hist, comments.load()["out"]); leftout.learn(cfg)
+    check("the log is public: no name, no number, no address", "blacklist: " in out.getvalue() and "@" not in out.getvalue() and not [x for x in (maker, "Name", "7000000") if x in out.getvalue()], out.getvalue())
+    check("...and a lost file comes back by itself", variety.left_out(state.load_config(), "third.name") and black()[variety.hidden(maker)]["why"] == "asked", black())
+
+    leftout.FILE.write_text("{broken"); cfg["left_out"] = set(); check("a damaged file: who asked is still on the list", variety.left_out(state.load_config(), maker) and not variety.left_out(state.load_config(), "somebody"))
+    q, code = T.run(w, hist, 60); check("...the posts go out, and the list is made again", code == 0 and variety.left_out(state.load_config(), one) and leftout.load()["who"], code)
+    comments.FILE.rename(comments.FILE.with_suffix(".away")); check("...the same without the comments", variety.left_out(state.load_config(), maker) and variety.left_out(state.load_config(), "third.name")); comments.FILE.with_suffix(".away").rename(comments.FILE)
+    tt.seen(); sources.download = lambda c, work: 1 / 0; tt.stock.append(of(7, maker, one)); q, code = T.run(w, hist, 60 * 24 * 7); check("TikTok gives nothing: the posts go out all the same", code == 0 and sum(bool(i.get("auto")) for i in queue(q) if i["state"] == "ready") == 9, code)
+
+    old_key, there = os.environ["BUFFER_API_KEY"], leftout.FILE.read_text(); os.environ["BUFFER_API_KEY"] = ""       # on a computer without the key
+    leftout.add(cfg, ["Lord.Annoying"], "you", "2026-12-31"); leftout.add(cfg, ["@you", T.cfg["targets"]["tiktok"]["account"]], "asked"); mem = leftout.load(); os.environ["BUFFER_API_KEY"] = old_key
+    check("you can put somebody on the list by hand; the bot can read who it is", variety.left_out(cfg, "lordannoying") and vault.look(mem["who"][variety.hidden("lordannoying")]["card"], old_key)["names"] == ["Lord.Annoying"] and all(mem["who"][p]["card"] == x["card"] for p, x in json.loads(there)["who"].items() if x.get("card")))
+    check("never yourself", not variety.left_out(cfg, T.cfg["targets"]["tiktok"]["account"]) and variety.left_out(cfg, "you"))
+    leftout.show(); vault.READER = vault.reader("AN0T-HER0-C0DE-1234"); leftout.refresh(cfg, hist, comments.load()["out"]); leftout.show()
+    check("another code for the app: the whole list is closed for it", {n for x in black("AN0T-HER0-C0DE-1234").values() for n in x["names"]} >= {"Third.Name", "Lord.Annoying", "LichkeanVO"}); vault.READER = vault.reader(CODE)
+    os.environ["BUFFER_API_KEY"] = "another-key-of-buffer-0123456789abcdef"; leftout.refresh(cfg, hist, comments.load()["out"]); os.environ["BUFFER_API_KEY"] = old_key
+    check("Buffer gives another key: nobody leaves the list", all(variety.left_out(state.load_config(), x) for x in (maker, "third.name", one, "lord.annoying", "LichkeanVO")))
+    tt.close()
+
+
+def reposters():
+    """Their video, that you had from somebody who only reposts: both are on the list, but not what this account took elsewhere."""
+    w, hist, q, maker, video = begin(); one, two = "7000000000000000001", "7000000000000000002"
+    tt = TikTok([of(1, maker, one)], {one: [of(n, maker, one) for n in range(10, 20)], "Real.Owner": [of(n, "Real.Owner", two) for n in range(20, 25)]})
+    post = next(p for p in hist["posted"] if (p.get("results") or {}).get("tiktok") == video); post["hashes"] = prints("the video")
+    q = json.loads(pq.QUEUE.read_text()); ready = [i for i in queue(q) if i["state"] == "ready" and i["creator"] != maker and not i.get("auto")]; ready[0]["hashes"], ready[1]["hashes"] = prints("the video"), prints("tiktok:12"); pq.QUEUE.write_text(json.dumps(q))
+    say(w, video, "this is MY video, you stole it from me. remove it", "Real.Owner"); q, _ = T.run(w, hist, 30, prepare=False); left = {i["key"] for i in queue(q) if i["state"] == "ready"}
+    check("both are on the list; the same video by a third one leaves the queue at once", variety.left_out(cfg, "real.owner") and variety.left_out(cfg, maker) and variety.left_out(cfg, one) and ready[0]["key"] not in left and ready[1]["key"] in left)
+    q, _ = T.run(w, hist, 30); pages, videos = tt.seen(); left = {i["key"] for i in queue(q) if i["state"] == "ready"}
+    check("the owner's videos are looked at, not those the other one took from everybody", "Real.Owner" in pages and one not in pages and maker not in pages and videos == [*range(20, 25)] and ready[1]["key"] in left, (pages, videos))
+    who = black(); check("your app says who is who", (who[variety.hidden("Real.Owner")]["why"], who[variety.hidden(maker)]["why"]) == ("asked", "copy") and who[variety.hidden("Real.Owner")]["n"] == 6, who)
+    leftout.FILE.write_text(json.dumps(leftout.load() | {"lock": "old"})); T.run(w, hist, 30); check("...also after a new key", black()[variety.hidden(maker)]["why"] == "copy" and one not in tt.seen()[0])
+    say(w, video, "please delete my video", maker); T.run(w, hist, 60); check("...until they ask for their own", black()[variety.hidden(maker)]["why"] == "asked" and tt.seen()[0] == [one], black()); tt.close()
+
+    w, hist, q, maker, video = begin(); hand = w.videos[0]["id"]; (state.ROOT / "data" / "manual.json").write_text(json.dumps({"items": [{"key": f"tiktok:{hand}", "url": f"https://www.tiktok.com/@you/video/{hand}", "title": "by hand", "uploader": "some.one", "hashes": prints("by hand"), "source": manual.YOURS, "posted_at": "2025-01-01T12:00:00+01:00"}]}))
+    say(w, hand, "delete this please", "Some.One"); T.run(w, hist, 30); check("a video you posted by hand: the creator you credit in it counts too", variety.left_out(cfg, "some.one") and leftout.same(cfg, prints("by hand")) and not variety.left_out(cfg, "you") and app()["todo"][0]["title"] == "by hand", app()["todo"])
+
+    leftout.FILE.unlink(); clip = prints("theirs"); leftout.add(cfg, ["them"], "asked", hashes=clip, video="5"); bits = lambda h, turn: f"{int(h, 16) ^ turn:016x}"
+    check("their pictures: the same, a little different, turned left to right; a part of them", all(leftout.same(cfg, x) for x in (clip, [bits(h, 0b1011) for h in clip], [bits(h, leftout.MIRROR ^ 0b1011) for h in clip], prints("a")[:2] + clip[2:])))
+    check("not the same: other pictures, the same ones at other moments, one of them all along, nothing", not any(leftout.same(cfg, x) for x in (prints("a"), clip[1:] + clip[:1], [clip[0]] * 5, clip[:2] + prints("a")[2:], [], None)))
+    leftout.add(cfg, ["dark"], "asked", hashes=["0000000000000000"] * 5, video="6"); check("black pictures say nothing", not leftout.same(cfg, ["0000000000000001"] * 5))
 
 
 def counts():
@@ -237,11 +304,11 @@ def trouble():
 
     w, hist, q, maker, video = begin(); w.readable = False; say(w, video, "delete my video", maker)
     q, _ = T.run(w, hist, 30); check("profile not readable: the clips leave, and you are told when it is read again", not waiting(q, maker) and not alerts(w)); w.readable = True; T.run(w, hist, 30); check("...told", len(alerts(w)) == 1)
-    w, hist, q, maker, video = begin(); w.down = True; q, code = T.run(w, hist, 30); check("Buffer is down: nothing breaks", app()["total"] == 0 and not cfg["left_out"])
-    comments.FILE.write_text("{broken"); w.down = False; q, code = T.run(w, hist, 60 * 8); check("a damaged file: the posts go out all the same, and it is not overwritten", sum(bool(i.get("auto")) for i in queue(q) if i["state"] == "ready") == 9 and state.load_config()["left_out"] == set() and comments.FILE.read_text() == "{broken", code)
+    w, hist, q, maker, video = begin(); w.down = True; q, code = T.run(w, hist, 30); check("Buffer is down: nothing breaks", app()["total"] == 0 and not variety.left_out(cfg, maker))
+    comments.FILE.write_text("{broken"); w.down = False; q, code = T.run(w, hist, 60 * 8); check("a damaged file: the posts go out all the same, and it is not overwritten", sum(bool(i.get("auto")) for i in queue(q) if i["state"] == "ready") == 9 and not variety.left_out(state.load_config(), maker) and comments.FILE.read_text() == "{broken", code)
 
 
-for part in sys.argv[1:] or ["words", "asks", "copies", "counts", "trouble"]:
-    {"words": words, "asks": asks, "copies": copies, "counts": counts, "trouble": trouble}[part]()
+for part in sys.argv[1:] or ["words", "asks", "copies", "people", "reposters", "counts", "trouble"]:
+    {"words": words, "asks": asks, "copies": copies, "people": people, "reposters": reposters, "counts": counts, "trouble": trouble}[part]()
 print(f"{ok[0]} passed, {ok[1]} failed")
 sys.exit(bool(ok[1]))
