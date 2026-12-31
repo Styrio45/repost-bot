@@ -11309,6 +11309,29 @@
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725484922051333409",
       "buffer": "6b33c69c83506ddaddc501c3",
       "kind": "edit"
+    },
+    {
+      "key": "tiktok:7694649429189545246",
+      "url": "https://www.tiktok.com/@the_barberik2.0/video/7694649429189545246",
+      "title": "Konrad rebukes his brother Sanguinius by reminding him of what they were bred to be",
+      "uploader": "the_barberik2.0",
+      "label": "aside",
+      "fit_score": null,
+      "hashes": [
+        "8972652f1e65d9c1",
+        "897265271e65d9c9",
+        "897265271ae5d9c9",
+        "87872d87c7833993",
+        "dc0687c78d93b391"
+      ],
+      "posted_at": "2026-12-31T20:05:17+01:00",
+      "results": {
+        "tiktok": "7725546368785272097"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725546368785272097",
+      "buffer": "6b33d7dbee76f8b08e03e59b",
+      "kind": "voice-over"
     }
   ],
   "rejected": {
@@ -11865,7 +11888,8 @@
     "2026-12-30T20:00:00+01:00",
     "2026-12-30T22:00:00+01:00",
     "2026-12-31T13:00:00+01:00",
-    "2026-12-31T16:00:00+01:00"
+    "2026-12-31T16:00:00+01:00",
+    "2026-12-31T20:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {

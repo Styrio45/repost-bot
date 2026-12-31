@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-31T16:38:03+01:00",
+ "updated": "2026-12-31T21:04:12+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-31T20:00:00+01:00",
-   "title": "Konrad rebukes his brother Sanguinius by reminding him of what they were bred to be",
-   "creator": "the_barberik2.0"
-  },
   {
    "at": "2026-12-31T22:00:00+01:00",
    "title": "Amazon Warhammer updates! Mike Flanagan’s “Unexpected on-ramp”?",
@@ -193,6 +188,11 @@
    "creator": "lore_blade"
   },
   {
+   "at": "2027-01-10T13:00:00+01:00",
+   "title": "Night Lords edit",
+   "creator": "doodxyy"
+  },
+  {
    "at": "2027-01-14T13:00:00+01:00",
    "title": "The Avenging Son",
    "creator": "femboy_licker"
@@ -204,6 +204,14 @@
   }
  ],
  "recent": [
+  {
+   "at": "2026-12-31T20:05:17+01:00",
+   "title": "Konrad rebukes his brother Sanguinius by reminding him of what they were bred to be",
+   "creator": "the_barberik2.0",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725546368785272097",
+   "error": null
+  },
   {
    "at": "2026-12-31T16:06:56+01:00",
    "title": "The Hateful Eighth",
@@ -265,7 +273,7 @@
    "title": "Abaddon the Despoiler edit",
    "creator": "waaghedits",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724804089753701665",
+   "link": null,
    "error": null
   },
   {
@@ -435,26 +443,18 @@
    "state": "published",
    "link": null,
    "error": null
-  },
-  {
-   "at": "2026-12-23T13:02:54+01:00",
-   "title": "The Weirdest Weirdboy",
-   "creator": "dreadanon",
-   "state": "published",
-   "link": null,
-   "error": null
   }
  ],
  "reserve": {
-  "ready": 205,
-  "later": 410,
-  "creators": 79
+  "ready": 178,
+  "later": 441,
+  "creators": 80
  },
  "aside": {
   "total": 226,
-  "posted": 21,
+  "posted": 22,
   "waiting": 25,
-  "left": 180,
+  "left": 179,
   "held": 0,
   "apart": 234,
   "computer": 87,
@@ -467,7 +467,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 33,
+  "posted_30d": 34,
   "failed_30d": 0
  }
 }
