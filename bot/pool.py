@@ -131,7 +131,11 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
     today = datetime.now(ZoneInfo(tz)).date().isoformat()
     today_posts = [x for x in hist["posted"] if str(x.get("posted_at", ""))[:10] == today]
     rng = random.Random(datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+    like = youtube.liked(aside.load()["clips"])
     for it in items.values():
+        it["like"] = next((like[n] for n in (variety.creator(it.get("uploader")), variety.creator(it.get("uploader_handle"))) if n in like), None)
+        if not it["like"]:
+            del it["like"]
         it["status"], it["why"] = evaluate(cfg, hist, it, today_posts)
         it["checked"] = now_iso()
         if on_github and youtube.is_one(it) and it["key"] not in youtube.FILES and it["status"] in ("waiting", "later"):

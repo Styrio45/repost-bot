@@ -295,9 +295,9 @@ def choose(cfg: dict, hist: dict, plan: list, slot: datetime, planned_ok: bool =
 
     is_a = lambda st, yt=False: lambda c: (not st or variety.in_week(cfg, variety.kind(cfg, c)) == st) and (not yt or youtube.is_one(c))
 
-    def yours(rules: dict, st: str = "", yt: bool = False, last: bool = False) -> dict | None:
+    def yours(rules: dict, st: str = "", yt: bool = False, last: bool = False, example: bool = False) -> dict | None:
         try:
-            return aside.pick(rules, hist, day, extra, exclude, only=lambda c: (last or c.get("rank") != 2) and is_a(st, yt)(c))
+            return aside.pick(rules, hist, day, extra, exclude, only=lambda c: c.get("example") if example else (last or c.get("rank") != 2) and is_a(st, yt)(c))
         except Exception as e:                              # never an empty slot because of the list
             print(f"::warning::your list was not read: {str(e)[:200]}")
             incidents.record("queue", f"liste mise de côté : {str(e)[:150]}", "unresolved")
@@ -322,6 +322,8 @@ def choose(cfg: dict, hist: dict, plan: list, slot: datetime, planned_ok: bool =
     # novels: new ones, then those of your list; the others: your list first); then whatever fits; at the end the
     # clips of your list that are not about Warhammer 40k (rank 2)
     problem, near = None, hist["posted"][-60:] + extra
+    if clip := yours(variety.loose(cfg), example=True):     # a video that you gave as an example: the first time that it fits
+        return clip, None
     places = [True] * bool(youtube.FILES and not youtube.enough(cfg, day, near)) + [False] * (not tube)
     for st in kinds or variety.wanted(cfg, day, near):
         first, then = (found, yours) if st == "voice-over" else (yours, found)
@@ -536,6 +538,10 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
     note_kinds(cfg, hist, q)
     youtube.look(create=prepare)
     youtube.note(cfg, hist)
+    try:
+        youtube.taste(cfg, listen=prepare)
+    except Exception as e:
+        print(f"::warning::your examples were not read: {str(e)[:200]}")
     cfg = trends.apply(cfg, hist, now)                      # the posts of the week follow your statistics
     never = {i["key"] for i in waiting(q) if i.get("kind") in ((cfg.get("variety") or {}).get("never") or [])
              and i.get("label") != "planned" and when(i["at"]) > now + timedelta(minutes=30)} if prepare else set()

@@ -154,9 +154,15 @@ def _says(what: str, text: str) -> bool:
     return bool(globals()[what].search(text))
 
 
+def reader(cfg: dict, clip: dict) -> bool:
+    """A creator who reads or plays the novels: in the settings (voice_creators), or the one of a scene that you gave
+    as an example (like: bot/pool.py)."""
+    return clip.get("like") == "voice-over" or _by(cfg, clip, "voice_creators")
+
+
 def voice(cfg: dict, clip: dict) -> bool:
-    """A voice-over or a dub: its text says so, or its creator makes little else (config: voice_creators)."""
-    return _by(cfg, clip, "voice_creators") or _says("VOICE", _said(clip))
+    """A voice-over or a dub: its text says so, or its creator makes little else."""
+    return reader(cfg, clip) or _says("VOICE", _said(clip))
 
 
 def dubbed(cfg: dict, clip: dict) -> bool:
@@ -166,7 +172,7 @@ def dubbed(cfg: dict, clip: dict) -> bool:
     if maker(cfg, clip) == "dub":
         return True
     words = _words(clip)                                    # (those who read the novels write #meme too)
-    said = words if _by(cfg, clip, "voice_creators") else _said(clip)
+    said = words if reader(cfg, clip) else _said(clip)
     return not _says("BOOK", words) and (_says("DUB", said) or voice(cfg, clip) and (_says("JOKE", said) or _says("COMIC", words)))
 
 
@@ -188,21 +194,22 @@ def longest(cfg: dict, clip: dict) -> int:
 
 
 def good_voice(cfg: dict, clip: dict) -> bool:
-    """An acted scene that the bot may choose by itself: seen enough at its creator's, long enough to be a
-    scene, whole (no "part 2"), and that anybody can watch."""
+    """An acted scene that the bot may choose by itself: seen enough at its creator's (or by the creator of one of your
+    examples), long enough to be a scene, whole (no "part 2"), and that anybody can watch."""
     said, v = re.sub(r"#\S+", " ", _said(clip)), cfg.get("variety") or {}
-    return (acted(cfg, clip) and (clip.get("views") or 0) >= v.get("voice_min_views", 0) and
+    return (acted(cfg, clip) and (clip.get("like") or (clip.get("views") or 0) >= v.get("voice_min_views", 0)) and
             (clip.get("duration") or 0) >= v.get("voice_min_sec", 0) and not PART.search(said) and not RUDE.search(said))
 
 
 def voice_rank(clip: dict) -> float:
     """The scenes to try first: much seen at their creator's, with characters that everybody knows
-    ("Dante meets Guilliman"), with the text of a novel; the funny ones after them."""
+    ("Dante meets Guilliman"), with the text of a novel, by the creator of one of your examples; the funny
+    ones after them."""
     from . import captions
     title = str(clip.get("title") or "")
     known = min(len(captions.people(title)) + 2 * bool(re.search(r"\bprimarchs\b", title, re.I)), 2)
     return (15 * math.log10(max(clip.get("views") or 0, 1)) + 10 * known + 10 * bool(BOOK.search(_said(clip)))
-            - 10 * bool(JOKE.search(_said(clip))))
+            + 20 * bool(clip.get("like")) - 10 * bool(JOKE.search(_said(clip))))
 
 
 def maker(cfg: dict, clip: dict) -> str:

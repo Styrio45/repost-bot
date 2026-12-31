@@ -135,6 +135,7 @@ def preference_score(cfg, c, rng) -> float:
     if views:          # a clip that already worked for its creator has better chances on your account
         score += max(-30, min(30, pref.get("views", 15) * math.log10(max(views, 100) / 10_000)))
     score += comments.points(c)     # what people say and ask for under your videos
+    score += 30 * bool(c.get("like"))                       # by the creator of a video that you gave as an example
     if c.get("kind"):  # already watched: it will do. The more it looks like a joke, the later it goes
         score += 20 - 80 * (c.get("joke") or 0)
     return score + rng.uniform(0, pref.get("randomness", 35))

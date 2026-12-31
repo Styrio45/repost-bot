@@ -1,7 +1,7 @@
 // Offline reading: the app and the last data are kept on the device.
 // Online, the network always wins. When it does not answer in time, the whole app comes from the device at once.
 // VERSION is the fingerprint of the files of SHELL, which change together: python3 tests/offline_test.py fix
-const VERSION = "astra-48914837";
+const VERSION = "astra-79e26a24";
 const SHELL = [
   "status.html", "app.css", "manifest.json",
   "js/main.js", "js/util.js", "js/icons.js", "js/data.js", "js/native.js", "js/clips.js", "js/slots.js", "js/notify.js",

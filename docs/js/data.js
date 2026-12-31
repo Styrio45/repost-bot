@@ -132,7 +132,7 @@ function normMix(raw) {
 /** The videos chosen on YouTube, and what your computer has brought (bot/youtube.py). */
 function normTube(raw) {
   const pc = obj(raw.pc), seen = date(pc.seen);
-  const wanted = list(raw.wanted).map(v => ({ id: str(v.id), title: str(v.title), by: str(v.by), sec: num(v.sec), kind: str(v.kind) })).filter(v => /^[\w-]{11}$/.test(v.id));
+  const wanted = list(raw.wanted).map(v => ({ id: str(v.id), title: str(v.title), by: str(v.by), sec: num(v.sec), kind: str(v.kind), example: v.example === true })).filter(v => /^[\w-]{11}$/.test(v.id));
   return num(raw.release) ? { ready: num(raw.ready) ?? 0, waiting: num(raw.waiting) ?? 0, posted: num(raw.posted) ?? 0, pc: seen && { seen, say: str(pc.say) }, wanted } : null;
 }
 

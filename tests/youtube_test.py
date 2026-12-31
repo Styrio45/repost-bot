@@ -108,23 +108,57 @@ def ask():
         h.down = True; yt.look(); yt.show(cfg, hist, {"items": []}, Clock.now(timezone.utc)); d = json.loads(yt.FILE.read_text()); check("GitHub does not answer: the computer still knows where to go", d["release"] == 7 and d["pc"]["given"] == 5)
     aside.FILE.write_text(M.LIST)
 
+def example():
+    """The videos that you gave as examples of what you want."""
+    from bot import footage, language, media; a, b, c_, d = (vid(n) for n in (50, 51, 52, 53)); K = lambda v: "youtube:" + v
+    links = [f"https://youtu.be/{a}?is=_DH9ntt1RHNY5Aya", f"https://m.youtube.com/watch?app=desktop&v={b}&t=3", f"https://youtube.com/shorts/{c_}?feature=share", f"https://youtu.be/{d}", "https://example.com/x", None]
+    mine = cfg | {"youtube": cfg["youtube"] | {"examples": links}}; check("every kind of link, and nothing else", yt.examples(mine) == [K(v) for v in (a, b, c_, d)] and yt.examples(cfg | {"youtube": {}}) == [], yt.examples(mine)); check("the settings have yours", all(re.fullmatch(r"youtube:[\w-]{11}", k) for k in yt.examples(cfg)) and len(yt.examples(cfg)) == len(cfg["youtube"]["examples"]) >= 1, yt.examples(cfg))
+    scenes = [tube(n, f"r{n % 9}", views=10_000 * (n + 1), status="wanted") for n in range(200, 260)] + [tube(300 + n, f"e{n % 20}", f"Curze edit number {n} #warhammer40k", status="wanted", score=n) for n in range(60)] + [tube(400 + n, f"l{n}", f"The story of number {n} explained 40k", status="wanted", score=n) for n in range(30)] + [tube(500 + n, f"a{n}", f"Little 40k animation number {n}", status="wanted", score=n) for n in range(20)]
+    pool.save({"items": {i["key"]: i for i in scenes}, "updated": pool.now_iso(), "youtube": pool.now_iso()}); aside.save({"clips": [tube(700, "old", "A great edit", kind="edit", rank=0, hits=900_000), tube(701, "old2", "Told meme", kind="dub", rank=0)]}); hist, q = {"posted": [], "rejected": {}}, {"items": []}
+    yt.taste(mine); yt.taste(mine, listen=False); l = aside.load()["clips"]; check("they are in your list, once, whatever the number of runs", [x["key"] for x in l] == [K(vid(700)), K(vid(701)), K(a), K(b), K(c_), K(d)] and [bool(x.get("example")) for x in l] == [False, False, True, True, True, True], l)
+    st = aside.states(mine, hist, q); got = yt.wanted(mine, hist, q); check("your computer brings them first, then its forty others", {st[K(v)] for v in (a, b, c_, d)} == {"computer"} and [x["key"] for x in got[:4]] == [K(v) for v in (a, b, c_, d)] and len(got) == 44 and got[4]["kind"] == "voice-over", ([x["key"] for x in got[:5]], len(got)))
+    yt.BOX.update(id=7); yt.show(mine, hist, q, Clock.now(timezone.utc)); w = json.loads(yt.FILE.read_text())["wanted"]; check("the app says which they are", w[0] == {"id": a, "title": "La vidéo que tu as donnée en exemple", "by": "", "sec": None, "kind": "", "list": True, "example": True} and not any("example" in x for x in w[4:]), w[:5])
+    # your computer has brought them: the first says nothing about itself, the second is a video of Warhammer itself, the third a told meme, the fourth is damaged
+    page = {a: ("Before the walls", "Some Reader", "@some.reader", "Voices and pictures #40kmemes", 58, 0.9), b: ("The new trailer", "Warhammer", "@warhammer", "Out now", 10, 0), c_: ("Tech priest be like", "Joker", "@joker", "#meme #comicdub", 58, 0), d: None}; heard_ = []
+    keep = sources.download, footage.check, language.check, media.probe
+    def given(x, w): v = page[x["key"][8:]]; return v and dict(x, path=x["key"], title=v[0], uploader=v[1], uploader_handle=v[2], description=v[3], duration=95)
+    sources.download, footage.check, language.check, media.probe = given, lambda g, p, clip=None: clip.update(joke=0.1) or "film", lambda g, clip, p=None: p and (heard_.append(p) or clip.update(speech=page[p[8:]][4], scene=page[p[8:]][5])), lambda p: {"duration": 95.0}
+    yt.FILES.update({K(v): {} for v in (a, b, c_, d)}); yt.taste(mine, listen=False); check("a simple check does not listen to them", not heard_ and not aside.load()["clips"][2]["title"]); yt.taste(mine); l = {x["key"]: x for x in aside.load()["clips"]}
+    check("the bot looks at your example, and listens to it: a scene of the novels", l[K(a)]["title"] == "Before the walls" and l[K(a)]["uploader"] == "Some Reader" and l[K(a)]["kind"] == "voice-over" and l[K(a)]["duration"] == 95 and not l[K(a)].get("gone"), l[K(a)])
+    check("an example that your rules would refuse goes out all the same: you want it", not variety.refused(mine, l[K(c_)]) and aside.states(mine, hist, q)[K(c_)] == "left", l[K(c_)]); check("...never a video of Warhammer itself", l[K(b)].get("gone") and aside.states(mine, hist, q)[K(b)] == "gone", l[K(b)]); check("a damaged file: the next run tries again", l[K(d)]["title"] == "" and not l[K(d)].get("gone"))
+    n = len(heard_); yt.taste(mine); check("listened to once", len(heard_) == n == 3 and pool.load()["youtube"] is None, (n, heard_)); like = yt.liked(aside.load()["clips"]); check("its creator is one that you like", like.get("somereader") == "voice-over" and "warhammer" not in like, like); check("...their page is read at the next search, before the others", yt.channels({i["key"]: i for i in scenes})[:2] == ["https://www.youtube.com/@some.reader/videos", "https://www.youtube.com/@joker/videos"], yt.channels({})[:3])
+    # what comes from the same creator
+    os.environ["GITHUB_ACTIONS"] = "true"; new = [tube(600, "Some Reader", "Lorgar before Armatura", description="#warhammer40k #40kmemes", views=900, uploader_handle="@some.reader"), tube(601, "unknown", "Lorgar before Cadia", description="#warhammer40k", views=900), tube(602, "Joker", "When you roll a one #warhammer40k #comicdub", uploader_handle="@joker")]
+    p = pool.load(); p["items"] = {i["key"]: i for i in scenes[:9] + new}; pool.save(p); got = pool.refresh(mine, hist, search=False)["items"]; x, y, z = (got[i["key"]] for i in new)
+    check("their other videos are scenes too, even little seen, even if nothing says it", x["like"] == "voice-over" == variety.kind(mine, x) and x["status"] == "wanted" and variety.good_voice(mine, x) and "like" not in y and variety.kind(mine, y) != "voice-over", (x, y)); check("...and pass before scenes as much seen; the memes told by voices stay out", variety.voice_rank(x) == variety.voice_rank({k: v for k, v in x.items() if k != "like"}) + 20 and x["score"] > y["score"] and z["status"] == "rejected", (x["score"], y["score"], z))
+    yt.FILES[K(vid(600))] = {}; check("...one that your computer has brought is not refused as a novel read by nobody knows whom", variety.voice(mine, x) and not variety.voice(mine, y)); del os.environ["GITHUB_ACTIONS"]
+    # somebody who does not want to be reposted
+    l = aside.load(); next(x for x in l["clips"] if x["key"] == K(a))["uploader"] = "LichkeanVO"; aside.save(l); aside.leave_out(mine); check("an example of a creator who is left out: neither it, nor its page", aside.states(mine, hist, q)[K(a)] == "gone" and not any("some.reader" in u for u in yt.channels({})) and "lichkeanvo" not in yt.liked(aside.load()["clips"]))
+    def broken(*a, **k): raise RuntimeError("no model")
+    footage.check = broken; l = aside.load(); [x.update(title="", kind=None) or x.pop("gone", None) for x in l["clips"] if x["key"] == K(a)]; aside.save(l); yt.taste(mine); x = next(x for x in aside.load()["clips"] if x["key"] == K(a)); check("it cannot be looked at: its words will do", x["title"] == "Before the walls" and variety.kind(mine, x) not in ("dub", None), x)
+    sources.download, footage.check, language.check, media.probe = keep; yt.FILES.clear(); yt.BOX.clear(); aside.FILE.write_text(M.LIST)
+
 THINGS = "bolter gauntlet cathedral hive reactor banner relic throne beacon engine crypt shrine forge harbor glacier desert jungle orbit tunnel bastion citadel furnace archive garden mirror lantern compass anvil chalice serpent raven tiger hammer ledger coffin gate tower bridge storm ember".split()
+REAL_LIST = M.LIST
 def life():
     """Days with the computer: its videos come first, three a day at most, your list goes on."""
     said = lambda n: f"{THINGS[n % 40]} {THINGS[(n * 7 + 3) % 40]} {THINGS[(n * 11 + 5) % 40]}"
     before = [i for i in M.every(json.loads(T.QUEUE)) if i["ts"] > START.timestamp()]
     for x in (1, 0):
         M.RESERVE[:] = [i for i in M.RESERVE if not yt.is_one(i)] + [tube(1000 + n, f"reader{n % 12}", f"{F.WHO[n % 16]}, the {said(n + 100)} - A 40k Dramatic Reading", kind="voice-over") for n in range(30)] + [tube(2000 + n, f"cut{n}", f"{said(n)} 40k edit", kind="edit") for n in range(16)] + [tube(3000 + n, f"anim{n}", f"{said(n + 50)} 40k animation", kind="animation") for n in range(10)]
-        yt.FILES.clear(); yt.FILES.update({i["key"]: {} for i in M.RESERVE if yt.is_one(i)} if x else {}); yt.look = lambda create=False: None; yt.clean = lambda *a: None
+        given = "youtube:" + vid(4000); cfg["youtube"] = cfg["youtube"] | {"examples": ["https://youtu.be/" + vid(4000)]}
+        M.LIST = json.dumps({"clips": json.loads(REAL_LIST)["clips"] + [tube(4000, "someone I like", "The scene that you gave", kind="voice-over", rank=0, example=True)]}) if x else REAL_LIST
+        yt.FILES.clear(); yt.FILES.update({i["key"]: {} for i in M.RESERVE if yt.is_one(i)} | {given: {}} if x else {}); yt.look = lambda create=False: None; yt.clean = lambda *a: None
         w, hist, had, q, worst = M.life(9 if x else 2); now = M.every(q); of = lambda l, at: collections.Counter(p[at][:10] for p in l if yt.is_one(p))
         if not x: check("without the computer: nothing of YouTube, and nothing is missing", not any(yt.is_one(i) for i in now) and len(now) >= 36 and not any(yt.is_one(p) for p in M.done(hist)), len(now)); break
         listed = {c["key"] for c in json.loads(M.LIST)["clips"]}; n = of(now, "at"); print("    first run:", dict(n)); check("from the first run: some of TikTok give their time, never those that Buffer has", 6 <= sum(n.values()) <= 20 and max(n.values()) <= 3 and not {i["key"] for i in before if i.get("buffer") and M.SORTED.get(i["key"]) != "dub"} - {i["key"] for i in now}, n)
+        first = min((i for i in now if yt.is_one(i)), key=lambda i: i["at"]); check("the one that you gave as an example takes the first time that YouTube can have", first["key"] == given and first["at"][:10] <= "2027-01-02", [(i["at"], i["key"]) for i in now if yt.is_one(i)][:4])
         out = M.done(hist); late = [p for p in out if p["posted_at"][:10] >= "2027-01-05"]; days = of(late, "posted_at"); print("    then:", dict(days)); M.tell(hist, (0, 99))
         check("after a few days: two or three a day, never four", days and max(days.values()) <= 3 and sum(days.values()) / max(1, len({p["posted_at"][:10] for p in late})) >= 1.6, days); check("your own list still goes out", sum(p["key"] in listed for p in late) >= 3, [p["key"] for p in late])
         G.result("9 days", w, hist, worst, since=START); check("the mix stays right", collections.Counter(p["kind"] for p in late).most_common(1)[0][0] == "voice-over" and not any(p["kind"] == "dub" for p in out))
     yt.FILES.clear()
 
 if __name__ == "__main__":
-    for f in (box, reserve, heard, ask, life):
+    for f in (box, reserve, heard, ask, example, life):
         if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]: f()
     print("%d passed, %d failed" % tuple(T.ok)); sys.exit(bool(T.ok[1]))

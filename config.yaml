@@ -89,6 +89,10 @@ youtube:
   stock: 40            # videos to have ready ahead
   per_creator: 4       # of one creator, among those, at most
   search_hours: 20     # the searches of sources.youtube are done again after that time
+  # The videos that you gave as examples of what you want: your computer brings them first, they go out as soon as
+  # they fit, and the other videos of the same creators come before what the bot finds elsewhere.
+  examples:
+    - https://youtu.be/AsvWOItWRZc      # 31 December 2026
 
 # Where clips come from. Newest videos are checked first.
 sources:

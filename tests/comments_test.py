@@ -91,7 +91,7 @@ def asks():
     a = app()["todo"]
     check("its creator asks: seen, with the link of the video", len(a) == 1 and a[0]["sure"] and a[0]["out"] and a[0]["id"] == video and a[0]["link"].endswith(video) and a[0]["title"], a)
     check("no request more to read it", [k for _, k in w.asks[n:]].count("posts(after") == 1 and "engagementInbox" not in [k for _, k in w.asks[n:]] and "account" not in [k for _, k in w.asks[n:]], w.asks[n:])
-    check("their clips leave Buffer, the queue and your list; 21 clips again", not waiting(q, maker) and set(w.deleted) == texts and sum(i["state"] == "ready" for i in queue(q)) == 21 and [c.get("gone") for c in aside.load()["clips"]] == ["creator left out"] * 2 + [None], (w.deleted, code))
+    check("their clips leave Buffer, the queue and your list; 21 clips again", not waiting(q, maker) and set(w.deleted) == texts and sum(i["state"] == "ready" for i in queue(q)) == 21 and [c.get("gone") for c in aside.load()["clips"] if not c.get("example")] == ["creator left out"] * 2 + [None], (w.deleted, code))
     check("your phone is told once, with what to do", len(alerts(w)) == 1 and "TikTok" in alerts(w)[0][4] and alerts(w)[0][1].endswith("00:01"), alerts(w))
     check("never again: nothing of them can be chosen", variety.unwanted(state.load_config(), {"url": f"https://www.tiktok.com/@{maker}/video/5", "title": "x"}) and variety.unwanted(cfg, {"uploader": "other", "caption": f"voice by @{maker}"}))
     check("the app knows who, by their print only", variety.hidden(maker) in app()["out"] and variety.hidden("lichkeanvo") in app()["out"] and all(len(x) == 16 for x in app()["out"]), app()["out"])

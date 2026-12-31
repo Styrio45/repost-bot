@@ -88,16 +88,16 @@ def counts(cfg: dict, hist: dict, queue: dict) -> dict:
 
 
 def in_order(clips: list[dict], cfg: dict) -> list[dict]:
-    """Rank by rank. In a rank: the kinds you want most, then the videos that did best on your former
-    account, then the creators with the most clips: they need the most weeks (but the memes most seen
-    first: there are more of them than days for them)."""
+    """Your examples (config: youtube.examples), then rank by rank. In a rank: the kinds you want most, then the
+    videos that did best on your former account, then the creators with the most clips: they need the most weeks
+    (but the memes most seen first: there are more of them than days for them)."""
     n = Counter(variety.creator(c.get("uploader")) for c in clips)
     first = (cfg.get("variety") or {}).get("first") or []
 
     def place(c: dict) -> tuple:
         hits, st = c.get("hits") or 0, variety.kind(cfg, c)
         many = 0 if st == "meme" else n[variety.creator(c.get("uploader"))]
-        return (c.get("rank", 0), st not in first, -hits if hits >= HIT else 0, -many, -(c.get("views") or 0))
+        return (not c.get("example"), c.get("rank", 0), st not in first, -hits if hits >= HIT else 0, -many, -(c.get("views") or 0))
     return sorted(clips, key=place)
 
 

@@ -13,6 +13,9 @@ l'est, rapporte les vidéos de YouTube.
    ton ordinateur qui les fait, tout seul, quand il est allumé. Le bot écrit la liste de ce qu'il veut
    (`docs/data/youtube.json`), l'ordinateur dépose chaque vidéo dans la version GitHub « youtube », un brouillon que toi
    seul vois ; elle est effacée après publication. Sans ordinateur, TikTok et ta liste continuent.
+   **Tes exemples** (`youtube.examples` dans `config.yaml`, un lien par ligne) : l'ordinateur les télécharge en premier,
+   ils passent dès qu'une heure se libère, et les autres vidéos de leurs créateurs passent avant celles que le bot
+   trouve ailleurs.
    **À faire une fois**, sur l'ordinateur, dans PowerShell :
    `irm https://raw.githubusercontent.com/Styrio45/repost-bot/main/pc/installer.ps1 | iex`
    (la carte « YouTube d'abord » de l'onglet « Bot » montre les gestes, puis où ça en est). Pour l'enlever : supprime le

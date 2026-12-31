@@ -33,7 +33,7 @@ export function createTube(root) {
   function chosen(t) {
     const box = h("details", { class: "how", open, ontoggle: () => { open = box.open; } }, h("summary", null, `Voir les ${plural(t.wanted.length, "vidéo choisie", "vidéos choisies")}`),
       h("ul", { class: "list" }, t.wanted.map(v => h("li", { class: "post" }, h("p", { class: "post-title" }, extLink("https://www.youtube.com/watch?v=" + v.id, cleanTitle(v.title, 90) || "Sans titre")),
-        h("p", { class: "clip-meta" }, [v.by && "@" + v.by.replace(/^@/, ""), KINDS[v.kind], v.sec && length(v.sec)].filter(Boolean).join(" · "))))));
+        h("p", { class: "clip-meta" }, [v.example && "ton exemple, elle passe en premier", v.by && "@" + v.by.replace(/^@/, ""), KINDS[v.kind], v.sec && length(v.sec)].filter(Boolean).join(" · "))))));
     return box;
   }
 

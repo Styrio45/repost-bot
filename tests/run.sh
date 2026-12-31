@@ -44,7 +44,7 @@ case ${1:-bot} in
     for part in now late refused; do D=$(since $FOUR data docs/data); go "four a day: $part" "$D" "$PY" "$T/four_test.py" $part; done
     for part in "kinds shortage" fortnight by_hand; do D=$(since $FOUR data docs/data); cp data/footage.npz "$D/data/"; go "voice-overs: $part" "$D" "$PY" "$T/voice_test.py" $part; done
     for part in "words ears pace" memory first weeks liked fallen; do D=$(since $MIX data docs/data); go "mix: $part" "$D" "$PY" "$T/mix_test.py" $part; done
-    for part in "box reserve heard ask" life; do D=$(since $MIX data docs/data); go "youtube: $part" "$D" "$PY" "$T/youtube_test.py" $part; done
+    for part in "box reserve heard ask" example life; do D=$(since $MIX data docs/data); go "youtube: $part" "$D" "$PY" "$T/youtube_test.py" $part; done
     for part in words asks copies people reposters pictures counts trouble; do D=$(since $FIRST data docs/data); echo '{"clips": []}' > "$D/data/aside.json"; go "comments: $part" "$D" "$PY" "$T/comments_test.py" $part; done
     D=$(copy); go "growth" "$D" "$PY" "$T/growth_test.py"
     D=$(copy); go "statistics" "$D" "$PY" "$T/trends_test.py"
