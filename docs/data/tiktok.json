@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T02:47:30+01:00",
+ "updated": "2026-12-31T02:55:18+01:00",
  "account": {
   "username": "astraquantinutum40k",
   "followers": 255,
@@ -93,7 +93,7 @@
    "d": "2026-12-31",
    "followers": 255,
    "likes": 5183,
-   "views": 70150,
+   "views": 70167,
    "videos": 41,
    "up": 2,
    "down": 0
@@ -247,6 +247,10 @@
   {
    "t": "2026-12-31T02:47:30+01:00",
    "followers": 255
+  },
+  {
+   "t": "2026-12-31T02:55:18+01:00",
+   "followers": 255
   }
  ],
  "videos": [
@@ -282,7 +286,7 @@
    "id": "7725113767473728807",
    "t": "2026-12-30T16:06:30+01:00",
    "title": "Guilliman and The Cawl Inferior talk gods from \"Dark Imperium : Godblight\" All credits to @rufusjuice #robouteguilliman #ultramarines #cawl #astraqua…",
-   "views": 952,
+   "views": 969,
    "likes": 102,
    "comments": 0,
    "shares": 2,
@@ -788,7 +792,7 @@
    "title": "The World Eaters are one of the Traitor Legions of Chaos Space Marines who now inhabit the Warp rift known as the Eye of Terror in the Imperium of Ma…",
    "views": 15900,
    "likes": 791,
-   "comments": 7,
+   "comments": 6,
    "shares": 17,
    "saves": 101,
    "duration": 60,
