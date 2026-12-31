@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-31T15:34:02+00:00",
- "total": 37,
- "week": 29,
+ "updated": "2026-12-31T17:29:32+00:00",
+ "total": 39,
+ "week": 31,
  "kinds": {
   "ask": 3,
   "maybe": 1,
   "question": 2,
-  "nice": 1,
+  "nice": 2,
   "other": 12,
-  "sticker": 18
+  "sticker": 19
  },
  "wishes": {},
  "videos": {
@@ -60,6 +60,10 @@
   },
   "7725067195897679143": {
    "sticker": 2
+  },
+  "7725484922051333409": {
+   "nice": 1,
+   "sticker": 1
   }
  },
  "todo": [],
