@@ -3,14 +3,12 @@ on:
   push:
     branches: [lab]
 permissions:
-  contents: write
+  contents: read
 jobs:
-  pc:
-    runs-on: windows-latest
-    timeout-minutes: 20
+  lists:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
-      - env:
-          GITHUB_TOKEN: ${{ github.token }}
-          PYTHONIOENCODING: utf-8
-        run: python lab/pc_test.py
+      - run: pip install -q -U yt-dlp
+      - run: python lab/yt.py
