@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T02:59:55+00:00",
+ "updated": "2026-12-31T03:31:17+00:00",
  "total": 37,
  "week": 29,
  "kinds": {
@@ -62,15 +62,6 @@
    "sticker": 2
   }
  },
- "todo": [
-  {
-   "id": "7724432710588058913",
-   "title": "oh Angron, you never tasted freedom, not even once",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724432710588058913",
-   "on": "2026-12-28",
-   "sure": true,
-   "out": true
-  }
- ],
+ "todo": [],
  "done": 1
 }
