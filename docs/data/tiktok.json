@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-31T06:45:34+01:00",
+ "updated": "2026-12-31T07:02:18+01:00",
  "account": {
   "username": "astraquantinutum40k",
   "followers": 258,
   "following": 0,
-  "likes": 5165,
+  "likes": 5166,
   "videos": 39
  },
  "history": [
@@ -92,8 +92,8 @@
   {
    "d": "2026-12-31",
    "followers": 258,
-   "likes": 5165,
-   "views": 70375,
+   "likes": 5166,
+   "views": 70388,
    "videos": 41,
    "up": 5,
    "down": 0
@@ -263,6 +263,10 @@
   {
    "t": "2026-12-31T06:45:34+01:00",
    "followers": 258
+  },
+  {
+   "t": "2026-12-31T07:02:18+01:00",
+   "followers": 258
   }
  ],
  "videos": [
@@ -284,7 +288,7 @@
    "id": "7725175165197290791",
    "t": "2026-12-30T20:04:49+01:00",
    "title": "False Gods | Origins of Evil All credits to @imm0rtalistenebris #warhammer #warhammercommunity #warhammer30k #astraquantinutum40k #warhammer40k",
-   "views": 279,
+   "views": 280,
    "likes": 25,
    "comments": 0,
    "shares": 0,
@@ -298,8 +302,8 @@
    "id": "7725113767473728807",
    "t": "2026-12-30T16:06:30+01:00",
    "title": "Guilliman and The Cawl Inferior talk gods from \"Dark Imperium : Godblight\" All credits to @rufusjuice #robouteguilliman #ultramarines #cawl #astraqua…",
-   "views": 1149,
-   "likes": 116,
+   "views": 1160,
+   "likes": 117,
    "comments": 0,
    "shares": 2,
    "saves": 24,
@@ -410,7 +414,7 @@
    "id": "7724371495220153639",
    "t": "2026-12-28T16:06:13+01:00",
    "title": "Rise… my night lords All credits to @carl_edits40k #warhammer #warhammeredit40k #warhammeredit #astraquantinutum40k #warhammer40k",
-   "views": 366,
+   "views": 367,
    "likes": 31,
    "comments": 0,
    "shares": 0,
@@ -804,7 +808,7 @@
    "title": "The World Eaters are one of the Traitor Legions of Chaos Space Marines who now inhabit the Warp rift known as the Eye of Terror in the Imperium of Ma…",
    "views": 15900,
    "likes": 791,
-   "comments": 6,
+   "comments": 7,
    "shares": 17,
    "saves": 101,
    "duration": 60,
