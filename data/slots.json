@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T07:28:00+00:00",
+ "updated": "2026-12-31T07:28:06+00:00",
  "slots": {
   "2026-12-29T13:00:00+01:00": {
    "state": "posted",
@@ -95,10 +95,10 @@
   },
   "2027-01-01T13:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-31T07:22:23+00:00",
+   "updated": "2026-12-31T07:28:06+00:00",
    "title": "Fulgrim and Konrad Curze discuss each of their own methods with each other!",
    "creator": "voicesof40k",
-   "detail": "prêt : partira tout seul"
+   "detail": "programmé : part tout seul"
   },
   "2027-01-01T16:00:00+01:00": {
    "state": "pending",
