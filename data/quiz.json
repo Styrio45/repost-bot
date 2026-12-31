@@ -59,7 +59,16 @@
 "older:JULIAN ALVAREZ:MARCO MATERAZZI": 17,
 "older:LUKAS PODOLSKI:NICOLAS ANELKA": 17,
 "older:HAKAN CALHANOGLU:IVAN RAKITIC": 17,
-"older:DECLAN RICE:FRENKIE DE JONG": 17
+"older:DECLAN RICE:FRENKIE DE JONG": 17,
+"derby:DER KLASSIKER": 18,
+"derby:KITALAR ARASI DERBI": 18,
+"derby:THE SOUTH WALES DERBY": 18,
+"derby:THE EAST MIDLANDS DERBY": 18,
+"caps:EMILIO BUTRAGUENO:IKER CASILLAS": 19,
+"caps:BLAISE MATUIDI:SERGIO RAMOS": 19,
+"caps:FERNANDO MORIENTES:RUDI VOLLER": 19,
+"caps:MESUT OZIL:SAMUEL ETO'O": 19,
+"caps:KAKA:NANI": 19
 },
 "videos": [
 {
@@ -261,6 +270,34 @@
 "MARCO MATERAZZI",
 "NICOLAS ANELKA"
 ]
+},
+{
+"id": "foot-quiz-0018",
+"kind": "derby",
+"look": "arcade",
+"who": [
+"DER KLASSIKER",
+"KITALAR ARASI DERBI",
+"THE EAST MIDLANDS DERBY",
+"THE SOUTH WALES DERBY"
+]
+},
+{
+"id": "foot-quiz-0019",
+"kind": "caps",
+"look": "flare",
+"who": [
+"BLAISE MATUIDI",
+"EMILIO BUTRAGUENO",
+"FERNANDO MORIENTES",
+"IKER CASILLAS",
+"KAKA",
+"MESUT OZIL",
+"NANI",
+"RUDI VOLLER",
+"SAMUEL ETO'O",
+"SERGIO RAMOS"
+]
 }
 ],
 "clips": {}
@@ -322,7 +359,16 @@
 "creator:neverland": 17,
 "creator:drstone": 17,
 "creator:solo": 17,
-"studio:mashle": 17
+"studio:mashle": 17,
+"longer:GURREN LAGANN:NARUTO SHIPPUDEN": 18,
+"longer:SAILOR MOON:YOUR LIE IN APRIL": 18,
+"longer:CAPTAIN TSUBASA:DEATH NOTE": 18,
+"longer:TOKYO GHOUL:YU YU HAKUSHO": 18,
+"longer:KUROKO'S BASKETBALL:SOUL EATER": 18,
+"tech:THUNDERCLAP AND FLASH": 19,
+"tech:THE DEATH BEAM": 19,
+"tech:RECIPRO BURST": 19,
+"tech:BENIHIME": 19
 },
 "videos": [
 {
@@ -504,6 +550,34 @@
 "mashle",
 "neverland",
 "solo"
+]
+},
+{
+"id": "anime-quiz-0018",
+"kind": "longer",
+"look": "ocean",
+"who": [
+"CAPTAIN TSUBASA",
+"DEATH NOTE",
+"GURREN LAGANN",
+"KUROKO'S BASKETBALL",
+"NARUTO SHIPPUDEN",
+"SAILOR MOON",
+"SOUL EATER",
+"TOKYO GHOUL",
+"YOUR LIE IN APRIL",
+"YU YU HAKUSHO"
+]
+},
+{
+"id": "anime-quiz-0019",
+"kind": "power",
+"look": "paper",
+"who": [
+"FRIEZA",
+"KISUKE URAHARA",
+"TENYA IIDA",
+"ZENITSU AGATSUMA"
 ]
 }
 ],
