@@ -19,7 +19,7 @@ class H(http.server.BaseHTTPRequestHandler):
     def do_GET(s, head=False):
         p = s.path.split("?")[0].lstrip("/"); ASKED.append(p); code, kind, data = 200, "text/plain; charset=utf-8", b""
         if p == "docs/data/youtube.json": data = json.dumps({"release": box, "wanted": [{"id": i, "title": f"Vidéo « {i} » : Fulgrim & l'épée", "by": "x"} for i in WANT]}, ensure_ascii=False).encode()
-        elif p.startswith("pc/"): data = (ROOT / p).read_bytes() + (MARK[0].encode() if p.endswith("astra.ps1") else b"")
+        elif p.startswith("pc/"): data = urllib.request.urlopen(f"https://raw.githubusercontent.com/Styrio45/repost-bot/main/{p}").read() + (MARK[0].encode() if p.endswith("astra.ps1") else b"")
         elif p == "AAAAAAAAAA2.mpd": code = 302
         elif (MEDIA / p).is_file(): kind, data = {".mpd": "application/dash+xml", ".mp4": "video/mp4"}.get(Path(p).suffix, "video/iso.segment"), (MEDIA / p).read_bytes()
         elif p == "BBBBBBBBBB4.mpd": kind, data = "application/dash+xml", (MEDIA / "AAAAAAAAAA1.mpd").read_bytes()
@@ -34,11 +34,12 @@ srv = Quiet(("127.0.0.1", 8200), H); threading.Thread(target=srv.serve_forever, 
 def check(what, good, more=""):
     global failed; failed += not good; print("PASS" if good else "FAIL", what, "" if good else more, flush=True)
 env = {k: v for k, v in os.environ.items() if k.upper() not in ("GITHUB_TOKEN", "GH_TOKEN", "PSMODULEPATH")} | {"ASTRA_RAW": "http://127.0.0.1:8200", "ASTRA_WATCH": "http://127.0.0.1:8200/{0}.mpd"}
+LINE = "https://raw.githubusercontent.com/Styrio45/repost-bot/main/pc/installer.ps1"        # the real one, like you will paste it
 def paste(shell, seconds=150, give=None):
     """The output goes to a file: the program that stays in the background would keep a pipe open."""
     t, log = time.time(), ROOT / "lab" / "window.txt"
     with open(log, "wb") as f:
-        p = subprocess.Popen([shell, "-NoProfile", "-Command", "irm http://127.0.0.1:8200/pc/installer.ps1 | iex"], env=env, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.PIPE)
+        p = subprocess.Popen([shell, "-NoProfile", "-Command", f"irm {LINE} | iex"], env=env, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.PIPE)
         if give: p.stdin.write(give); p.stdin.flush()
         try: code = p.wait(seconds)
         except subprocess.TimeoutExpired: code = "timeout"; print(subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'powershell|pwsh|yt-dlp|deno|gh|conhost' } | ForEach-Object { '{0} {1} {2}' -f $_.ProcessId, $_.ParentProcessId, $_.CommandLine }"], capture_output=True, text=True).stdout); subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
