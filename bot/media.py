@@ -40,6 +40,16 @@ def frames(path: str, outdir: Path, n: int = 5, width: int = 512) -> list[Path]:
     return result
 
 
+def strip(path: str, px: int = 64) -> list:
+    """Small grey pictures all along the clip, two a second (ten minutes at most)."""
+    from PIL import Image
+    raw = subprocess.run(
+        ["ffmpeg", "-loglevel", "error", "-t", "600", "-i", path, "-an",
+         "-vf", f"fps=2,scale={px}:{px}:flags=area,format=gray", "-f", "rawvideo", "-"],
+        check=True, capture_output=True).stdout
+    return [Image.frombytes("L", (px, px), raw[i:i + px * px]) for i in range(0, len(raw), px * px)]
+
+
 def make_vertical(path: str) -> str:
     """Re-encode EVERY clip to Instagram's Reels format, whatever the source.
 

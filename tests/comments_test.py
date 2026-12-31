@@ -1,5 +1,5 @@
 """The comments: what they say, what they ask, and what the bot does with them, with a fake Buffer and a clock we move.
-usage: comments_test.py words|asks|copies|people|reposters|counts|trouble (in a copy of the repo with the data of 22/12/2026: tests/run.sh)"""
+usage: comments_test.py words|asks|copies|people|reposters|pictures|counts|trouble (in a copy of the repo with the data of 22/12/2026: tests/run.sh)"""
 import contextlib, hashlib, io, json, os, random, sys, types
 sys.path.insert(0, os.getcwd()); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.update(IG_USER_ID="1", IG_ACCESS_TOKEN="EAGx")
@@ -175,12 +175,12 @@ def black(code=CODE): return {w["id"]: vault.look(w["box"], code) | {"n": w["n"]
 class TikTok:
     """The pages {name or number: videos}, instead of the real ones. asked: what the bot wanted to see."""
     def __init__(s, stock=(), pages=None, dead=()):
-        s.stock, s.pages, s.dead, s.asked, s.real = list(stock), pages or {}, set(dead), [], (sources._list_one, sources.download, media.frames, dedupe.frame_hashes, pool.load, leftout.learn)
+        s.stock, s.pages, s.dead, s.asked, s.real = list(stock), pages or {}, set(dead), [], (sources._list_one, sources.download, media.frames, media.strip, dedupe.frame_hashes, pool.load, leftout.learn)
         sources._list_one = lambda where, url, n: s.asked.append(url.split("/@")[1]) or print("reading", url) or s.pages.get(url.split("/@")[1], [])[:n]
-        sources.download = lambda c, work: s.asked.append(c["key"]) or print("reading", c["url"]) or (None if c["key"] in s.dead else dict(c, path=c["key"]))
-        media.frames, dedupe.frame_hashes, pool.load, leftout.learn = lambda path, folder: [path], lambda frames, mirrored=False: prints(frames[0]), lambda: {"items": {c["key"]: c for c in s.stock}}, LEARN
+        sources.download = lambda c, work: s.asked.append(c["key"]) or print("reading", c["url"]) or print("ERROR", c["key"], file=sys.stderr) or (None if c["key"] in s.dead else dict(c, path=c["key"]))
+        media.frames, media.strip, dedupe.frame_hashes, pool.load, leftout.learn = lambda path, folder: [path], lambda path: [path + " along"], lambda frames, mirrored=False: prints(frames[0]), lambda: {"items": {c["key"]: c for c in s.stock}}, LEARN
     def seen(s): out, s.asked = s.asked, []; return [a for a in out if ":" not in a], sorted(int(a.split(":")[1]) for a in out if ":" in a)
-    def close(s): sources._list_one, sources.download, media.frames, dedupe.frame_hashes, pool.load, leftout.learn = s.real; leftout.learn = lambda cfg: None
+    def close(s): sources._list_one, sources.download, media.frames, media.strip, dedupe.frame_hashes, pool.load, leftout.learn = s.real; leftout.learn = lambda *a: None
 
 
 def people():
@@ -211,8 +211,8 @@ def people():
     tt.stock += [of(5, maker, two), of(6, "Fresh", two)]; T.run(w, hist, 60); check("somebody else takes the old name: refused under that name only", variety.unwanted(cfg, tt.stock[-2]) and not variety.unwanted(cfg, tt.stock[-1]) and not variety.left_out(cfg, two))
     out = io.StringIO()
     leftout.FILE.unlink()
-    with contextlib.redirect_stdout(out): leftout.refresh(cfg, hist, comments.load()["out"]); leftout.learn(cfg)
-    check("the log is public: no name, no number, no address", "blacklist: " in out.getvalue() and "@" not in out.getvalue() and not [x for x in (maker, "Name", "7000000") if x in out.getvalue()], out.getvalue())
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out): leftout.refresh(cfg, hist, comments.load()["out"]); leftout.learn(cfg, hist)
+    check("the log is public: no name, no number, no address", "blacklist: " in out.getvalue() and "@" not in out.getvalue() and not [x for x in (maker, "Name", "7000000", "ERROR", "tiktok:") if x in out.getvalue()], out.getvalue())
     check("...and a lost file comes back by itself", variety.left_out(state.load_config(), "third.name") and black()[variety.hidden(maker)]["why"] == "asked", black())
 
     leftout.FILE.write_text("{broken"); cfg["left_out"] = set(); check("a damaged file: who asked is still on the list", variety.left_out(state.load_config(), maker) and not variety.left_out(state.load_config(), "somebody"))
@@ -246,12 +246,39 @@ def reposters():
     say(w, video, "please delete my video", maker); T.run(w, hist, 60); check("...until they ask for their own", black()[variety.hidden(maker)]["why"] == "asked" and tt.seen()[0] == [one], black()); tt.close()
 
     w, hist, q, maker, video = begin(); hand = w.videos[0]["id"]; (state.ROOT / "data" / "manual.json").write_text(json.dumps({"items": [{"key": f"tiktok:{hand}", "url": f"https://www.tiktok.com/@you/video/{hand}", "title": "by hand", "uploader": "some.one", "hashes": prints("by hand"), "source": manual.YOURS, "posted_at": "2025-01-01T12:00:00+01:00"}]}))
-    say(w, hand, "delete this please", "Some.One"); T.run(w, hist, 30); check("a video you posted by hand: the creator you credit in it counts too", variety.left_out(cfg, "some.one") and leftout.same(cfg, prints("by hand")) and not variety.left_out(cfg, "you") and app()["todo"][0]["title"] == "by hand", app()["todo"])
+    say(w, hand, "delete this please", "Some.One"); T.run(w, hist, 30); check("a video you posted by hand: the creator you credit in it counts too", variety.left_out(cfg, "some.one") and leftout.same(cfg, prints("by hand"), 20) and not variety.left_out(cfg, "you") and app()["todo"][0]["title"] == "by hand", app()["todo"])
 
-    leftout.FILE.unlink(); clip = prints("theirs"); leftout.add(cfg, ["them"], "asked", hashes=clip, video="5"); bits = lambda h, turn: f"{int(h, 16) ^ turn:016x}"
-    check("their pictures: the same, a little different, turned left to right; a part of them", all(leftout.same(cfg, x) for x in (clip, [bits(h, 0b1011) for h in clip], [bits(h, leftout.MIRROR ^ 0b1011) for h in clip], prints("a")[:2] + clip[2:])))
-    check("not the same: other pictures, the same ones at other moments, one of them all along, nothing", not any(leftout.same(cfg, x) for x in (prints("a"), clip[1:] + clip[:1], [clip[0]] * 5, clip[:2] + prints("a")[2:], [], None)))
-    leftout.add(cfg, ["dark"], "asked", hashes=["0000000000000000"] * 5, video="6"); check("black pictures say nothing", not leftout.same(cfg, ["0000000000000001"] * 5))
+
+def pictures():
+    """A copy of one of their videos is recognised by its pictures, also when somebody changed it."""
+    begin(); rnd = random.Random(7); bits = lambda h, turn: f"{h ^ turn:016x}"; clip = prints("theirs");
+    leftout.add(cfg, ["them"], "asked", hashes=clip, video="tiktok:5"); num = [int(h, 16) for h in clip]
+    check("only its five pictures are known: the same, a little different, turned left to right; a part of them", all(leftout.same(cfg, x, 30) for x in (clip, [bits(h, 0b1011) for h in num], [bits(h, leftout.MIRROR ^ 0b1011) for h in num], prints("a")[:2] + clip[2:])))
+    check("not the same: other pictures, the same ones at other moments, one of them all along, nothing", not any(leftout.same(cfg, x, 30) for x in (prints("a"), clip[1:] + clip[:1], [clip[0]] * 5, clip[:2] + prints("a")[2:], [], None)))
+    leftout.add(cfg, ["dark"], "asked", hashes=["0000000000000000"] * 5, video="6"); check("black pictures say nothing", not leftout.same(cfg, ["0000000000000001"] * 5, 30))
+
+    def shots(seconds, every): return [n for n in (rnd.getrandbits(64) for _ in range(int(seconds / every) + 1)) for _ in range(int(every * 2))][:int(seconds * 2)]        # another picture every so many seconds
+    def know(row): mem = leftout.load(); w = mem["who"][variety.hidden("them")]; w["videos"]["7"] = "0" * 80 + "".join(f"{n:016x}" for n in row); leftout.FILE.write_text(json.dumps(mem))
+    def five(row, seconds, start=0., speed=1., turn=0, noise=0):                 # the bot's five pictures of a copy that lasts so long
+        at = [int((start + speed * seconds * (.1 + .2 * i)) * 2) for i in range(5)]; return [f"{(row[k] if k < len(row) else 0) ^ turn ^ sum(1 << b for b in rnd.sample(range(64), noise)):016x}" for k in at]
+    row = shots(40, 2); know(row); copies = {"a longer end": ((row, 46), 46), "no beginning": ((row, 36, 4), 36), "both ends cut": ((row, 27, 6.5), 27), "faster": ((row, 40 / 1.1, 0, 1.1), 40 / 1.1), "slower": ((row, 50, 0, .8), 50),
+        "zoomed": ((row, 40, 0, 1, 0, 11), 40), "turned, zoomed and cut": ((row, 33, 5, 1, leftout.MIRROR, 11), 33), "a part of a minute": ((row, 12, 21), 12)}
+    seen = {what: leftout.same(cfg, five(*how), seconds) for what, (how, seconds) in copies.items()}; check("known all along: " + ", ".join(copies), all(seen.values()), seen)
+    check("its length is not known: only the same moments count", not leftout.same(cfg, five(row, 36, 4), None))
+    others = [shots(40, 2) for _ in range(40)]; check("forty other videos: none of them", not any(leftout.same(cfg, five(o, 40), 40) for o in others))
+    mixed = five(row, 40); check("the same pictures in another order: another video", not leftout.same(cfg, [mixed[k] for k in (3, 0, 4, 1, 2)], 40)); check("two pictures of theirs are not enough", not leftout.same(cfg, mixed[:2] + prints("b")[2:], 40))
+    dark = rnd.getrandbits(64); know([dark ^ (1 << rnd.randrange(64)) for _ in range(80)]); still = [f"{dark ^ sum(1 << b for b in rnd.sample(range(64), 5)):016x}" for _ in range(5)]
+    check("a still picture that looks like theirs counts once", not leftout.same(cfg, still, 40)); check("...the very same one, all along: recognised", leftout.same(cfg, [f"{dark:016x}"] * 5, 25) is False and (leftout.add(cfg, ["them"], "asked", hashes=[f"{dark:016x}"] * 5, video="8") or leftout.same(cfg, [f"{dark ^ 5:016x}"] * 5, 25)))
+
+    face, own, alone = (rnd.getrandbits(64) for _ in range(3)); many = [[rnd.getrandbits(64) for _ in range(5)] for _ in range(600)]
+    for k in range(4): many[k][k] = face ^ (leftout.MIRROR if k % 2 else 0) ^ 1 << k                  # four of your clips have it, two of them turned
+    for k in (10, 11): many[k][1] = own                                                              # you had posted this one of theirs, twice
+    check("a picture like those of several other clips is left out of the row, at its place", leftout._row([f"{n:016x}" for n in (alone, face, own)], many) == f"{alone:016x}" + "0" * 16 + f"{own:016x}")
+
+    one = "7000000000000000001"; tt = TikTok(pages={one: [of(n, "them", one) for n in (5, 9, 10)]}, stock=[of(9, "them", one)], dead={"tiktok:9"}); leftout.refresh(cfg, {"posted": []}, {}); leftout.add(cfg, ["them"], "asked", hashes=prints("nine"), video="tiktok:9")
+    size = lambda n: len(leftout.load()["who"][variety.hidden("them")]["videos"][variety.hidden(str(n))]) // 16; before = size(5); leftout.learn(cfg, {"posted": []}); first = tt.seen()
+    check("a video of which only five pictures are known is looked at once, all along", before == 5 and size(5) == size(10) == 10 and first[0][0] == one and first[1] == [5, 9, 10], (before, size(5), first)); leftout.learn(cfg, {"posted": []})
+    check("...if it cannot be read any more, the five are kept, and it is not asked for at every run", size(9) == 5 and tt.seen() == ([], [])); tt.close()
 
 
 def counts():
@@ -308,7 +335,7 @@ def trouble():
     comments.FILE.write_text("{broken"); w.down = False; q, code = T.run(w, hist, 60 * 8); check("a damaged file: the posts go out all the same, and it is not overwritten", sum(bool(i.get("auto")) for i in queue(q) if i["state"] == "ready") == 9 and not variety.left_out(state.load_config(), maker) and comments.FILE.read_text() == "{broken", code)
 
 
-for part in sys.argv[1:] or ["words", "asks", "copies", "people", "reposters", "counts", "trouble"]:
-    {"words": words, "asks": asks, "copies": copies, "people": people, "reposters": reposters, "counts": counts, "trouble": trouble}[part]()
+for part in sys.argv[1:] or ["words", "asks", "copies", "people", "reposters", "pictures", "counts", "trouble"]:
+    {"words": words, "asks": asks, "copies": copies, "people": people, "reposters": reposters, "pictures": pictures, "counts": counts, "trouble": trouble}[part]()
 print(f"{ok[0]} passed, {ok[1]} failed")
 sys.exit(bool(ok[1]))

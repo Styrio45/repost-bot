@@ -2,8 +2,9 @@
 do not want them (config: blocked_creators). Nobody leaves it by taking another name, or through somebody else:
   TikTok gives every account a number that never changes. Whoever has a number of the list is on it, and so is
   every name that goes with this number.
-  Their videos are known by their pictures: the bot refuses them also when another account puts them online.
-  That is the only reason why it still reads their page, once a week.
+  Their videos are known by their pictures: the bot refuses them also when another account puts them online, even
+  cut, made longer, zoomed, faster or turned left to right. That is the only reason why it still reads their page,
+  once a week.
 
 This repository is public: a name is kept as a print (variety.hidden). Who it is stands on two closed cards
 (bot/vault.py): one for the bot, that the key of its Buffer account opens, and one for you, for the app.
@@ -11,7 +12,8 @@ This repository is public: a name is kept as a print (variety.hidden). Who it is
 data/left_out.json: "lock" (what closes the bot's cards), "for" (whose code opens yours), "who" {print of a name: {
   "same": the prints of their other names and of their number, "id": the one of the number, "reposts": they only put
   the videos of others online, "card" (the bot's), "box" (yours), "next": when their page is read again,
-  "videos": {print of a video: the prints of its pictures, or how many times it could not be read}}}
+  "videos": {print of a video: the prints of its pictures one after the other, the bot's five (media.frames) and
+  then two a second (media.strip; zeros: a picture like many others), or how many times it could not be read}}}
 A card: "names" (today's first), "why" (asked, you, adult, copy), "on" which day; the bot's one also has the
 "number" and "todo", their videos to look at, the most seen first.
 docs/data/left_out.json, for the app: "for", "who" [{"id", "box", "n": how many of their videos are known}].
@@ -39,6 +41,10 @@ AGAIN = 7           # days between two readings of a page
 MOST = 1000         # videos of a page
 WHY = ("", "copy", "adult", "you", "asked")             # the last one counts, when there are several
 MIRROR = 0x5555555555555555                             # a picture turned left to right: every second bit of its print changes
+FIVE = 5 * 16                                           # characters of the first five prints
+NEAR = 14                                               # bits that may change in a picture that was zoomed or partly hidden
+COMMON = 1 / 200                                        # a picture that looks like those of more clips than that says nothing
+SPEEDS = (1, 1.05, 1.1, 1.15, 1.25, .95, .9, .85, .8)
 BLANK = {"names": [], "number": "", "why": "", "on": "", "todo": []}
 
 
@@ -135,7 +141,8 @@ def add(cfg: dict, names: list, why: str, on: str = "", number="", video: str = 
     b = Blacklist(cfg)
     p = b.meet(names, number, why, on)
     if p and hashes:
-        b.who[p]["videos"][variety.hidden(video)] = list(hashes)
+        videos, v = b.who[p]["videos"], variety.hidden(video.split(":")[-1])
+        videos[v] = videos[v] if isinstance(videos.get(v), str) else "".join(hashes).ljust(FIVE, "0")
     b.done()
 
 
@@ -154,46 +161,83 @@ def refresh(cfg: dict, hist: dict, asked: dict) -> None:
     b.done()
 
 
-def same(cfg: dict, hashes: list[str]) -> bool:
-    """These pictures are those of one of their videos, at the same moments. (dedupe.is_duplicate looks for them
-    anywhere in the video: with hundreds of videos, three dark pictures always look like one of somebody's.)"""
+def same(cfg: dict, hashes: list[str], seconds: float | None) -> bool:
+    """These five pictures of a clip that lasts so long are in one of their videos: at the same moments, or in the
+    same rhythm. (dedupe.is_duplicate looks for them anywhere in the video: with hundreds of videos, three dark
+    pictures always look like one of somebody's.)"""
     near, enough = cfg["dedupe"]["frame_distance"], cfg["dedupe"]["matching_frames"]
-    new, useful = [int(h, 16) for h in hashes or []], lambda n: 4 < n.bit_count() < 60          # (not a black picture)
-    theirs = [[int(h, 16) for h in v] for w in load().get("who", {}).values() for v in w["videos"].values() if isinstance(v, list)]
-    return any(sum(useful(o) and (n ^ o ^ turn).bit_count() <= near for n, o in zip(new, old)) >= enough
-               for old in theirs for turn in (0, MIRROR))
+    clip = [int(h, 16) for h in hashes or []]
+    for v in (v for w in load().get("who", {}).values() for v in w["videos"].values() if isinstance(v, str)):
+        theirs = [int(v[i:i + 16], 16) for i in range(0, len(v), 16)]
+        for new in (clip, [n ^ MIRROR for n in clip]):
+            if sum(_useful(o) and (n ^ o).bit_count() <= near for n, o in zip(new, theirs[:5])) >= enough \
+                    or seconds and _rhythm(new, seconds, theirs[5:]) >= enough:
+                return True
+    return False
 
 
-def learn(cfg: dict) -> None:
+def _useful(n: int) -> bool:
+    return 4 < n.bit_count() < 60                           # (not a black picture)
+
+
+def _rhythm(new: list[int], seconds: float, theirs: list[int]) -> int:
+    """How many of the five pictures follow each other in the long row of theirs as they do in the clip, whatever its
+    beginning, its end and its speed. Those that look alike count once."""
+    apart = lambda n, o: (n ^ o).bit_count() > NEAR
+    found = [(i, j) for i, n in enumerate(new) for j, o in enumerate(theirs) if (n ^ o).bit_count() <= NEAR and _useful(o)]
+    best = 0
+    for speed in SPEEDS if len({i for i, _ in found}) > 1 else ():
+        starts = sorted((j / 2 - speed * seconds * (.1 + .2 * i), i, j) for i, j in found)      # where the clip would begin in it
+        for a, (first, *_) in enumerate(starts):
+            here = []
+            for start, i, j in starts[a:]:
+                if start > first + 1:                       # (within a second)
+                    break
+                if all(apart(new[i], new[k]) and apart(theirs[j], theirs[m]) for k, m in here):
+                    here.append((i, j))
+            best = max(best, len(here))
+    return best
+
+
+def _row(prints: list[str], clips: list[list[int]]) -> str:
+    """The long row of a video, without the pictures that look like those of several of your clips: a dark scene, a
+    face in the middle. (With them, one long dark video looked like a clip out of twenty.)"""
+    like = lambda n, clip: any((n ^ o).bit_count() <= NEAR or (n ^ o ^ MIRROR).bit_count() <= NEAR for o in clip)
+    return "".join("0" * 16 if sum(like(int(h, 16), c) for c in clips) > max(2, len(clips) * COMMON) else h for h in prints)
+
+
+def learn(cfg: dict, hist: dict) -> None:
     """Looks once at each of their videos and keeps the prints of its pictures, nothing else. Not at those of an
     account that puts the videos of others online: these are not theirs."""
     from .main import WORK
     b, left, today = Blacklist(cfg), AT_ONCE, datetime.now(timezone.utc).date()
+    clips = [[int(h, 16) for h in p["hashes"]] for p in hist["posted"] if p.get("hashes")]
     for p in sorted(b.who, key=lambda p: -WHY.index((b.cards[p] or BLANK)["why"])):
         w, card = b.who[p], b.cards[p]
         if not card or not card["names"] or card["why"] == "copy":
             continue
-        unknown = lambda v: w["videos"].get(variety.hidden(v), 0) in range(TRIES)
-        with contextlib.redirect_stdout(io.StringIO()):     # (the log is public)
+        of = lambda v: w["videos"].get(variety.hidden(v), 0)
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):       # (the log is public)
             if w.get("next", "") <= today.isoformat():
                 page = _page(card)
                 w["next"] = (today + timedelta(days=AGAIN if page else 1)).isoformat()
                 if page:
                     b.meet([page[0]["uploader"]], page[0]["uploader_handle"], today=True)
-                    card["todo"] = [c["key"].split(":")[1] for c in sorted(page, key=lambda c: -(c.get("views") or 0))]
-            now = [v for v in card["todo"] if unknown(v)][:left]
+                    videos = [c["key"].split(":")[1] for c in sorted(page, key=lambda c: -(c.get("views") or 0))]
+                    card["todo"] = [v for v in videos if of(v) in range(TRIES) or isinstance(of(v), str) and len(of(v)) <= FIVE]
+            now, later = card["todo"][:left], card["todo"][left:]
             with ThreadPoolExecutor(4) as ex:
-                for v, pictures in zip(now, ex.map(lambda v: _look(v, WORK), now)):
-                    w["videos"][variety.hidden(v)] = pictures or w["videos"].get(variety.hidden(v), 0) + 1
+                for v, pictures in zip(now, ex.map(lambda v: _look(v, clips, WORK), now)):
+                    w["videos"][variety.hidden(v)] = pictures or (of(v) if isinstance(of(v), str) else of(v) + 1)
         left -= len(now)
-        card["todo"] = [v for v in card["todo"] if unknown(v)]
+        card["todo"] = later + [v for v in now if of(v) in range(TRIES)]
     b.done()
     print(f"blacklist: {len(b.who)} accounts, the pictures of {sum(map(known, b.who.values()))} videos, "
           f"{sum(len(c['todo']) for c in b.cards.values() if c)} to come")
 
 
 def known(w: dict) -> int:
-    return sum(isinstance(v, list) for v in w["videos"].values())
+    return sum(isinstance(v, str) for v in w["videos"].values())
 
 
 def _page(card: dict) -> list[dict]:
@@ -206,12 +250,13 @@ def _page(card: dict) -> list[dict]:
     return []
 
 
-def _look(video: str, work: Path) -> list[str] | None:
+def _look(video: str, clips: list, work: Path) -> str | None:
     """The prints of the pictures of a video. None: it cannot be read (photos, or no longer there)."""
     try:
         clip = sources.download({"key": f"tiktok:{video}", "platform": "tiktok", "url": f"https://www.tiktok.com/@_/video/{video}", "title": "",
                                  "description": "", "uploader": "", "uploader_handle": "", "duration": None}, work)
-        return clip and dedupe.frame_hashes(media.frames(clip["path"], work / "frames"))
+        return clip and "".join(dedupe.frame_hashes(media.frames(clip["path"], work / "frames"))).ljust(FIVE, "0") \
+            + _row(dedupe.frame_hashes(media.strip(clip["path"])), clips)
     except Exception:
         return None
 

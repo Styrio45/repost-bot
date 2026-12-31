@@ -293,7 +293,7 @@ def choose(cfg: dict, hist: dict, plan: list, slot: datetime, planned_ok: bool =
             entry = None
     if clip:                        # even planned: never official, never LichkeanVO, never a repeat
         d = cfg["dedupe"]
-        why = "official or blocked creator" if variety.blocked(dict(cfg, off_topic={}), clip) or leftout.same(cfg, clip["hashes"]) else \
+        why = "official or blocked creator" if variety.blocked(dict(cfg, off_topic={}), clip) or leftout.same(cfg, clip["hashes"], clip.get("duration")) else \
             "already posted" if dedupe.is_duplicate(clip["hashes"], hist["posted"] + extra, d["frame_distance"],
                                                     d["matching_frames"]) else ""
         if not why:
@@ -507,7 +507,7 @@ def hear(cfg: dict, hist: dict, q: dict, link: dict | None, prepare: bool, now: 
             comments.take(cfg, hist, comments.ask(now), now)
     out = set()
     for part in (read, lambda: leftout.refresh(cfg, hist, comments.known().get("out", {})), lambda: aside.leave_out(cfg),
-                 lambda: prepare and leftout.learn(cfg), lambda: out.update(comments.unwanted(cfg, waiting(q)))):
+                 lambda: prepare and leftout.learn(cfg, hist), lambda: out.update(comments.unwanted(cfg, waiting(q)))):
         try:                                                # one that fails does not stop the others, nor the posts
             part()
         except Exception as e:

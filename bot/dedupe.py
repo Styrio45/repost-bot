@@ -3,7 +3,6 @@
 Matches re-uploads of the same clip even with a different file, caption,
 re-encode, or small watermark. Heavy crops or mirrored edits can slip through.
 """
-from pathlib import Path
 
 import imagehash
 from PIL import Image
@@ -12,10 +11,11 @@ from PIL import Image
 from PIL import ImageOps
 
 
-def frame_hashes(frame_paths: list[Path], mirrored: bool = False) -> list[str]:
+def frame_hashes(frame_paths: list, mirrored: bool = False) -> list[str]:
+    """The prints of these pictures (files, or pictures already open)."""
     out = []
     for p in frame_paths:
-        img = Image.open(p)
+        img = p if isinstance(p, Image.Image) else Image.open(p)
         out.append(str(imagehash.phash(ImageOps.mirror(img) if mirrored else img)))
     return out
 

@@ -47,8 +47,9 @@ Le bot prépare tout à l'avance sur GitHub, Buffer publie. Aucun ordinateur à 
 7. **Liste noire** (`bot/leftout.py`) : les créateurs qui ne sont plus jamais repostés, parce qu'ils l'ont demandé ou
    parce que tu n'en veux pas (`blocked_creators` dans `config.yaml`). Personne n'en sort en changeant de pseudo
    (TikTok donne à chaque compte un numéro qui ne change jamais), ni par un autre compte : le bot regarde une fois
-   chacune de leurs vidéos et la reconnaît ensuite à l'image, même retournée. Leur page est relue chaque semaine
-   pour les nouvelles. La liste est dans l'onglet « Avis », fermée par le même code. À la main :
+   chacune de leurs vidéos et la reconnaît ensuite à l'image, même coupée, rallongée, zoomée, accélérée ou
+   retournée. Leur page est relue chaque semaine pour les nouvelles. La liste est dans l'onglet « Avis », fermée
+   par le même code. À la main :
    `python -m bot.leftout pseudo`.
 
 ## Snapchat

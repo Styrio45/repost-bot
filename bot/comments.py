@@ -193,7 +193,7 @@ def points(clip: dict) -> int:
 def unwanted(cfg: dict, items: list[dict]) -> set:
     """The clips of the queue whose creator is left out, whoever put them online."""
     said = lambda i: {"uploader": i.get("creator"), "url": i.get("source"), "caption": i.get("caption"), "names": i.get("names"), "uploader_handle": i.get("number")}
-    return {i["key"] for i in items if variety.unwanted(cfg, said(i)) or leftout.same(cfg, i.get("hashes") or [])}
+    return {i["key"] for i in items if variety.unwanted(cfg, said(i)) or leftout.same(cfg, i.get("hashes") or [], i.get("duration"))}
 
 
 def expected() -> set:
