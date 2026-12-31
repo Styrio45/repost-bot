@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T22:35:26+01:00",
+ "updated": "2026-12-31T08:28:25+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -24,8 +24,8 @@
   },
   {
    "at": "2027-01-01T13:00:00+01:00",
-   "title": "All flee in the face of true heresy",
-   "creator": "lordbepismaximus"
+   "title": "Fulgrim and Konrad Curze discuss each of their own methods with each other!",
+   "creator": "voicesof40k"
   },
   {
    "at": "2027-01-01T16:00:00+01:00",
@@ -39,8 +39,8 @@
   },
   {
    "at": "2027-01-01T22:00:00+01:00",
-   "title": "Guilliman's True Brother",
-   "creator": "Chaotic Voices"
+   "title": "I AM THE 4TH LEGION",
+   "creator": "warriortier"
   },
   {
    "at": "2027-01-02T13:00:00+01:00",
@@ -49,18 +49,18 @@
   },
   {
    "at": "2027-01-02T16:00:00+01:00",
-   "title": "WORST FATE in 40k",
-   "creator": "lore_blade"
+   "title": "Perturabo and Angron",
+   "creator": "scaraboccult"
   },
   {
    "at": "2027-01-02T20:00:00+01:00",
-   "title": "DAEMON WHO SAVED SPACE MARINE’S LIFE FOR ONE REASON",
-   "creator": "accentandattitude"
+   "title": "Perturabo",
+   "creator": "bkd_doshik"
   },
   {
    "at": "2027-01-02T22:00:00+01:00",
-   "title": "The Imperium’s Faction of Battle Nuns Explained!",
-   "creator": "morelore40k"
+   "title": "This Is Why We Need to Follow the Sacred Rites of Ladder Safety",
+   "creator": "cyberpizzatv"
   },
   {
    "at": "2027-01-03T13:00:00+01:00",
@@ -69,8 +69,8 @@
   },
   {
    "at": "2027-01-03T16:00:00+01:00",
-   "title": "Why did the Emperor choose the Grey Knights over the Custodes?",
-   "creator": "fanaticalvarez"
+   "title": "The Traitor Primarchs argue more from \"The Lost and the Damned\"",
+   "creator": "rufusjuice"
   },
   {
    "at": "2027-01-03T20:00:00+01:00",
@@ -79,13 +79,13 @@
   },
   {
    "at": "2027-01-03T22:00:00+01:00",
-   "title": "“The emperor returns”",
-   "creator": "artstotzka"
+   "title": "The Emperor protects… but apparently not from unimportant orders",
+   "creator": "vostroyan_valour"
   },
   {
    "at": "2027-01-04T13:00:00+01:00",
-   "title": "Chaos Invading Cadia/Catachan (With Doges!)",
-   "creator": "dogehammerfortykay"
+   "title": "Malum Caedo edit",
+   "creator": "yamass_015"
   },
   {
    "at": "2027-01-04T16:00:00+01:00",
@@ -129,8 +129,8 @@
   },
   {
    "at": "2027-01-06T16:00:00+01:00",
-   "title": "The Emperor of Mankind once said",
-   "creator": "spine_apples"
+   "title": "My boys are so misunderstood 🥹",
+   "creator": "boris40k"
   },
   {
    "at": "2027-01-06T20:00:00+01:00",
@@ -159,8 +159,8 @@
   },
   {
    "at": "2027-01-07T22:00:00+01:00",
-   "title": "The Adeptus Custodes the Guardians of the Emperor and his Wrath ✍️",
-   "creator": "kharn.13.7"
+   "title": "F*CK IT WE BAAL!",
+   "creator": "mileo.studio"
   },
   {
    "at": "2027-01-08T13:00:00+01:00",
@@ -194,13 +194,8 @@
   },
   {
    "at": "2027-01-14T13:00:00+01:00",
-   "title": "Erebus the hand of destiny",
-   "creator": "carl_edits40k"
-  },
-  {
-   "at": "2027-01-14T16:00:00+01:00",
-   "title": "The virgin Cyberpsycho vs the CHAD Techpriest",
-   "creator": "dreadanon"
+   "title": "The Avenging Son",
+   "creator": "femboy_licker"
   },
   {
    "at": "2027-01-14T20:00:00+01:00",
@@ -451,17 +446,18 @@
   }
  ],
  "reserve": {
-  "ready": 174,
-  "later": 532,
-  "creators": 87
+  "ready": 198,
+  "later": 417,
+  "creators": 79
  },
  "aside": {
-  "total": 324,
+  "total": 226,
   "posted": 19,
-  "waiting": 34,
-  "left": 271,
+  "waiting": 29,
+  "left": 178,
   "held": 0,
-  "computer": 222,
+  "apart": 234,
+  "computer": 86,
   "gone": 27
  },
  "times": [
