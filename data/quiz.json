@@ -68,7 +68,11 @@
 "caps:BLAISE MATUIDI:SERGIO RAMOS": 19,
 "caps:FERNANDO MORIENTES:RUDI VOLLER": 19,
 "caps:MESUT OZIL:SAMUEL ETO'O": 19,
-"caps:KAKA:NANI": 19
+"caps:KAKA:NANI": 19,
+"land:sevilla": 20,
+"land:como": 20,
+"land:hertha": 20,
+"land:albacete": 20
 },
 "videos": [
 {
@@ -298,6 +302,17 @@
 "SAMUEL ETO'O",
 "SERGIO RAMOS"
 ]
+},
+{
+"id": "foot-quiz-0020",
+"kind": "land",
+"look": "night",
+"who": [
+"albacete",
+"como",
+"hertha",
+"sevilla"
+]
 }
 ],
 "clips": {}
@@ -368,7 +383,10 @@
 "tech:THUNDERCLAP AND FLASH": 19,
 "tech:THE DEATH BEAM": 19,
 "tech:RECIPRO BURST": 19,
-"tech:BENIHIME": 19
+"tech:BENIHIME": 19,
+"clues:PICCOLO": 20,
+"clues:IPPO MAKUNOUCHI": 20,
+"clues:KAGURA": 20
 },
 "videos": [
 {
@@ -578,6 +596,16 @@
 "KISUKE URAHARA",
 "TENYA IIDA",
 "ZENITSU AGATSUMA"
+]
+},
+{
+"id": "anime-quiz-0020",
+"kind": "clues",
+"look": "manga",
+"who": [
+"IPPO MAKUNOUCHI",
+"KAGURA",
+"PICCOLO"
 ]
 }
 ],

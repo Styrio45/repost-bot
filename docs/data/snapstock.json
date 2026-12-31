@@ -2,19 +2,6 @@
  "accounts": {
   "anime": [
    {
-    "id": "anime-quiz-0014",
-    "kind": "films",
-    "title": "Quel film est sorti en premier ?",
-    "creator": "",
-    "caption": "Which anime film came first? 🔥 The last one is evil 😈 #anime #manga #animequiz #quiz #challenge #trivia #animetrivia",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0014.mp4",
-    "sha256": "ded0ac257eb833deb9b516604c8ccd9677767e8be0b1e599abf85c1349c36a3c",
-    "bytes": 16123098,
-    "duration": 36,
-    "made": "2026-12-29T21:12:14+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0014.jpg"
-   },
-   {
     "id": "anime-quiz-0015",
     "kind": "ask",
     "title": "Culture animé",
@@ -78,22 +65,22 @@
     "duration": 34,
     "made": "2026-12-31T09:53:25+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0019.jpg"
+   },
+   {
+    "id": "anime-quiz-0020",
+    "kind": "clues",
+    "title": "3 indices, un héros",
+    "creator": "",
+    "caption": "3 clues, 1 hero. How many points do you get? 🔥 Comment your score! #anime #manga #animequiz #quiz #guesstheanime #animefan #otaku",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0020.mp4",
+    "sha256": "092f5dd09dfdceefc57ce5b18e6ed5ac81b6337c8760871aaf1db14c5a223475",
+    "bytes": 29328970,
+    "duration": 33,
+    "made": "2026-12-31T20:56:13+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0020.jpg"
    }
   ],
   "foot": [
-   {
-    "id": "foot-quiz-0014",
-    "kind": "award",
-    "title": "Ballon d'Or et meilleurs joueurs",
-    "creator": "",
-    "caption": "Who won the golden trophy that year? ⚽ The last one is evil 😈 #football #soccer #footballquiz #quiz #challenge #ballknowledge #trivia",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0014.mp4",
-    "sha256": "58dd23803822187f9ae9dcc10c8be12f5f0a4300f4c835bc92cce73560399b3b",
-    "bytes": 20501707,
-    "duration": 34,
-    "made": "2026-12-29T21:13:06+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0014.jpg"
-   },
    {
     "id": "foot-quiz-0015",
     "kind": "titles",
@@ -158,8 +145,21 @@
     "duration": 36,
     "made": "2026-12-31T09:56:12+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0019.jpg"
+   },
+   {
+    "id": "foot-quiz-0020",
+    "kind": "land",
+    "title": "De quel pays vient ce club ?",
+    "creator": "",
+    "caption": "Which country is this club from? ⚽ How many did you get? #football #soccer #footballquiz #quiz #challenge #footballfans #trivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0020.mp4",
+    "sha256": "0afea40e508c6079c858aca8e5b2a48cf7201f99dfa521e597f10ff62b5b8b84",
+    "bytes": 17438236,
+    "duration": 34,
+    "made": "2026-12-31T20:57:07+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0020.jpg"
    }
   ]
  },
- "updated": "2026-12-31T09:56:13+00:00"
+ "updated": "2026-12-31T20:57:07+00:00"
 }
