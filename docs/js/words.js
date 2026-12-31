@@ -25,12 +25,18 @@ async function keyOf(code, reader) {
   return crypto.subtle.importKey("jwk", { kty: "EC", crv: "P-256", d: text64(d), x: text64(point.slice(1, 33)), y: text64(point.slice(33)) }, EC, false, ["deriveBits"]);
 }
 
+/** The print of a name, as in the bot (variety.hidden): the same for "@Some.Name" and "somename". */
+async function printOf(name) {
+  const who = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return who && [...await sha(new TextEncoder().encode(who))].slice(0, 8).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
 async function look(key, { id, at, box }) {
   const raw = bytes(box), once = raw.slice(0, 65);
   const shared = await crypto.subtle.deriveBits({ name: "ECDH", public: await crypto.subtle.importKey("raw", once, EC, false, []) }, key, 256);
   const lock = await crypto.subtle.importKey("raw", await sha(new Uint8Array([...new Uint8Array(shared), ...once])), "AES-GCM", false, ["decrypt"]);
   const x = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(12) }, lock, raw.slice(65))));
-  return { id, at, video: str(x.video), title: str(x.title), by: str(x.by), text: str(x.text).trim(), kind: str(x.kind), maker: x.maker === true, reply: x.reply === true };
+  return { id, at, video: str(x.video), title: str(x.title), by: str(x.by), print: await printOf(str(x.by)), text: str(x.text).trim(), kind: str(x.kind), maker: x.maker === true, reply: x.reply === true };
 }
 
 /** list: the comments, newest first; null as long as nothing is open. wrong: this device's code opens nothing. n: changes with them. */

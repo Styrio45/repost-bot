@@ -100,11 +100,12 @@ function normQueue(raw) {
 }
 
 /** What people write under your videos: numbers only. "todo": the videos to look at; sure: somebody
- *  asks to take them down; out: their creator will not be reposted. */
+ *  asks to take them down; out: their creator will not be reposted. "out": the prints of all those who will not. */
 function normComments(raw) {
   const counts = v => Object.fromEntries(Object.entries(obj(v)).map(([k, n]) => [k, num(n) ?? 0]));
   return {
     updated: date(raw.updated), total: num(raw.total) ?? 0, week: num(raw.week) ?? 0, gone: (Array.isArray(raw.gone) ? raw.gone : []).map(String),
+    out: (Array.isArray(raw.out) ? raw.out : []).map(String),
     kinds: counts(raw.kinds), wishes: Object.entries(counts(raw.wishes)),
     videos: Object.entries(obj(raw.videos)).map(([id, k]) => ({ id, n: Object.values(counts(k)).reduce((a, b) => a + b, 0) })).sort((a, b) => b.n - a.n),
     todo: list(raw.todo).map(v => ({ id: str(v.id), title: str(v.title), link: https(v.link), on: str(v.on), sure: v.sure === true, out: v.out === true }))

@@ -1,9 +1,9 @@
 """The comments: what they say, what they ask, and what the bot does with them, with a fake Buffer and a clock we move.
-usage: comments_test.py words|asks|counts|trouble (in a copy of the repo with the data of 22/12/2026: tests/run.sh)"""
-import json, os, random, sys, types
+usage: comments_test.py words|asks|copies|counts|trouble (in a copy of the repo with the data of 22/12/2026: tests/run.sh)"""
+import hashlib, json, os, random, sys, types
 sys.path.insert(0, os.getcwd()); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.update(IG_USER_ID="1", IG_ACCESS_TOKEN="EAGx")
-from bot import aside, comments, manual, sayings, variety, vault, main, state
+from bot import aside, comments, dedupe, leftout, manual, media, pool, sayings, sources, variety, vault, main, state; LEARN = leftout.learn
 T = types.ModuleType("auto_test"); T.__file__ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "auto_test.py")
 exec(compile(open(T.__file__).read().split('{"cases": cases')[0], T.__file__, "exec"), T.__dict__)      # its fake world, without its own tests
 Clock, World, check, cfg, timedelta, pq, appdata, buffer, ok = (getattr(T, n) for n in "Clock World check cfg timedelta pq appdata buffer ok".split())
@@ -94,6 +94,7 @@ def asks():
     check("their clips leave Buffer, the queue and your list; 21 clips again", not waiting(q, maker) and set(w.deleted) == texts and sum(i["state"] == "ready" for i in queue(q)) == 21 and [c.get("gone") for c in aside.load()["clips"]] == ["creator left out"] * 2 + [None], (w.deleted, code))
     check("your phone is told once, with what to do", len(alerts(w)) == 1 and "TikTok" in alerts(w)[0][4] and alerts(w)[0][1].endswith("00:01"), alerts(w))
     check("never again: nothing of them can be chosen", variety.unwanted(state.load_config(), {"url": f"https://www.tiktok.com/@{maker}/video/5", "title": "x"}) and variety.unwanted(cfg, {"uploader": "other", "caption": f"voice by @{maker}"}))
+    check("the app knows who, by their print only", variety.hidden(maker) in app()["out"] and variety.hidden("lichkeanvo") in app()["out"] and all(len(x) == 16 for x in app()["out"]), app()["out"])
     said = comments.FILE.read_text() + comments.APP.read_text() + comments.WORDS.read_text()
     check("nobody can read what was said, nor by whom", "take it down" not in said and maker.lower() not in said.lower().replace(json.dumps(app()["todo"][0]["title"]).lower(), ""), said[:300])
     m = mine(); check("...but you can, with your code", len(m) == 1 and (m[0]["by"], m[0]["text"], m[0]["video"], m[0]["kind"], m[0]["maker"], m[0]["reply"]) == (maker.upper(), "Hey, I made this. Please take it down 🙏", video, "ask", True, False) and m[0]["title"] == a[0]["title"], m)
@@ -147,6 +148,43 @@ def asks():
     w.videos[:] = [v for v in w.videos if v["id"] != video]; a = aside.load(); a["clips"][2]["rank"] = 1; aside.save(a)
     for _ in range(5): T.run(w, hist, 120, prepare=False)
     check("a video that disappears without a word: still an alarm", any("disparu" in str(x) for x in w.log) and bool(aside.load().get("held")))
+
+
+def copies():
+    """A creator who is left out: their page is not visited any more, and their videos are recognised when somebody else puts them online."""
+    g = cfg | {"left_out": {variety.hidden("Some.Maker")}, "sources": {"tiktok": ["https://www.tiktok.com/@some.maker", "https://www.tiktok.com/@another", "https://www.tiktok.com/tag/warhammer40k"], "youtube": []}}
+    seen, old, found = [], (sources._list_one, sources.YoutubeDL), json.dumps({"some_maker": {"score": 90}, "somemaker": {"score": 80, "voice": 5}, "fine": {"score": 1}})
+    sources._list_one = lambda where, url, n: seen.append(url) or []; sources.DISCOVERED.write_text(found); sources.list_candidates(g)
+    check("nobody visits their page, wherever the bot knows it from; the others, yes", len(seen) > 3 and not [u for u in seen if "@" in u and variety.left_out(g, u.split("@")[1])] and {u.split("/")[-1] for u in seen} >= {"@another", "warhammer40k", "@fine"}, seen)
+    class Tube:                                              # a reposter names them at the very end of a long text
+        def __init__(s, o): s.out = o["outtmpl"]
+        def __enter__(s): return s
+        def __exit__(s, *a): pass
+        def extract_info(s, url, download): open(s.out.replace("%(ext)s", "mp4"), "wb").write(b"x"); return {"title": "A fine edit...", "uploader": "reposter", "description": "long story " * 60 + "all credits to @Some.Maker \U0001f525 #warhammer40k"}
+    sources.YoutubeDL = Tube; clip = sources.download({"key": "tiktok:5", "platform": "tiktok", "url": "https://www.tiktok.com/@reposter/video/5", "title": "", "description": None, "uploader": "", "uploader_handle": "", "duration": None}, main.WORK)
+    check("somebody else's post that names them at the end of a long text: refused", len(clip["description"]) == 500 and "Maker" not in clip["description"] and variety.unwanted(g, clip) and not variety.unwanted(cfg, clip) and clip["creator_tags"] == ["#warhammer40k"], clip)
+    check("...also if they ask when it already waits", comments.unwanted(g, [{"key": "a", "creator": "reposter", "names": clip["names"]}, {"key": "b", "creator": "reposter", "caption": "x"}]) == {"a"})
+    sources._list_one, sources.YoutubeDL = old
+
+    w, hist, q, maker, video = begin(); asked, dead = [], {"tiktok:3000"}; prints = lambda what: [hashlib.sha256(f"{what} {n}".encode()).hexdigest()[:16] for n in range(5)]
+    fake = lambda c, work: asked.append(c["key"]) or (None if c["key"] in dead else dict(c, path=c["key"])); real = sources.download, media.frames, dedupe.frame_hashes, pool.load
+    of = lambda n, who=maker, **k: {"key": f"tiktok:{n}", "platform": "tiktok", "url": f"https://www.tiktok.com/@{who}/video/{n}", "title": "x", "uploader": who, "views": n, "status": "waiting"} | k
+    stock = {c["key"]: c for c in [of(3000 + n) for n in range(0, 20)] + [of(4000, "somebody"), of(5000, key="youtube:5000", platform="youtube"), of(6000, "LichkeanVO")]}
+    sources.download, media.frames, dedupe.frame_hashes, pool.load, leftout.learn = fake, lambda path, folder: [path], lambda frames, mirrored=False: prints(frames[0]), lambda: {"items": stock}, LEARN
+    leftout.FILE.unlink(missing_ok=True); T.run(w, hist, 30)
+    check("nobody asked: only a creator you never want is looked at", asked == ["tiktok:6000"] and list(leftout.load()) == asked, asked); asked.clear()
+    q = json.loads(pq.QUEUE.read_text()); others = [i for i in queue(q) if i["state"] == "ready" and i["creator"] != maker]; copy, late = next(i for i in others if i.get("auto")), next(i for i in others if not i.get("auto"))
+    copy["hashes"], late["hashes"] = prints("tiktok:3019")[:4] + prints("their own end")[:1], prints("tiktok:3003"); pq.QUEUE.write_text(json.dumps(q)); n = len(w.deleted)
+    say(w, video, "this is my video, delete it", maker); q, code = T.run(w, hist, 30); left = {i["key"] for i in queue(q) if i["state"] == "ready"}
+    check("they ask: their videos are looked at, the most seen first, twelve at a time", asked == [f"tiktok:{3000 + n}" for n in range(19, 7, -1)], asked)
+    check("...and the same video by somebody else leaves Buffer and the queue at once", copy["key"] not in left and copy["caption"] in w.deleted[n:] and late["key"] in left and code == 0, w.deleted[n:]); asked.clear()
+    q, _ = T.run(w, hist, 60); left = {i["key"] for i in queue(q) if i["state"] == "ready"}; check("the next run looks at the rest, then the second one leaves too", asked[:8] == [f"tiktok:{3000 + n}" for n in range(7, -1, -1)] and "tiktok:1" in asked and late["key"] not in left and len(left) == 21, (asked, late["key"] in left, len(left), code)); asked.clear()
+    for _ in range(5): T.run(w, hist, 60)
+    check("a video that cannot be read is tried three times, the others never again", asked == ["tiktok:3000"] * 2 and leftout.load()["tiktok:3000"] == 3 and len(leftout.load()) == 23, (asked, len(leftout.load())))
+    n = len(asked); T.run(w, hist, 60, prepare=False); check("nothing is looked at between two full runs", len(asked) == n)
+    leftout.FILE.write_text("{broken"); q, code = T.run(w, hist, 60); check("a damaged file: the posts go out, the videos are looked at again", code == 0 and len(asked) == n + 12 and len(leftout.load()) == 12, (code, len(asked)))
+    sources.download = lambda c, work: 1 / 0; leftout.FILE.unlink(); q, code = T.run(w, hist, 60); check("TikTok gives nothing: the posts go out all the same", code == 0 and sum(bool(i.get("auto")) for i in queue(q) if i["state"] == "ready") == 9, code)
+    sources.download, media.frames, dedupe.frame_hashes, pool.load = real; leftout.learn = lambda cfg: None; leftout.FILE.unlink()
 
 
 def counts():
@@ -203,7 +241,7 @@ def trouble():
     comments.FILE.write_text("{broken"); w.down = False; q, code = T.run(w, hist, 60 * 8); check("a damaged file: the posts go out all the same, and it is not overwritten", sum(bool(i.get("auto")) for i in queue(q) if i["state"] == "ready") == 9 and state.load_config()["left_out"] == set() and comments.FILE.read_text() == "{broken", code)
 
 
-for part in sys.argv[1:] or ["words", "asks", "counts", "trouble"]:
-    {"words": words, "asks": asks, "counts": counts, "trouble": trouble}[part]()
+for part in sys.argv[1:] or ["words", "asks", "copies", "counts", "trouble"]:
+    {"words": words, "asks": asks, "copies": copies, "counts": counts, "trouble": trouble}[part]()
 print(f"{ok[0]} passed, {ok[1]} failed")
 sys.exit(bool(ok[1]))

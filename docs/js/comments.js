@@ -51,11 +51,11 @@ export function createComments(root) {
 
   /* ---------- the comments ---------- */
   function comment(x, titles) {
-    const [label, tone] = ONE[x.kind] || ["", "grey"], gone = data.comments.gone.includes(x.video), known = titles.find(t => t.id === x.video), title = known ? titleOf(known) : cleanTitle(x.title);
+    const [label, tone] = ONE[x.kind] || ["", "grey"], out = data.comments.out.includes(x.print), gone = data.comments.gone.includes(x.video), known = titles.find(t => t.id === x.video), title = known ? titleOf(known) : cleanTitle(x.title);
     const link = known?.link || (x.video && `https://www.tiktok.com/@${data.tiktok?.account.username || "astraquantinutum40k"}/video/${x.video}`);
     return h("li", { class: `post tone-edge-${gone ? "grey" : tone}` },
       h("div", { class: "post-top" }, person(x),
-        x.maker ? h("span", { class: "who" }, "créateur de la vidéo") : null, h("time", { datetime: x.at.toISOString() }, ago(x.at))),
+        x.maker || out ? h("span", { class: out ? "who out" : "who" }, !out ? "créateur de la vidéo" : x.maker ? "créateur bloqué" : "bloqué") : null, h("time", { datetime: x.at.toISOString() }, ago(x.at))),
       x.kind === "sticker" ? h("p", { class: "said none" }, "Un sticker ou une image") : h("p", { class: "said", dir: "auto" }, x.text),
       h("p", { class: "clip-meta" }, label && `${label} · `, gone ? "vidéo supprimée : " : x.reply ? "en réponse, sous " : "sous ",
         gone || !link ? `« ${title || "ta vidéo"} »` : away(`« ${title || "ta vidéo"} »`, link)));

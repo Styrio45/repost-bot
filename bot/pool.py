@@ -218,7 +218,7 @@ def write_report(p: dict) -> None:
 
 def _reason_group(why: str) -> str:
     w = why or ""
-    for pat, label in (("créateur exclu", "créateur exclu (LichkeanVO...)"), ("diversité", "trop de clips du même créateur (diversité)"),
+    for pat, label in (("créateur exclu", "créateur exclu (LichkeanVO...)"), ("left out", "créateur exclu (LichkeanVO...)"), ("diversité", "trop de clips du même créateur (diversité)"),
                        ("hors Warhammer", "hors Warhammer / pas dans ton style"), ("creator", "créateur déjà posté récemment"),
                        ("style '", "style déjà pris aujourd'hui / trop souvent"),
                        ("topic", "sujet déjà traité récemment"), ("anglais", "pas en anglais"),

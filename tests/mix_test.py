@@ -6,7 +6,7 @@ from bot import state, phonequeue as pq, pool; REAL_CHOOSE, REAL_CANDIDATES, RUL
 F = types.ModuleType("voice_test"); F.__file__ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice_test.py")
 exec(compile(open(F.__file__).read().split('if __name__ == "__main__"')[0], F.__file__, "exec"), F.__dict__)      # its fake Buffer, TikTok, downloads and pictures
 G = F.F; T = F.T; Clock, check, cfg, real, timedelta, timezone = (getattr(T, n) for n in "Clock check cfg real timedelta timezone".split())
-from bot import aside, footage, main, sources, variety
+from bot import aside, footage, leftout, main, sources, variety
 cfg["variety"] = RULES                                      # the real ones, all of them
 def no_search(*a): raise AssertionError("the tests never search on TikTok")
 sources.list_candidates = no_search; cfg["pool"] = dict(cfg["pool"], min_waiting=0)
@@ -83,7 +83,11 @@ def memory():
     F.LENGTH.update({k: 40 for k in seen}); new = [clip(90, "n1"), clip(91, "n2"), clip(92, "n3")]; pool.save({"items": {i["key"]: i for i in new}, "updated": pool.now_iso()}); empty = {"posted": [], "rejected": {}}
     got = main.pick_clips(cfg, empty, 1, day="2027-01-10", cands=new, only=lambda x: variety.kind(cfg, x) in ("lore", "other"), in_order=True); kinds = {k: i.get("kind") for k, i in pool.load()["items"].items()}
     check("a story is asked for: the clip that turns out to be a meme waits, the story goes", [g["key"] for g in got] == ["tiktok:691"] and got[0]["kind"] == "lore" and kinds == {"tiktok:690": "meme", "tiktok:691": "lore", "tiktok:692": None} and not empty["rejected"], ([g["key"] for g in got], kinds, empty["rejected"]))
-    main.footage, main.language, main.WORK = old; sources.download = REAL_DOWNLOAD
+    # somebody else's copy of a video whose creator is left out: known by its pictures, or by a name at the end of its text
+    seen.update({f"tiktok:{n}": (0.05, 40) for n in (693, 694, 695)}); F.LENGTH.update({k: 40 for k in seen}); F.PICTURES["tiktok:693"] = "one of theirs"; leftout.FILE.write_text(json.dumps({"tiktok:1": F.hashes(["one of theirs"]), "tiktok:2": 3}))
+    sources.download = lambda x, w: dict(x, path=x["key"], names=["another.one", "Lichkean_VO"] if x["key"] == "tiktok:694" else ["another.one"]); new = [clip(n, f"n{n}") for n in (93, 94, 95)]; pool.save({"items": {i["key"]: i for i in new}, "updated": pool.now_iso()})
+    got = main.pick_clips(cfg, empty, 1, day="2027-01-10", cands=new, in_order=True); check("a copy by somebody else is refused, for good; the next one goes", [g["key"] for g in got] == ["tiktok:695"] and empty["rejected"] == {"tiktok:693": "creator left out", "tiktok:694": "creator left out"}, ([g["key"] for g in got], empty["rejected"]))
+    main.footage, main.language, main.WORK = old; sources.download = REAL_DOWNLOAD; leftout.FILE.unlink()
 
 REAL_DOWNLOAD = sources.download
 def life(days, meanwhile=None):

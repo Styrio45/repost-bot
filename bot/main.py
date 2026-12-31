@@ -17,7 +17,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import campaign, dedupe, footage, incidents, language, manual, media, planned, sources, status, variety
+from . import campaign, dedupe, footage, incidents, language, leftout, manual, media, planned, sources, status, variety
 from .state import ROOT, load_config, load_history, save_history, seen_keys
 
 WORK = ROOT / "work"
@@ -232,6 +232,10 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
         except Exception as e:              # a damaged file must not stop the others; tried again another day
             log(f"skipped {c['key']}: unreadable file ({str(e)[:150]})")
             incidents.record("video", str(e)[:200], "handled")
+            continue
+        if variety.unwanted(cfg, clip) or leftout.same(cfg, clip["hashes"], mirrored):      # somebody else's copy
+            log(f"SKIP {c['key']}: its creator is left out")
+            hist["rejected"][c["key"]] = "creator left out"
             continue
         dup = dedupe.is_duplicate(clip["hashes"], previous + picked,
                                   d["frame_distance"], d["matching_frames"], mirror_hashes=mirrored)

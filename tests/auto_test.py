@@ -6,7 +6,7 @@ sys.path.insert(0, os.getcwd())
 KEY = "Kk0-_" * 8 + "abc"
 os.environ.update(BUFFER_API_KEY=KEY, IG_USER_ID="1", IG_ACCESS_TOKEN="EAGx", GITHUB_ACTIONS="true",
                   GITHUB_REPOSITORY="x/y", GITHUB_TOKEN="t")
-from bot import appdata, autopilot, campaign, phonequeue as pq, planned, pool, state, status, storage
+from bot import appdata, autopilot, campaign, leftout, phonequeue as pq, planned, pool, state, status, storage
 from bot.posters import buffer
 import bot.main as main
 
@@ -128,7 +128,7 @@ class World:
         assert iso(i["dueAt"]) > Clock.T, "in the past"
         if sum(p["status"] == "scheduled" for p in w.posts.values()) >= w.limit:
             return R(200, {"data": {"createPost": {"__typename": "LimitReachedError", "message": "10 posts"}}})
-        pid = f"post{len(w.posts) + 1}"
+        pid = f"post{len(w.creates) + 1}"                     # (never the number of a deleted one)
         blob, size = w.uploads[i["assets"][0]["video"]["id"]]
         assert len(blob) == size
         sha = hashlib.sha256(blob).hexdigest()
@@ -212,6 +212,7 @@ buffer.CHUNK = 1000
 buffer.time.sleep = lambda s: None
 pq.choose, pq.add, pool.candidates = choose, add, lambda *a, **k: []
 planned.load = lambda: []
+leftout.learn = lambda cfg: None                            # (it would look at videos on TikTok: comments_test.py does that)
 main.WORK = state.ROOT / "work_test"
 cfg = state.load_config()
 cfg["post_times"], cfg["targets"]["tiktok"]["queue_size"] = ["13:00", "16:00", "22:00"], 21      # the saved queue these cases start from: 21 clips, three a day

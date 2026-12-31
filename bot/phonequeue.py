@@ -23,7 +23,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import aside, campaign, comments, dedupe, incidents, manual, media, planned, status, variety
+from . import aside, campaign, comments, dedupe, incidents, leftout, manual, media, planned, status, variety
 from .posters import buffer
 from .state import ROOT, load_config, load_history, save_history
 from .storage import Release
@@ -293,7 +293,7 @@ def choose(cfg: dict, hist: dict, plan: list, slot: datetime, planned_ok: bool =
             entry = None
     if clip:                        # even planned: never official, never LichkeanVO, never a repeat
         d = cfg["dedupe"]
-        why = "official or blocked creator" if variety.blocked(dict(cfg, off_topic={}), clip) else \
+        why = "official or blocked creator" if variety.blocked(dict(cfg, off_topic={}), clip) or leftout.same(cfg, clip["hashes"]) else \
             "already posted" if dedupe.is_duplicate(clip["hashes"], hist["posted"] + extra, d["frame_distance"],
                                                     d["matching_frames"]) else ""
         if not why:
@@ -431,7 +431,7 @@ def add(cfg: dict, q: dict, rel: "Release", clip: dict, slot: datetime) -> dict:
         "thumb": rel.upload(thumb, f"{cid}.jpg", "image/jpeg") if thumb else None,
         "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
         "duration": round(media.probe(video)["duration"], 1), "source": clip["url"], "link": None, "published_at": None,
-        "key": clip["key"], "tags": (clip.get("description") or "")[:200], "hashes": clip["hashes"], "kind": variety.kind(cfg, clip),
+        "key": clip["key"], "tags": (clip.get("description") or "")[:200], "names": clip.get("names") or [], "hashes": clip["hashes"], "kind": variety.kind(cfg, clip),
         "label": clip.get("label"), "fit_score": clip.get("fit_score"),
         "added": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
@@ -505,6 +505,8 @@ def hear(cfg: dict, hist: dict, q: dict, link: dict | None, prepare: bool, now: 
         elif not prepare and buffer.enabled():
             comments.take(cfg, hist, comments.ask(now), now)
         aside.leave_out(cfg)
+        if prepare:
+            leftout.learn(cfg)
         return comments.unwanted(cfg, waiting(q))
     except Exception as e:                                  # the clips go out all the same
         print(f"::warning::the comments were not read: {str(e)[:200]}")

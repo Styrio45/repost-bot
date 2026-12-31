@@ -39,6 +39,7 @@ const wordsFor = (code, video) => { const lock = lockOf(code), box = (id, h, by,
     check('what they want; the videos with the most comments', /Necron × 4/.test(page) && /Sanguinius/.test(page) && (await p.locator('.top-list li').count()) === 2, page); check('nothing too wide', await wide() <= 0, await wide());
     await p.screenshot({ path: `${out}/${name}-avis.png`, fullPage: true });
     /* who wrote what */
+    const print = who => hash(who).toString('hex').slice(0, 16);
     check('the comments are not there yet: nothing to open', !(await p.locator('#code').count())); words = wordsFor(CODE, titles[0][0]); check('the same lock in Python and in JavaScript', LOCK === words.for);
     await again('#avis'); const shut = await text('#panel-avis'); check('closed: it asks for the code, and shows nobody', /Lis tes commentaires ici/.test(shut) && /publique/.test(shut) && !/More Necrons|who_knows|closed_by|HERESY/i.test(shut) && /Aller le lire/.test(shut) && await wide() <= 0, shut);
     await p.screenshot({ path: `${out}/${name}-closed.png`, fullPage: true }); const trouble = () => text('#panel-avis [role=status]');
@@ -56,7 +57,10 @@ const wordsFor = (code, video) => { const lock = lockOf(code), box = (id, h, by,
     await again(); const said = await text('#banners'); check('first screen: who asks, in their words', /« Oh Angron[^»]*». @closed_by_python : « can people stop taking my edits é 🙏 »\. Dans TikTok/.test(said), said); await p.screenshot({ path: `${out}/${name}-asks.png` });
     await p.click('#tab-avis'); await p.waitForTimeout(500); check('open for good on this device', (await rows.count()) === 20 && !(await p.locator('#code').count()));
     words = wordsFor('AN0T-HER0-NE00-0000', '1'); await p.evaluate(() => dispatchEvent(new Event('online'))); await p.waitForTimeout(500); check('the code has changed: it asks for the new one', !(await rows.count()) && /Le code a changé/.test(await trouble()), await trouble());
-    await p.fill('#code', 'an0t-her0-ne00-0000'); await p.waitForTimeout(500); check('...and opens with it', (await rows.count()) === 20); words = '{"for'; await again('#avis'); check('a damaged file: the numbers are still there', /41/.test(await text('#panel-avis')) && !(await rows.count())); words = null; await again('#avis');
+    await p.fill('#code', 'an0t-her0-ne00-0000'); await p.waitForTimeout(500); check('...and opens with it', (await rows.count()) === 20);
+    comments = { ...comments, updated: AT(0.5), out: [print('closedbypython'), print('joker'), print('somebodyelse')] }; words = wordsFor(CODE, titles[0][0]); await p.evaluate(() => localStorage['astra.code'] = JSON.stringify('TESTC0DEF0RMEXAM')); await again('#avis'); const chip = async who => (await rows.filter({ hasText: who }).locator('.who').allInnerTexts()).join();
+    check('who is not reposted any more: written next to their name', (await chip('closed_by_python')) === 'créateur bloqué' && (await chip('joker')) === 'bloqué' && (await chip('lore.reader')) === '' && (await p.locator('.who.out').count()) === 2 && await wide() <= 0, [await chip('closed_by_python'), await chip('joker')]); await p.screenshot({ path: `${out}/${name}-out.png`, fullPage: true });
+    words = '{"for'; await again('#avis'); check('a damaged file: the numbers are still there', /41/.test(await text('#panel-avis')) && !(await rows.count())); words = null; await again('#avis');
 
     await p.locator('#panel-avis button', { hasText: "C'est vu" }).click(); await p.waitForTimeout(200); const after = await text('#panel-avis'); check('"C\'est vu" puts the doubtful one away, the request stays', !/foresight/.test(after) && /Oh Angron/.test(after), after);
     await p.locator('#panel-avis button', { hasText: 'Pas une demande' }).click(); await p.waitForTimeout(300); const none = await text('#panel-avis');

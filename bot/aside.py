@@ -19,7 +19,7 @@ import re
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 
-from . import dedupe, media, sources, variety
+from . import dedupe, leftout, media, sources, variety
 from .state import ROOT
 
 FILE = ROOT / "data" / "aside.json"
@@ -31,6 +31,7 @@ WATCHED = 90        # days a video stays watched
 PINNED = 3          # videos you can pin at the top of your profile, whatever their age
 HIT = 100_000       # views on your former account: these go first
 CLOSEST = 3         # a creator with very many clips: one every 3 days at most
+OUT = "creator left out"
 # said by TikTok, Buffer or you about a clip of the queue; older reasons came from the bot's own rules
 FINAL = re.compile(r"TikTok refused it|deleted in Buffer|not published twice")
 ONLINE = re.compile(r"\d+|published|unverified")
@@ -117,9 +118,10 @@ def _unfit(cfg: dict, clip: dict, online: list[dict], work) -> str:
     if seconds > LONGEST:
         return f"too long for TikTok ({seconds / 60:.0f} min)"
     frames, d = media.frames(clip["path"], work / "frames"), cfg["dedupe"]
-    clip["hashes"] = dedupe.frame_hashes(frames)
-    same = dedupe.is_duplicate(clip["hashes"], online, d["frame_distance"], d["matching_frames"],
-                               mirror_hashes=dedupe.frame_hashes(frames, mirrored=True))
+    clip["hashes"], mirrored = dedupe.frame_hashes(frames), dedupe.frame_hashes(frames, mirrored=True)
+    if variety.unwanted(cfg, clip) or leftout.same(cfg, clip["hashes"], mirrored):          # somebody else's copy
+        return OUT
+    same = dedupe.is_duplicate(clip["hashes"], online, d["frame_distance"], d["matching_frames"], mirror_hashes=mirrored)
     return f"same video as {same['key']}" if same else ""
 
 
@@ -206,7 +208,7 @@ def leave_out(cfg: dict) -> None:
     a, n = load(), 0
     for c in a["clips"]:
         if not c.get("gone") and variety.unwanted(cfg, c):
-            c["gone"] = "creator left out"
+            c["gone"] = OUT
             n += 1
     if n:
         save(a)

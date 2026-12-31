@@ -6,7 +6,7 @@ from bot import phonequeue as pq; REAL = pq.choose
 T = types.ModuleType("auto_test"); T.__file__ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "auto_test.py")
 exec(compile(open(T.__file__).read().split('{"cases": cases')[0], T.__file__, "exec"), T.__dict__)      # its fake world, without its own tests
 Clock, World, check, cfg, real, timedelta, timezone, state, autopilot, buffer = (getattr(T, n) for n in "Clock World check cfg real timedelta timezone state autopilot buffer".split())
-from bot import aside, dedupe, media, sources, variety, main
+from bot import aside, dedupe, leftout, media, sources, variety, main
 
 aside.datetime = Clock
 CALLS, DEAD, PHOTO, LONG, SAME, BROKEN = [], set(), set(), set(), {}, set()
@@ -49,6 +49,8 @@ def picks():
     h = setup(clip(2, "z", title=t.replace("1", "2")), posted=[post("tiktok:1", "y", "2026-12-01", title=t)]); check("part 2 is not a repeat of part 1", pick(h) == "2")
     h = setup(clip(1, "a", title="Batman Arkham edit #warhammer official trailer"), clip(2, "a", title="Emperador de la humanidad por que es el mejor")); check("no rule on subject, words or language", pick(h) == "2" and pick(h, skip={"tiktok:2"}) == "1")
     bad = cfg["blocked_creators"][0]; h = setup(clip(1, bad)); check("a creator you never want stays out", pick(h) is None and not CALLS)
+    h = setup(clip(1, "a"), clip(2, "b", 1), clip(3, "c", 2)); SAME["tiktok:1"] = "tiktok:900"; leftout.FILE.write_text(json.dumps({"tiktok:900": hashes(["tiktok:900"])})); sources.download = lambda c, w: download(c, w) | ({"names": [bad]} if c["key"] == "tiktok:2" else {})
+    check("...nor somebody else's copy of it: the same pictures, or a name at the end of its text", pick(h) == "3" and of(1)["gone"] == of(2)["gone"] == "creator left out" and not of(3).get("gone") and aside.counts(h, {})["gone"] == 2, (of(1), of(2))); sources.download = download; leftout.FILE.unlink()
     h = setup(clip(1, "a", key="youtube:1", platform="youtube")); check("YouTube: not from GitHub", pick(h) is None and not CALLS and aside.counts(h, {})["computer"] == 1)
     h = setup(clip(1, "a"), posted=[post("tiktok:1", "a", "2026-12-01")]); check("already published: never again", pick(h, D(20) if 0 else "2027-02-01") is None)
     h = setup(clip(1, "a"), posted=[{"key": "tiktok:1", "uploader": "a", "title": "x", "posted_at": "2026-12-01T10:00:00+01:00", "results": {"instagram": "1"}}]); check("published on the old Instagram only: goes out", pick(h, "2027-02-01") == "1")

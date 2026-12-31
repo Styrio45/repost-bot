@@ -79,9 +79,9 @@ def left_out(cfg: dict, name: str) -> bool:
 
 def unwanted(cfg: dict, clip: dict) -> bool:
     """A creator who is left out: neither their videos nor, as far as the text says it, somebody else's
-    video with their voice in it."""
+    video with their voice or their work in it ("names": those of the whole text, sources.download)."""
     said = _said(clip)
-    names = {clip.get("uploader"), clip.get("uploader_handle"), clip.get("credit"),
+    names = {clip.get("uploader"), clip.get("uploader_handle"), clip.get("credit"), *(clip.get("names") or ()),
              *re.findall(r"@([\w.]+)", f"{clip.get('url') or ''} {said}")}
     bad = {creator(b) for b in cfg.get("blocked_creators") or []}
     return any(left_out(cfg, n) for n in names) or any(len(b) >= 6 and b in creator(said) for b in bad)

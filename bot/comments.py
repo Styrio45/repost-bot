@@ -24,7 +24,7 @@ from collections import Counter
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from . import sayings, status, variety, vault
+from . import leftout, sayings, status, variety, vault
 from .posters import buffer
 from .state import COMMENTS as FILE, ROOT
 
@@ -184,8 +184,9 @@ def points(clip: dict) -> int:
 
 
 def unwanted(cfg: dict, items: list[dict]) -> set:
-    """The clips of the queue whose creator is left out."""
-    return {i["key"] for i in items if variety.unwanted(cfg, {"uploader": i.get("creator"), "url": i.get("source"), "caption": i.get("caption")})}
+    """The clips of the queue whose creator is left out, whoever put them online."""
+    said = lambda i: {"uploader": i.get("creator"), "url": i.get("source"), "caption": i.get("caption"), "names": i.get("names")}
+    return {i["key"] for i in items if variety.unwanted(cfg, said(i)) or leftout.same(cfg, i.get("hashes") or [])}
 
 
 def expected() -> set:
@@ -238,5 +239,6 @@ def show(cfg: dict, now: datetime) -> None:
             if not a.get("done") and not a.get("missed") and (a["sure"] or a["on"] >= week)]
     out = {"updated": c["read"], "total": sum(kinds.values()), "week": sum(s[0] > week for s in c.get("seen", {}).values()),
            "kinds": {k: kinds[k] for k in sayings.KINDS if kinds[k]}, "wishes": dict(Counter(w for _, w in c.get("wishes", [])).most_common(5)),
-           "videos": {v: n for v, n in c.get("videos", {}).items()}, "todo": todo, "gone": [v for v, a in asked.items() if a.get("done")]}
+           "videos": {v: n for v, n in c.get("videos", {}).items()}, "todo": todo, "gone": [v for v, a in asked.items() if a.get("done")],
+           "out": sorted({variety.hidden(b) for b in cfg.get("blocked_creators") or []} | set(c.get("out", {})))}
     APP.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

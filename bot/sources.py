@@ -59,6 +59,12 @@ def _blocked_handle(cfg: dict, h: str) -> bool:
     return left_out(cfg, h)
 
 
+def _blocked_page(cfg: dict, url: str) -> bool:
+    """The page of a creator who is left out: no reason to visit it."""
+    who = re.search(r"/@([^/?]+)", url)
+    return bool(who) and _blocked_handle(cfg, who.group(1))
+
+
 def profile_creator_urls(cfg: dict) -> list[str]:
     """TikTok profiles of every creator credited on your account (whole history),
     best performers first; names that aren't TikTok handles are skipped."""
@@ -89,7 +95,8 @@ def discovered_creator_urls(cfg: dict) -> list[str]:
     from datetime import date
     if not DISCOVERED.exists():
         return []
-    found = {h: r for h, r in json.loads(DISCOVERED.read_text(encoding="utf-8")).items() if not r.get("dead")}
+    found = {h: r for h, r in json.loads(DISCOVERED.read_text(encoding="utf-8")).items()
+             if not r.get("dead") and not _blocked_handle(cfg, h)}
     n = cfg["sources"].get("discovered_per_day", 20)
     ranked = sorted(found.items(), key=lambda kv: -kv[1].get("score", 0))
     untested = [kv for kv in ranked if not kv[1].get("tested")]
@@ -248,6 +255,7 @@ def list_candidates(cfg: dict) -> list[dict]:
     if os.environ.get("GITHUB_ACTIONS") == "true":
         jobs = []                 # YouTube refuses GitHub's servers: those clips could never be posted
     jobs += [("tiktok", u) for u in (src.get("tiktok") or []) + extra]
+    jobs = [(where, u) for where, u in jobs if not _blocked_page(cfg, u)]
     t0 = time.time()
     with ThreadPoolExecutor(src.get("parallel_sources", 10)) as ex:
         results = list(ex.map(lambda j: _list_one(j[0], j[1], limit), jobs))
@@ -355,9 +363,11 @@ def download(cand: dict, workdir: Path) -> dict | None:
     cand = dict(cand)
     cand["path"] = str(path)
     cand["title"] = info.get("title") or cand["title"]
-    # read before the description is shortened
-    cand["creator_tags"] = creator_tags(cand["title"], info.get("description") or cand["description"])
-    cand["description"] = (info.get("description") or cand["description"])[:500]
+    # read before the description is shortened: the tags, and everybody it names
+    said = info.get("description") or cand["description"] or ""
+    cand["creator_tags"] = creator_tags(cand["title"], said)
+    cand["names"] = sorted(set(re.findall(r"@([\w.]+)", f"{cand['title']} {said}")))
+    cand["description"] = said[:500]
     cand["uploader"] = info.get("uploader") or info.get("channel") or cand["uploader"]
     cand["uploader_handle"] = info.get("uploader_id") or cand["uploader_handle"]
     cand["duration"] = info.get("duration") or cand["duration"]
