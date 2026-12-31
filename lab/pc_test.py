@@ -1,0 +1,73 @@
+"""Lab (temporary): the program for the computer, on a real Windows. YouTube is played by a small server here; GitHub is the real one (a draft release that goes away at the end)."""
+import http.server, io, json, os, re, subprocess, sys, threading, time, urllib.request, zipfile
+from pathlib import Path
+REPO, KEY, ROOT, MEDIA = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"], Path(__file__).resolve().parent.parent, Path(__file__).resolve().parent / "media"
+HOME, LOCAL = Path(os.environ["USERPROFILE"]), Path(os.environ["LOCALAPPDATA"]) / "AstraPC"
+WANT, MARK, ASKED, failed = ["AAAAAAAAAA1", "AAAAAAAAAA2", "AAAAAAAAAA3"], [""], [], 0
+def api(method, path, body=None, raw=False):
+    url = path if path.startswith("http") else f"https://api.github.com/repos/{REPO}{path}"
+    r = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body is not None else None, headers={"Authorization": f"Bearer {KEY}", "Accept": "application/octet-stream" if raw else "application/vnd.github+json", "User-Agent": "lab"})
+    with urllib.request.urlopen(r, timeout=60) as x: data = x.read()
+    return data if raw else json.loads(data) if data else None
+box = api("POST", "/releases", {"tag_name": "youtube-test", "name": "test", "draft": True})["id"]
+class H(http.server.BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+    def log_message(s, *a): pass
+    def do_HEAD(s): s.do_GET(True)
+    def do_GET(s, head=False):
+        p = s.path.split("?")[0].lstrip("/"); ASKED.append(p); code, kind, data = 200, "text/plain; charset=utf-8", b""
+        if p == "docs/data/youtube.json": data = json.dumps({"release": box, "wanted": [{"id": i, "title": f"Vidéo « {i} » : Fulgrim & l'épée", "by": "x"} for i in WANT]}, ensure_ascii=False).encode()
+        elif p.startswith("pc/"): data = (ROOT / p).read_bytes() + (MARK[0].encode() if p.endswith("astra.ps1") else b"")
+        elif p == "AAAAAAAAAA2.mpd": code = 302
+        elif (MEDIA / p).is_file(): kind, data = {".mpd": "application/dash+xml", ".mp4": "video/mp4"}.get(Path(p).suffix, "video/iso.segment"), (MEDIA / p).read_bytes()
+        elif p == "BBBBBBBBBB4.mpd": kind, data = "application/dash+xml", (MEDIA / "AAAAAAAAAA1.mpd").read_bytes()
+        else: code, data = 404, b"no"
+        s.send_response(code); s.send_header("Content-Type", kind); s.send_header("Content-Length", str(len(data)))
+        if code == 302: s.send_header("Location", "/AAAAAAAAAA2.mp4")
+        s.end_headers()
+        if not head: s.wfile.write(data)
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8200), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
+def check(what, good, more=""):
+    global failed; failed += not good; print("PASS" if good else "FAIL", what, "" if good else more, flush=True)
+env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_TOKEN", "GH_TOKEN")} | {"ASTRA_RAW": "http://127.0.0.1:8200", "ASTRA_WATCH": "http://127.0.0.1:8200/{0}.mpd"}
+def paste(shell, seconds=400, give=None):
+    t = time.time()
+    try: r = subprocess.run([shell, "-NoProfile", "-Command", "irm http://127.0.0.1:8200/pc/installer.ps1 | iex"], env=env, capture_output=True, timeout=seconds, input=give); out, code = r.stdout + r.stderr, r.returncode
+    except subprocess.TimeoutExpired as e: out, code = (e.stdout or b"") + (e.stderr or b""), "timeout"
+    out = out.decode("utf-8", "replace") if b"\xc3" in out else out.decode("cp437", "replace"); print(f"----- {shell}: {code}, {time.time() - t:.0f} s\n{out}\n-----", flush=True); return code, out
+def files(): return {a["name"]: a for a in api("GET", f"/releases/{box}/assets?per_page=100")}
+def loops(): return [l for l in subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -match 'AstraPC\\\\astra\\.ps1' } | ForEach-Object { $_.ProcessId }"], capture_output=True, text=True).stdout.split() if l.isdigit()]
+def journal(): return (LOCAL / "journal.txt").read_text("utf-8-sig") if (LOCAL / "journal.txt").exists() else ""
+try:
+    old = HOME / "Downloads" / "repost-bot-main (2)" / "repost-bot-main"; old.mkdir(parents=True, exist_ok=True); (old / "local_secrets.env").write_text(f"IG_USER_ID=1\nGITHUB_TOKEN = {KEY}\n")
+    bad = HOME / "Downloads" / "autre"; bad.mkdir(parents=True, exist_ok=True); (bad / "local_secrets.env").write_text("GITHUB_TOKEN=github_pat_wrong\n")
+    code, out = paste("powershell"); have = files()
+    check("one line is enough: installed, to the end", code == 0 and "4/4" in out and "Tu peux fermer" in out, code)
+    check("the key is never shown nor kept readable", KEY not in out and not any(KEY.encode() in f.read_bytes() for f in LOCAL.rglob("*") if f.is_file() and f.stat().st_size < 1e6))
+    check("two videos given, the third is not there", {"AAAAAAAAAA1.zip", "AAAAAAAAAA2.zip", "pc.json"} == set(have), list(have))
+    one, two = (zipfile.ZipFile(io.BytesIO(api("GET", have[f"AAAAAAAAAA{n}.zip"]["url"], raw=True))) for n in (1, 2))
+    info = json.loads(one.read("info.json").decode("utf-8-sig")); check("pictures and sound apart, with what the page says", sorted(one.namelist()) == ["info.json", "sound.m4a", "video.mp4"] and info["id"] == "AAAAAAAAAA1" and "duration" in info, (one.namelist(), info))
+    check("a video in one piece", sorted(two.namelist()) == ["info.json", "video.mp4"], two.namelist())
+    pc = json.loads(api("GET", have["pc.json"]["url"], raw=True).decode("utf-8-sig")); check("it says that it came", pc["given"] == 2 and pc["say"] == "ok" and pc["no"] == {} and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+00:00", pc["seen"]), pc)
+    (ROOT / "lab" / "one.zip").write_bytes(api("GET", have["AAAAAAAAAA1.zip"]["url"], raw=True))
+    link = Path(os.environ["APPDATA"]) / "Microsoft/Windows/Start Menu/Programs/Startup/Astra.lnk"; check("it starts with Windows", link.exists()); time.sleep(3); check("it goes on without a window", len(loops()) == 1, loops())
+    print(journal()); check("the journal has its accents", "Vidéo « AAAAAAAAAA1 »" in journal(), journal())
+    # Windows starts again, with a new version of the program and one more video
+    for p in loops(): subprocess.run(["taskkill", "/F", "/PID", p], capture_output=True)
+    MARK[0] = "\n# version 2\n"; WANT.append("BBBBBBBBBB4"); os.startfile(link) if False else subprocess.Popen(["cmd", "/c", "start", "", str(link)], env=env)
+    for _ in range(45):
+        time.sleep(2)
+        if "BBBBBBBBBB4.zip" in files(): break
+    check("after a restart: the new version, then the new video", "BBBBBBBBBB4.zip" in files() and "# version 2" in (LOCAL / "astra.ps1").read_text("utf-8-sig") and len(loops()) == 1, (list(files()), loops(), journal()))
+    # pasted again, in the other PowerShell, while it is running; the dead video: third time
+    code, out = paste("pwsh"); time.sleep(3); pc = json.loads(api("GET", files()["pc.json"]["url"], raw=True).decode("utf-8-sig"))
+    check("pasted a second time: no harm", code == 0 and "Tu peux fermer" in out and len(loops()) == 1, (code, loops())); print(pc)
+    check("a video that YouTube never gives is reported", "AAAAAAAAAA3" in pc["no"] and pc["given"] == 3, pc)
+    check("asked for once more, not again and again", 3 <= ASKED.count("AAAAAAAAAA3.mpd") <= 14, ASKED.count("AAAAAAAAAA3.mpd"))
+    # no key: GitHub's own sign-in
+    for p in loops(): subprocess.run(["taskkill", "/F", "/PID", p], capture_output=True)
+    (old / "local_secrets.env").unlink(); code, out = paste("powershell", 60); check("without a key: the sign-in of GitHub opens", "one-time code" in out and "connecte-toi une fois" in out, out[-600:])
+    print(subprocess.run([r"C:\Program Files\Windows Defender\MpCmdRun.exe", "-Scan", "-ScanType", "3", "-File", str(LOCAL)], capture_output=True, text=True).stdout[-600:])
+finally:
+    api("DELETE", f"/releases/{box}")
+print("ALL GOOD" if not failed else f"{failed} FAILED"); sys.exit(bool(failed))

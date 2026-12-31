@@ -1,0 +1,204 @@
+# AstraPC: the part of the bot that lives on your computer (pc/installer.ps1 puts it there, once).
+#
+# GitHub's servers can search YouTube but not download from it: this does, when your computer is on, without a
+# window. It takes the list of the bot (docs/data/youtube.json) and gives it each video, in the release "youtube"
+# of the repository, a draft that only you can see: <id>.zip with video.mp4, sound.m4a and info.json. Nothing is
+# published from here.
+#
+# Everything is in %LOCALAPPDATA%\AstraPC (journal.txt says what was done). To remove it: delete that folder, and
+# "Astra" in the Startup folder of Windows (Win+R, shell:startup).
+param([switch]$Once, [switch]$Talk, [int]$Most = 40)
+
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem, System.Security
+
+$Repo = 'Styrio45/repost-bot'
+$Here = Split-Path -Parent $PSCommandPath
+$Raw = if ($env:ASTRA_RAW) { $env:ASTRA_RAW } else { "https://raw.githubusercontent.com/$Repo/main" }        # (ASTRA_*: the tests)
+$Watch = if ($env:ASTRA_WATCH) { $env:ASTRA_WATCH } else { 'https://www.youtube.com/watch?v={0}' }
+$Pause = if ($env:ASTRA_RAW) { 0 } else { 8 }           # seconds between two videos: YouTube is not hurried
+$Version = 1
+$Gone = 'Private video|Video unavailable|has been removed|no longer available|terminated|members.only|confirm your age|in your country|copyright'
+$Wait = 'not a bot|HTTP Error 429|rate.limit|try again later'
+
+function Say([string]$text) {
+    Add-Content -Path "$Here\journal.txt" -Value ('{0:dd/MM HH:mm} {1}' -f (Get-Date), $text) -Encoding UTF8
+    if ($Talk) { Write-Host "      $text" }
+}
+
+function Read-Text([string]$url) {
+    $web = New-Object Net.WebClient
+    $web.Encoding = [Text.Encoding]::UTF8
+    try { $web.DownloadString($url) } finally { $web.Dispose() }
+}
+
+function Save-Text([string]$path, [string]$text) {
+    [IO.File]::WriteAllText($path, $text, (New-Object Text.UTF8Encoding $true))         # (Windows PowerShell needs the mark at the start)
+}
+
+# The GitHub key, closed by Windows: only this account of this computer can open it.
+function Save-Key([string]$key) {
+    [IO.File]::WriteAllBytes("$Here\acces.bin", [Security.Cryptography.ProtectedData]::Protect([Text.Encoding]::UTF8.GetBytes($key), $null, 'CurrentUser'))
+}
+
+function Read-Key {
+    [Text.Encoding]::UTF8.GetString([Security.Cryptography.ProtectedData]::Unprotect([IO.File]::ReadAllBytes("$Here\acces.bin"), $null, 'CurrentUser'))
+}
+
+function Ask-GitHub([string]$method, [string]$url, [string]$file, [string]$type) {
+    $k = @{ Method = $method; Uri = $url; UserAgent = 'AstraPC'; Headers = @{ Authorization = "Bearer $(Read-Key)"; Accept = 'application/vnd.github+json' } }
+    if ($file) { $k.InFile = $file; $k.ContentType = $type; $k.TimeoutSec = 1800 }
+    Invoke-RestMethod @k
+}
+
+function Get-Given([string]$box) {
+    $all = @{}
+    for ($page = 1; $page -lt 11; $page++) {
+        $some = Ask-GitHub Get "https://api.github.com/repos/$Repo/releases/$box/assets?per_page=100&page=$page"
+        foreach ($a in $some) { if ($a.name) { $all[$a.name] = $a } }
+        if (@($some).Count -lt 100) { break }
+    }
+    $all
+}
+
+function Give([string]$box, [string]$name, [string]$file, [string]$type, $old) {
+    if ($old) { Ask-GitHub Delete "https://api.github.com/repos/$Repo/releases/assets/$($old.id)" | Out-Null }
+    Ask-GitHub Post "https://uploads.github.com/repos/$Repo/releases/$box/assets?name=$name" $file $type | Out-Null
+}
+
+function Run-Tool([string]$exe, [string[]]$list, [int]$minutes) {
+    $p = New-Object Diagnostics.Process
+    $p.StartInfo.FileName = $exe
+    $p.StartInfo.Arguments = ($list | ForEach-Object { if ($_ -match '\s') { "`"$_`"" } else { $_ } }) -join ' '
+    $p.StartInfo.WorkingDirectory = $Here
+    $p.StartInfo.UseShellExecute = $false
+    $p.StartInfo.CreateNoWindow = $true
+    $p.StartInfo.RedirectStandardOutput = $true
+    $p.StartInfo.RedirectStandardError = $true
+    [void]$p.Start()
+    $out = $p.StandardOutput.ReadToEndAsync()
+    $err = $p.StandardError.ReadToEndAsync()
+    if (-not $p.WaitForExit($minutes * 60000)) {
+        & taskkill.exe /T /F /PID $p.Id | Out-Null
+        return @{ code = 1; err = 'too long' }
+    }
+    $p.WaitForExit()
+    @{ code = $p.ExitCode; out = $out.Result; err = $err.Result }
+}
+
+# One video in a ZIP: its path, or why there is none.
+function Get-Video([string]$id) {
+    $dir = "$Here\travail\$id"
+    New-Item -ItemType Directory -Force $dir | Out-Null
+    $list = @('--ignore-config', '--no-playlist', '--no-progress', '--no-warnings', '--no-part', '--js-runtimes', "deno:$Here\deno.exe", '--max-filesize', '400M',
+              '--socket-timeout', '30', '--retries', '3', '-o', "$dir\%(format_id)s.%(ext)s", '--print-to-file',
+              '%(.{id,title,description,uploader,uploader_id,channel,duration,license,view_count})j', "$dir\info.txt", ($Watch -f $id))
+    # the pictures and the sound apart, as YouTube has them: the bot puts them together
+    foreach ($format in '(bv*[vcodec^=avc1]/bv*[ext=mp4]),(ba[ext=m4a]/ba)', 'b[ext=mp4]/b') {
+        Get-ChildItem $dir | Remove-Item -Force
+        $r = Run-Tool "$Here\yt-dlp.exe" (@('-f', $format) + $list) 20
+        if ($r.code -eq 0 -or $r.err -notmatch 'format is not available') { break }
+    }
+    $files = @(Get-ChildItem $dir -File | Where-Object { $_.Name -ne 'info.txt' } | Sort-Object { $_.Extension -ne '.mp4' })
+    if ($r.code -ne 0 -or -not $files) {
+        $why = [string]($r.err -split "`n" | Where-Object { $_ -match 'ERROR|too long' } | Select-Object -First 1)
+        $why = ($why -replace '^.*?ERROR:\s*(\[[^\]]+\]\s*[\w-]+:\s*)?').Trim()
+        return @{ why = $(if ($why) { $why } else { 'no file' }) }
+    }
+    Save-Text "$dir\info.json" (Get-Content "$dir\info.txt" -Encoding UTF8 -TotalCount 1)
+    $zip = "$Here\travail\$id.zip"
+    Remove-Item $zip -Force -ErrorAction SilentlyContinue
+    $z = [IO.Compression.ZipFile]::Open($zip, 'Create')
+    try {
+        $names = @{ $files[0].FullName = 'video.mp4'; "$dir\info.json" = 'info.json' }
+        if ($files.Count -gt 1) { $names[$files[1].FullName] = 'sound.m4a' }
+        foreach ($f in $names.Keys) { [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z, $f, $names[$f], 'NoCompression') }
+    } finally { $z.Dispose() }
+    @{ zip = $zip }
+}
+
+function Read-State {
+    $s = @{ no = @{}; fails = @{}; given = 0; updated = ''; until = '' }
+    if (Test-Path "$Here\etat.json") {
+        $was = Get-Content "$Here\etat.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+        foreach ($k in 'no', 'fails') { foreach ($x in $was.$k.PSObject.Properties) { $s[$k][$x.Name] = $x.Value } }
+        foreach ($k in 'given', 'updated', 'until') { if ($was.$k) { $s[$k] = $was.$k } }
+    }
+    $s
+}
+
+function Invoke-Pass {
+    $want = Read-Text "$Raw/docs/data/youtube.json" | ConvertFrom-Json
+    $box = [string]$want.release
+    if (-not $box) { throw 'le robot n''a pas encore ouvert sa boite' }
+    $s = Read-State
+    $today = Get-Date -Format 'yyyy-MM-dd'
+    if ($s.updated -ne $today -and -not $env:ASTRA_RAW) {                          # YouTube changes often, and yt-dlp follows it
+        [void](Run-Tool "$Here\yt-dlp.exe" @('-U') 5)
+        $s.updated = $today
+    }
+    $given = Get-Given $box
+    $todo = @($want.wanted | Where-Object { $_.id -match '^[\w-]{11}$' -and -not $given["$($_.id).zip"] -and -not $s.no[$_.id] })
+    $note, $done = 'ok', 0
+    if ($s.until -and [DateTime]::UtcNow -lt [DateTime]::Parse($s.until).ToUniversalTime()) { $todo, $note = @(), 'pause' }
+    foreach ($v in $todo) {
+        if ($done -ge $Most) { break }
+        $got = Get-Video $v.id
+        if ($got.zip) {
+            Give $box "$($v.id).zip" $got.zip 'application/zip' $null
+            $done++
+            $s.given++
+            $s.fails.Remove($v.id)
+            Say "$done. $($v.title)"
+        } elseif ($got.why -match $Wait) {
+            $note, $s.until = 'pause', [DateTime]::UtcNow.AddHours(3).ToString('o')
+            Say "YouTube demande une pause ($($got.why))"
+        } else {
+            $s.fails[$v.id] = 1 + [int]$s.fails[$v.id]
+            if ($got.why -match $Gone -or $s.fails[$v.id] -ge 3) { $s.no[$v.id] = $got.why.Substring(0, [Math]::Min(120, $got.why.Length)) }
+            Say "pas possible : $($v.title) ($($got.why))"
+        }
+        Get-ChildItem "$Here\travail" | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+        Save-Text "$Here\etat.json" ($s | ConvertTo-Json -Depth 4)
+        if ($note -eq 'pause') { break }
+        Start-Sleep -Seconds $Pause
+    }
+    Save-Text "$Here\etat.json" ($s | ConvertTo-Json -Depth 4)
+    $me = @{ seen = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss+00:00'); given = $s.given; say = $note; version = $Version; no = $s.no }
+    Save-Text "$Here\pc.json" ($me | ConvertTo-Json -Depth 4)
+    Give $box 'pc.json' "$Here\pc.json" 'application/json' $given['pc.json']
+}
+
+# The new version of this file, when there is one: it takes the place of this one.
+function Update-Self {
+    $new, $errors = (Read-Text "$Raw/pc/astra.ps1"), $null
+    [void][Management.Automation.Language.Parser]::ParseInput($new, [ref]$null, [ref]$errors)
+    if ($errors.Count -or $new -notmatch '^# AstraPC' -or $new.Trim() -eq [IO.File]::ReadAllText($PSCommandPath).Trim()) { return $false }
+    Save-Text $PSCommandPath $new
+    $true
+}
+
+if ($env:ASTRA_KEY) { Save-Key $env:ASTRA_KEY; $env:ASTRA_KEY = '' }                 # (from pc/installer.ps1)
+$alone = New-Object Threading.Mutex($false, 'Local\AstraPC')
+try { $free = $alone.WaitOne(0) } catch { $free = $true }                          # (the last one stopped without saying so)
+if (-not $free) { exit }
+$again = $false
+while ($true) {
+    $minutes = 60
+    try {
+        if (-not $Once) { $again = Update-Self }
+        if ($again) { break }
+        Invoke-Pass
+    } catch {
+        Say "souci : $($_.Exception.Message)"
+        if ($Once) { throw }
+        $minutes = 15
+    }
+    if ($Once) { break }
+    if ((Get-Item "$Here\journal.txt" -ErrorAction SilentlyContinue).Length -gt 300KB) { Set-Content "$Here\journal.txt" (Get-Content "$Here\journal.txt" -Tail 300 -Encoding UTF8) -Encoding UTF8 }
+    Start-Sleep -Seconds (60 * $minutes)
+}
+$alone.ReleaseMutex()
+if ($again) { Start-Process powershell.exe -WindowStyle Hidden -ArgumentList "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`"" }

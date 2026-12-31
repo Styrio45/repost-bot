@@ -1,0 +1,16 @@
+name: Lab (temporary)
+on:
+  push:
+    branches: [lab]
+permissions:
+  contents: write
+jobs:
+  pc:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONIOENCODING: utf-8
+        run: python lab/pc_test.py
