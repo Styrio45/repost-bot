@@ -120,13 +120,7 @@ sources:
     - "ytsearch8:warhammer 40k animatic"
     - "ytsearch8:warhammer 40k fan animation #shorts"
     # Creators you credit most often (from your imported history)
-    - "ytsearch8:IdioticSynergy warhammer"
-    - "ytsearch8:Edwin von Carstein warhammer 40k"
-    - "ytsearch8:Chrono the Harlequin warhammer"
-    - "ytsearch8:BarryWalts warhammer"
-    - "ytsearch8:Chaotic Voices warhammer 40k"
-    - "ytsearch8:Burial Goods warhammer"
-    - "ytsearch8:Dogehammer Fortykay"
+    - "ytsearch8:Primarchs on top warhammer 40k edit"
   tiktok:
     # Stories: a voice tells the lore, over artwork (their videos were looked at on 30 December 2026)
     - https://www.tiktok.com/@holyterrawh
@@ -145,26 +139,15 @@ sources:
     - https://www.tiktok.com/@mileo.studio
     - https://www.tiktok.com/@gilgy
     - https://www.tiktok.com/@geistdenpanzer
-    # Memes and funny dubs: only a few of them go out (variety.meme_every_days)
-    - https://www.tiktok.com/@kieranbartonvo
-    - https://www.tiktok.com/@lordbepismaximus
-    - https://www.tiktok.com/@emwattnot
     - https://www.tiktok.com/@dukenuked
-    - https://www.tiktok.com/@chronotheharlequin
-    - https://www.tiktok.com/@barrywalts
-    - https://www.tiktok.com/@chaoticvoices
-    - https://www.tiktok.com/@idioticsynergy
-    - https://www.tiktok.com/@dogehammerfortykay
-    - https://www.tiktok.com/@curtisccoomber
-    # Voice-overs and dubs, by fans (you like them; more since Astartes II came out, 18 Dec 2026).
-    # The bot also learns the other voice actors they name in their captions.
+    # Memes: only a few of them go out (variety.per_week)
+    - https://www.tiktok.com/@lordbepismaximus
+    # Scenes of the novels, read or played by fans. The bot also learns the other voice actors they name in
+    # their captions. (Memes and comics told by voices: never, variety.never)
     - https://www.tiktok.com/@voicesof40k
     - https://www.tiktok.com/@hanvoiceover
-    - https://www.tiktok.com/@dreadanon
     - https://www.tiktok.com/@chrisnaturallyrp
     - https://www.tiktok.com/@naturallyrpvoiceover
-    - https://www.tiktok.com/@aragon_va
-    - https://www.tiktok.com/@alkacs.va
     - https://www.tiktok.com/@cptcutlass
     - https://www.tiktok.com/@danielquintonvo
     - https://www.tiktok.com/@jmvoiceover
@@ -228,7 +211,6 @@ sources:
     - https://www.tiktok.com/@maxmurray3d
     - https://www.tiktok.com/@wooflgame
     - https://www.tiktok.com/@lore_blade
-    - https://www.tiktok.com/@oruzekuvo
     - https://www.tiktok.com/@salaud95z
   per_source_limit: 25             # how many recent videos to look at per source
   max_profile_creators: 40         # + TikTok profiles of creators you credited (whole account)
@@ -257,17 +239,17 @@ min_duration_sec: 5
 # What "my kind of content" means. Claude also learns from your last posts.
 style:
   description: >
-    Warhammer 40k repost account on TikTok. Serious content first (since 30 December 2026): stories
-    told by a voice (lore), scenes played by fans, small animations, cinematic edits; many factions
-    and characters. A meme from time to time only.
+    Warhammer 40k repost account on TikTok. Serious content first: scenes of the novels read or played by
+    fans, stories told by a voice (lore), small animations, cinematic edits; many factions and characters.
+    A meme from time to time only, never one that a voice tells.
     No game trailers, ads, unboxings, painting tutorials or unrelated games.
   recent_posts_to_learn_from: 30
   # Ranking from your full Instagram analysis: clips are tried in this order of
   # preference (plus some randomness so the feed stays varied and new things get tested).
   prefer:
-    # The styles, as you want them (30 December 2026); one that is not here has the score learned from
+    # The styles, as you want them (31 December 2026); one that is not here has the score learned from
     # your former account, like the topics and the creators (data/account_profile.json).
-    styles: {lore: 60, animation: 60, voice-over: 40, edit: 20, other: 0, game: -20, meme: -60}
+    styles: {voice-over: 70, lore: 60, animation: 50, edit: 20, other: 0, game: -20, meme: -60}
     topics:
       world eater: 12    # your 22:46 post (World Eaters vs Iron ...): 12.6k likes in 13 h
       iron warrior: 8
@@ -332,34 +314,39 @@ language:
 
 # Variety: never recycled, never repetitive
 variety:
-  # Voice-overs that play a scene, like the two you published on 27 Dec 2026: at least one every 2 days
-  # (0 = no rule), new ones first, then those of your own list, each time at another hour. On the former
-  # account they did 1.6 times the views of the others.
-  voice_every_days: 2
-  voice_min_views: 5000        # a new one needs at least this many views at its creator's
+  # The mix, since 31 December 2026: how many videos of each kind go out in a week: the usual number, the
+  # least, the most. The bot moves them by itself with your statistics (bot/trends.py): a kind that does
+  # better than the others on your TikTok gets more posts, one that does less well gets fewer; and when the
+  # scenes of the novels bring less than usual, the memes get that much more.
+  per_week:
+    voice-over: [9, 4, 14]     # a voice reads or plays a scene of the novels
+    lore: [6, 3, 10]           # a voice tells a story
+    animation: [4, 2, 8]
+    edit: [6, 3, 11]
+    meme: [2, 1, 7]            # pictures and gags
+    other: [1, 0, 2]
+  # Never: a meme, a comic or a joke told by voices (LichkeanVO's kind of videos). Those of your list stay in
+  # it, put aside; with [] they go out again.
+  never: [dub]
+  voice_min_views: 5000        # a scene that the bot finds needs at least this many views at its creator's
   voice_min_sec: 25            # and to last this long: shorter ones are gags
   voice_max_sec: 240           # and may last this long (the other finds: max_duration_sec)
-  # all their videos are voice-overs, even when the text does not say it
-  voice_creators: ["voicesof40k", "dreadanon", "idioticsynergy", "rufusjuice", "oruzekuvo", "chaoticvoices", "grayva", "cptcutlass",
-                   "kieranbartonvo", "hanvoiceover", "chrisnaturallyrp", "naturallyrpvoiceover", "aragon_va",
-                   "alkacs.va", "danielquintonvo", "jmvoiceover", "kevinn7", "kvn7va",
-                   "icarustalevo", "dvqo"]
-  # The mix, since 30 December 2026: stories, scenes, small animations and edits, far fewer memes
-  meme_every_days: 3           # one meme every 3 days at most (your list keeps all its memes: they wait for their turn)
+  # they read or play the novels, even when the text under the video does not say it
+  voice_creators: ["voicesof40k", "rufusjuice", "scaraboccult", "hanvoiceover", "chrisnaturallyrp", "naturallyrpvoiceover", "dvqo"]
   joke_limit: 0.35             # a clip found by the bot is a meme when its pictures look like one that much (0 to 1):
                                # 8 memes in 10 are recognised, and 1 serious clip in 14 is taken for a meme
-  style_every_days: {lore: 1, animation: 2}      # a story every day, an animation every 2 days, as long as there are some
-  style_per_day: {lore: 2, edit: 2, animation: 2}    # at most, of the clips of a day (the other styles: one)
-  style_cooldown_days: {lore: 3, animation: 3}   # days before the same creator comes back; the others: creator_cooldown_days
-  first: [lore, voice-over, animation]           # these go out before the rest of your list
+  style_cooldown_days: {voice-over: 3, lore: 3, animation: 3}   # days before the same creator comes back; the others: creator_cooldown_days
+  first: [voice-over, lore, animation]           # these go out before the rest of your list
   # What these creators always make, whatever the words under their videos
   makers:
     lore: ["deadliftsforthedarkgods", "paul_the_geek", "holyterrawh", "thegrimdarkchronicles", "arslanfromnarnia",
            "astartesanonymous", "morelore40k", "dingus40k", "warriortier", "lore_blade"]
     animation: ["king_amonggodz", "bkd_doshik", "jershc4", "abatilus", "slykxdraws_1", "animkeht", "mileo.studio",
                 "gilgy", "geistdenpanzer", "dukenuked"]
-    meme: ["dreadanon", "idioticsynergy", "oruzekuvo", "dogehammerfortykay", "lordbepismaximus", "curtisccoomber",
-           "barrywalts", "barrywaltsyoutube", "chronotheharlequin", "aegonsdream", "thugwaffle72"]
+    meme: ["lordbepismaximus", "aegonsdream", "thugwaffle72"]
+    dub: ["dreadanon", "idioticsynergy", "oruzekuvo", "dogehammerfortykay", "curtisccoomber", "barrywalts",
+          "barrywaltsyoutube", "chronotheharlequin", "chaoticvoices", "edwinvoncarstein", "emwattnot", "breadnbutter",
+          "56scratch", "gingersid", "aragon_va", "alkacs.va", "kieranbartonvo", "burialgoods", "burialgoodsofficial"]
   creator_cooldown_days: 7     # same creator at most once a week
   scene_cooldown_days: 14      # the same two characters together (e.g. Dante and Guilliman, by another voice)
   topic_window_posts: 10       # look at the last 10 posts...

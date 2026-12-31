@@ -77,6 +77,7 @@ subscribe(kind => {
   if (kind === "tiktok") feedTikTok();
   if (kind === "insta") feedArchive();
   if (kind === "snap") addAccounts();
+  if (kind === "mix") tiktok?.refreshMix();
   if (["snap", "stock", "comments"].includes(kind)) update();
   if (["queue", "bot", "live", "app", "tiktok"].includes(kind)) {
     if (kind === "queue") prune();

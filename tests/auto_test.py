@@ -216,7 +216,7 @@ leftout.learn = lambda *a: None                            # (it would look at v
 main.WORK = state.ROOT / "work_test"
 cfg = state.load_config()
 cfg["post_times"], cfg["targets"]["tiktok"]["queue_size"] = ["13:00", "16:00", "22:00"], 21      # the saved queue these cases start from: 21 clips, three a day
-cfg["variety"].update(voice_every_days=0, meme_every_days=0, style_every_days={})      # voice-overs and the mix of styles have their own tests: voice_test.py, mix_test.py
+cfg["variety"].update(per_week={}, never=[])                       # the mix of the kinds has its own tests: voice_test.py, mix_test.py, trends_test.py
 HIST, QUEUE = state.HISTORY.read_text(), pq.QUEUE.read_text()
 
 

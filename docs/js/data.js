@@ -9,7 +9,7 @@ const FILES_EVERY = 5 * 60_000;
 
 /** undefined = not loaded yet, null = not available */
 export const data = {
-  tiktok: undefined, bot: undefined, insta: undefined, queue: undefined, app: undefined, snap: undefined, stock: undefined, comments: undefined, words: undefined, black: undefined,
+  tiktok: undefined, bot: undefined, insta: undefined, queue: undefined, app: undefined, snap: undefined, stock: undefined, comments: undefined, words: undefined, black: undefined, mix: undefined,
   live: null, liveAt: 0, liveError: null, liveNextAt: 0,
 };
 
@@ -63,7 +63,7 @@ function normBot(raw) {
       state: ["published", "scheduled", "failed"].includes(q.state) ? q.state : "scheduled",
     })).filter(q => q.at).sort((a, b) => b.at - a.at),
     reserve: { ready: num(r.ready), later: num(r.later), creators: num(r.creators) },
-    aside: num(a.total) ? { total: num(a.total), posted: num(a.posted) ?? 0, held: num(a.held) ?? 0 } : null,
+    aside: num(a.total) ? { total: num(a.total), posted: num(a.posted) ?? 0, held: num(a.held) ?? 0, apart: num(a.apart) ?? 0 } : null,
     times: (Array.isArray(raw.times) ? raw.times : []).filter(x => /^\d{1,2}:\d{2}$/.test(x)),
     totals: { posted: num(t.posted_30d), failed: num(t.failed_30d) },
   };
@@ -118,6 +118,16 @@ const normWords = raw => ({ for: str(raw.for), boxes: list(raw.boxes).map(b => (
 
 /** The blacklist. Who it is: closed too. n: how many of their videos the bot would recognise. */
 const normBlack = raw => ({ for: str(raw.for), who: list(raw.who).map(w => ({ id: str(w.id), box: str(w.box), n: num(w.n) ?? 0 })).filter(w => w.id) });
+
+/** What each kind of video brings, and how many of it the bot posts a week (bot/trends.py). */
+function normMix(raw) {
+  const kinds = list(raw.kinds).filter(k => ["voice-over", "lore", "animation", "edit", "meme", "other", "dub"].includes(k.kind)).map(k => ({
+    kind: k.kind, videos: num(k.videos) ?? 0, attraction: num(k.attraction) ?? 1, trend: str(k.trend), views: num(k.views), reactions: num(k.reactions),
+    week: num(k.week) ?? 0, usual: num(k.usual) ?? 0, ready: num(k.ready) ?? 0,
+    best: k.best ? { title: str(k.best.title), link: https(k.best.link), views: num(k.best.views) ?? 0 } : null,
+  }));
+  return kinds.length ? { updated: date(raw.updated), days: num(raw.days) ?? 42, videos: num(raw.videos) ?? 0, aside: num(raw.aside) ?? 0, kinds } : null;
+}
 
 const normApp = raw => ({ version: num(raw.version), url: safeUrl(raw.url) || "" });
 
@@ -222,7 +232,7 @@ export function refreshFiles() {
   const files = [loadFile("queue", "data/queue.json", normQueue), loadFile("bot", "data/bot.json", normBot),
     loadFile("tiktok", "data/tiktok.json", normTikTok), loadFile("snap", "data/snap.json", normSnap),
     loadFile("stock", "data/snapstock.json", normStock), loadFile("comments", "data/comments.json", normComments),
-    loadFile("words", "data/words.json", normWords), loadFile("black", "data/left_out.json", normBlack)];
+    loadFile("words", "data/words.json", normWords), loadFile("black", "data/left_out.json", normBlack), loadFile("mix", "data/mix.json", normMix)];
   // only the Android app cares about its own updates (avoids a 404 in browsers)
   if (native.available || native.inWebView) files.push(loadFile("app", "data/app.json", normApp));
   return Promise.all(files);

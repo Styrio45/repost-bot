@@ -64,6 +64,8 @@ def evaluate(cfg, hist, item: dict, today_posts: list) -> tuple[str, str]:
         return "rejected", "hors Warhammer 40k"
     if variety.blocked(cfg, item):
         return "rejected", "créateur exclu (ta demande)"
+    if variety.refused(cfg, item):
+        return "rejected", "narration de mème ou de BD (ta demande)"
     if any(p.get("key") == k for p in hist["posted"]):
         return "posted", "posté"
     if k in hist["rejected"]:
@@ -218,7 +220,7 @@ def write_report(p: dict) -> None:
 
 def _reason_group(why: str) -> str:
     w = why or ""
-    for pat, label in (("créateur exclu", "créateur exclu (LichkeanVO...)"), ("left out", "créateur exclu (LichkeanVO...)"), ("diversité", "trop de clips du même créateur (diversité)"),
+    for pat, label in (("narration de mème", "narrations de mèmes et de BD (genre LichkeanVO)"), ("créateur exclu", "créateur exclu (LichkeanVO...)"), ("left out", "créateur exclu (LichkeanVO...)"), ("diversité", "trop de clips du même créateur (diversité)"),
                        ("hors Warhammer", "hors Warhammer / pas dans ton style"), ("creator", "créateur déjà posté récemment"),
                        ("style '", "style déjà pris aujourd'hui / trop souvent"),
                        ("topic", "sujet déjà traité récemment"), ("anglais", "pas en anglais"),

@@ -5,12 +5,14 @@ in a release ("archive.zip!name").
 
 You chose them as a whole, so the rules that sort the bot's own finds (style, pictures, length,
 language) do not apply to them. What stays true for them too: never a creator you do not want
-(blocked_creators), never the same video twice on your TikTok, and a varied feed (styles and topics
-mixed; a creator once a week, more often only if they have more clips than there are weeks).
+(blocked_creators), never the same video twice on your TikTok, never a kind that you do not want any more
+(config: variety.never; they stay here, "apart"), and a varied feed (kinds and topics mixed; a creator once
+a week, more often only if they have more clips than there are weeks).
 
-kind: what each clip is, sorted by eye on 30 December 2026: lore (a voice tells a story), voice-over (voices
-play a scene), animation, edit, game (a moment of a game), meme. A meme goes out every few days only.
-rank: 0 goes first, then 1, then 2 (not about Warhammer). In a rank, the stories, the scenes and the
+kind: what each clip is, sorted by eye on 30 December 2026 and by ear the day after: voice-over (voices read or
+play a scene of the novels), lore (a voice tells a story), animation, edit, game (a moment of a game), meme,
+dub (a meme or a comic told by voices).
+rank: 0 goes first, then 1, then 2 (not about Warhammer). In a rank, the scenes, the stories and the
 animations go first (config: variety.first), then your biggest hits.
 If one of your videos disappears from your TikTok, ranks 1 and 2 wait until you decide ("held").
 """
@@ -54,7 +56,7 @@ def on_tiktok(hist: dict) -> list[dict]:
     return [p for p in hist["posted"] if ONLINE.fullmatch(str((p.get("results") or {}).get("tiktok", "")))]
 
 
-def _state(c: dict, a: dict, posted: set, waiting: set, refused: dict) -> str:
+def _state(cfg: dict, c: dict, a: dict, posted: set, waiting: set, refused: dict) -> str:
     k = c["key"]
     if k in posted:
         return "posted"
@@ -62,29 +64,31 @@ def _state(c: dict, a: dict, posted: set, waiting: set, refused: dict) -> str:
         return "waiting"
     if c.get("gone") or FINAL.match(str(refused.get(k, ""))):
         return "gone"
+    if variety.refused(cfg, c):
+        return "apart"
     if c["platform"] != "tiktok" and not c.get("file"):
         return "computer"                           # YouTube refuses GitHub's servers: its file is needed
     return "held" if a.get("held") and c.get("rank") else "left"
 
 
-def states(hist: dict, queue: dict, a: dict | None = None) -> dict:
-    """{key: posted, waiting (in the queue), left, held, computer or gone}"""
+def states(cfg: dict, hist: dict, queue: dict, a: dict | None = None) -> dict:
+    """{key: posted, waiting (in the queue), left, held, apart (a kind you do not want), computer or gone}"""
     a = a or load()
     items = (queue.get("items") or []) + (queue.get("auto") or [])
     posted = {p["key"] for p in on_tiktok(hist)} | {i["key"] for i in items if i["state"] == "published"}
     waiting = {i["key"] for i in items if i["state"] != "published"}
-    return {c["key"]: _state(c, a, posted, waiting, hist["rejected"]) for c in a["clips"]}
+    return {c["key"]: _state(cfg, c, a, posted, waiting, hist["rejected"]) for c in a["clips"]}
 
 
-def counts(hist: dict, queue: dict) -> dict:
+def counts(cfg: dict, hist: dict, queue: dict) -> dict:
     """For the app: how far the list is."""
-    s = Counter(states(hist, queue).values())
+    s = Counter(states(cfg, hist, queue).values())
     can = ("posted", "waiting", "left", "held")                     # (YouTube refuses GitHub's servers)
-    return {"total": sum(s[k] for k in can), **{k: s[k] for k in can + ("computer", "gone")}}
+    return {"total": sum(s[k] for k in can), **{k: s[k] for k in can + ("apart", "computer", "gone")}}
 
 
 def in_order(clips: list[dict], cfg: dict) -> list[dict]:
-    """Rank by rank. In a rank: the styles you want most, then the videos that did best on your former
+    """Rank by rank. In a rank: the kinds you want most, then the videos that did best on your former
     account, then the creators with the most clips: they need the most weeks (but the memes most seen
     first: there are more of them than days for them)."""
     n = Counter(variety.creator(c.get("uploader")) for c in clips)
@@ -130,7 +134,7 @@ def pick(cfg: dict, hist: dict, day: str, extra: list[dict], skip: set, only=Non
     as history entries; skip: their keys, and those that failed in this run; only: says which clips will do."""
     from .main import WORK
     a, before, today = load(), variety.nearest_last(hist["posted"] + extra, day), datetime.now(timezone.utc).date().isoformat()
-    state = states(hist, {}, a)
+    state = states(cfg, hist, {}, a)
     todo = in_order([c for c in a["clips"] if state[c["key"]] == "left" and c["key"] not in skip
                      and c.get("tried") != today and not variety.unwanted(cfg, c) and (not only or only(c))], cfg)
     same_day = [p for p in before if str(p.get("posted_at", ""))[:10] == day]

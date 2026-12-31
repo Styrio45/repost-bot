@@ -326,10 +326,10 @@ def reserve(old: dict) -> dict:
             "later": sum(i["status"] == "later" for i in items), "creators": len(creators)}
 
 
-def put_aside(hist: dict, queue: dict, old: dict) -> dict:
+def put_aside(cfg: dict, hist: dict, queue: dict, old: dict) -> dict:
     """How far your own list is (bot/aside.py)."""
     try:
-        return aside.counts(hist, queue)
+        return aside.counts(cfg, hist, queue)
     except Exception as e:
         warn(f"your list not read: {str(e)[:150]}")
         return old.get("aside") or {}
@@ -358,7 +358,7 @@ def write_bot(cfg: dict, hist: dict, posts: list, queue: dict, now: datetime) ->
     recent = [{**item(p), "state": p["state"], "link": p["link"], "error": p["error"]} for p in past]
     return save(BOT, {"mode": "buffer" if queue.get("mode") == "auto" else "phone",
                       "queue": waiting, "recent": recent, "reserve": reserve(old),
-                      "aside": put_aside(hist, queue, old), "times": cfg["post_times"],
+                      "aside": put_aside(cfg, hist, queue, old), "times": cfg["post_times"],
                       "totals": {"posted_30d": sum(p["state"] == "published" and p["at"] >= month for p in shown),
                                  "failed_30d": len(failed)}}, iso(now, tz))
 

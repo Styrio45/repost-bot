@@ -482,6 +482,26 @@ dialog.sheet[open] { animation: sheet-up .32s cubic-bezier(.2, .8, .2, 1); }
 .how li b { margin-left: auto; font-weight: 600; }
 .how li.on { background: var(--surface-2); color: var(--ink); }
 
+/* « Ce qui marche »: how many of each kind a week (bar), the number at the start (mark), what it brings (words) */
+.mix { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.mix > .card-head { margin: 0; }
+.mix-say { display: flex; flex-direction: column; gap: 4px; color: var(--ink-2); font-size: 14px; }
+.mix-say h2 { font-size: 22px; line-height: 1.2; color: var(--ink); }
+.mix-list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.mix-top { display: flex; align-items: baseline; gap: 5px; }
+.mix-top span { margin-right: auto; font-weight: 650; }
+.mix-top strong { font-size: 18px; font-weight: 750; }
+.mix-top small { color: var(--muted); font-size: 12px; }
+.mix-bar { position: relative; height: 8px; margin: 5px 0 6px; border-radius: 0 4px 4px 0; background: var(--surface-2); }
+.mix-bar i { position: absolute; inset: 0 auto 0 0; min-width: 3px; border-radius: 0 4px 4px 0; background: var(--accent); }
+.mix-bar b { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--ink-2); box-shadow: 0 0 0 2px var(--surface); }
+.mix-note { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.mix-note b { font-size: .8em; }
+.mix-note a { color: var(--accent-ink); }
+.mix-never { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); color: var(--ink-2); font-size: 13.5px; }
+.mix th, .mix td { padding-inline: 3px; }
+.mix th { font-size: 11px; }
+
 .filters {
   position: sticky; top: var(--header-h); z-index: 20; display: flex; gap: 8px; flex-wrap: wrap;
   padding: 8px 0; margin: -4px 0; background: rgba(15, 17, 21, .97);
@@ -679,6 +699,7 @@ td.n .chg { display: block; font-size: 11px; }
   .growth { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: auto auto auto auto 1fr; column-gap: 28px; }
   .growth > .card-head, .growth > .tablewrap { grid-column: 1 / -1; }
   .growth > .chart { grid-column: 2; grid-row: 2 / span 4; }
+  .mix-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
 }
 @media (min-width: 1040px) {
   .publish-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; grid-template-areas: "hero stage" "dock stage"; align-items: start; }

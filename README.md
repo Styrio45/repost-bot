@@ -18,12 +18,16 @@ Le bot prépare tout à l'avance sur GitHub, Buffer publie. Aucun ordinateur à 
    (« file » dans la liste) attend son tour dans la branche `files`, ou dans un ZIP gardé dans une release.
    Si une de tes vidéos disparaît de ton TikTok, l'application te prévient et une partie de la liste
    attend ton accord.
-   **Le mélange** (depuis le 30 décembre 2026) : une histoire racontée par une voix chaque jour, une petite
-   animation tous les deux jours, des scènes et des edits ; un mème tous les trois jours au plus, et aucun de
-   ta liste n'est perdu. Le bot regarde et écoute chaque clip qu'il trouve pour savoir ce que c'est (section
-   `variety` de `config.yaml`).
-   **Voiceovers** : au moins une scène jouée par un fan tous les deux jours, à une heure différente chaque
-   fois (`voice_every_days` dans `config.yaml`). Les nouvelles passent d'abord, puis celles de ta liste.
+   **Le mélange suit tes statistiques** (`bot/trends.py`, depuis le 31 décembre 2026) : chaque vidéo d'un jour ou
+   plus est comparée à celles publiées autour (vues, likes, commentaires, partages, enregistrements), et chaque genre
+   reçoit plus ou moins de places dans la semaine. Départ : 9 narrations des livres, 6 edits, 6 vidéos de lore,
+   4 animations, 2 mèmes et 1 autre, avec un minimum et un maximum pour chacun (`per_week` dans `config.yaml`). Si la
+   narration baisse, les mèmes remontent. Un clip déjà dans la file cède sa place quand son genre y est trop présent.
+   La carte « Ce qui marche » de l'onglet « Stats » montre tout ; `python -m bot.trends` aussi.
+   **Narration** : des textes et des scènes des romans, lus ou joués (`voice_creators`, et `bot/ears.py` qui reconnaît
+   à l'oreille une scène d'une explication). Les nouvelles passent d'abord, puis celles de ta liste.
+   **Jamais de mème ni de BD doublés par des voix** (`never: [dub]`) : ceux de ta liste restent de côté, rien n'est perdu.
+   Le bot regarde et écoute chaque clip qu'il trouve pour savoir ce que c'est.
    **Tes propres posts** : le bot note les vidéos que tu publies toi-même et ne les ressort jamais.
 3. **File d'attente** : dix jours de clips prêts (40) dans `docs/data/queue.json`, avec la légende
    finale : titre, crédit du créateur, ses hashtags, puis les tiens (5 au total, la limite de TikTok).

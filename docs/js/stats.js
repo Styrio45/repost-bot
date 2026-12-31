@@ -10,6 +10,7 @@ import { lineChart, compareChart, barChart, changeBadge } from "./charts.js";
 import { createSkyline } from "./skyline.js";
 import { accountReading } from "./data.js";
 import { createGrowth, today } from "./growth.js";
+import { createMix } from "./mix.js";
 
 const METRICS = [
   { k: "views", label: "Vues", unit: "vues", gain: "Vues gagnées" },
@@ -124,10 +125,11 @@ export function createStats(root, { kind }) {
     card("Palmarès", h("h2", null, "Le meilleur de chaque mois"), el.bestMonth));
   const analysisHead = [h("h2", { class: "block-title" }, "Analyses"),
     h("p", { class: "sub" }, `Moyenne par ${word} sur la période choisie : ce qui marche le mieux chez toi.`)];
-  const engagementTitle = h("h2", { class: "block-title" }, "Engagement"), growth = insta ? null : createGrowth();
+  const engagementTitle = h("h2", { class: "block-title" }, "Engagement"), growth = insta ? null : createGrowth(), mix = insta ? null : createMix();
   el.body.append(...[
     el.account,
     growth?.node,
+    mix?.node,
     h("div", { class: "filters" }, el.select, el.seg),
     el.quiet,
     el.kpiTitle, el.kpis,
@@ -554,6 +556,7 @@ export function createStats(root, { kind }) {
     const cur = inRange(S.posts, R.from, R.to), prev = R.prev ? inRange(S.posts, R.prev.from, R.prev.to) : [];
     renderAccount();
     growth?.render();
+    mix?.render();
     renderQuiet(R, cur);
     renderKpis(R, cur, prev);
     // a period without publications: only what the whole account did, and the history tables
@@ -586,6 +589,7 @@ export function createStats(root, { kind }) {
   return {
     update(source) { S = source ? prepare(source) : null; if (active) render(); else lastRender = ""; },
     setActive(value) { active = value; sky?.setActive(value); if (value) render(); },
+    refreshMix() { if (active && S) mix?.render(); },
     /** New reading from the phone: only the account header changes. */
     refreshAccount() { if (active && S && !insta) { renderAccount(); growth.render(); } },
     tick() { renderAge(); if (active && S && Date.now() - minute > 60_000) { minute = Date.now(); growth?.render(); } },      // a new day starts at midnight

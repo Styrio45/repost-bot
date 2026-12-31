@@ -50,8 +50,10 @@ def picks():
     h = setup(clip(1, "a", title="Batman Arkham edit #warhammer official trailer"), clip(2, "a", title="Emperador de la humanidad por que es el mejor")); check("no rule on subject, words or language", pick(h) == "2" and pick(h, skip={"tiktok:2"}) == "1")
     bad = cfg["blocked_creators"][0]; h = setup(clip(1, bad)); check("a creator you never want stays out", pick(h) is None and not CALLS)
     h = setup(clip(1, "a"), clip(2, "b", 1), clip(3, "c", 2)); SAME["tiktok:1"] = "tiktok:900"; leftout.FILE.write_text(json.dumps({"who": {"them": {"same": [], "videos": {"900": "".join(hashes(["tiktok:900"]))}}}})); sources.download = lambda c, w: download(c, w) | ({"names": [bad]} if c["key"] == "tiktok:2" else {})
-    check("...nor somebody else's copy of it: the same pictures, or a name at the end of its text", pick(h) == "3" and of(1)["gone"] == of(2)["gone"] == "creator left out" and not of(3).get("gone") and aside.counts(h, {})["gone"] == 2, (of(1), of(2))); sources.download = download; leftout.FILE.unlink()
-    h = setup(clip(1, "a", key="youtube:1", platform="youtube")); check("YouTube: not from GitHub", pick(h) is None and not CALLS and aside.counts(h, {})["computer"] == 1)
+    check("...nor somebody else's copy of it: the same pictures, or a name at the end of its text", pick(h) == "3" and of(1)["gone"] == of(2)["gone"] == "creator left out" and not of(3).get("gone") and aside.counts(cfg, h, {})["gone"] == 2, (of(1), of(2))); sources.download = download; leftout.FILE.unlink()
+    told = lambda: setup(clip(1, "a", title="Tyranid Rippers get a surprise | meme dub"), clip(2, "b", kind="dub"), clip(3, "c")); free, no = (cfg | {"variety": cfg["variety"] | {"never": n}} for n in ([], ["dub"])); h = told(); check("a kind you do not want (never): apart, not downloaded, not in the total", aside.pick(no, h, D(1), [], set())["key"] == "tiktok:3" and aside.pick(no, h, D(1), [], {"tiktok:3"}) is None and CALLS == ["tiktok:3"] and aside.counts(no, h, {}) == {"total": 1, "posted": 0, "waiting": 0, "left": 1, "held": 0, "apart": 2, "computer": 0, "gone": 0}, (CALLS, aside.counts(no, h, {})))
+    h = told(); check("...nothing is lost: one word less in the settings and they are back", aside.counts(free, h, {})["left"] == 3 and aside.pick(free, h, D(1), [], {"tiktok:3"})["key"] in ("tiktok:1", "tiktok:2"), aside.counts(free, h, {}))
+    h = setup(clip(1, "a", key="youtube:1", platform="youtube")); check("YouTube: not from GitHub", pick(h) is None and not CALLS and aside.counts(cfg, h, {})["computer"] == 1)
     h = setup(clip(1, "a"), posted=[post("tiktok:1", "a", "2026-12-01")]); check("already published: never again", pick(h, D(20) if 0 else "2027-02-01") is None)
     h = setup(clip(1, "a"), posted=[{"key": "tiktok:1", "uploader": "a", "title": "x", "posted_at": "2026-12-01T10:00:00+01:00", "results": {"instagram": "1"}}]); check("published on the old Instagram only: goes out", pick(h, "2027-02-01") == "1")
 
@@ -68,7 +70,7 @@ def hits():
     check("never closer than three days", first_after(170) == 4 and first_after(400) == 4, [first_after(170), first_after(400)])
     check("the others keep their week", (lambda h: pick(h, days[4]) is None and pick(h, days[8]) is not None)(setup(*[clip(n, "b") for n in range(1, 6)], *[clip(100 + n, "a", 1) for n in range(60)], posted=[start, post("tiktok:901", "b", days[0]), post("tiktok:902", "a", days[3])])))
     check("near the end of the campaign, more often", first_after(9) == 9 and first_after(9, old=post("tiktok:900", "z", "2026-07-20")) == 4, [first_after(9), first_after(9, old=post("tiktok:900", "z", "2026-07-20"))])
-    check("clips that wait for a computer do not count", (lambda h: aside.spacing(cfg, h, [c for c in aside.load()["clips"] if aside.states(h, {})[c["key"]] == "left"], days[0]) == {})(setup(*full(4), *[clip(100 + n, "a", platform="youtube", key=f"youtube:{n}") for n in range(90)], posted=[start])))
+    check("clips that wait for a computer do not count", (lambda h: aside.spacing(cfg, h, [c for c in aside.load()["clips"] if aside.states(cfg, h, {})[c["key"]] == "left"], days[0]) == {})(setup(*full(4), *[clip(100 + n, "a", platform="youtube", key=f"youtube:{n}") for n in range(90)], posted=[start])))
     one = clip(1, "a", hits=5, was=["x"], caption="My title"); h = setup(one); c = aside.pick(cfg, h, D(1), [], set()); check("the title of the former account is kept", main.build_caption(cfg, c, "tiktok")[0] == "My title" and c["label"] == "aside" if "label" in (c or {}) else main.build_caption(cfg, c, "tiktok")[0] == "My title")
     real_ = json.loads((__import__("pathlib").Path(os.getcwd()) / "data" / "real_aside.json").read_text())["clips"]; ks = [c["key"] for c in real_]
     check("the real list: nothing twice, every clip complete", len(ks) == len(set(ks)) and all((c["url"].startswith("https://") or c.get("file")) and c["uploader"] and c["rank"] in (0, 1, 2) for c in real_))
@@ -84,7 +86,7 @@ def given():
     from pathlib import Path
     mine = dict(clip(1, "nordic", title="Henry Cavill in the game?"), key="instagram:Df-_1", platform="instagram", url="", file="Df-_1.mp4", description="", was=["Df-_1"], hits=19_000)
     h = setup(mine, clip(2, "b", platform="youtube", key="youtube:2"), clip(3, "c", platform="youtube", key="youtube:3", file="3.mp4"))
-    check("a given video can go out, YouTube without its file cannot", aside.counts(h, {})["left"] == 2 and aside.counts(h, {})["computer"] == 1, aside.counts(h, {}))
+    check("a given video can go out, YouTube without its file cannot", aside.counts(cfg, h, {})["left"] == 2 and aside.counts(cfg, h, {})["computer"] == 1, aside.counts(cfg, h, {}))
     check("both go out", [pick(h), pick(h, skip={"youtube:3"}), pick(h, skip={"youtube:3", "instagram:Df-_1"})] in (["3", "Df-_1", None], ["Df-_1", "Df-_1", None]), CALLS)
     c = aside.pick(cfg, h, D(1), [], {"youtube:3"}); t_, cap = main.build_caption(cfg, c, "tiktok"); lines = cap.split("\n")
     check("no TikTok account known: the name without a mention", t_ == "Henry Cavill in the game?" and lines[1] == "All credits to nordic" and 1 <= lines[2].count("#") <= 5, lines)
@@ -127,7 +129,7 @@ def trouble():
     check("one is gone: the next takes its place", pick(h) == "2" and of(3)["tries"] == 1)
     check("it is not asked again that day", pick(h) == "2" and CALLS.count("tiktok:3") == 1)
     Clock.T += timedelta(days=1); pick(h); Clock.T += timedelta(days=1); pick(h)
-    check("after three days it is given up", "no longer available" in of(3)["gone"] and aside.counts(h, {})["gone"] == 1)
+    check("after three days it is given up", "no longer available" in of(3)["gone"] and aside.counts(cfg, h, {})["gone"] == 1)
     h = setup(*[clip(n, f"m{n}") for n in range(1, 30)]); DEAD.update(f"tiktok:{n}" for n in range(1, 30))
     check("TikTok does not answer: five tries, nobody is blamed", pick(h) is None and len(CALLS) == 5 and not any(c.get("tries") or c.get("gone") for c in aside.load()["clips"]))
     h = setup(clip(1, "a"), clip(2, "b")); PHOTO.add("tiktok:2"); check("a photo post is left out", pick(h) == "1" and "photo" in of(2)["gone"])
@@ -142,7 +144,7 @@ def trouble():
 def places():
     """phonequeue.choose: the list first, the reserve when the list has nothing that day."""
     seen = []; searched = {"key": "tiktok:500", "title": "found", "uploader": "zz"}
-    def pick_clips(c, h, n, extra=None, exclude=None, day=None, cands=None, only=None): seen.append(exclude); return [searched]
+    def pick_clips(c, h, n, extra=None, exclude=None, day=None, cands=None, only=None, in_order=False): seen.append(exclude); return [searched]
     old, main.pick_clips = main.pick_clips, pick_clips; slot = real(2027, 1, 1, 12, tzinfo=timezone.utc)
     h = setup(clip(1, "a"), clip(2, "b")); one, entry = REAL(cfg, h, [], slot); check("the list goes before the bot's finds", one["key"] == "tiktok:2" and one["label"] == "aside" and not seen)
     h = setup(clip(1, "a"), posted=[post("tiktok:7", "a", "2026-12-31")]); one, _ = REAL(cfg, h, [], slot); check("nothing in the list that day: the reserve fills the slot", one is searched and "tiktok:1" in seen[-1])
@@ -182,7 +184,7 @@ def alarm():
     T.run(w, h, 5, prepare=False); T.run(w, h, 5, prepare=False); check("it came back in between: counted again from zero", not aside.load().get("held"))
     n = len(w.log); q, _ = T.run(w, h, 5, prepare=False); a = aside.load()
     check("three times in a row: the alarm", bool(a.get("held")) and any("disparu" in x[3] for x in w.log[n:]), [x[3:] for x in w.log[n:]])
-    check("the clips with official pictures wait, the others stay", aside.risky() >= {mine[0], "tiktok:8"} and mine[1] not in aside.risky() and aside.counts(h, q)["held"] >= 1)
+    check("the clips with official pictures wait, the others stay", aside.risky() >= {mine[0], "tiktok:8"} and mine[1] not in aside.risky() and aside.counts(cfg, h, q)["held"] >= 1)
     n = len(w.log); w.rights = "keep"; q, _ = T.run(w, h, 60); check("Buffer says no: tried again later", mine[0] in [i["key"] for i in q["auto"]])
     w.rights = "all"; q, _ = T.run(w, h, 60); check("taken back from Buffer, only that one", len(w.deleted) == 1 and mine[0] not in [i["key"] for i in q["auto"] + q["items"]] and mine[1] in [i["key"] for i in q["auto"] + q["items"]] + [p["key"] for p in h["posted"]], w.deleted)
     check("the alarm rings once", not any("disparu" in x[3] for x in w.log[n:]))
@@ -201,7 +203,7 @@ def alarm():
     cut[0] = 99; pin.clear(); second = w.videos.pop(-3); aside.save(aside.load() | {"held": None}); n = len(w.log)
     for _ in range(3): T.run(w, h, 5, prepare=False)
     check("another one disappears later: the alarm rings again", bool(aside.load().get("held")) and set(lost()) == {str(gone["id"]), str(second["id"])} and sum("disparu" in x[3] for x in w.log[n:]) == 1, [lost(), w.log[n:]])
-    check("the numbers of the app still know the list", appdata.load(appdata.BOT).get("aside", {}).get("total") == aside.counts(h, pq.load())["total"], appdata.load(appdata.BOT).get("aside"))
+    check("the numbers of the app still know the list", appdata.load(appdata.BOT).get("aside", {}).get("total") == aside.counts(cfg, h, pq.load())["total"], appdata.load(appdata.BOT).get("aside"))
     T.run, appdata.read_profile = plain, base
 
 def christmas():

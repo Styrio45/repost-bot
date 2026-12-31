@@ -9,7 +9,7 @@ import requests
 
 from yt_dlp import YoutubeDL
 
-from .variety import CREDITED, left_out
+from .variety import CREDITED, left_out, maker
 
 GIVEN = "files"      # branch of this repository with the videos you gave yourself
 LAST_ERROR = ""
@@ -56,9 +56,9 @@ def _extract(url: str, opts: dict):
 
 
 def _blocked_page(cfg: dict, url: str) -> bool:
-    """The page of a creator who is left out: no reason to visit it."""
+    """The page of a creator who is left out, or who only makes what you never want: no reason to visit it."""
     who = re.search(r"/@([^/?]+)", url)
-    return bool(who) and left_out(cfg, who.group(1))
+    return bool(who) and (left_out(cfg, who.group(1)) or maker(cfg, {"uploader": who.group(1)}) in ((cfg.get("variety") or {}).get("never") or []))
 
 
 def profile_creator_urls(cfg: dict) -> list[str]:
@@ -133,7 +133,7 @@ def learn_creators(cfg: dict, candidates: list[dict]) -> int:
         if c["platform"] != "tiktok":
             continue
         ok = judge_free(cfg, c)["fit_score"] >= cfg["style"]["min_fit_score"] and not language.check(cfg, c) \
-            and not variety.blocked(cfg, c)
+            and not variety.blocked(cfg, c) and not variety.refused(cfg, c)
         h = _handle(c)
         if re.fullmatch(r"[a-z0-9._]{3,24}", h) and h not in known and not left_out(cfg, h):
             st = seen_now.setdefault(h, {"ok": 0, "views": 0, "topics": set(), "voice": 0})

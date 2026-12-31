@@ -33,7 +33,7 @@ from bot import storage; storage.requests = Req(); storage.requests.get, storage
 status.update = lambda slot, st, *a, **k: SLOTS.append((str(slot), st, k.get("detail") or (a[2] if len(a) > 2 else "")))
 main.WORK = state.ROOT / "work_test"; main.WORK.mkdir(exist_ok=True)
 N = [0]
-def pick(cfg, hist, n, extra=None, exclude=None, day=None, cands=None, only=None):
+def pick(cfg, hist, n, extra=None, exclude=None, day=None, cands=None, only=None, in_order=False):
     N[0] += 1; i = N[0]; f = main.WORK / f"tiktok_{i}.mp4"; main.WORK.mkdir(exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"testsrc=size=720x1280:rate=10:duration={3 + i % 5}",
                     "-f", "lavfi", "-i", f"sine=duration={3 + i % 5}", "-pix_fmt", "yuv420p", "-c:v", "libx264", "-preset", "ultrafast", "-c:a", "aac", str(f)], check=True)
@@ -42,7 +42,7 @@ def pick(cfg, hist, n, extra=None, exclude=None, day=None, cands=None, only=None
              "description": "x #warhammer40k #orks #fyp #waaagh #dakka", "uploader": f"artist{i}", "label": "meme", "fit_score": 90, "hashes": [], "path": str(f)}]
 main.pick_clips = pick; pool.candidates = lambda c, h: []
 PROFILE = [None]; appdata.read_profile = lambda cfg: PROFILE[0]
-cfg, hist = state.load_config(), state.load_history(); n0 = len(hist["posted"]); cfg["variety"].update(voice_every_days=0, meme_every_days=0, style_every_days={})      # their tests: voice_test.py, mix_test.py
+cfg, hist = state.load_config(), state.load_history(); n0 = len(hist["posted"]); cfg["variety"].update(per_week={}, never=[])      # their tests: voice_test.py, mix_test.py
 cfg["post_times"], cfg["targets"]["tiktok"]["queue_size"] = ["13:00", "16:00", "22:00"], 21
 pq.QUEUE.write_text(json.dumps({"items": [], "auto": []}))              # nothing is ready yet
 def q(): return json.loads(pq.QUEUE.read_text())

@@ -1,6 +1,6 @@
 #!/bin/bash
 # The tests of the bot, each in its own copy of the project: no network, the real data is never touched.
-#   bash tests/run.sh           the bot: posting times, Buffer, waiting list, voice-overs, mix of styles, comments, followers, phone queue, Snapchat (about a minute)
+#   bash tests/run.sh           the bot: posting times, Buffer, waiting list, scenes of the novels, mix of the kinds, statistics, comments, followers, phone queue, Snapchat (about a minute)
 #   bash tests/run.sh videos    the factory of Snapchat videos (needs: npm ci --prefix quiz, and Playwright's Chromium)
 #   bash tests/run.sh quiz      the quiz questions and their pictures (same needs)
 #   bash tests/run.sh instagram the reader of the Instagram file, with two false ones (needs ffmpeg)
@@ -11,14 +11,16 @@ cd "$(dirname "$0")/.." || exit 1
 T=$PWD/tests; PY=${PYTHON:-python3}; W=$(mktemp -d); R=$W/results; mkdir "$R"
 FIRST=89053d9d8d74a63e22b052e6e27cba1ee1282edd       # 22/12/2026: 21 clips wait, the day automatic publishing starts
 FOUR=ad9569e6a40ca614c9841c6049573dfecd99f7ea        # 26/12/2026: the queue and Buffer the night before four posts a day
-MIX=8eea2b9a72fa627094c8999c6c041aca8f43d24a         # 30/12/2026: 13 memes among the 40 clips that wait, the list sorted by eye
+MIX=90858d812257943ed83f2ac23aa265b8992f3d8f         # 31/12/2026: 13 scenes, 11 stories and 6 told memes among the clips that wait, the list sorted by ear
 for c in $FIRST $FOUR $MIX; do git cat-file -e "$c^{commit}" 2> /dev/null || git fetch -q --depth 1 origin "$c" || exit 1; done
 export IG_USER_ID=1 IG_ACCESS_TOKEN=EAGx OUT=$W/pictures; mkdir "$OUT"
 offline() { HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 https_proxy=http://127.0.0.1:9 http_proxy=http://127.0.0.1:9 "$@"; }
 copy() {                                                                        # without what the real Buffer said: its numbers, its comments
   local d; d=$(mktemp -d -p "$W" copy.XXXX); git ls-files -z -c -o --exclude-standard -- . ':!data/comments.json' ':!docs/data/comments.json' ':!docs/data/words.json' ':!data/left_out.json' ':!docs/data/left_out.json' | xargs -0 cp --parents -t "$d"; echo "$d"
 }
-since() { local d; d=$(copy); git archive "$1" "${@:2}" | tar -x -C "$d"; echo "$d"; }           # a copy with the data of that day
+since() {                                                                       # a copy with the data of that day
+  local d; d=$(copy); git archive "$1" "${@:2}" | tar -x -C "$d"; rm -f "$d"/{data,docs/data}/{comments,left_out}.json "$d/docs/data/words.json"; echo "$d"
+}
 drawing() {                                                                     # a copy that can draw the quizzes
   [ -d "${MODULES:=$PWD/quiz/node_modules}" ] || { echo "first: npm ci --prefix quiz   (or MODULES=/folder/node_modules)" >&2; return 1; }
   local d; d=$(copy); ln -s "$MODULES" "$d/quiz/node_modules"; echo "$d"
@@ -35,10 +37,11 @@ case ${1:-bot} in
       git archive $FIRST data/history.json docs/data/queue.json docs/data/app.json | tar -x -C "$D"; go "waiting list: $part" "$D" "$PY" "$T/aside_test.py" $part
     done
     for part in now late refused; do D=$(since $FOUR data docs/data); go "four a day: $part" "$D" "$PY" "$T/four_test.py" $part; done
-    for part in "kinds times shortage" fortnight by_hand; do D=$(since $FOUR data docs/data); cp data/footage.npz "$D/data/"; go "voice-overs: $part" "$D" "$PY" "$T/voice_test.py" $part; done
-    for part in "words pace" memory first weeks; do D=$(since $MIX data docs/data); go "mix: $part" "$D" "$PY" "$T/mix_test.py" $part; done
+    for part in "kinds shortage" fortnight by_hand; do D=$(since $FOUR data docs/data); cp data/footage.npz "$D/data/"; go "voice-overs: $part" "$D" "$PY" "$T/voice_test.py" $part; done
+    for part in "words ears pace" memory first weeks liked fallen; do D=$(since $MIX data docs/data); go "mix: $part" "$D" "$PY" "$T/mix_test.py" $part; done
     for part in words asks copies people reposters pictures counts trouble; do D=$(since $FIRST data docs/data); echo '{"clips": []}' > "$D/data/aside.json"; go "comments: $part" "$D" "$PY" "$T/comments_test.py" $part; done
     D=$(copy); go "growth" "$D" "$PY" "$T/growth_test.py"
+    D=$(copy); go "statistics" "$D" "$PY" "$T/trends_test.py"
     D=$(copy); SNAPTMP=$D go "snapchat" "$D" "$PY" "$T/snap_test.py" ;;
   videos)
     export PW=playwright
@@ -59,7 +62,7 @@ case ${1:-bot} in
     python3 -m http.server 8123 --bind 127.0.0.1 --directory "$D/docs" > /dev/null 2>&1 & WEB=$!; sleep 1; export DOCS=$D/docs
     js() { local name=$1 s=$SECONDS; shift; timeout 110 node "$T/screens/$1" "${@:2}" > "$R/$name" 2>&1; echo "exit $?" >> "$R/$name"; sed -i "\$i $((SECONDS - s)) s" "$R/$name"; }
     (js "two spaces: phones" snapchat.js '^(phone|small)$'; js "3D and tabs" tabs.js; js "3D at rest" calm.js) & A=$!              # three at a time: more would be too slow
-    (js "two spaces: app, computer" snapchat.js '^(app|computer)$'; js "3D and touch" touch.js; js "growth" growth.js) & B=$!
+    (js "two spaces: app, computer" snapchat.js '^(app|computer)$'; js "3D and touch" touch.js; js "growth" growth.js; js "what works" mix.js) & B=$!
     (js "challenge" challenge.js; js "modes: app" modes.js '^app31'; js "modes: others" modes.js '^(web|app20|app30)'
      js "comments" comments.js; js "waiting list tile" tile.js; js "player: foot" reels.js foot; js "player: anime" reels.js anime; js "slow network" slow.js) & C=$!
     go "offline copy" "$PWD" "$PY" "$T/offline_test.py"

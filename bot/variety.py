@@ -1,15 +1,17 @@
-"""Keep the feed varied: stories and films first, a joke from time to time, no recycled titles, no
-creator or topic over-used."""
+"""Keep the feed varied: scenes of the novels, stories and animations first, a joke from time to time, no
+recycled titles, no creator or topic over-used."""
 import hashlib
 import math
 import re
 from datetime import date, datetime, timedelta, timezone
 from difflib import SequenceMatcher
+from functools import lru_cache
 
 GENERIC = {"warhammer", "40k", "40000", "lore", "grimdark", "imperium", "emperor", "astartes",
            "space marine", "chaos", "heresy", "primarch", "edit"}
 
 
+@lru_cache(maxsize=50_000)                                  # (the same titles and names come back at each check)
 def _norm(text: str) -> str:
     text = re.sub(r"#\S+|@\S+|all credits?.*", " ", (text or "").lower())
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]+", " ", text)).strip()
@@ -30,6 +32,7 @@ def subject(cfg: dict, clip: dict) -> str | None:
     return topic(cfg, re.sub(r"[#@]\S+", " ", said)) or topic(cfg, said)
 
 
+@lru_cache(maxsize=50_000)
 def creator(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", (name or "").lower())
 
@@ -105,8 +108,13 @@ def style(text: str) -> str:
     return "other"
 
 
-VOICE = re.compile(r"voice[\s-]*(over|acting|acted|act(or|ress)s?\s*[:=@-])|voiced by|\bdub(s|bed|bing)?\b|"
+VOICE = re.compile(r"voice[\s-]*(over|acting|acted|act(or|ress)s?\s*[:=@-])|voiced (by|it|over)|\bdub(s|bed|bing)?\b|"
                    r"#\w*(voiceover|voiceact|comicdub|fandub)|dramatic reading", re.I)
+# a text of the novels, read or played by a voice
+BOOK = re.compile(r"dramatic reading|\bexcerpts?\b|\b(from|in) the (book|novel)s?\b|\bpassages? (of|from)\b|\bnovels?\b|\bread by\b|"
+                  r"black library|\bfrom [\"“«][^\"”»]{3,60}[\"”»]", re.I)
+DUB = re.compile(r"\bdub(s|bed|bing)?\b|#\w*dub(s|bed)?\b", re.I)
+COMIC = re.compile(r"\b(web ?)?(comic|manga)s?\b", re.I)
 JOKE = re.compile(r"meme|parody|be like|virgin|\bchad\b|when you|😂|🤣|\blol\b|lmao|funny|skit|comedy|joke", re.I)
 PART = re.compile(r"\b(?:part|pt)\b\.?\s*#?(?:\d|[iv]+\b)|\bp\.?[1-9]\b", re.I)
 RUDE = re.compile(r"\b([gb]f|(girl|boy) ?friend|waifu|husbando|\w*wife|milf|thicc|sexy|sweet|scruff|kiss\w*|lick\w*|naughty|bratty|"
@@ -122,17 +130,37 @@ def _said(clip: dict) -> str:
     return " ".join(str(clip.get(k) or "") for k in ("title", "caption", "description"))
 
 
+def _words(clip: dict) -> str:
+    """What the text says, without hashtags and names."""
+    return re.sub(r"[#@]\S+", " ", _said(clip))
+
+
 def voice(cfg: dict, clip: dict) -> bool:
     """A voice-over or a dub: its text says so, or its creator makes little else (config: voice_creators)."""
     return _by(cfg, clip, "voice_creators") or bool(VOICE.search(_said(clip)))
 
 
-def acted(cfg: dict, clip: dict) -> bool:
-    """A voice-over that plays a scene, like those you publish yourself; not a joke with voices (config:
-    makers, meme). Hashtags don't count: everybody writes #40kmemes."""
+def dubbed(cfg: dict, clip: dict) -> bool:
+    """A meme, a comic or a joke told by voices, like LichkeanVO's videos: not a text of the novels."""
     if clip.get("kind"):                                    # somebody, or the bot, has watched it
+        return clip["kind"] == "dub"
+    if maker(cfg, clip) == "dub":
+        return True
+    words = _words(clip)                                    # (those who read the novels write #meme too)
+    said = words if _by(cfg, clip, "voice_creators") else _said(clip)
+    return not BOOK.search(words) and bool(DUB.search(said) or voice(cfg, clip) and (JOKE.search(said) or COMIC.search(words)))
+
+
+def acted(cfg: dict, clip: dict) -> bool:
+    """A scene of the novels, read or played by voices, like those you publish yourself."""
+    if clip.get("kind"):
         return clip["kind"] == "voice-over"
-    return voice(cfg, clip) and maker(cfg, clip) != "meme" and not JOKE.search(re.sub(r"#\S+", " ", _said(clip)))
+    return voice(cfg, clip) and maker(cfg, clip) != "meme" and not dubbed(cfg, clip)
+
+
+def refused(cfg: dict, clip: dict) -> bool:
+    """A kind of video that you do not want at all (config: variety.never)."""
+    return kind(cfg, clip) in ((cfg.get("variety") or {}).get("never") or [])
 
 
 def longest(cfg: dict, clip: dict) -> int:
@@ -150,15 +178,16 @@ def good_voice(cfg: dict, clip: dict) -> bool:
 
 def voice_rank(clip: dict) -> float:
     """The scenes to try first: much seen at their creator's, with characters that everybody knows
-    ("Dante meets Guilliman"); the funny ones after them."""
+    ("Dante meets Guilliman"), with the text of a novel; the funny ones after them."""
     from . import captions
     title = str(clip.get("title") or "")
     known = min(len(captions.people(title)) + 2 * bool(re.search(r"\bprimarchs\b", title, re.I)), 2)
-    return 15 * math.log10(max(clip.get("views") or 0, 1)) + 10 * known - 10 * bool(JOKE.search(_said(clip)))
+    return (15 * math.log10(max(clip.get("views") or 0, 1)) + 10 * known + 10 * bool(BOOK.search(_said(clip)))
+            - 10 * bool(JOKE.search(_said(clip))))
 
 
 def maker(cfg: dict, clip: dict) -> str:
-    """What this creator always makes: lore, animation, meme (config: variety.makers), or ""."""
+    """What this creator always makes: lore, animation, meme, dub (config: variety.makers), or ""."""
     who = {creator(clip.get(k)) for k in ("uploader", "uploader_handle", "credit")} - {""}
     makers = (cfg.get("variety") or {}).get("makers") or {}
     return next((name for name, names in makers.items() if who & {creator(n) for n in names or []}), "")
@@ -168,16 +197,16 @@ KIND_TAG = {"meme": r"#\w*(memes?|humou?r|funny|parody)\b", "animation": r"#\w*(
 
 
 def kind(cfg: dict, clip: dict) -> str:
-    """What a clip is, for the mix of the feed: lore (a voice tells a story), voice-over (voices play a
-    scene), animation, edit, game (a moment of a game), meme, or other when nothing says it.
-    What was seen in the clip itself counts first ("kind": your list was sorted by eye, the bot watches and
-    listens to what it finds), then its creator, then its words. Hashtags come last: narrators write
-    #40kmemes too."""
-    known = clip.get("kind") or ("voice-over" if acted(cfg, clip) else maker(cfg, clip))
+    """What a clip is, for the mix of the feed: voice-over (voices read or play a scene of the novels), lore (a
+    voice tells a story), animation, edit, game (a moment of a game), meme, dub (a meme or a comic told by
+    voices), or other when nothing says it.
+    What was seen in the clip itself counts first ("kind": your list was sorted by eye and by ear, the bot
+    watches and listens to what it finds), then its creator, then its words. Hashtags come last: narrators
+    write #40kmemes too."""
+    known = clip.get("kind") or ("dub" if dubbed(cfg, clip) else "voice-over" if acted(cfg, clip) else maker(cfg, clip))
     if known:
         return known
-    said = " ".join(str(clip.get(k) or "") for k in ("title", "description"))
-    words = re.sub(r"[#@]\S+", " ", said)
+    said, words = _said(clip), _words(clip)
     if JOKE.search(words):
         return "meme"
     for name in ("animation", "lore", "edit"):
@@ -188,26 +217,39 @@ def kind(cfg: dict, clip: dict) -> str:
 
 def watched(cfg: dict, clip: dict, seconds: float) -> str:
     """What a clip is, once the bot has looked at its pictures (joke: 0 to 1, footage.rate) and listened to
-    its first minute (speech: seconds of voice, language.check). Its creator still counts first, but a funny
-    animation counts as a meme."""
-    v, words = cfg.get("variety") or {}, re.sub(r"[#@]\S+", " ", _said(clip))
+    its first minute (speech: seconds of voice, scene: 0 to 1, how much its words are those of a novel,
+    language.check). Its creator still counts first, but a storyteller also reads scenes, a funny animation
+    counts as a meme, and a meme in which somebody speaks as one that a voice tells."""
+    v, words = cfg.get("variety") or {}, _words(clip)
     known, told, funny = maker(cfg, clip), kind(cfg, clip), clip.get("joke", 0) >= v.get("joke_limit", 1)
+    talks = clip.get("speech", 0) / max(min(seconds, 60), 1)            # 1: from the beginning to the end
+    if told == "dub" or funny and known != "lore" and not BOOK.search(words) and (talks >= 0.4 or voice(cfg, clip)):
+        return "dub"
+    cut = bool(re.search(STYLE_RX["edit"], words, re.I))                # an edit: a song may speak too
+    read = talks >= 0.6 and clip.get("scene", 0) >= (0.6 if cut else 0.4)
     if known and not (known == "animation" and funny):
-        return known
-    if funny or told != "voice-over" and JOKE.search(words):
+        return "voice-over" if known == "lore" and read else known
+    if told == "voice-over":
+        return told
+    if funny or JOKE.search(words):
         return "meme"
-    if told not in ("voice-over", "animation") and not re.search(STYLE_RX["edit"], words, re.I) \
-            and clip.get("speech", 0) >= 0.9 * max(min(seconds, 60), 1):
-        return "lore"                                       # somebody talks from the beginning to the end
+    if told != "animation" and (read or talks >= 0.9 and not cut):
+        return "voice-over" if read else "lore"             # somebody talks from the beginning to the end
     if told == "meme":                                      # only a hashtag said it, the pictures do not
         return next((st for st in ("animation", "edit") if re.search(KIND_TAG[st], _said(clip), re.I)), "other")
     return told
 
 
+@lru_cache(maxsize=200_000)
 def same_title(a: str, b: str) -> bool:
     """The same title, almost the same, or one of them with something added ("... part 2")."""
     short = min(a, b, key=len)
-    return a == b or len(a) >= 15 and SequenceMatcher(None, a, b).ratio() >= 0.85 or len(short) >= 25 and short in a and short in b
+    if a == b or len(short) >= 25 and short in a and short in b:
+        return True
+    if len(a) < 15 or 2 * len(short) < 0.85 * (len(a) + len(b)):          # too short, or lengths too far apart
+        return False
+    m = SequenceMatcher(None, a, b)
+    return m.quick_ratio() >= 0.85 and m.ratio() >= 0.85                  # (the quick one is never lower)
 
 
 def _apart(post: dict, now: datetime) -> timedelta:
@@ -234,9 +276,35 @@ def days_between(a: str, b: str) -> int:
     return abs((date.fromisoformat(a[:10]) - date.fromisoformat(b[:10])).days)
 
 
+def week(cfg: dict) -> dict:
+    """{kind: how many a week}: the usual numbers (config: variety.per_week), or what your statistics make of
+    them (bot/trends.py)."""
+    v = cfg.get("variety") or {}
+    return v.get("week") or {st: n[0] for st, n in (v.get("per_week") or {}).items()}
+
+
+def in_week(cfg: dict, st: str) -> str:
+    """The kinds that have no number of their own (a moment of a game...) count together."""
+    return st if st in week(cfg) else "other"
+
+
+def per_day(cfg: dict, st: str) -> int:
+    """How many of them on one day at most: never a day made of one kind."""
+    if not week(cfg):
+        return 2
+    n = week(cfg).get(st, 0)
+    return max(math.ceil(n * 1.15 / 7), 1 if st in ("meme", "other") else 2) if n else 1
+
+
+def meme_days(cfg: dict) -> int:
+    """Full days between two memes, for them to be spread over the week."""
+    n = week(cfg).get("meme", 0)
+    return max(int(7 / n), 1) if n else 0
+
+
 def another_meme(cfg: dict, day: str, posts: list[dict]) -> dict | None:
-    """The meme that goes out too close to that day, before or after it (config: variety.meme_every_days)."""
-    every = (cfg.get("variety") or {}).get("meme_every_days", 0)
+    """The meme that goes out too close to that day, before or after it."""
+    every = meme_days(cfg)
     return next((p for p in posts if p.get("posted_at") and days_between(str(p["posted_at"]), day) < every and kind(cfg, p) == "meme"), None)
 
 
@@ -247,11 +315,30 @@ def loose(cfg: dict) -> dict:
     return cfg | {"variety": v | {"loose": True, "creator_cooldown_days": min(v.get("creator_cooldown_days", 7), 3)}}
 
 
-def missing(cfg: dict, day: str, posts: list[dict]) -> list[str]:
-    """The styles that should go out that day: none of them for so many days, before or after (config:
-    variety.style_every_days)."""
-    return [st for st, every in ((cfg.get("variety") or {}).get("style_every_days") or {}).items()
-            if not any(p.get("posted_at") and days_between(str(p["posted_at"]), day) < every and kind(cfg, p) == st for p in posts)]
+def around(cfg: dict, day: str, posts: list[dict]) -> list[str]:
+    """The kinds of the videos of the week around that day: three days before it, three days after."""
+    return [in_week(cfg, kind(cfg, p)) for p in posts if p.get("posted_at") and days_between(str(p["posted_at"]), day) <= 3]
+
+
+def needs(cfg: dict, day: str, posts: list[dict], more: int = 0) -> dict:
+    """{kind: how many videos of it are missing around that day (below zero: too many)}: each has its share of the
+    week. more: posts to come that day."""
+    share, near = week(cfg), around(cfg, day, posts)
+    return {st: n / sum(share.values()) * (len(near) + more) - near.count(st) for st, n in share.items()}
+
+
+def balance(cfg: dict, day: str, posts: list[dict]) -> dict:
+    """needs(), on average for the seven days whose week has that day in it. When one kind takes the time of
+    another that is lower by more than 1, all these weeks together come closer to their numbers."""
+    d = date.fromisoformat(day[:10])
+    every = [needs(cfg, (d + timedelta(days=n)).isoformat(), posts) for n in range(-3, 4)]
+    return {st: sum(n[st] for n in every) / 7 for st in every[0]}
+
+
+def wanted(cfg: dict, day: str, posts: list[dict]) -> list[str]:
+    """The kinds of videos that this day needs, the one that is most missing first."""
+    need = needs(cfg, day, posts, 1)
+    return sorted((st for st in need if need[st] > 0), key=lambda st: -need[st])
 
 
 def same_scene(cfg: dict, clip: dict, posts: list[dict], now: datetime) -> dict | None:
@@ -280,8 +367,10 @@ def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict], da
             if same_title(t, _norm(p.get("title"))):
                 return f"same title as an earlier post ({p.get('key')})"
 
-    # 2. same creator too recently (a voice that tells stories, or an animator, may come back sooner)
+    # 2. a kind that you do not want at all; same creator too recently (a voice, or an animator, may come back sooner)
     c, st = creator(clip.get("uploader")), kind(cfg, clip)
+    if st in (v.get("never") or []):
+        return f"style '{st}': never"
     days = min(v.get("creator_cooldown_days", 7), (v.get("style_cooldown_days") or {}).get(st, 99))
     if c:
         if any(creator(p.get("uploader")) == c for p in today_picks):
@@ -295,7 +384,7 @@ def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict], da
     if st == "meme" and (near := another_meme(cfg, now.date().isoformat(), posted)):
         return f"style 'meme': one goes out on {str(near['posted_at'])[:10]}"
     if st == "meme" or st != "other" and not v.get("loose"):
-        if sum(kind(cfg, p) == st for p in today_picks) >= (v.get("style_per_day") or {}).get(st, 1):
+        if sum(kind(cfg, p) == st for p in today_picks) >= per_day(cfg, st):
             return f"style '{st}' already picked today"
 
     # 4. same topic too often (e.g. 3 Angron edits in a row)
