@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T21:28:55+00:00",
+ "updated": "2026-12-31T21:29:33+00:00",
  "slots": {
   "2026-12-29T13:00:00+01:00": {
    "state": "posted",
@@ -319,6 +319,13 @@
    "updated": "2026-12-31T20:04:09+00:00",
    "title": "Night Lords edit",
    "creator": "doodxyy",
+   "detail": "prêt : partira tout seul"
+  },
+  "2027-01-10T16:00:00+01:00": {
+   "state": "pending",
+   "updated": "2026-12-31T21:29:33+00:00",
+   "title": "first captains",
+   "creator": "primarchs.on.top",
    "detail": "prêt : partira tout seul"
   },
   "2027-01-14T13:00:00+01:00": {
