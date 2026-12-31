@@ -79,48 +79,53 @@ pc:
 pool:
   per_creator: 4       # at most this many ready clips per creator: the reserve stays diverse
   size: 300            # clips kept in reserve once the bot has watched them; about as many wait to be watched
-  refresh_hours: 3     # search TikTok + YouTube again every 3 hours
+  refresh_hours: 3     # search TikTok again every 3 hours
   min_waiting: 20      # search right away if fewer clips than this are ready
+
+# YouTube before TikTok (your choice, 31 December 2026). GitHub's servers can search YouTube but not download from
+# it: your own computer does it, by itself, when it is on (pc/installer.ps1, once). Without it, TikTok goes on.
+youtube:
+  per_day: 3           # videos of a day that come from YouTube, at most; the others: your list, then TikTok
+  stock: 40            # videos to have ready ahead
+  per_creator: 4       # of one creator, among those, at most
+  search_hours: 20     # the searches of sources.youtube are done again after that time
 
 # Where clips come from. Newest videos are checked first.
 sources:
   youtube:
-    # Channel / playlist / Shorts URLs, or searches like "ytsearch20:nba dunk highlights"
-    # YouTube Shorts: channel Shorts tabs (https://www.youtube.com/@channel/shorts)
-    # or searches. Anything longer than max_duration_sec is skipped.
-    # Stories and animations first (since 30 December 2026), then edits
-    - "ytsearch20:warhammer 40k lore #shorts"
-    - "ytsearch15:warhammer 40k explained in 60 seconds"
+    # Searches, or pages (https://www.youtube.com/@channel/shorts). They are read once a day, with the pages of the
+    # creators who have already given several good videos; what fits goes to your computer (youtube, below).
+    # Scenes of the novels, read or played by fans
+    - "ytsearch25:warhammer 40k book excerpt voice over #shorts"
+    - "ytsearch25:warhammer 40k novel dramatic reading"
+    - "ytsearch25:horus heresy audio excerpt fan narration #shorts"
+    - "ytsearch25:primarch dialogue voice over warhammer 40k #shorts"
+    - "ytsearch25:warhammer 40k voice acting book scene"
+    - "ytsearch25:siege of terra excerpt voice over"
+    - "ytsearch20:guilliman and the emperor book scene voice over"
+    - "ytsearch20:night lords novel excerpt voice over"
+    - "ytsearch20:angron lorgar betrayer dramatic reading"
+    - "ytsearch20:fulgrim emperors children book excerpt voice over"
+    - "ytsearchdate20:warhammer 40k book voice over"
+    # Stories told by a voice
+    - "ytsearch25:warhammer 40k lore #shorts"
     - "ytsearch15:warhammer 40k story narration #shorts"
-    - "ytsearch15:warhammer 40k voice over #shorts"
+    - "ytsearch15:warhammer 40k explained in 60 seconds"
     - "ytsearchdate15:warhammer 40k lore #shorts"
-    - "ytsearch10:primarch edit warhammer #shorts"
-    - "ytsearch10:world eaters vs iron warriors #shorts"
-    - "ytsearch10:world eaters vs iron hands #shorts"
-    - "ytsearchdate10:world eaters edit #shorts"
-    - "ytsearch15:horus heresy edit #shorts"
-    - "ytsearch15:warhammer 40k edit #shorts"
-    - "ytsearch15:warhammer 40k animation #shorts"
-    - "ytsearch10:space marine edit #shorts"
-    # Newest uploads first (fresh content nobody has reposted yet)
+    # Animations
+    - "ytsearch25:warhammer 40k animation #shorts"
+    - "ytsearch20:warhammer 40k animatic"
+    - "ytsearch20:warhammer 40k fan animation"
+    - "ytsearchdate15:warhammer 40k animation #shorts"
+    # Edits: the newest, and the topics that do best for you
+    - "ytsearch25:warhammer 40k edit #shorts"
     - "ytsearchdate15:warhammer 40k edit #shorts"
-    - "ytsearchdate15:primarch edit #shorts"
-    - "ytsearchdate10:warhammer 40k animation #shorts"
-    # Your best-performing topics (from your Instagram analysis)
-    - "ytsearch8:sanguinius edit #shorts"
-    - "ytsearch8:angron edit #shorts"
-    - "ytsearch8:night lords konrad curze edit #shorts"
-    - "ytsearch8:perturabo edit #shorts"
-    - "ytsearch8:fulgrim edit #shorts"
-    - "ytsearch8:horus lupercal edit #shorts"
-    - "ytsearch8:guilliman edit #shorts"
-    - "ytsearch8:custodes lore #shorts"
-    - "ytsearch8:adeptus mechanicus lore #shorts"
-    - "ytsearch8:alpha legion lore #shorts"
-    - "ytsearch8:warhammer 40k animatic"
-    - "ytsearch8:warhammer 40k fan animation #shorts"
-    # Creators you credit most often (from your imported history)
-    - "ytsearch8:Primarchs on top warhammer 40k edit"
+    - "ytsearch15:primarch edit warhammer #shorts"
+    - "ytsearch15:horus heresy edit #shorts"
+    - "ytsearch15:world eaters angron edit #shorts"
+    - "ytsearch10:sanguinius edit #shorts"
+    - "ytsearch10:konrad curze night lords edit #shorts"
+    - "ytsearch10:space marine edit #shorts"
   tiktok:
     # Stories: a voice tells the lore, over artwork (their videos were looked at on 30 December 2026)
     - https://www.tiktok.com/@holyterrawh

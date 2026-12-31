@@ -9,7 +9,7 @@ const FILES_EVERY = 5 * 60_000;
 
 /** undefined = not loaded yet, null = not available */
 export const data = {
-  tiktok: undefined, bot: undefined, insta: undefined, queue: undefined, app: undefined, snap: undefined, stock: undefined, comments: undefined, words: undefined, black: undefined, mix: undefined,
+  tiktok: undefined, bot: undefined, insta: undefined, queue: undefined, app: undefined, snap: undefined, stock: undefined, comments: undefined, words: undefined, black: undefined, mix: undefined, tube: undefined,
   live: null, liveAt: 0, liveError: null, liveNextAt: 0,
 };
 
@@ -129,6 +129,13 @@ function normMix(raw) {
   return kinds.length ? { updated: date(raw.updated), days: num(raw.days) ?? 42, videos: num(raw.videos) ?? 0, aside: num(raw.aside) ?? 0, kinds } : null;
 }
 
+/** The videos chosen on YouTube, and what your computer has brought (bot/youtube.py). */
+function normTube(raw) {
+  const pc = obj(raw.pc), seen = date(pc.seen);
+  const wanted = list(raw.wanted).map(v => ({ id: str(v.id), title: str(v.title), by: str(v.by), sec: num(v.sec), kind: str(v.kind) })).filter(v => /^[\w-]{11}$/.test(v.id));
+  return num(raw.release) ? { ready: num(raw.ready) ?? 0, waiting: num(raw.waiting) ?? 0, posted: num(raw.posted) ?? 0, pc: seen && { seen, say: str(pc.say) }, wanted } : null;
+}
+
 const normApp = raw => ({ version: num(raw.version), url: safeUrl(raw.url) || "" });
 
 /** What the videos already on a Snapchat account say (read once, on a given day). */
@@ -232,7 +239,8 @@ export function refreshFiles() {
   const files = [loadFile("queue", "data/queue.json", normQueue), loadFile("bot", "data/bot.json", normBot),
     loadFile("tiktok", "data/tiktok.json", normTikTok), loadFile("snap", "data/snap.json", normSnap),
     loadFile("stock", "data/snapstock.json", normStock), loadFile("comments", "data/comments.json", normComments),
-    loadFile("words", "data/words.json", normWords), loadFile("black", "data/left_out.json", normBlack), loadFile("mix", "data/mix.json", normMix)];
+    loadFile("words", "data/words.json", normWords), loadFile("black", "data/left_out.json", normBlack), loadFile("mix", "data/mix.json", normMix),
+    loadFile("tube", "data/youtube.json", normTube)];
   // only the Android app cares about its own updates (avoids a 404 in browsers)
   if (native.available || native.inWebView) files.push(loadFile("app", "data/app.json", normApp));
   return Promise.all(files);

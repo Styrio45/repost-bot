@@ -21,7 +21,7 @@ import re
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 
-from . import dedupe, leftout, media, sources, variety
+from . import dedupe, leftout, media, sources, variety, youtube
 from .state import ROOT
 
 FILE = ROOT / "data" / "aside.json"
@@ -66,8 +66,8 @@ def _state(cfg: dict, c: dict, a: dict, posted: set, waiting: set, refused: dict
         return "gone"
     if variety.refused(cfg, c):
         return "apart"
-    if c["platform"] != "tiktok" and not c.get("file"):
-        return "computer"                           # YouTube refuses GitHub's servers: its file is needed
+    if c["platform"] != "tiktok" and not c.get("file") and k not in youtube.FILES:
+        return "computer"                           # YouTube refuses GitHub's servers: your computer has to give its file
     return "held" if a.get("held") and c.get("rank") else "left"
 
 

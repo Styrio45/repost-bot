@@ -25,10 +25,15 @@ drawing() {                                                                     
   [ -d "${MODULES:=$PWD/quiz/node_modules}" ] || { echo "first: npm ci --prefix quiz   (or MODULES=/folder/node_modules)" >&2; return 1; }
   local d; d=$(copy); ln -s "$MODULES" "$d/quiz/node_modules"; echo "$d"
 }
-go() { local name=$1 dir=$2; shift 2; [[ $name =~ ${ONLY:-.} ]] || return 0; (cd "$dir" && offline timeout 110 "$@" > "$R/$name" 2>&1; echo "exit $?" >> "$R/$name") & }
+go() {                                                                          # one part, in the background; in the tests of the bot, no more at a time than processors
+  local name=$1 dir=$2; shift 2; [[ $name =~ ${ONLY:-.} ]] || return 0
+  while [ "$(jobs -rp | wc -l)" -ge "${ATONCE:-99}" ]; do wait -n; done
+  (cd "$dir" && s=$SECONDS && { offline timeout 110 "$@" > "$R/$name" 2>&1; e=$?; echo "$((SECONDS - s)) s" >> "$R/$name"; echo "exit $e" >> "$R/$name"; }) &
+}
 
 case ${1:-bot} in
   bot)
+    ATONCE=$(nproc)
     D=$(since $FIRST data docs/data); echo '{"clips": []}' > "$D/data/aside.json"; go "publishing" "$D" "$PY" "$T/auto_test.py" cases
     D=$(since $FIRST data docs/data); echo '{"clips": []}' > "$D/data/aside.json"; go "five days" "$D" "$PY" "$T/auto_test.py" days 5
     D=$(since $FIRST data docs/data); echo '{"clips": []}' > "$D/data/aside.json"; go "phone" "$D" "$PY" "$T/phone_test.py"
@@ -39,6 +44,7 @@ case ${1:-bot} in
     for part in now late refused; do D=$(since $FOUR data docs/data); go "four a day: $part" "$D" "$PY" "$T/four_test.py" $part; done
     for part in "kinds shortage" fortnight by_hand; do D=$(since $FOUR data docs/data); cp data/footage.npz "$D/data/"; go "voice-overs: $part" "$D" "$PY" "$T/voice_test.py" $part; done
     for part in "words ears pace" memory first weeks liked fallen; do D=$(since $MIX data docs/data); go "mix: $part" "$D" "$PY" "$T/mix_test.py" $part; done
+    for part in "box reserve ask" life; do D=$(since $MIX data docs/data); go "youtube: $part" "$D" "$PY" "$T/youtube_test.py" $part; done
     for part in words asks copies people reposters pictures counts trouble; do D=$(since $FIRST data docs/data); echo '{"clips": []}' > "$D/data/aside.json"; go "comments: $part" "$D" "$PY" "$T/comments_test.py" $part; done
     D=$(copy); go "growth" "$D" "$PY" "$T/growth_test.py"
     D=$(copy); go "statistics" "$D" "$PY" "$T/trends_test.py"
@@ -62,7 +68,7 @@ case ${1:-bot} in
     python3 -m http.server 8123 --bind 127.0.0.1 --directory "$D/docs" > /dev/null 2>&1 & WEB=$!; sleep 1; export DOCS=$D/docs
     js() { local name=$1 s=$SECONDS; shift; timeout 110 node "$T/screens/$1" "${@:2}" > "$R/$name" 2>&1; echo "exit $?" >> "$R/$name"; sed -i "\$i $((SECONDS - s)) s" "$R/$name"; }
     (js "two spaces: phones" snapchat.js '^(phone|small)$'; js "3D and tabs" tabs.js; js "3D at rest" calm.js) & A=$!              # three at a time: more would be too slow
-    (js "two spaces: app, computer" snapchat.js '^(app|computer)$'; js "3D and touch" touch.js; js "growth" growth.js; js "what works" mix.js) & B=$!
+    (js "two spaces: app, computer" snapchat.js '^(app|computer)$'; js "3D and touch" touch.js; js "growth" growth.js; js "what works" mix.js; js "youtube first" tube.js) & B=$!
     (js "challenge" challenge.js; js "modes: app" modes.js '^app31'; js "modes: others" modes.js '^(web|app20|app30)'
      js "comments" comments.js; js "waiting list tile" tile.js; js "player: foot" reels.js foot; js "player: anime" reels.js anime; js "slow network" slow.js) & C=$!
     go "offline copy" "$PWD" "$PY" "$T/offline_test.py"

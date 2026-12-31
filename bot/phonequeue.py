@@ -7,8 +7,8 @@ the caption. Each run here:
   1. looks at your TikTok profile, and at Buffer, to see what was really published;
   2. gives a later slot to clips that were not;
   3. prepares new clips until every slot of these days has one: each kind of video has its number of posts a
-     week, which follows your statistics (bot/trends.py); first the ones you put aside (bot/aside.py), then
-     the best of the reserve;
+     week, which follows your statistics (bot/trends.py); first those of YouTube that your computer has given
+     (bot/youtube.py), then the ones you put aside (bot/aside.py), then the best of the reserve;
   4. gives Buffer the next ones.
 
     python -m bot.phonequeue --check    # 1 and 2 only, without asking Buffer
@@ -24,7 +24,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import aside, campaign, comments, dedupe, incidents, leftout, manual, media, planned, status, trends, variety
+from . import aside, campaign, comments, dedupe, incidents, leftout, manual, media, planned, status, trends, variety, youtube
 from .posters import buffer
 from .state import ROOT, load_config, load_history, save_history
 from .storage import Release
@@ -262,9 +262,11 @@ def move(cfg: dict, hist: dict, q: dict, plan: list, now: datetime, keys: set, w
 
 
 def choose(cfg: dict, hist: dict, plan: list, slot: datetime, planned_ok: bool = True,
-           extra: list | None = None, exclude: set | None = None, cands: list | None = None, kinds: list | None = None):
+           extra: list | None = None, exclude: set | None = None, cands: list | None = None, kinds: list | None = None,
+           tube: bool = False):
     """The clip for one slot: the one you planned, else one of the kinds that are missing around that day, from
-    your list or from the reserve, else any that fits. kinds: one of these, or nothing.
+    YouTube, from your list or from the reserve, else any that fits. kinds: one of these, or nothing; tube: from
+    YouTube, or nothing.
     Returns (clip, planned entry or None), or (None, None)."""
     from . import pool
     from .main import WORK, pick_clips
@@ -291,17 +293,17 @@ def choose(cfg: dict, hist: dict, plan: list, slot: datetime, planned_ok: bool =
     day, exclude = slot.astimezone(ZoneInfo(cfg["timezone"])).date().isoformat(), exclude or set()
     extra = manual.as_history_entries() + planned.history_entries(plan) + extra
 
-    is_a = lambda st: lambda c: not st or variety.in_week(cfg, variety.kind(cfg, c)) == st
+    is_a = lambda st, yt=False: lambda c: (not st or variety.in_week(cfg, variety.kind(cfg, c)) == st) and (not yt or youtube.is_one(c))
 
-    def yours(rules: dict, st: str = "", last: bool = False) -> dict | None:
+    def yours(rules: dict, st: str = "", yt: bool = False, last: bool = False) -> dict | None:
         try:
-            return aside.pick(rules, hist, day, extra, exclude, only=lambda c: (last or c.get("rank") != 2) and is_a(st)(c))
+            return aside.pick(rules, hist, day, extra, exclude, only=lambda c: (last or c.get("rank") != 2) and is_a(st, yt)(c))
         except Exception as e:                              # never an empty slot because of the list
             print(f"::warning::your list was not read: {str(e)[:200]}")
             incidents.record("queue", f"liste mise de côté : {str(e)[:150]}", "unresolved")
             return None
 
-    def found(rules: dict, st: str = "") -> dict | None:
+    def found(rules: dict, st: str = "", yt: bool = False) -> dict | None:
         nonlocal cands, problem
         if problem:
             return None
@@ -310,20 +312,22 @@ def choose(cfg: dict, hist: dict, plan: list, slot: datetime, planned_ok: bool =
             some, best_first = cands, st == "voice-over"
             if best_first:                                  # the great scenes first, among those that many people saw
                 some = sorted((c for c in cands if variety.good_voice(cfg, c)), key=lambda c: -variety.voice_rank(c))
-            picked = pick_clips(rules, hist, 1, day=day, extra=extra, exclude=exclude | aside.keys(), cands=some, only=is_a(st), in_order=best_first)
+            picked = pick_clips(rules, hist, 1, day=day, extra=extra, exclude=exclude | aside.keys(), cands=some, only=is_a(st, yt), in_order=best_first)
         except Exception as e:                              # e.g. the pictures cannot be checked: your list can still go out
             problem, picked = e, []
         save_history(hist)
         return picked[0] if picked else None
 
-    # what is missing around that day, the most missing first (the scenes of the novels: new ones, then those of
-    # your list; the others: your list first), then whatever fits; at the end the clips of your list that are
-    # not about Warhammer 40k (rank 2)
-    problem = None
-    for st in kinds or variety.wanted(cfg, day, hist["posted"][-60:] + extra):
+    # what is missing around that day, the most missing first: from YouTube, then from anywhere (the scenes of the
+    # novels: new ones, then those of your list; the others: your list first); then whatever fits; at the end the
+    # clips of your list that are not about Warhammer 40k (rank 2)
+    problem, near = None, hist["posted"][-60:] + extra
+    places = [True] * bool(youtube.FILES and not youtube.enough(cfg, day, near)) + [False] * (not tube)
+    for st in kinds or variety.wanted(cfg, day, near):
         first, then = (found, yours) if st == "voice-over" else (yours, found)
-        if clip := first(cfg, st) or then(cfg, st):
-            return clip, None
+        for yt in places:
+            if clip := first(cfg, st, yt) or then(cfg, st, yt):
+                return clip, None
     if kinds:
         return None, None
     for rules in (cfg, variety.loose(cfg)):
@@ -355,21 +359,37 @@ def surplus(cfg: dict, hist: dict, q: dict, plan: list, now: datetime) -> tuple:
     return next(((i, lack) for gain, i, lack in cases if gain >= 0.75 * best), (None, []))       # the next one that goes out
 
 
-def rebalance(cfg: dict, hist: dict, q: dict, plan: list, rel: "Release", now: datetime, cands: list, bad: set, most: int = 6) -> None:
-    """Gives the times of those clips to the kinds that are missing, a few at each run. The clip that leaves goes
-    back to your list or to the reserve; it stays when nothing of these kinds fits, or when something fails."""
+def from_tiktok(cfg: dict, hist: dict, q: dict, plan: list, now: datetime) -> tuple:
+    """A clip of TikTok, on a day that can have one more of YouTube: (clip, [its kind]), or (None, []). The bot's own
+    finds first, then those of your list; the same clips as above stay."""
+    if not youtube.FILES:
+        return None, []
+    tz = ZoneInfo(cfg["timezone"])
+    known = hist["posted"][-60:] + manual.as_history_entries() + planned.history_entries(plan) + as_history_entries(q)
+    of = lambda i: when(i["at"]).astimezone(tz).date().isoformat()
+    for i in sorted(waiting(q), key=lambda i: (of(i), i.get("label") == "aside", i["ts"])):
+        if not (i.get("auto") or i.get("label") == "planned" or i.get("stay") == f"{now:%Y-%m-%d}" or i["ts"] < (now + timedelta(hours=2)).timestamp()
+                or youtube.is_one(i) or youtube.enough(cfg, of(i), known)):
+            return i, [variety.in_week(cfg, i.get("kind"))]
+    return None, []
+
+
+def rebalance(cfg: dict, hist: dict, q: dict, plan: list, rel: "Release", now: datetime, cands: list, bad: set, most: int = 6, tube: bool = False) -> None:
+    """Gives the times of those clips to the kinds that are missing (tube: to those of YouTube), a few at each run.
+    The clip that leaves goes back to your list or to the reserve; it stays when nothing else fits, or when
+    something fails."""
     tz, done, failures = ZoneInfo(cfg["timezone"]), 0, 0
     for _ in range(2 * most):
-        had, lack = surplus(cfg, hist, q, plan, now)
+        had, lack = (from_tiktok if tube else surplus)(cfg, hist, q, plan, now)
         if not had or done >= most:
             break
         had["stay"] = f"{now:%Y-%m-%d}"
         slot, clip = when(had["at"]), None
         try:
-            clip, _ = choose(cfg, hist, plan, slot, planned_ok=False, cands=cands, kinds=lack, exclude=bad | {i["key"] for i in q["items"]},
+            clip, _ = choose(cfg, hist, plan, slot, planned_ok=False, cands=cands, kinds=lack, tube=tube, exclude=bad | {i["key"] for i in q["items"]},
                              extra=as_history_entries({"items": [i for i in q["items"] if i is not had]}))
             if not clip:
-                print(f"no {' or '.join(lack)} for {slot.astimezone(tz):%d/%m %H:%M}: the clip of that time stays")
+                print(f"no {' or '.join(lack)}{' of YouTube' if tube else ''} for {slot.astimezone(tz):%d/%m %H:%M}: the clip of that time stays")
                 continue
             item = add(cfg, q, rel, clip, slot)
         except Exception as e:
@@ -437,7 +457,7 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
                                 if now < t < now + timedelta(days=8)
                                 and not any(abs((t - x).total_seconds()) < 60 for x in taken)])
     print(f"queue: {len(waiting(q))} clips waiting, {len(slots)} to prepare")
-    if not slots and (now_count or not surplus(cfg, hist, q, plan, now)[0]):
+    if not slots and (now_count or not surplus(cfg, hist, q, plan, now)[0] and not from_tiktok(cfg, hist, q, plan, now)[0]):
         return 0
     rel, failures, bad = Release(), 0, set()
     cands = pool.candidates(cfg, hist)
@@ -469,6 +489,7 @@ def fill(cfg: dict, hist: dict, q: dict, now: datetime, now_count: int = 0) -> i
         print(f"ready for {slot.astimezone(tz):%d/%m %H:%M}: {item['key']}\n{item['caption']}")
     if not now_count and failures < 3:
         rebalance(cfg, hist, q, plan, rel, now, cands, bad)
+        rebalance(cfg, hist, q, plan, rel, now, cands, bad, tube=True)
     shutil.rmtree(WORK, ignore_errors=True)
     return failures
 
@@ -513,6 +534,8 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
     print(f"TikTok profile: {len(profile['videos'])} videos" if profile else "TikTok profile not readable this time")
     confirm(cfg, hist, q, profile, now)
     note_kinds(cfg, hist, q)
+    youtube.look(create=prepare)
+    youtube.note(cfg, hist)
     cfg = trends.apply(cfg, hist, now)                      # the posts of the week follow your statistics
     never = {i["key"] for i in waiting(q) if i.get("kind") in ((cfg.get("variety") or {}).get("never") or [])
              and i.get("label") != "planned" and when(i["at"]) > now + timedelta(minutes=30)} if prepare else set()
@@ -571,7 +594,7 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
             Release().clean(files(q))
     except Exception as e:                                  # only housekeeping
         print(f"old videos not deleted: {str(e)[:150]}")
-    for part in (lambda: comments.follow(cfg, profile, now), lambda: comments.show(cfg, now), leftout.show, lambda: appdata.write(cfg, hist, profile, load()),
+    for part in (lambda: prepare and youtube.clean(hist, load()), lambda: youtube.show(cfg, hist, load(), now), lambda: comments.follow(cfg, profile, now), lambda: comments.show(cfg, now), leftout.show, lambda: appdata.write(cfg, hist, profile, load()),
                  lambda: trends.show(cfg, hist, Counter(variety.in_week(cfg, i.get("kind")) for i in waiting(load())), aside.counts(cfg, hist, load())["apart"], now)):
         try:
             part()

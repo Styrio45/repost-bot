@@ -81,7 +81,7 @@ CREDITED = re.compile(r"\b(?:by|via|credits?|cr|creator|owner|source|original)\b
 def left_out(cfg: dict, name: str) -> bool:
     """This name, or number, is on the blacklist (bot/leftout.py; config: blocked_creators)."""
     who = creator(name)
-    return bool(who) and (who in {creator(b) for b in cfg.get("blocked_creators") or []} or hidden(who) in cfg.get("left_out", ()))
+    return bool(who) and (who in _all(tuple(cfg.get("blocked_creators") or ())) or hidden(who) in cfg.get("left_out", ()))
 
 
 def unwanted(cfg: dict, clip: dict) -> bool:
@@ -90,7 +90,7 @@ def unwanted(cfg: dict, clip: dict) -> bool:
     said = _said(clip)
     names = {clip.get("uploader"), clip.get("uploader_handle"), clip.get("credit"), *(clip.get("names") or ()),
              *re.findall(r"@([\w.]+)", f"{clip.get('url') or ''} {said}"), *CREDITED.findall(said)}
-    bad = {creator(b) for b in cfg.get("blocked_creators") or []}
+    bad = _all(tuple(cfg.get("blocked_creators") or ()))
     return any(left_out(cfg, n) for n in names) or any(len(b) >= 6 and b in creator(said) for b in bad)
 
 
@@ -121,9 +121,17 @@ RUDE = re.compile(r"\b([gb]f|(girl|boy) ?friend|waifu|husbando|\w*wife|milf|thic
                   r"pregnant|seduc\w*|flirt\w*|horny|nsfw|smut|outfit|slaanesh|aids|mental)\b", re.I)
 
 
+@lru_cache(maxsize=1000)
+def _all(names: tuple) -> frozenset:
+    return frozenset(creator(n) for n in names)
+
+
+def _who(clip: dict) -> set:
+    return {creator(clip.get(k)) for k in ("uploader", "uploader_handle", "credit")} - {""}
+
+
 def _by(cfg: dict, clip: dict, names: str) -> bool:
-    known = {creator(c) for c in (cfg.get("variety") or {}).get(names) or []}
-    return bool(known & {creator(clip.get(k)) for k in ("uploader", "uploader_handle", "credit")} - {""})
+    return not _who(clip).isdisjoint(_all(tuple((cfg.get("variety") or {}).get(names) or ())))
 
 
 def _said(clip: dict) -> str:
@@ -132,12 +140,23 @@ def _said(clip: dict) -> str:
 
 def _words(clip: dict) -> str:
     """What the text says, without hashtags and names."""
-    return re.sub(r"[#@]\S+", " ", _said(clip))
+    return _plain(_said(clip))
+
+
+@lru_cache(maxsize=20_000)
+def _plain(said: str) -> str:
+    return re.sub(r"[#@]\S+", " ", said)
+
+
+@lru_cache(maxsize=100_000)
+def _says(what: str, text: str) -> bool:
+    """Does this text speak of a BOOK, a VOICE, a JOKE...? (a run asks it many times for the same clips)"""
+    return bool(globals()[what].search(text))
 
 
 def voice(cfg: dict, clip: dict) -> bool:
     """A voice-over or a dub: its text says so, or its creator makes little else (config: voice_creators)."""
-    return _by(cfg, clip, "voice_creators") or bool(VOICE.search(_said(clip)))
+    return _by(cfg, clip, "voice_creators") or _says("VOICE", _said(clip))
 
 
 def dubbed(cfg: dict, clip: dict) -> bool:
@@ -148,7 +167,7 @@ def dubbed(cfg: dict, clip: dict) -> bool:
         return True
     words = _words(clip)                                    # (those who read the novels write #meme too)
     said = words if _by(cfg, clip, "voice_creators") else _said(clip)
-    return not BOOK.search(words) and bool(DUB.search(said) or voice(cfg, clip) and (JOKE.search(said) or COMIC.search(words)))
+    return not _says("BOOK", words) and (_says("DUB", said) or voice(cfg, clip) and (_says("JOKE", said) or _says("COMIC", words)))
 
 
 def acted(cfg: dict, clip: dict) -> bool:
@@ -188,9 +207,8 @@ def voice_rank(clip: dict) -> float:
 
 def maker(cfg: dict, clip: dict) -> str:
     """What this creator always makes: lore, animation, meme, dub (config: variety.makers), or ""."""
-    who = {creator(clip.get(k)) for k in ("uploader", "uploader_handle", "credit")} - {""}
-    makers = (cfg.get("variety") or {}).get("makers") or {}
-    return next((name for name, names in makers.items() if who & {creator(n) for n in names or []}), "")
+    who, makers = _who(clip), (cfg.get("variety") or {}).get("makers") or {}
+    return next((name for name, names in makers.items() if not who.isdisjoint(_all(tuple(names or ())))), "")
 
 
 KIND_TAG = {"meme": r"#\w*(memes?|humou?r|funny|parody)\b", "animation": r"#\w*(animat\w*|blender\w*)\b", "edit": r"#\w*edits?\b"}
@@ -207,8 +225,11 @@ def kind(cfg: dict, clip: dict) -> str:
     if known:
         return known
     said, words = _said(clip), _words(clip)
-    if JOKE.search(words):
-        return "meme"
+    return "meme" if _says("JOKE", words) else _style_of(words, said)
+
+
+@lru_cache(maxsize=20_000)
+def _style_of(words: str, said: str) -> str:
     for name in ("animation", "lore", "edit"):
         if re.search(STYLE_RX[name], words, re.I):
             return name

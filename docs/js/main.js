@@ -78,7 +78,7 @@ subscribe(kind => {
   if (kind === "insta") feedArchive();
   if (kind === "snap") addAccounts();
   if (kind === "mix") tiktok?.refreshMix();
-  if (["snap", "stock", "comments"].includes(kind)) update();
+  if (["snap", "stock", "comments", "tube"].includes(kind)) update();
   if (["queue", "bot", "live", "app", "tiktok"].includes(kind)) {
     if (kind === "queue") prune();
     if (!native.available) { notify.check(data); reminders(); }   // the app notifies by itself

@@ -7,9 +7,11 @@ import { autoMode } from "./clips.js";
 import { givenUntil } from "./steps.js";
 import { STATES, reportedSlots, liveState, isBotAlert } from "./slots.js";
 import { statusPill, legendItems, whenText, titleOf } from "./ui.js";
+import { createTube } from "./tube.js";
 import * as notify from "./notify.js";
 
 export function createBot({ install }) {
+  const tube = createTube($("#tube-card"));
   const sig = { mode: "", tiles: "", live: "", recent: "", past: "", device: "", legend: "" };
 
   function changed(part, value) {
@@ -172,6 +174,7 @@ export function createBot({ install }) {
 
   function render() {
     modeCard();
+    tube.render();
     tiles();
     live();
     recent();

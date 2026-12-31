@@ -1,12 +1,22 @@
 # Astra : file d'attente TikTok Warhammer 40k
 
 4 clips de fans par jour sur TikTok (@astraquantinutum40k), à 13h, 16h, 20h et 22h, heure de Paris.
-Le bot prépare tout à l'avance sur GitHub, Buffer publie. Aucun ordinateur à laisser allumé.
+Le bot prépare tout à l'avance sur GitHub, Buffer publie. Aucun ordinateur à laisser allumé : le tien, quand il
+l'est, rapporte les vidéos de YouTube.
 
 ## Comment ça marche
 
-1. **Recherche** : le bot surveille des créateurs TikTok, en découvre d'autres et garde une réserve
-   de clips (`data/pool.json`).
+1. **Recherche** : le bot cherche sur YouTube et surveille des créateurs TikTok, en découvre d'autres et garde une
+   réserve de clips (`data/pool.json`).
+   **YouTube d'abord** (`bot/youtube.py`, depuis le 31 décembre 2026) : 3 des 4 vidéos d'un jour au maximum, puis ta
+   liste et TikTok (`youtube` dans `config.yaml`). YouTube refuse les téléchargements aux serveurs de GitHub : c'est
+   ton ordinateur qui les fait, tout seul, quand il est allumé. Le bot écrit la liste de ce qu'il veut
+   (`docs/data/youtube.json`), l'ordinateur dépose chaque vidéo dans la version GitHub « youtube », un brouillon que toi
+   seul vois ; elle est effacée après publication. Sans ordinateur, TikTok et ta liste continuent.
+   **À faire une fois**, sur l'ordinateur, dans PowerShell :
+   `irm https://raw.githubusercontent.com/Styrio45/repost-bot/main/pc/installer.ps1 | iex`
+   (la carte « YouTube d'abord » de l'onglet « Bot » montre les gestes, puis où ça en est). Pour l'enlever : supprime le
+   dossier `%LOCALAPPDATA%\AstraPC` et « Astra » dans le dossier Démarrage (Windows+R, `shell:startup`).
 2. **Tri** : jamais de contenu officiel Games Workshop, jamais LichkeanVO, jamais deux fois le même
    clip (comparaison des images), en anglais, avec de la variété (créateur, style, sujet). Le bot
    regarde aussi les images : un clip monté avec des scènes de film, de dessin animé ou de jeu est refusé,
@@ -110,6 +120,7 @@ Le code est dans `android/`, l'écran est la page `docs/status.html`. Pour publi
 | Réserve de vidéos Snapchat | `bot/snapstock.py`, `docs/data/snapstock.json`, ce qui a servi dans `data/quiz.json` |
 | Quiz animés | `bot/quiz.py`, questions dans `quiz/bank`, vidéo dans `quiz/make.mjs` |
 | Statistiques de l'application | `bot/appdata.py` |
+| YouTube et ton ordinateur | `bot/youtube.py`, `pc/astra.ps1`, `pc/installer.ps1` |
 | Choix des clips | `bot/pool.py`, `bot/variety.py`, `bot/judge.py`, `bot/dedupe.py` |
 | Images de films refusées | `bot/footage.py`, seuil dans `config.yaml` (`footage`) |
 | Historique (jamais reposté) | `data/history.json` |

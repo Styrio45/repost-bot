@@ -610,6 +610,16 @@ td.n .chg { display: block; font-size: 11px; }
 .mode-card h2 { font-size: 17px; margin-bottom: 4px; }
 .mode-card p { font-size: 13.5px; color: var(--ink-2); }
 .mode-card .sub { color: var(--muted); }
+.tube { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.tube-top { display: flex; gap: 14px; align-items: flex-start; }
+.tube-top > :last-child { flex: 1; min-width: 0; }
+.tube-top h2 { font-size: 17px; margin-bottom: 4px; }
+.tube-top p:not(.eyebrow), .tube-rest { font-size: 13.5px; color: var(--ink-2); }
+.tube .sub { margin: 0; }
+.tube .setup-steps li { align-items: flex-start; }
+.tube .line { display: block; margin: 6px 0 8px; padding: 9px 11px; border-radius: 10px; background: var(--bg); color: var(--ink); font: 12.5px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
+.tube .btn + p { margin-top: 8px; }
+.tube .how .list { max-height: 420px; margin-top: 8px; overflow-y: auto; }
 .list { display: flex; flex-direction: column; gap: 8px; }
 .post { padding: 9px 12px; border-radius: 12px; background: var(--surface-2); border-left: 4px solid var(--e, var(--grey)); min-width: 0; }
 .post-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

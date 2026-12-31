@@ -3,9 +3,10 @@
 Every clip has a status, and if it is not posted, the reason why:
     waiting   - can be posted (best score first)
     later     - fine, but not now (creator posted this week, style already used today...)
+    wanted    - on YouTube: your computer has to give its file (bot/youtube.py)
     rejected  - never (already on your account, not English, too long...)
     posted    - done
-Each refresh searches TikTok + YouTube again, adds the new clips and re-checks the old ones.
+Each refresh searches TikTok again (YouTube: once a day), adds the new clips and re-checks the old ones.
 At posting time the bot takes the best clip of the reserve that fits the day.
 
     python -m bot.pool            # refresh now and write reports/pool.md
@@ -15,7 +16,7 @@ import os
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
-from . import aside, language, sources, variety
+from . import aside, language, sources, variety, youtube
 from .state import ROOT, load_config, load_history, save_history, seen_keys
 
 POOL = ROOT / "data" / "pool.json"
@@ -71,8 +72,9 @@ def evaluate(cfg, hist, item: dict, today_posts: list) -> tuple[str, str]:
     if k in hist["rejected"]:
         return "rejected", hist["rejected"][k]
     d = item.get("duration")
-    if d and not (cfg["min_duration_sec"] <= d <= max(cfg["max_duration_sec"], 60 * 40)):
-        return "rejected", f"durée {d:.0f}s"
+    if d and not (cfg["min_duration_sec"] <= d <= max(cfg["max_duration_sec"], 60 * 40)) or \
+            youtube.is_one(item) and not (cfg["min_duration_sec"] <= (d or 0) <= variety.longest(cfg, item)):
+        return "rejected", f"durée {d or 0:.0f}s"
     why = language.check(cfg, item)
     if why:
         return "rejected", f"pas en anglais : {why}"
@@ -96,11 +98,14 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
     hist = hist or load_history()
     p = load()
     items = p["items"]
-    if os.environ.get("GITHUB_ACTIONS") == "true":      # YouTube clips cannot be downloaded from GitHub
-        for k in [k for k, v in items.items() if v.get("platform") == "youtube" and v.get("status") in ("waiting", "later")]:
-            del items[k]
+    on_github = os.environ.get("GITHUB_ACTIONS") == "true"      # (YouTube can be searched from there, not downloaded)
     if search:
-        cands = sources.list_candidates(cfg)
+        tube = []
+        if on_github and age_hours({"searched": p.get("youtube")}) >= youtube.settings(cfg)["search_hours"]:
+            tube = (cfg["sources"].get("youtube") or []) + youtube.channels(items)
+        cands = sources.list_candidates(cfg, tube)
+        if tube and any(youtube.is_one(c) for c in cands):
+            p["youtube"] = now_iso()
         try:
             sources.learn_creators(cfg, cands)
         except Exception as e:
@@ -128,7 +133,9 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
     for it in items.values():
         it["status"], it["why"] = evaluate(cfg, hist, it, today_posts)
         it["checked"] = now_iso()
-        it["score"] = round(preference_score(cfg, it, rng), 3) if it["status"] in ("waiting", "later") else None
+        if on_github and youtube.is_one(it) and it["key"] not in youtube.FILES and it["status"] in ("waiting", "later"):
+            it["status"], it["why"] = "wanted", "YouTube : à télécharger par ton ordinateur"
+        it["score"] = round(preference_score(cfg, it, rng), 3) if it["status"] in ("waiting", "later", "wanted") else None
     # creators whose videos are all made of official pictures: the others are not worth a download
     who = lambda i: variety.creator(i.get("uploader") or i.get("uploader_handle"))
     filmed = Counter(who(i) for i in items.values() if "footage" in (i["why"] or ""))
@@ -155,10 +162,11 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
             more.append(i)
             n.update(of)
     voices = [i for i in open_ if variety.good_voice(cfg, i)][:100]                         # (they have times of their own)
+    tube = [i for i in open_ if i["key"] in youtube.FILES] + sorted((i for i in items.values() if i["status"] == "wanted"), key=lambda i: -(i["score"] or 0))[:150]
     cutoff = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
     closed = [i for i in items.values() if i["status"] in ("posted", "rejected") and i.get("checked", "") >= cutoff]
     looked = [i for i in closed if i["key"] in hist["rejected"]]
-    p["items"] = {i["key"]: i for i in watched + more + voices + looked + [i for i in closed if i["key"] not in hist["rejected"]][-1000:]}
+    p["items"] = {i["key"]: i for i in watched + more + voices + tube + looked + [i for i in closed if i["key"] not in hist["rejected"]][-1000:]}
     p["kinds"] = dict(list(kinds.items())[-5000:])
     p["updated"] = now_iso()
     save(p)
@@ -206,7 +214,8 @@ def write_report(p: dict) -> None:
     by = Counter(i["status"] for i in items)
     lines = [f"# Réserve de clips ({datetime.now(timezone.utc):%d/%m %H:%M} UTC)", "",
              f"- **{by['waiting']} prêts** à poster, {by['later']} pour plus tard, "
-             f"{by['rejected']} écartés, {by['posted']} postés", ""]
+             f"{by['rejected']} écartés, {by['posted']} postés",
+             f"- {by['wanted']} choisis sur YouTube, à télécharger par ton ordinateur", ""]
     lines += ["## Les 20 prochains (meilleur score d'abord)", ""]
     for i in sorted((i for i in items if i["status"] == "waiting"), key=lambda i: -(i["score"] or 0))[:20]:
         lines.append(f"- {i['title'][:70]} — {i.get('uploader') or '?'} ({i['platform']}, {i.get('views') or '?'} vues)")

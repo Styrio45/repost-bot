@@ -18,6 +18,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import campaign, dedupe, footage, incidents, language, leftout, manual, media, planned, sources, status, variety
+from . import youtube as tube
 from .state import ROOT, load_config, load_history, save_history, seen_keys
 
 WORK = ROOT / "work"
@@ -196,8 +197,8 @@ def pick_clips(cfg, hist, n: int, extra: list | None = None, exclude: set | None
         if why:
             hist["rejected"][c["key"]] = f"not English: {why}"
             continue
-        if c["platform"] == "youtube" and (yt_blocked >= 3 or os.environ.get("GITHUB_ACTIONS") == "true"):
-            continue                            # YouTube refuses GitHub's servers: your PC posts those
+        if c["platform"] == "youtube" and c["key"] not in tube.FILES and (yt_blocked >= 3 or os.environ.get("GITHUB_ACTIONS") == "true"):
+            continue                            # YouTube refuses GitHub's servers: your computer gives those
         clip = sources.download(c, WORK)
         if not clip:
             if c["platform"] == "youtube" and "not a bot" in (sources.LAST_ERROR or ""):

@@ -9,6 +9,7 @@ import requests
 
 from yt_dlp import YoutubeDL
 
+from . import youtube
 from .variety import CREDITED, left_out, maker
 
 GIVEN = "files"      # branch of this repository with the videos you gave yourself
@@ -214,7 +215,7 @@ def _list_one(platform: str, url: str, limit: int) -> list[dict]:
             "url": vid_url,
             "title": e.get("title") or "",
             "uploader": e.get("uploader") or e.get("channel") or info.get("uploader") or "",
-            "uploader_handle": e.get("uploader_id") or e.get("channel_id") or "",
+            "uploader_handle": e.get("uploader_id") or e.get("channel_id") or platform == "youtube" and info.get("uploader_id") or "",
             "duration": e.get("duration"),
             "description": (e.get("description") or "")[:500],
             "source": url,
@@ -240,8 +241,9 @@ def creator_tags(title: str, description: str) -> list[str]:
     return hashtags(re.sub(r"\S*(\.\.\.|…)\s*$", "", title or ""), description)
 
 
-def list_candidates(cfg: dict) -> list[dict]:
-    """All sources are read in parallel (about 150 accounts/hashtags/searches)."""
+def list_candidates(cfg: dict, tube: list[str] | None = None) -> list[dict]:
+    """All sources are read in parallel (about 150 accounts/hashtags/searches). tube: the pages of YouTube to read,
+    from GitHub: your computer downloads what is found there (bot/youtube.py)."""
     import time
     from concurrent.futures import ThreadPoolExecutor
     src = cfg["sources"]
@@ -249,7 +251,7 @@ def list_candidates(cfg: dict) -> list[dict]:
     extra = profile_creator_urls(cfg) + discovered_creator_urls(cfg)
     jobs = [("youtube", u) for u in src.get("youtube") or []]
     if os.environ.get("GITHUB_ACTIONS") == "true":
-        jobs = []                 # YouTube refuses GitHub's servers: those clips could never be posted
+        jobs = [("youtube", u) for u in tube or []]
     jobs += [("tiktok", u) for u in (src.get("tiktok") or []) + extra]
     jobs = [(where, u) for where, u in jobs if not _blocked_page(cfg, u)]
     t0 = time.time()
@@ -332,9 +334,18 @@ def _given(cand: dict, workdir: Path) -> dict | None:
 
 def download(cand: dict, workdir: Path) -> dict | None:
     """Download one clip as mp4. Returns full metadata, or None on failure."""
+    global LAST_ERROR
     workdir.mkdir(parents=True, exist_ok=True)
     if cand.get("file"):
         return _given(cand, workdir)
+    if cand["key"] in youtube.FILES:                        # your computer has it
+        try:
+            path, info = youtube.fetch(cand, workdir)
+        except Exception as e:
+            LAST_ERROR = f"file of your computer: {e}"
+            print(f"[download] {cand['url']}: {LAST_ERROR[:200]}")
+            return None
+        return _told(cand, path, info)
     safe = cand["key"].replace(":", "_")
     opts = _base_opts() | {
         "format": "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/bv*[height<=1920]+ba/b",
@@ -346,7 +357,6 @@ def download(cand: dict, workdir: Path) -> dict | None:
         with YoutubeDL(opts) as ydl:
             info = ydl.extract_info(cand["url"], download=True)
     except Exception as e:
-        global LAST_ERROR
         LAST_ERROR = str(e)
         print(f"[download] {cand['url']}: {str(e)[:200]}")
         return None
@@ -356,6 +366,11 @@ def download(cand: dict, workdir: Path) -> dict | None:
         if not matches:
             return None
         path = matches[0]
+    return _told(cand, path, info)
+
+
+def _told(cand: dict, path: Path, info: dict) -> dict:
+    """The clip with its file, and what its page says about it."""
     cand = dict(cand)
     cand["path"] = str(path)
     cand["title"] = info.get("title") or cand["title"]
