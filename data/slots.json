@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T15:37:56+00:00",
+ "updated": "2026-12-31T20:02:24+00:00",
  "slots": {
   "2026-12-29T13:00:00+01:00": {
    "state": "posted",
@@ -82,11 +82,12 @@
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725484922051333409"
   },
   "2026-12-31T20:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-29T15:55:07+00:00",
+   "state": "posted",
+   "updated": "2026-12-31T20:02:24+00:00",
    "title": "Konrad rebukes his brother Sanguinius by reminding him of what they were bred to be",
    "creator": "the_barberik2.0",
-   "detail": "programmé : part tout seul"
+   "detail": "publié sur TikTok",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725546368785272097"
   },
   "2026-12-31T22:00:00+01:00": {
    "state": "pending",
