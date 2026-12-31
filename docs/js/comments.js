@@ -51,13 +51,14 @@ export function createComments(root) {
 
   /* ---------- the comments ---------- */
   function comment(x, titles) {
-    const [label, tone] = ONE[x.kind] || ["", "grey"], known = titles.find(t => t.id === x.video), title = known ? titleOf(known) : cleanTitle(x.title);
+    const [label, tone] = ONE[x.kind] || ["", "grey"], gone = data.comments.gone.includes(x.video), known = titles.find(t => t.id === x.video), title = known ? titleOf(known) : cleanTitle(x.title);
     const link = known?.link || (x.video && `https://www.tiktok.com/@${data.tiktok?.account.username || "astraquantinutum40k"}/video/${x.video}`);
-    return h("li", { class: `post tone-edge-${tone}` },
+    return h("li", { class: `post tone-edge-${gone ? "grey" : tone}` },
       h("div", { class: "post-top" }, person(x),
         x.maker ? h("span", { class: "who" }, "créateur de la vidéo") : null, h("time", { datetime: x.at.toISOString() }, ago(x.at))),
       x.kind === "sticker" ? h("p", { class: "said none" }, "Un sticker ou une image") : h("p", { class: "said", dir: "auto" }, x.text),
-      h("p", { class: "clip-meta" }, label && `${label} · `, x.reply ? "en réponse, sous " : "sous ", link ? away(`« ${title || "ta vidéo"} »`, link) : "une vidéo"));
+      h("p", { class: "clip-meta" }, label && `${label} · `, gone ? "vidéo supprimée : " : x.reply ? "en réponse, sous " : "sous ",
+        gone || !link ? `« ${title || "ta vidéo"} »` : away(`« ${title || "ta vidéo"} »`, link)));
   }
   function list(titles) {
     const kinds = { words: ["Messages", x => x.kind !== "sticker"], ask: ["Demandes", x => x.kind === "ask" || x.kind === "maybe"], question: ["Questions"], wish: ["En redemandent"], nice: ["Compliments"], bad: ["Critiques"], sticker: ["Stickers"] };
@@ -71,7 +72,7 @@ export function createComments(root) {
 
   function render() {
     const c = data.comments, titles = data.tiktok?.videos || [], ask = toRemove(), check = todo(false);
-    const key = JSON.stringify([c && [+c.updated, c.total, c.done], c === undefined, ask.length, check.length, titles.length, Math.floor(Date.now() / 60_000), said.n, filter, many, data.words?.boxes.length]);
+    const key = JSON.stringify([c && [+c.updated, c.total, c.gone.length], c === undefined, ask.length, check.length, titles.length, Math.floor(Date.now() / 60_000), said.n, filter, many, data.words?.boxes.length]);
     if (key === shown || document.activeElement === field && !said.list) return;       // (you are typing your code)
     shown = key;
     if (!c) return root.replaceChildren(h("article", { class: "card" }, h("div", { class: "empty-state" }, icon("chat", "big-ico"),
@@ -92,7 +93,7 @@ export function createComments(root) {
       check.length && card("À vérifier", "Peut-être une demande, peut-être une blague", h("ul", { class: "list" },
         check.map(v => row(v, "orange", `Commentaire du ${fmtKey(v.on)}`, whoAsks(v).length ? "Ouvrir la vidéo" : "Aller le lire", "", "C'est vu")))),
       said.list && list(titles),
-      h("div", { class: "tiles three" }, tile("En tout", fmt(c.total), "commentaires"), tile("7 jours", fmt(c.week), "commentaires"), tile("Retirées", fmt(c.done), "à la demande")),
+      h("div", { class: "tiles three" }, tile("En tout", fmt(c.total), "commentaires"), tile("7 jours", fmt(c.week), "commentaires"), tile("Retirées", fmt(c.gone.length), "à la demande")),
       h("div", { class: "two" },
         kinds.length ? card("En tout", "Ce qu'ils disent", h("ul", { class: "bars" }, kinds.map(k => h("li", null, h("span", null, k.label), h("b", null, fmt(k.n)),
           h("div", { class: "meter", "aria-hidden": "true" }, h("i", { style: { width: `${Math.max(2, k.n / most * 100).toFixed(1)}%` } }))))),

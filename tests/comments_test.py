@@ -106,7 +106,7 @@ def asks():
     w.videos[:] = [v for v in w.videos if v["id"] != video]                 # you delete it
     q, _ = T.run(w, hist, 180, prepare=False); once = app()
     q, _ = T.run(w, hist, 180, prepare=False)
-    check("deleted: out of the app at once, counted after two looks at your profile", once["todo"] == app()["todo"] == [] and (once["done"], app()["done"]) == (0, 1), app())
+    check("deleted: out of the app at once, counted after two looks at your profile", once["todo"] == app()["todo"] == [] and (once["gone"], app()["gone"]) == ([], [video]), app())
     for _ in range(4): T.run(w, hist, 180, prepare=False)
     check("...and no alarm: the list goes on", not aside.load().get("held") and not any("disparu" in str(x) for x in w.log))
 
@@ -131,7 +131,7 @@ def asks():
     q, _ = T.run(w, hist, 60 * 24)
     say(w, video, "please delete this, it's my video", maker); w.videos[:] = [v for v in w.videos if v["id"] != video]
     for _ in range(5): T.run(w, hist, 120, prepare=False)
-    check("you were quicker than the bot: nothing to do, no alarm", not alerts(w) and app()["todo"] == [] and app()["done"] == 1 and not aside.load().get("held") and variety.left_out(cfg, maker), app())
+    check("you were quicker than the bot: nothing to do, no alarm", not alerts(w) and app()["todo"] == [] and app()["gone"] == [video] and not aside.load().get("held") and variety.left_out(cfg, maker), app())
 
     w, hist, q, maker, video = begin(); q, _ = T.run(w, hist, 60 * 24); second = w.videos[-1]["id"]      # two at the same time
     for v in (video, second): say(w, v, "please delete my video", "owner" + v)
@@ -141,7 +141,7 @@ def asks():
     for _ in range(3): T.run(w, hist, 60, prepare=False)
     first = gone(); w.videos[:] = [v for v in w.videos if v["id"] != second]
     for _ in range(3): T.run(w, hist, 60, prepare=False)
-    check("...each one goes away with its video", len(first) == 1 and sorted(gone()) == sorted(told) and app()["todo"] == [] and app()["done"] == 2, (first, gone(), list(told)))
+    check("...each one goes away with its video", len(first) == 1 and sorted(gone()) == sorted(told) and app()["todo"] == [] and sorted(app()["gone"]) == sorted((video, second)), (first, gone(), list(told)))
 
     w, hist, q, maker, video = begin(); q, _ = T.run(w, hist, 60 * 24)
     w.videos[:] = [v for v in w.videos if v["id"] != video]; a = aside.load(); a["clips"][2]["rank"] = 1; aside.save(a)

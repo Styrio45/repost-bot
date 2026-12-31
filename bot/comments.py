@@ -238,5 +238,5 @@ def show(cfg: dict, now: datetime) -> None:
             if not a.get("done") and not a.get("missed") and (a["sure"] or a["on"] >= week)]
     out = {"updated": c["read"], "total": sum(kinds.values()), "week": sum(s[0] > week for s in c.get("seen", {}).values()),
            "kinds": {k: kinds[k] for k in sayings.KINDS if kinds[k]}, "wishes": dict(Counter(w for _, w in c.get("wishes", [])).most_common(5)),
-           "videos": {v: n for v, n in c.get("videos", {}).items()}, "todo": todo, "done": sum(bool(a.get("done")) for a in asked.values())}
+           "videos": {v: n for v, n in c.get("videos", {}).items()}, "todo": todo, "gone": [v for v, a in asked.items() if a.get("done")]}
     APP.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
