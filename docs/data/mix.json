@@ -1,37 +1,37 @@
 {
- "updated": "2026-12-31T14:41:14+00:00",
+ "updated": "2026-12-31T15:34:02+00:00",
  "days": 42,
  "posts": 28,
- "videos": 30,
+ "videos": 31,
  "aside": 234,
  "kinds": [
   {
    "kind": "voice-over",
-   "videos": 3,
-   "attraction": 1.05,
+   "videos": 4,
+   "attraction": 1.45,
    "trend": null,
-   "views": 267,
-   "reactions": 10,
-   "week": 9,
+   "views": 756,
+   "reactions": 57,
+   "week": 11,
    "usual": 9,
-   "ready": 15,
+   "ready": 17,
    "best": {
-    "title": "Fulgrim edit All credits to @primarchs.on.top #wahammer40k #warhammercommunity #fulgrimwarhammer #astraquantinutum40k #warhammer40k",
-    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722147919557659943",
-    "views": 1242,
-    "reactions": 104
+    "title": "Guilliman and The Cawl Inferior talk gods from \"Dark Imperium : Godblight\" All credits to @rufusjuice #robouteguilliman #ultramarines #cawl #astraqua…",
+    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725113767473728807",
+    "views": 1502,
+    "reactions": 180
    }
   },
   {
    "kind": "lore",
    "videos": 3,
-   "attraction": 0.77,
+   "attraction": 0.76,
    "trend": null,
    "views": 272,
    "reactions": 12,
-   "week": 5,
+   "week": 4,
    "usual": 6,
-   "ready": 6,
+   "ready": 5,
    "best": {
     "title": "How a Space Marine becomes a Dreadnought All credits to @lore_blade #dreadnought #40klore #warhammer40klore #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724742506570632481",
@@ -42,41 +42,41 @@
   {
    "kind": "animation",
    "videos": 1,
-   "attraction": 1.31,
+   "attraction": 1.3,
    "trend": null,
-   "views": 479,
-   "reactions": 83,
+   "views": 480,
+   "reactions": 85,
    "week": 5,
    "usual": 4,
-   "ready": 6,
+   "ready": 7,
    "best": {
     "title": "Sanguinius vs Ka’Bandha REMATCH All credits to @abatilus #sanguinius #chaosdemon #horusheresy #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725067195897679143",
-    "views": 479,
-    "reactions": 83
+    "views": 480,
+    "reactions": 85
    }
   },
   {
    "kind": "edit",
    "videos": 15,
-   "attraction": 1.04,
-   "trend": "same",
+   "attraction": 1.02,
+   "trend": "down",
    "views": 280,
    "reactions": 19,
-   "week": 6,
+   "week": 5,
    "usual": 6,
-   "ready": 9,
+   "ready": 7,
    "best": {
     "title": "Warhammer Emperor’s Children edit but flippin evil edition All credits to @averageduckenjoyer #warhammer #warhammercommunity #astraquantinutum40k #wa…",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722886862121094433",
-    "views": 614,
+    "views": 615,
     "reactions": 80
    }
   },
   {
    "kind": "meme",
    "videos": 3,
-   "attraction": 0.98,
+   "attraction": 0.97,
    "trend": null,
    "views": 196,
    "reactions": 4,
@@ -86,7 +86,7 @@
    "best": {
     "title": "Blood angels namemog All credits to @gleephammer #warhammer #40k #warhammercommunity #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722979147076701473",
-    "views": 668,
+    "views": 670,
     "reactions": 70
    }
   },
@@ -105,7 +105,7 @@
   {
    "kind": "dub",
    "videos": 5,
-   "attraction": 0.83,
+   "attraction": 0.82,
    "trend": null,
    "views": 43,
    "reactions": 7,
@@ -124,10 +124,10 @@
   {
    "d": "2026-12-31",
    "week": {
-    "voice-over": 9,
-    "lore": 5,
+    "voice-over": 11,
+    "lore": 4,
     "animation": 5,
-    "edit": 6,
+    "edit": 5,
     "meme": 2,
     "other": 1
    }

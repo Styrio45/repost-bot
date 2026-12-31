@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-31T15:42:43+01:00",
+ "updated": "2026-12-31T16:38:03+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2026-12-31T16:00:00+01:00",
-   "title": "The Hateful Eighth",
-   "creator": "primarchs.on.top"
-  },
   {
    "at": "2026-12-31T20:00:00+01:00",
    "title": "Konrad rebukes his brother Sanguinius by reminding him of what they were bred to be",
@@ -59,8 +54,8 @@
   },
   {
    "at": "2027-01-03T13:00:00+01:00",
-   "title": "Night Lords edit",
-   "creator": "doodxyy"
+   "title": "World Eater RAGE",
+   "creator": "gilgy"
   },
   {
    "at": "2027-01-03T16:00:00+01:00",
@@ -89,8 +84,8 @@
   },
   {
    "at": "2027-01-04T20:00:00+01:00",
-   "title": "What Happened to Sanguinius’s Body After the Battle with Horus?",
-   "creator": "cultofthetraitor"
+   "title": "The Night Lords 💀🦇 Warhammer 40k \"My sons, the galaxy is burning",
+   "creator": "adwordx"
   },
   {
    "at": "2027-01-04T22:00:00+01:00",
@@ -169,8 +164,8 @@
   },
   {
    "at": "2027-01-08T20:00:00+01:00",
-   "title": "What Makes the Swarmlord So Dangerous?",
-   "creator": "paul_the_geek"
+   "title": "The 2 GOATS of the Horus Heresy",
+   "creator": "vostroyan_valour"
   },
   {
    "at": "2027-01-08T22:00:00+01:00",
@@ -193,6 +188,11 @@
    "creator": "bkd_doshik"
   },
   {
+   "at": "2027-01-09T22:00:00+01:00",
+   "title": "WORST FATE in 40k",
+   "creator": "lore_blade"
+  },
+  {
    "at": "2027-01-14T13:00:00+01:00",
    "title": "The Avenging Son",
    "creator": "femboy_licker"
@@ -204,6 +204,14 @@
   }
  ],
  "recent": [
+  {
+   "at": "2026-12-31T16:06:56+01:00",
+   "title": "The Hateful Eighth",
+   "creator": "primarchs.on.top",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725484922051333409",
+   "error": null
+  },
   {
    "at": "2026-12-31T13:02:37+01:00",
    "title": "The Emperor Explains His Foresight",
@@ -265,7 +273,7 @@
    "title": "How a Space Marine becomes a Dreadnought",
    "creator": "lore_blade",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7724742506570632481",
+   "link": null,
    "error": null
   },
   {
@@ -435,26 +443,18 @@
    "state": "published",
    "link": null,
    "error": null
-  },
-  {
-   "at": "2026-12-22T22:01:21+01:00",
-   "title": "The World Eaters",
-   "creator": "kharn.13.7",
-   "state": "published",
-   "link": null,
-   "error": null
   }
  ],
  "reserve": {
-  "ready": 198,
-  "later": 418,
+  "ready": 205,
+  "later": 410,
   "creators": 79
  },
  "aside": {
   "total": 226,
-  "posted": 20,
-  "waiting": 28,
-  "left": 178,
+  "posted": 21,
+  "waiting": 25,
+  "left": 180,
   "held": 0,
   "apart": 234,
   "computer": 87,
@@ -467,7 +467,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 32,
+  "posted_30d": 33,
   "failed_30d": 0
  }
 }

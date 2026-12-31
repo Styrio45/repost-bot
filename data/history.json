@@ -11286,6 +11286,29 @@
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725437433927503143",
       "buffer": "6b354d192d966fc1e3c22e7d",
       "kind": "voice-over"
+    },
+    {
+      "key": "tiktok:7700237257801846037",
+      "url": "https://www.tiktok.com/@primarchs.on.top/video/7700237257801846037",
+      "title": "The Hateful Eighth",
+      "uploader": "primarchs.on.top",
+      "label": "aside",
+      "fit_score": null,
+      "hashes": [
+        "c14f3ee05d34609f",
+        "99b5625a6425adda",
+        "aeafd7d6868aa0a0",
+        "a0808f95bd1b3ab7",
+        "b14c0f25f16996f2"
+      ],
+      "posted_at": "2026-12-31T16:06:56+01:00",
+      "results": {
+        "tiktok": "7725484922051333409"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725484922051333409",
+      "buffer": "6b33c69c83506ddaddc501c3",
+      "kind": "edit"
     }
   ],
   "rejected": {
@@ -11841,7 +11864,8 @@
     "2026-12-30T16:00:00+01:00",
     "2026-12-30T20:00:00+01:00",
     "2026-12-30T22:00:00+01:00",
-    "2026-12-31T13:00:00+01:00"
+    "2026-12-31T13:00:00+01:00",
+    "2026-12-31T16:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
