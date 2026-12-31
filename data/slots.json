@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:40:44+00:00",
+ "updated": "2026-12-31T14:41:24+00:00",
  "slots": {
   "2026-12-29T13:00:00+01:00": {
    "state": "posted",
@@ -131,10 +131,10 @@
   },
   "2027-01-02T16:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-31T07:24:59+00:00",
+   "updated": "2026-12-31T14:41:24+00:00",
    "title": "Perturabo and Angron",
    "creator": "scaraboccult",
-   "detail": "prêt : partira tout seul"
+   "detail": "programmé : part tout seul"
   },
   "2027-01-02T20:00:00+01:00": {
    "state": "pending",
