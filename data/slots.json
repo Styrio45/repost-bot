@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T20:11:23+00:00",
+ "updated": "2027-01-01T20:12:30+00:00",
  "slots": {
   "2026-12-29T13:00:00+01:00": {
    "state": "posted",
@@ -343,6 +343,13 @@
    "updated": "2027-01-01T15:58:15+00:00",
    "title": "What Happened to Sanguinius’s Body After the Battle with Horus?",
    "creator": "cultofthetraitor",
+   "detail": "prêt : partira tout seul"
+  },
+  "2027-01-11T13:00:00+01:00": {
+   "state": "pending",
+   "updated": "2027-01-01T20:12:30+00:00",
+   "title": "Chainsword vs Warhound titan? I got this",
+   "creator": "lordbepismaximus",
    "detail": "prêt : partira tout seul"
   },
   "2027-01-14T13:00:00+01:00": {
