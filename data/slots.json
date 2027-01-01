@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:40:36+00:00",
+ "updated": "2027-01-01T14:41:28+00:00",
  "slots": {
   "2026-12-29T13:00:00+01:00": {
    "state": "posted",
@@ -163,10 +163,10 @@
   },
   "2027-01-03T16:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-31T07:26:35+00:00",
+   "updated": "2027-01-01T14:41:28+00:00",
    "title": "The Traitor Primarchs argue more from \"The Lost and the Damned\"",
    "creator": "rufusjuice",
-   "detail": "prêt : partira tout seul"
+   "detail": "programmé : part tout seul"
   },
   "2027-01-03T20:00:00+01:00": {
    "state": "pending",
