@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T20:12:30+00:00",
+ "updated": "2027-01-01T21:45:51+00:00",
  "slots": {
   "2026-12-29T13:00:00+01:00": {
    "state": "posted",
@@ -122,11 +122,12 @@
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725917698546257185"
   },
   "2027-01-01T22:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-31T07:28:10+00:00",
+   "state": "posted",
+   "updated": "2027-01-01T21:45:51+00:00",
    "title": "I AM THE 4TH LEGION",
    "creator": "warriortier",
-   "detail": "programmé : part tout seul"
+   "detail": "publié sur TikTok",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725947871727504679"
   },
   "2027-01-02T13:00:00+01:00": {
    "state": "pending",
