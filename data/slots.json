@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T15:58:15+00:00",
+ "updated": "2027-01-01T20:11:13+00:00",
  "slots": {
   "2026-12-29T13:00:00+01:00": {
    "state": "posted",
@@ -114,11 +114,12 @@
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725855630069746977"
   },
   "2027-01-01T20:00:00+01:00": {
-   "state": "pending",
-   "updated": "2026-12-30T15:24:02+00:00",
+   "state": "posted",
+   "updated": "2027-01-01T20:11:13+00:00",
    "title": "Aeldari edit",
    "creator": "femboy_licker",
-   "detail": "programmé : part tout seul"
+   "detail": "publié sur TikTok",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725917698546257185"
   },
   "2027-01-01T22:00:00+01:00": {
    "state": "pending",
