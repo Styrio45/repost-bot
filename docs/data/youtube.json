@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T14:41:14+00:00",
+ "updated": "2027-01-01T15:57:40+00:00",
  "release": 505074495,
  "ready": 0,
  "waiting": 0,
@@ -40,10 +40,10 @@
    "list": true
   },
   {
-   "id": "MTF8B4Z0XNM",
-   "title": "EMPEROR of MANKIND explained in 60 SECONDS - Warhammer 40k Lore",
-   "by": "dingus40k",
-   "sec": 60,
+   "id": "Y5FrhvWnuc0",
+   "title": "BLACK TEMPLAR   워해머Warhammer40K SODAZ Reupload 1080p",
+   "by": "ChaplinWrecker",
+   "sec": 164,
    "kind": "lore",
    "list": false
   },
@@ -64,20 +64,20 @@
    "list": true
   },
   {
-   "id": "GGAZTnyr0aw",
-   "title": "Khârn and Angron meet once more from \"Betrayer\" - A 40k Dramatic Reading",
-   "by": "RufusJuice",
-   "sec": 72,
-   "kind": "voice-over",
-   "list": false
-  },
-  {
    "id": "j3Z2WcYzvRY",
    "title": "THEY ARE MY SPACE MARINES! (Warhammer 40k Edit)",
    "by": "Jäger",
    "sec": 54,
    "kind": "edit",
    "list": true
+  },
+  {
+   "id": "GGAZTnyr0aw",
+   "title": "Khârn and Angron meet once more from \"Betrayer\" - A 40k Dramatic Reading",
+   "by": "RufusJuice",
+   "sec": 72,
+   "kind": "voice-over",
+   "list": false
   },
   {
    "id": "El9etWatke4",
@@ -88,26 +88,18 @@
    "list": true
   },
   {
-   "id": "b8HXiHvWiL0",
-   "title": "Guilliman, Lorgar and Angron from \"Betrayer\" - A 40k Dramatic Reading",
-   "by": "RufusJuice",
-   "sec": 149,
-   "kind": "voice-over",
-   "list": false
-  },
-  {
-   "id": "Y5FrhvWnuc0",
-   "title": "BLACK TEMPLAR   워해머Warhammer40K SODAZ Reupload 1080p",
-   "by": "ChaplinWrecker",
-   "sec": 164,
+   "id": "fRh2G_9ysrw",
+   "title": "MALUM CAEDO - Sternguard Crusader - #Shorts | Warhammer 40k Lore",
+   "by": "The Remembrancer",
+   "sec": 116,
    "kind": "lore",
    "list": false
   },
   {
-   "id": "urpmmutO5PY",
-   "title": "Khârn talks to Daemon Primarch Angron from \"Prince of Blood\" - A 40k Dramatic Reading",
+   "id": "b8HXiHvWiL0",
+   "title": "Guilliman, Lorgar and Angron from \"Betrayer\" - A 40k Dramatic Reading",
    "by": "RufusJuice",
-   "sec": 143,
+   "sec": 149,
    "kind": "voice-over",
    "list": false
   },
@@ -118,6 +110,14 @@
    "sec": 96,
    "kind": "edit",
    "list": true
+  },
+  {
+   "id": "urpmmutO5PY",
+   "title": "Khârn talks to Daemon Primarch Angron from \"Prince of Blood\" - A 40k Dramatic Reading",
+   "by": "RufusJuice",
+   "sec": 143,
+   "kind": "voice-over",
+   "list": false
   },
   {
    "id": "shTQ77fmDQM",
@@ -144,10 +144,18 @@
    "list": false
   },
   {
-   "id": "v23WN_Y_NVk",
-   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
-   "by": "The Remembrancer",
-   "sec": 155,
+   "id": "Fbp00G8pixY",
+   "title": "CURSE! (Warhammer40K Edit)",
+   "by": "Jäger",
+   "sec": 87,
+   "kind": "edit",
+   "list": true
+  },
+  {
+   "id": "MTF8B4Z0XNM",
+   "title": "EMPEROR of MANKIND explained in 60 SECONDS - Warhammer 40k Lore",
+   "by": "dingus40k",
+   "sec": 60,
    "kind": "lore",
    "list": false
   },
@@ -160,19 +168,11 @@
    "list": false
   },
   {
-   "id": "Fbp00G8pixY",
-   "title": "CURSE! (Warhammer40K Edit)",
-   "by": "Jäger",
-   "sec": 87,
+   "id": "GwgNS23SiXM",
+   "title": "Cadia Stands — Inspection  |  Beholder OST [Warhammer 40k]",
+   "by": "Atheneus",
+   "sec": 244,
    "kind": "edit",
-   "list": true
-  },
-  {
-   "id": "qhpwENnbFvc",
-   "title": "Creed's Last Stand - A Warhammer 40k Imperial Guard Animation",
-   "by": "DukeNuked",
-   "sec": 17,
-   "kind": "animation",
    "list": true
   },
   {
@@ -184,20 +184,20 @@
    "list": false
   },
   {
-   "id": "9wQQ07VH-bU",
-   "title": "ADEPTUS MECHANICUS and the QUEST FOR KNOWLEDGE explained in 60s - Warhammer 40k Lore",
-   "by": "dingus40k",
-   "sec": 60,
-   "kind": "lore",
-   "list": false
+   "id": "qhpwENnbFvc",
+   "title": "Creed's Last Stand - A Warhammer 40k Imperial Guard Animation",
+   "by": "DukeNuked",
+   "sec": 17,
+   "kind": "animation",
+   "list": true
   },
   {
-   "id": "GwgNS23SiXM",
-   "title": "Cadia Stands — Inspection  |  Beholder OST [Warhammer 40k]",
-   "by": "Atheneus",
-   "sec": 244,
-   "kind": "edit",
-   "list": true
+   "id": "QW7ZiWQDqMA",
+   "title": "DRUKHARI / DARK ELDAR explained in 60 SECONDS - Warhammer 40k Lore",
+   "by": "dingus40k",
+   "sec": 59,
+   "kind": "lore",
+   "list": false
   },
   {
    "id": "wCxc3J8T_3Y",
@@ -206,6 +206,14 @@
    "sec": 189,
    "kind": "voice-over",
    "list": false
+  },
+  {
+   "id": "G6lfrEx2bw4",
+   "title": "Sanguinius vs Angron | Judas [AMV]",
+   "by": "Arg8sha",
+   "sec": 180,
+   "kind": "edit",
+   "list": true
   },
   {
    "id": "yrJ-XjvFaAU",
@@ -232,34 +240,18 @@
    "list": true
   },
   {
-   "id": "snHj9bvedQk",
-   "title": "OLLANIUS 'OLLY' PIERS - Dauntless Mortal - #Shorts | Warhammer 40k Lore",
+   "id": "v23WN_Y_NVk",
+   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
    "by": "The Remembrancer",
-   "sec": 172,
+   "sec": 155,
    "kind": "lore",
    "list": false
-  },
-  {
-   "id": "G6lfrEx2bw4",
-   "title": "Sanguinius vs Angron | Judas [AMV]",
-   "by": "Arg8sha",
-   "sec": 180,
-   "kind": "edit",
-   "list": true
   },
   {
    "id": "HUDQKYNaIr8",
    "title": "EPIK VOICE ACTING: Keeping People Safe | LION EL'JOHNSON",
    "by": "EPÏKUS",
    "sec": 121,
-   "kind": "voice-over",
-   "list": false
-  },
-  {
-   "id": "t9nsCopHazU",
-   "title": "KHARN THE BETRAYER fights EREBUS | Warhammer 40k Voice Acting",
-   "by": "Alpharegon",
-   "sec": 131,
    "kind": "voice-over",
    "list": false
   },
@@ -272,6 +264,14 @@
    "list": true
   },
   {
+   "id": "t9nsCopHazU",
+   "title": "KHARN THE BETRAYER fights EREBUS | Warhammer 40k Voice Acting",
+   "by": "Alpharegon",
+   "sec": 131,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
    "id": "nYJmQ29-2-Y",
    "title": "The Last Krieger (Warhammer 40K Animation)",
    "by": "Ghost of Youtube",
@@ -280,10 +280,18 @@
    "list": true
   },
   {
-   "id": "COgcKLx47xA",
-   "title": "TYRANIDS and the OCTARIUS WAR explained in 60 SECONDS - Warhammer 40k Lore",
-   "by": "dingus40k",
-   "sec": 59,
+   "id": "ChEKLrBexy4",
+   "title": "Night Lord reflecting on his life in the 8th legion.",
+   "by": "A Night Lord",
+   "sec": 90,
+   "kind": "edit",
+   "list": true
+  },
+  {
+   "id": "6HJdU9GkscM",
+   "title": "LORE - Warhammer 40k Lore in a Minute!",
+   "by": "RacsoDeadly",
+   "sec": 76,
    "kind": "lore",
    "list": false
   },
@@ -296,14 +304,6 @@
    "list": false
   },
   {
-   "id": "HrTWHvyCqqk",
-   "title": "Warhammer 40k Battles be like",
-   "by": "MasterofRoflness",
-   "sec": 206,
-   "kind": "meme",
-   "list": true
-  },
-  {
    "id": "s2hrWDLxYKI",
    "title": "EPIK VOICE ACTING: Compassionate Hearts | Speech of Sanguinius",
    "by": "EPÏKUS",
@@ -312,11 +312,19 @@
    "list": false
   },
   {
-   "id": "ChEKLrBexy4",
-   "title": "Night Lord reflecting on his life in the 8th legion.",
-   "by": "A Night Lord",
-   "sec": 90,
+   "id": "ttzg0-4IR44",
+   "title": "Cadian 8th Speech Before Battle",
+   "by": "Locken",
+   "sec": 69,
    "kind": "edit",
+   "list": true
+  },
+  {
+   "id": "HrTWHvyCqqk",
+   "title": "Warhammer 40k Battles be like",
+   "by": "MasterofRoflness",
+   "sec": 206,
+   "kind": "meme",
    "list": true
   },
   {
@@ -326,14 +334,6 @@
    "sec": 35,
    "kind": "animation",
    "list": true
-  },
-  {
-   "id": "3VF2j5lOwOQ",
-   "title": "Talos Valcoran's Monologue Voiceover (from Aaron Dembski-Bowden's Night Lords Series)",
-   "by": "GantuVoices",
-   "sec": 116,
-   "kind": "voice-over",
-   "list": false
   }
  ]
 }

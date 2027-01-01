@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-01T15:43:54+01:00",
+ "updated": "2027-01-01T16:58:18+01:00",
  "account": {
   "username": "astraquantinutum40k",
   "followers": 264,
   "following": 0,
-  "likes": 5897,
-  "videos": 44
+  "likes": 5925,
+  "videos": 45
  },
  "history": [
   {
@@ -101,18 +101,14 @@
   {
    "d": "2027-01-01",
    "followers": 264,
-   "likes": 5897,
-   "views": 75641,
-   "videos": 46,
+   "likes": 5925,
+   "views": 75894,
+   "videos": 47,
    "up": 4,
    "down": 0
   }
  ],
  "readings": [
-  {
-   "t": "2026-12-22T16:36:20+01:00",
-   "followers": 211
-  },
   {
    "t": "2026-12-22T20:30:07+01:00",
    "followers": 212
@@ -302,17 +298,31 @@
    "followers": 264
   },
   {
-   "t": "2027-01-01T15:43:54+01:00",
+   "t": "2027-01-01T16:58:18+01:00",
    "followers": 264
   }
  ],
  "videos": [
   {
+   "id": "7725855630069746977",
+   "t": "2027-01-01T16:05:24+01:00",
+   "title": "You NEED to Choose The Salamanders in Warhammer 40K All credits to @operatordraco #spacemarine2 #salamanders #astraquantinutum40k #warhammer40k #warh…",
+   "views": 102,
+   "likes": 5,
+   "comments": 1,
+   "shares": 0,
+   "saves": 0,
+   "duration": 59,
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725855630069746977",
+   "creator": "operatordraco",
+   "bot": true
+  },
+  {
    "id": "7725808751726333217",
    "t": "2027-01-01T13:03:35+01:00",
    "title": "Fulgrim and Konrad Curze discuss each of their own methods with each other! All credits to @voicesof40k #fulgrim #konradcurze #warhammer40klore #astr…",
-   "views": 240,
-   "likes": 23,
+   "views": 260,
+   "likes": 25,
    "comments": 0,
    "shares": 0,
    "saves": 3,
@@ -339,8 +349,8 @@
    "id": "7725546368785272097",
    "t": "2026-12-31T20:05:17+01:00",
    "title": "Konrad rebukes his brother Sanguinius by reminding him of what they were bred to be All credits to @the_barberik2.0 #warhammer40000 #horusheresy #nig…",
-   "views": 267,
-   "likes": 23,
+   "views": 268,
+   "likes": 24,
    "comments": 2,
    "shares": 0,
    "saves": 4,
@@ -353,11 +363,11 @@
    "id": "7725484922051333409",
    "t": "2026-12-31T16:06:56+01:00",
    "title": "The Hateful Eighth All credits to @primarchs.on.top #wahammer40k #nightlords #warhammercommunity #astraquantinutum40k #warhammer40k",
-   "views": 3403,
-   "likes": 598,
-   "comments": 53,
+   "views": 3519,
+   "likes": 618,
+   "comments": 55,
    "shares": 21,
-   "saves": 128,
+   "saves": 132,
    "duration": 37,
    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725484922051333409",
    "creator": "primarchs.on.top",
@@ -395,7 +405,7 @@
    "id": "7725175165197290791",
    "t": "2026-12-30T20:04:49+01:00",
    "title": "False Gods | Origins of Evil All credits to @imm0rtalistenebris #warhammer #warhammercommunity #warhammer30k #astraquantinutum40k #warhammer40k",
-   "views": 325,
+   "views": 326,
    "likes": 28,
    "comments": 0,
    "shares": 0,
@@ -409,7 +419,7 @@
    "id": "7725113767473728807",
    "t": "2026-12-30T16:06:30+01:00",
    "title": "Guilliman and The Cawl Inferior talk gods from \"Dark Imperium : Godblight\" All credits to @rufusjuice #robouteguilliman #ultramarines #cawl #astraqua…",
-   "views": 1598,
+   "views": 1602,
    "likes": 150,
    "comments": 0,
    "shares": 6,
@@ -423,7 +433,7 @@
    "id": "7725067195897679143",
    "t": "2026-12-30T13:05:48+01:00",
    "title": "Sanguinius vs Ka’Bandha REMATCH All credits to @abatilus #sanguinius #chaosdemon #horusheresy #astraquantinutum40k #warhammer40k",
-   "views": 519,
+   "views": 521,
    "likes": 65,
    "comments": 1,
    "shares": 9,
@@ -521,7 +531,7 @@
    "id": "7724371495220153639",
    "t": "2026-12-28T16:06:13+01:00",
    "title": "Rise… my night lords All credits to @carl_edits40k #warhammer #warhammeredit40k #warhammeredit #astraquantinutum40k #warhammer40k",
-   "views": 389,
+   "views": 390,
    "likes": 33,
    "comments": 0,
    "shares": 0,
@@ -605,7 +615,7 @@
    "id": "7723788412691418401",
    "t": "2026-12-27T02:24:01+01:00",
    "title": "Dante Meets Roboute Guilliman| Warhammer Voice Over | Warhammer 40k part 2 All credits to Hanvoiceover #astraquantinutum40k #warhammercommunity #warh…",
-   "views": 275,
+   "views": 276,
    "likes": 9,
    "comments": 0,
    "shares": 1,
@@ -661,7 +671,7 @@
    "id": "7723582421555367201",
    "t": "2026-12-26T13:04:19+01:00",
    "title": "Terminus Decree be like All credits to @adwordx #warhammer #spacewolves #greyknights #astraquantinutum40k #warhammer40k",
-   "views": 177,
+   "views": 179,
    "likes": 3,
    "comments": 0,
    "shares": 1,
@@ -731,7 +741,7 @@
    "id": "7722886862121094433",
    "t": "2026-12-24T16:05:05+01:00",
    "title": "Warhammer Emperor’s Children edit but flippin evil edition All credits to @averageduckenjoyer #warhammer #warhammercommunity #astraquantinutum40k #wa…",
-   "views": 632,
+   "views": 634,
    "likes": 50,
    "comments": 2,
    "shares": 10,
@@ -815,7 +825,7 @@
    "id": "7722147919557659943",
    "t": "2026-12-22T16:17:45+01:00",
    "title": "Fulgrim edit All credits to @primarchs.on.top #wahammer40k #warhammercommunity #fulgrimwarhammer #astraquantinutum40k #warhammer40k",
-   "views": 1261,
+   "views": 1262,
    "likes": 88,
    "comments": 1,
    "shares": 4,

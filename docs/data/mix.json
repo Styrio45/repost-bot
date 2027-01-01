@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-01T14:41:14+00:00",
+ "updated": "2027-01-01T15:57:40+00:00",
  "days": 42,
  "posts": 28,
- "videos": 34,
+ "videos": 35,
  "aside": 234,
  "kinds": [
   {
    "kind": "voice-over",
    "videos": 5,
-   "attraction": 1.27,
+   "attraction": 1.26,
    "trend": null,
-   "views": 275,
+   "views": 276,
    "reactions": 10,
    "week": 10,
    "usual": 9,
@@ -18,7 +18,7 @@
    "best": {
     "title": "Guilliman and The Cawl Inferior talk gods from \"Dark Imperium : Godblight\" All credits to @rufusjuice #robouteguilliman #ultramarines #cawl #astraqua…",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725113767473728807",
-    "views": 1598,
+    "views": 1602,
     "reactions": 188
    }
   },
@@ -29,13 +29,13 @@
    "trend": null,
    "views": 274,
    "reactions": 13,
-   "week": 5,
+   "week": 4,
    "usual": 6,
    "ready": 6,
    "best": {
     "title": "False Gods | Origins of Evil All credits to @imm0rtalistenebris #warhammer #warhammercommunity #warhammer30k #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725175165197290791",
-    "views": 325,
+    "views": 326,
     "reactions": 31
    }
   },
@@ -44,7 +44,7 @@
    "videos": 1,
    "attraction": 1.29,
    "trend": null,
-   "views": 519,
+   "views": 521,
    "reactions": 87,
    "week": 5,
    "usual": 4,
@@ -52,25 +52,25 @@
    "best": {
     "title": "Sanguinius vs Ka’Bandha REMATCH All credits to @abatilus #sanguinius #chaosdemon #horusheresy #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725067195897679143",
-    "views": 519,
+    "views": 521,
     "reactions": 87
    }
   },
   {
    "kind": "edit",
-   "videos": 16,
-   "attraction": 1.02,
-   "trend": "down",
+   "videos": 17,
+   "attraction": 1.17,
+   "trend": "same",
    "views": 281,
-   "reactions": 18,
-   "week": 5,
+   "reactions": 19,
+   "week": 6,
    "usual": 6,
    "ready": 9,
    "best": {
-    "title": "Warhammer Emperor’s Children edit but flippin evil edition All credits to @averageduckenjoyer #warhammer #warhammercommunity #astraquantinutum40k #wa…",
-    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722886862121094433",
-    "views": 632,
-    "reactions": 80
+    "title": "The Hateful Eighth All credits to @primarchs.on.top #wahammer40k #nightlords #warhammercommunity #astraquantinutum40k #warhammer40k",
+    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725484922051333409",
+    "views": 3519,
+    "reactions": 826
    }
   },
   {
@@ -136,9 +136,9 @@
    "d": "2027-01-01",
    "week": {
     "voice-over": 10,
-    "lore": 5,
+    "lore": 4,
     "animation": 5,
-    "edit": 5,
+    "edit": 6,
     "meme": 2,
     "other": 1
    }

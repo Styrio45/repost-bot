@@ -11379,6 +11379,29 @@
       "buffer": "6b360405066df54c82f0003a",
       "kind": "voice-over",
       "number": "7565582564385031190"
+    },
+    {
+      "key": "tiktok:7420215306095742213",
+      "url": "https://www.tiktok.com/@operatordraco/video/7420215306095742213",
+      "title": "You NEED to Choose The Salamanders in Warhammer 40K",
+      "uploader": "operatordraco",
+      "label": "aside",
+      "fit_score": null,
+      "hashes": [
+        "baaa29698e16a66b",
+        "9bd9f8a460a1e4d5",
+        "9ab029b997a7384b",
+        "eb5dd46906a105be",
+        "c3c760c7c73a3c1c"
+      ],
+      "posted_at": "2027-01-01T16:05:24+01:00",
+      "results": {
+        "tiktok": "7725855630069746977"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725855630069746977",
+      "buffer": "6b354d266fcef7f14c1c34d4",
+      "kind": "lore"
     }
   ],
   "rejected": {
@@ -11938,7 +11961,8 @@
     "2026-12-31T16:00:00+01:00",
     "2026-12-31T20:00:00+01:00",
     "2026-12-31T22:00:00+01:00",
-    "2027-01-01T13:00:00+01:00"
+    "2027-01-01T13:00:00+01:00",
+    "2027-01-01T16:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
