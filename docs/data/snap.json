@@ -5,38 +5,6 @@
    "linked": false,
    "items": [
     {
-     "id": "anime-quiz-0009",
-     "kind": "odd",
-     "title": "Trouve l'intrus",
-     "creator": "",
-     "caption": "Find the different one in 5 seconds 🔥 Send it to a friend with good eyes #anime #manga #animequiz #quiz #spotthedifference #otaku #animefan",
-     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0009.mp4",
-     "sha256": "93bea0a6dd73e02732f008df0faa283df17bb63fe812115345ecfa44a0f9866f",
-     "bytes": 12733307,
-     "duration": 27,
-     "made": "2026-12-27T18:54:09+00:00",
-     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0009.jpg",
-     "state": "hand",
-     "at": "2026-12-30T16:00:00+01:00",
-     "ts": 1798642800
-    },
-    {
-     "id": "anime-quiz-0010",
-     "kind": "count",
-     "title": "Combien en as-tu vu ?",
-     "creator": "",
-     "caption": "How many did you count? 🔥 Comment your score! #anime #manga #animequiz #quiz #braintest #animefan #trivia",
-     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0010.mp4",
-     "sha256": "755587c724ec77313433803d77b1334dcf18d20ab9ad404d7657b0936a9b3ca0",
-     "bytes": 12962413,
-     "duration": 33,
-     "made": "2026-12-28T10:21:58+00:00",
-     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0010.jpg",
-     "state": "hand",
-     "at": "2026-12-30T22:00:00+01:00",
-     "ts": 1798664400
-    },
-    {
      "id": "anime-quiz-0011",
      "kind": "cast",
      "title": "L'intrus",
@@ -147,6 +115,38 @@
      "state": "hand",
      "at": "2027-01-02T13:00:00+01:00",
      "ts": 1798891200
+    },
+    {
+     "id": "anime-quiz-0018",
+     "kind": "longer",
+     "title": "Quel anime a le plus d'épisodes ?",
+     "creator": "",
+     "caption": "Which anime has more episodes? 🔥 Comment your score! #anime #manga #animequiz #quiz #challenge #trivia #animetrivia",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0018.mp4",
+     "sha256": "b845f29150d433abd11cef821e21a9fd0f3b475c7dc332b134e9aa8c949a1967",
+     "bytes": 16728896,
+     "duration": 36,
+     "made": "2026-12-31T09:52:18+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0018.jpg",
+     "state": "hand",
+     "at": "2027-01-02T16:00:00+01:00",
+     "ts": 1798902000
+    },
+    {
+     "id": "anime-quiz-0019",
+     "kind": "power",
+     "title": "À qui est cette technique ?",
+     "creator": "",
+     "caption": "Whose technique is it? 🔥 No Google 👀 #anime #manga #animequiz #quiz #challenge #animefan #otaku",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0019.mp4",
+     "sha256": "a5f0f78038b50c2b897f121e6f6274c16f00226d54cb1d23f440f055de19cd74",
+     "bytes": 26784288,
+     "duration": 34,
+     "made": "2026-12-31T09:53:25+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0019.jpg",
+     "state": "hand",
+     "at": "2027-01-02T22:00:00+01:00",
+     "ts": 1798923600
     }
    ],
    "id": "anime",
@@ -239,38 +239,6 @@
    "name": "foot2rue2026",
    "linked": false,
    "items": [
-    {
-     "id": "foot-quiz-0009",
-     "kind": "count",
-     "title": "Combien en as-tu vu ?",
-     "creator": "",
-     "caption": "How many did you count? ⚽ Comment your score! #football #soccer #footballquiz #quiz #braintest #footballfans #footballtrivia",
-     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0009.mp4",
-     "sha256": "48e0e3e465bfd5e1c2ee0b400c02dd28e331b409833cb0450b063561840b1ce8",
-     "bytes": 9361691,
-     "duration": 33,
-     "made": "2026-12-27T18:56:48+00:00",
-     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0009.jpg",
-     "state": "hand",
-     "at": "2026-12-30T16:00:00+01:00",
-     "ts": 1798642800
-    },
-    {
-     "id": "foot-quiz-0010",
-     "kind": "gone",
-     "title": "Qui a disparu ?",
-     "creator": "",
-     "caption": "Look for 3 seconds: which one is gone? ⚽ Send it to a friend with good eyes #football #soccer #footballquiz #quiz #memorytest #trivia #footballfans",
-     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0010.mp4",
-     "sha256": "2d848c7a03d47681d43361c5e5ba925e8a68d815d93a22ced54fed4e84b5ca55",
-     "bytes": 15998746,
-     "duration": 36,
-     "made": "2026-12-28T10:22:54+00:00",
-     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0010.jpg",
-     "state": "hand",
-     "at": "2026-12-30T22:00:00+01:00",
-     "ts": 1798664400
-    },
     {
      "id": "foot-quiz-0011",
      "kind": "score",
@@ -382,6 +350,38 @@
      "state": "hand",
      "at": "2027-01-02T13:00:00+01:00",
      "ts": 1798891200
+    },
+    {
+     "id": "foot-quiz-0018",
+     "kind": "derby",
+     "title": "Les derbys",
+     "creator": "",
+     "caption": "Do you know the biggest derbies? ⚽ Send it to a friend who thinks they know everything #football #soccer #footballquiz #quiz #challenge #footballfans #trivia",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0018.mp4",
+     "sha256": "2aa902b4536dd0c83b1689227cbae45d5bb8d86d5c269708526ffe00ab0e1e96",
+     "bytes": 15814510,
+     "duration": 34,
+     "made": "2026-12-31T09:54:49+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0018.jpg",
+     "state": "hand",
+     "at": "2027-01-02T16:00:00+01:00",
+     "ts": 1798902000
+    },
+    {
+     "id": "foot-quiz-0019",
+     "kind": "caps",
+     "title": "Qui a joué le plus pour son pays ?",
+     "creator": "",
+     "caption": "Who played more for their country? ⚽ Comment your score! #football #soccer #footballquiz #quiz #challenge #ballknowledge #footballtrivia",
+     "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0019.mp4",
+     "sha256": "96aac7e2b40607100be675530cefc2b750a9b60b35a55190c0348eb87f418027",
+     "bytes": 19526951,
+     "duration": 36,
+     "made": "2026-12-31T09:56:12+00:00",
+     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0019.jpg",
+     "state": "hand",
+     "at": "2027-01-02T22:00:00+01:00",
+     "ts": 1798923600
     }
    ],
    "id": "foot",
@@ -478,6 +478,6 @@
   "given": true,
   "asked": true
  },
- "updated": "2027-01-01T13:38:32+00:00",
+ "updated": "2027-01-01T22:44:29+00:00",
  "client_id": "5af3ed85-92ed-42a7-af4a-d0d4b0d4679a"
 }
