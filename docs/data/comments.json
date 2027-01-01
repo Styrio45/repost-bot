@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-31T22:50:30+00:00",
- "total": 60,
- "week": 52,
+ "updated": "2027-01-01T01:57:53+00:00",
+ "total": 82,
+ "week": 64,
  "kinds": {
   "ask": 3,
   "maybe": 2,
-  "question": 2,
-  "nice": 7,
-  "other": 15,
-  "sticker": 31
+  "question": 3,
+  "nice": 9,
+  "other": 25,
+  "sticker": 40
  },
  "wishes": {},
  "videos": {
@@ -62,16 +62,17 @@
    "sticker": 2
   },
   "7725484922051333409": {
-   "nice": 6,
-   "sticker": 11,
-   "other": 3
+   "nice": 8,
+   "sticker": 19,
+   "other": 13,
+   "question": 1
   },
   "7725546368785272097": {
    "sticker": 1,
    "maybe": 1
   },
   "7725576640469765415": {
-   "sticker": 1
+   "sticker": 2
   }
  },
  "todo": [
