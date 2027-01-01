@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T20:11:13+00:00",
+ "updated": "2027-01-01T20:11:23+00:00",
  "slots": {
   "2026-12-29T13:00:00+01:00": {
    "state": "posted",
@@ -179,10 +179,10 @@
   },
   "2027-01-03T22:00:00+01:00": {
    "state": "pending",
-   "updated": "2026-12-31T07:23:33+00:00",
+   "updated": "2027-01-01T20:11:23+00:00",
    "title": "The Emperor protects… but apparently not from unimportant orders",
    "creator": "vostroyan_valour",
-   "detail": "prêt : partira tout seul"
+   "detail": "programmé : part tout seul"
   },
   "2027-01-04T13:00:00+01:00": {
    "state": "pending",
