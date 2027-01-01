@@ -1,7 +1,7 @@
 {
- "updated": "2027-01-01T13:07:34+00:00",
- "total": 105,
- "week": 87,
+ "updated": "2027-01-01T14:41:14+00:00",
+ "total": 106,
+ "week": 88,
  "kinds": {
   "ask": 3,
   "maybe": 2,
@@ -9,7 +9,7 @@
   "bad": 1,
   "nice": 14,
   "other": 30,
-  "sticker": 52
+  "sticker": 53
  },
  "wishes": {},
  "videos": {
@@ -64,7 +64,7 @@
   },
   "7725484922051333409": {
    "nice": 13,
-   "sticker": 31,
+   "sticker": 32,
    "other": 18,
    "question": 1,
    "bad": 1

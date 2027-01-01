@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T13:40:39+01:00",
+ "updated": "2027-01-01T15:43:54+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -69,8 +69,8 @@
   },
   {
    "at": "2027-01-04T20:00:00+01:00",
-   "title": "The Night Lords 💀🦇 Warhammer 40k \"My sons, the galaxy is burning",
-   "creator": "adwordx"
+   "title": "Why did the Emperor choose the Grey Knights over the Custodes?",
+   "creator": "fanaticalvarez"
   },
   {
    "at": "2027-01-04T22:00:00+01:00",
@@ -186,6 +186,11 @@
    "at": "2027-01-10T16:00:00+01:00",
    "title": "first captains",
    "creator": "primarchs.on.top"
+  },
+  {
+   "at": "2027-01-10T20:00:00+01:00",
+   "title": "Night Lords edit",
+   "creator": "doodxyy"
   },
   {
    "at": "2027-01-14T13:00:00+01:00",
@@ -441,15 +446,15 @@
   }
  ],
  "reserve": {
-  "ready": 181,
-  "later": 436,
+  "ready": 186,
+  "later": 428,
   "creators": 80
  },
  "aside": {
   "total": 226,
   "posted": 23,
-  "waiting": 24,
-  "left": 179,
+  "waiting": 26,
+  "left": 177,
   "held": 0,
   "apart": 234,
   "computer": 87,

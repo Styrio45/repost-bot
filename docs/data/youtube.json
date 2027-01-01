@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T13:07:34+00:00",
+ "updated": "2027-01-01T14:41:14+00:00",
  "release": 505074495,
  "ready": 0,
  "waiting": 0,
@@ -40,10 +40,10 @@
    "list": true
   },
   {
-   "id": "V5slncal0aY",
-   "title": "The Story of Warhammer 40k in less than 3 minutes",
-   "by": "GrimDark Sun",
-   "sec": 152,
+   "id": "MTF8B4Z0XNM",
+   "title": "EMPEROR of MANKIND explained in 60 SECONDS - Warhammer 40k Lore",
+   "by": "dingus40k",
+   "sec": 60,
    "kind": "lore",
    "list": false
   },
@@ -96,10 +96,10 @@
    "list": false
   },
   {
-   "id": "COgcKLx47xA",
-   "title": "TYRANIDS and the OCTARIUS WAR explained in 60 SECONDS - Warhammer 40k Lore",
-   "by": "dingus40k",
-   "sec": 59,
+   "id": "Y5FrhvWnuc0",
+   "title": "BLACK TEMPLAR   워해머Warhammer40K SODAZ Reupload 1080p",
+   "by": "ChaplinWrecker",
+   "sec": 164,
    "kind": "lore",
    "list": false
   },
@@ -144,10 +144,10 @@
    "list": false
   },
   {
-   "id": "kKMcxgwb0J8",
-   "title": "IGNIS - Slumbered Vengeance - #Shorts | Warhammer 40k Lore",
+   "id": "v23WN_Y_NVk",
+   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
    "by": "The Remembrancer",
-   "sec": 68,
+   "sec": 155,
    "kind": "lore",
    "list": false
   },
@@ -184,10 +184,10 @@
    "list": false
   },
   {
-   "id": "fRh2G_9ysrw",
-   "title": "MALUM CAEDO - Sternguard Crusader - #Shorts | Warhammer 40k Lore",
-   "by": "The Remembrancer",
-   "sec": 116,
+   "id": "9wQQ07VH-bU",
+   "title": "ADEPTUS MECHANICUS and the QUEST FOR KNOWLEDGE explained in 60s - Warhammer 40k Lore",
+   "by": "dingus40k",
+   "sec": 60,
    "kind": "lore",
    "list": false
   },
@@ -232,10 +232,10 @@
    "list": true
   },
   {
-   "id": "v23WN_Y_NVk",
-   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
+   "id": "snHj9bvedQk",
+   "title": "OLLANIUS 'OLLY' PIERS - Dauntless Mortal - #Shorts | Warhammer 40k Lore",
    "by": "The Remembrancer",
-   "sec": 155,
+   "sec": 172,
    "kind": "lore",
    "list": false
   },
@@ -280,10 +280,10 @@
    "list": true
   },
   {
-   "id": "9wQQ07VH-bU",
-   "title": "ADEPTUS MECHANICUS and the QUEST FOR KNOWLEDGE explained in 60s - Warhammer 40k Lore",
+   "id": "COgcKLx47xA",
+   "title": "TYRANIDS and the OCTARIUS WAR explained in 60 SECONDS - Warhammer 40k Lore",
    "by": "dingus40k",
-   "sec": 60,
+   "sec": 59,
    "kind": "lore",
    "list": false
   },
@@ -304,10 +304,10 @@
    "list": true
   },
   {
-   "id": "3VF2j5lOwOQ",
-   "title": "Talos Valcoran's Monologue Voiceover (from Aaron Dembski-Bowden's Night Lords Series)",
-   "by": "GantuVoices",
-   "sec": 116,
+   "id": "s2hrWDLxYKI",
+   "title": "EPIK VOICE ACTING: Compassionate Hearts | Speech of Sanguinius",
+   "by": "EPÏKUS",
+   "sec": 177,
    "kind": "voice-over",
    "list": false
   },
@@ -328,10 +328,10 @@
    "list": true
   },
   {
-   "id": "shI0Yca37j0",
-   "title": "EPIK VOICE ACTING: My Finest Warriors | Emperor of Mankind Speech",
-   "by": "EPÏKUS",
-   "sec": 88,
+   "id": "3VF2j5lOwOQ",
+   "title": "Talos Valcoran's Monologue Voiceover (from Aaron Dembski-Bowden's Night Lords Series)",
+   "by": "GantuVoices",
+   "sec": 116,
    "kind": "voice-over",
    "list": false
   }
