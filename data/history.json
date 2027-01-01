@@ -11402,6 +11402,29 @@
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725855630069746977",
       "buffer": "6b354d266fcef7f14c1c34d4",
       "kind": "lore"
+    },
+    {
+      "key": "tiktok:7607942012116978958",
+      "url": "https://www.tiktok.com/@femboy_licker/video/7607942012116978958",
+      "title": "Aeldari edit",
+      "uploader": "femboy_licker",
+      "label": "aside",
+      "fit_score": null,
+      "hashes": [
+        "d6e65ad98d006dd8",
+        "c0911fbb23737d18",
+        "c39d59be2449ae92",
+        "e5f812913b4a95e5",
+        "c4f27b9c28c871c7"
+      ],
+      "posted_at": "2027-01-01T20:04:55+01:00",
+      "results": {
+        "tiktok": "7725917698546257185"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725917698546257185",
+      "buffer": "6b3522110ddb17bb3eec82e2",
+      "kind": "edit"
     }
   ],
   "rejected": {
@@ -11962,7 +11985,8 @@
     "2026-12-31T20:00:00+01:00",
     "2026-12-31T22:00:00+01:00",
     "2027-01-01T13:00:00+01:00",
-    "2027-01-01T16:00:00+01:00"
+    "2027-01-01T16:00:00+01:00",
+    "2027-01-01T20:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {

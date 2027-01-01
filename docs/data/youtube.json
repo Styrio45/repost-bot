@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T15:57:40+00:00",
+ "updated": "2027-01-01T20:11:08+00:00",
  "release": 505074495,
  "ready": 0,
  "waiting": 0,
@@ -40,10 +40,10 @@
    "list": true
   },
   {
-   "id": "Y5FrhvWnuc0",
-   "title": "BLACK TEMPLAR   워해머Warhammer40K SODAZ Reupload 1080p",
-   "by": "ChaplinWrecker",
-   "sec": 164,
+   "id": "v23WN_Y_NVk",
+   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
+   "by": "The Remembrancer",
+   "sec": 155,
    "kind": "lore",
    "list": false
   },
@@ -64,20 +64,20 @@
    "list": true
   },
   {
-   "id": "j3Z2WcYzvRY",
-   "title": "THEY ARE MY SPACE MARINES! (Warhammer 40k Edit)",
-   "by": "Jäger",
-   "sec": 54,
-   "kind": "edit",
-   "list": true
-  },
-  {
    "id": "GGAZTnyr0aw",
    "title": "Khârn and Angron meet once more from \"Betrayer\" - A 40k Dramatic Reading",
    "by": "RufusJuice",
    "sec": 72,
    "kind": "voice-over",
    "list": false
+  },
+  {
+   "id": "j3Z2WcYzvRY",
+   "title": "THEY ARE MY SPACE MARINES! (Warhammer 40k Edit)",
+   "by": "Jäger",
+   "sec": 54,
+   "kind": "edit",
+   "list": true
   },
   {
    "id": "El9etWatke4",
@@ -88,19 +88,19 @@
    "list": true
   },
   {
-   "id": "fRh2G_9ysrw",
-   "title": "MALUM CAEDO - Sternguard Crusader - #Shorts | Warhammer 40k Lore",
-   "by": "The Remembrancer",
-   "sec": 116,
-   "kind": "lore",
-   "list": false
-  },
-  {
    "id": "b8HXiHvWiL0",
    "title": "Guilliman, Lorgar and Angron from \"Betrayer\" - A 40k Dramatic Reading",
    "by": "RufusJuice",
    "sec": 149,
    "kind": "voice-over",
+   "list": false
+  },
+  {
+   "id": "Y5FrhvWnuc0",
+   "title": "BLACK TEMPLAR   워해머Warhammer40K SODAZ Reupload 1080p",
+   "by": "ChaplinWrecker",
+   "sec": 164,
+   "kind": "lore",
    "list": false
   },
   {
@@ -144,20 +144,20 @@
    "list": false
   },
   {
+   "id": "kKMcxgwb0J8",
+   "title": "IGNIS - Slumbered Vengeance - #Shorts | Warhammer 40k Lore",
+   "by": "The Remembrancer",
+   "sec": 68,
+   "kind": "lore",
+   "list": false
+  },
+  {
    "id": "Fbp00G8pixY",
    "title": "CURSE! (Warhammer40K Edit)",
    "by": "Jäger",
    "sec": 87,
    "kind": "edit",
    "list": true
-  },
-  {
-   "id": "MTF8B4Z0XNM",
-   "title": "EMPEROR of MANKIND explained in 60 SECONDS - Warhammer 40k Lore",
-   "by": "dingus40k",
-   "sec": 60,
-   "kind": "lore",
-   "list": false
   },
   {
    "id": "DWjP3Kw5Zuc",
@@ -192,10 +192,10 @@
    "list": true
   },
   {
-   "id": "QW7ZiWQDqMA",
-   "title": "DRUKHARI / DARK ELDAR explained in 60 SECONDS - Warhammer 40k Lore",
-   "by": "dingus40k",
-   "sec": 59,
+   "id": "6HJdU9GkscM",
+   "title": "LORE - Warhammer 40k Lore in a Minute!",
+   "by": "RacsoDeadly",
+   "sec": 76,
    "kind": "lore",
    "list": false
   },
@@ -208,19 +208,19 @@
    "list": false
   },
   {
-   "id": "G6lfrEx2bw4",
-   "title": "Sanguinius vs Angron | Judas [AMV]",
-   "by": "Arg8sha",
-   "sec": 180,
-   "kind": "edit",
-   "list": true
-  },
-  {
    "id": "yrJ-XjvFaAU",
    "title": "Orks when fighting (Mr Incredible becoming canny)",
    "by": "Tonderai Nomad",
    "sec": 49,
    "kind": "meme",
+   "list": true
+  },
+  {
+   "id": "G6lfrEx2bw4",
+   "title": "Sanguinius vs Angron | Judas [AMV]",
+   "by": "Arg8sha",
+   "sec": 180,
+   "kind": "edit",
    "list": true
   },
   {
@@ -240,10 +240,10 @@
    "list": true
   },
   {
-   "id": "v23WN_Y_NVk",
-   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
-   "by": "The Remembrancer",
-   "sec": 155,
+   "id": "MTF8B4Z0XNM",
+   "title": "EMPEROR of MANKIND explained in 60 SECONDS - Warhammer 40k Lore",
+   "by": "dingus40k",
+   "sec": 60,
    "kind": "lore",
    "list": false
   },
@@ -280,18 +280,10 @@
    "list": true
   },
   {
-   "id": "ChEKLrBexy4",
-   "title": "Night Lord reflecting on his life in the 8th legion.",
-   "by": "A Night Lord",
-   "sec": 90,
-   "kind": "edit",
-   "list": true
-  },
-  {
-   "id": "6HJdU9GkscM",
-   "title": "LORE - Warhammer 40k Lore in a Minute!",
-   "by": "RacsoDeadly",
-   "sec": 76,
+   "id": "fRh2G_9ysrw",
+   "title": "MALUM CAEDO - Sternguard Crusader - #Shorts | Warhammer 40k Lore",
+   "by": "The Remembrancer",
+   "sec": 116,
    "kind": "lore",
    "list": false
   },
@@ -304,6 +296,14 @@
    "list": false
   },
   {
+   "id": "ChEKLrBexy4",
+   "title": "Night Lord reflecting on his life in the 8th legion.",
+   "by": "A Night Lord",
+   "sec": 90,
+   "kind": "edit",
+   "list": true
+  },
+  {
    "id": "s2hrWDLxYKI",
    "title": "EPIK VOICE ACTING: Compassionate Hearts | Speech of Sanguinius",
    "by": "EPÏKUS",
@@ -312,19 +312,19 @@
    "list": false
   },
   {
-   "id": "ttzg0-4IR44",
-   "title": "Cadian 8th Speech Before Battle",
-   "by": "Locken",
-   "sec": 69,
-   "kind": "edit",
-   "list": true
-  },
-  {
    "id": "HrTWHvyCqqk",
    "title": "Warhammer 40k Battles be like",
    "by": "MasterofRoflness",
    "sec": 206,
    "kind": "meme",
+   "list": true
+  },
+  {
+   "id": "ttzg0-4IR44",
+   "title": "Cadian 8th Speech Before Battle",
+   "by": "Locken",
+   "sec": 69,
+   "kind": "edit",
    "list": true
   },
   {
