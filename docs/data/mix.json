@@ -1,59 +1,59 @@
 {
- "updated": "2027-01-01T03:45:15+00:00",
+ "updated": "2027-01-01T12:40:33+00:00",
  "days": 42,
  "posts": 28,
- "videos": 33,
+ "videos": 34,
  "aside": 234,
  "kinds": [
   {
    "kind": "voice-over",
-   "videos": 4,
-   "attraction": 1.44,
+   "videos": 5,
+   "attraction": 1.25,
    "trend": null,
-   "views": 762,
-   "reactions": 58,
-   "week": 11,
+   "views": 275,
+   "reactions": 10,
+   "week": 10,
    "usual": 9,
-   "ready": 17,
+   "ready": 16,
    "best": {
     "title": "Guilliman and The Cawl Inferior talk gods from \"Dark Imperium : Godblight\" All credits to @rufusjuice #robouteguilliman #ultramarines #cawl #astraqua…",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725113767473728807",
-    "views": 1571,
-    "reactions": 185
+    "views": 1594,
+    "reactions": 188
    }
   },
   {
    "kind": "lore",
    "videos": 4,
-   "attraction": 0.85,
+   "attraction": 0.86,
    "trend": null,
    "views": 274,
    "reactions": 13,
-   "week": 4,
+   "week": 5,
    "usual": 6,
    "ready": 5,
    "best": {
     "title": "False Gods | Origins of Evil All credits to @imm0rtalistenebris #warhammer #warhammercommunity #warhammer30k #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725175165197290791",
-    "views": 316,
+    "views": 323,
     "reactions": 31
    }
   },
   {
    "kind": "animation",
    "videos": 1,
-   "attraction": 1.3,
+   "attraction": 1.29,
    "trend": null,
-   "views": 507,
-   "reactions": 86,
+   "views": 517,
+   "reactions": 87,
    "week": 5,
    "usual": 4,
    "ready": 7,
    "best": {
     "title": "Sanguinius vs Ka’Bandha REMATCH All credits to @abatilus #sanguinius #chaosdemon #horusheresy #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725067195897679143",
-    "views": 507,
-    "reactions": 86
+    "views": 517,
+    "reactions": 87
    }
   },
   {
@@ -61,7 +61,7 @@
    "videos": 16,
    "attraction": 1.02,
    "trend": "down",
-   "views": 280,
+   "views": 281,
    "reactions": 18,
    "week": 5,
    "usual": 6,
@@ -69,7 +69,7 @@
    "best": {
     "title": "Warhammer Emperor’s Children edit but flippin evil edition All credits to @averageduckenjoyer #warhammer #warhammercommunity #astraquantinutum40k #wa…",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722886862121094433",
-    "views": 626,
+    "views": 630,
     "reactions": 80
    }
   },
@@ -106,8 +106,8 @@
    "kind": "dub",
    "videos": 5,
    "attraction": 0.83,
-   "trend": null,
-   "views": 45,
+   "trend": "down",
+   "views": 46,
    "reactions": 7,
    "week": 0,
    "usual": 0,
@@ -116,7 +116,7 @@
     "title": "I own a Laslock for home defense All credits to @dogehammerfortykay #dogehammer #dogehammerfortykay #dogehammer40k #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7723211460846931233",
     "views": 16400,
-    "reactions": 2830
+    "reactions": 2833
    }
   }
  ],
@@ -135,8 +135,8 @@
   {
    "d": "2027-01-01",
    "week": {
-    "voice-over": 11,
-    "lore": 4,
+    "voice-over": 10,
+    "lore": 5,
     "animation": 5,
     "edit": 5,
     "meme": 2,

@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T03:45:15+00:00",
+ "updated": "2027-01-01T12:40:33+00:00",
  "release": 505074495,
  "ready": 0,
  "waiting": 0,
@@ -56,20 +56,20 @@
    "list": false
   },
   {
-   "id": "GGAZTnyr0aw",
-   "title": "Khârn and Angron meet once more from \"Betrayer\" - A 40k Dramatic Reading",
-   "by": "RufusJuice",
-   "sec": 72,
-   "kind": "voice-over",
-   "list": false
-  },
-  {
    "id": "wIqghOI8Yj0",
    "title": "When Tau realize Imperator Class Titan isn't a propaganda (40k meme)",
    "by": "Powfe",
    "sec": 18,
    "kind": "meme",
    "list": true
+  },
+  {
+   "id": "GGAZTnyr0aw",
+   "title": "Khârn and Angron meet once more from \"Betrayer\" - A 40k Dramatic Reading",
+   "by": "RufusJuice",
+   "sec": 72,
+   "kind": "voice-over",
+   "list": false
   },
   {
    "id": "j3Z2WcYzvRY",
@@ -80,20 +80,20 @@
    "list": true
   },
   {
-   "id": "b8HXiHvWiL0",
-   "title": "Guilliman, Lorgar and Angron from \"Betrayer\" - A 40k Dramatic Reading",
-   "by": "RufusJuice",
-   "sec": 149,
-   "kind": "voice-over",
-   "list": false
-  },
-  {
    "id": "El9etWatke4",
    "title": "Tech-priest sales pitch | Space Marine II animation",
    "by": "Spud",
    "sec": 43,
    "kind": "animation",
    "list": true
+  },
+  {
+   "id": "b8HXiHvWiL0",
+   "title": "Guilliman, Lorgar and Angron from \"Betrayer\" - A 40k Dramatic Reading",
+   "by": "RufusJuice",
+   "sec": 149,
+   "kind": "voice-over",
+   "list": false
   },
   {
    "id": "COgcKLx47xA",
@@ -120,14 +120,6 @@
    "list": true
   },
   {
-   "id": "pAeElkkpsTU",
-   "title": "Guilliman's Message to Sanguinius from \"Echoes of Eternity\" - A 40k Dramatic Reading",
-   "by": "RufusJuice",
-   "sec": 62,
-   "kind": "voice-over",
-   "list": false
-  },
-  {
    "id": "shTQ77fmDQM",
    "title": "WARHAMMER 40K Astra Militarum vs Ork Army Battle Scene Cinematic 4K",
    "by": "AFGuidesHD",
@@ -144,10 +136,10 @@
    "list": true
   },
   {
-   "id": "DWjP3Kw5Zuc",
-   "title": "Talos Valcoran Speech - Night Lords | Warhammer 40K",
-   "by": "Chris Glass",
-   "sec": 129,
+   "id": "pAeElkkpsTU",
+   "title": "Guilliman's Message to Sanguinius from \"Echoes of Eternity\" - A 40k Dramatic Reading",
+   "by": "RufusJuice",
+   "sec": 62,
    "kind": "voice-over",
    "list": false
   },
@@ -160,11 +152,27 @@
    "list": false
   },
   {
+   "id": "DWjP3Kw5Zuc",
+   "title": "Talos Valcoran Speech - Night Lords | Warhammer 40K",
+   "by": "Chris Glass",
+   "sec": 129,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
    "id": "Fbp00G8pixY",
    "title": "CURSE! (Warhammer40K Edit)",
    "by": "Jäger",
    "sec": 87,
    "kind": "edit",
+   "list": true
+  },
+  {
+   "id": "qhpwENnbFvc",
+   "title": "Creed's Last Stand - A Warhammer 40k Imperial Guard Animation",
+   "by": "DukeNuked",
+   "sec": 17,
+   "kind": "animation",
    "list": true
   },
   {
@@ -176,35 +184,11 @@
    "list": false
   },
   {
-   "id": "wCxc3J8T_3Y",
-   "title": "Konrad Curze confronts Sanguinius on Ultramar - Powerful Voice Acting",
-   "by": "The Voice of 40k",
-   "sec": 189,
-   "kind": "voice-over",
-   "list": false
-  },
-  {
-   "id": "qhpwENnbFvc",
-   "title": "Creed's Last Stand - A Warhammer 40k Imperial Guard Animation",
-   "by": "DukeNuked",
-   "sec": 17,
-   "kind": "animation",
-   "list": true
-  },
-  {
    "id": "fRh2G_9ysrw",
    "title": "MALUM CAEDO - Sternguard Crusader - #Shorts | Warhammer 40k Lore",
    "by": "The Remembrancer",
    "sec": 116,
    "kind": "lore",
-   "list": false
-  },
-  {
-   "id": "LcpFigq4hwE",
-   "title": "KONRAD CURZE speaks with THE EMPEROR | Warhammer 40k Voice Acting",
-   "by": "Alpharegon",
-   "sec": 163,
-   "kind": "voice-over",
    "list": false
   },
   {
@@ -216,6 +200,14 @@
    "list": true
   },
   {
+   "id": "wCxc3J8T_3Y",
+   "title": "Konrad Curze confronts Sanguinius on Ultramar - Powerful Voice Acting",
+   "by": "The Voice of 40k",
+   "sec": 189,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
    "id": "yrJ-XjvFaAU",
    "title": "Orks when fighting (Mr Incredible becoming canny)",
    "by": "Tonderai Nomad",
@@ -224,10 +216,10 @@
    "list": true
   },
   {
-   "id": "HUDQKYNaIr8",
-   "title": "EPIK VOICE ACTING: Keeping People Safe | LION EL'JOHNSON",
-   "by": "EPÏKUS",
-   "sec": 121,
+   "id": "LcpFigq4hwE",
+   "title": "KONRAD CURZE speaks with THE EMPEROR | Warhammer 40k Voice Acting",
+   "by": "Alpharegon",
+   "sec": 163,
    "kind": "voice-over",
    "list": false
   },
@@ -238,14 +230,6 @@
    "sec": 81,
    "kind": "animation",
    "list": true
-  },
-  {
-   "id": "t9nsCopHazU",
-   "title": "KHARN THE BETRAYER fights EREBUS | Warhammer 40k Voice Acting",
-   "by": "Alpharegon",
-   "sec": 131,
-   "kind": "voice-over",
-   "list": false
   },
   {
    "id": "v23WN_Y_NVk",
@@ -264,26 +248,18 @@
    "list": true
   },
   {
-   "id": "mNGv-_2N8Gg",
-   "title": "ORK DIPLOMAT give the IMPERIUM an Ultimatum | Warhammer 40k Voice Acting",
-   "by": "Alpharegon",
-   "sec": 116,
+   "id": "HUDQKYNaIr8",
+   "title": "EPIK VOICE ACTING: Keeping People Safe | LION EL'JOHNSON",
+   "by": "EPÏKUS",
+   "sec": 121,
    "kind": "voice-over",
    "list": false
   },
   {
-   "id": "nYJmQ29-2-Y",
-   "title": "The Last Krieger (Warhammer 40K Animation)",
-   "by": "Ghost of Youtube",
-   "sec": 88,
-   "kind": "animation",
-   "list": true
-  },
-  {
-   "id": "3VF2j5lOwOQ",
-   "title": "Talos Valcoran's Monologue Voiceover (from Aaron Dembski-Bowden's Night Lords Series)",
-   "by": "GantuVoices",
-   "sec": 116,
+   "id": "t9nsCopHazU",
+   "title": "KHARN THE BETRAYER fights EREBUS | Warhammer 40k Voice Acting",
+   "by": "Alpharegon",
+   "sec": 131,
    "kind": "voice-over",
    "list": false
   },
@@ -296,6 +272,14 @@
    "list": true
   },
   {
+   "id": "nYJmQ29-2-Y",
+   "title": "The Last Krieger (Warhammer 40K Animation)",
+   "by": "Ghost of Youtube",
+   "sec": 88,
+   "kind": "animation",
+   "list": true
+  },
+  {
    "id": "9wQQ07VH-bU",
    "title": "ADEPTUS MECHANICUS and the QUEST FOR KNOWLEDGE explained in 60s - Warhammer 40k Lore",
    "by": "dingus40k",
@@ -304,10 +288,10 @@
    "list": false
   },
   {
-   "id": "shI0Yca37j0",
-   "title": "EPIK VOICE ACTING: My Finest Warriors | Emperor of Mankind Speech",
-   "by": "EPÏKUS",
-   "sec": 88,
+   "id": "mNGv-_2N8Gg",
+   "title": "ORK DIPLOMAT give the IMPERIUM an Ultimatum | Warhammer 40k Voice Acting",
+   "by": "Alpharegon",
+   "sec": 116,
    "kind": "voice-over",
    "list": false
   },
@@ -320,10 +304,10 @@
    "list": true
   },
   {
-   "id": "m6cTiFpPN_s",
-   "title": "The Lion & The Night Lord - Fanmade Voiceover (from Savage Weapons by Aaron Dembski-Bowden)",
+   "id": "3VF2j5lOwOQ",
+   "title": "Talos Valcoran's Monologue Voiceover (from Aaron Dembski-Bowden's Night Lords Series)",
    "by": "GantuVoices",
-   "sec": 86,
+   "sec": 116,
    "kind": "voice-over",
    "list": false
   },
@@ -334,6 +318,22 @@
    "sec": 90,
    "kind": "edit",
    "list": true
+  },
+  {
+   "id": "aeNvLRrQnaQ",
+   "title": "Terminus Decree In Practice | Warhammer 40000 animation",
+   "by": "TheDiamondMan3",
+   "sec": 35,
+   "kind": "animation",
+   "list": true
+  },
+  {
+   "id": "shI0Yca37j0",
+   "title": "EPIK VOICE ACTING: My Finest Warriors | Emperor of Mankind Speech",
+   "by": "EPÏKUS",
+   "sec": 88,
+   "kind": "voice-over",
+   "list": false
   }
  ]
 }

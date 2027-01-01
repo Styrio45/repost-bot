@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T22:31:37+01:00",
+ "updated": "2027-01-01T13:40:39+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -12,46 +12,13 @@
   "start": "2026-12-22",
   "days": 190,
   "per_day": 4,
-  "done": 35,
+  "done": 36,
   "before": {
    "until": "2026-12-27",
    "per_day": 3
   }
  },
  "items": [
-  {
-   "id": "t7687202700475305234",
-   "at": "2026-12-30T13:00:00+01:00",
-   "ts": 1798632000,
-   "state": "published",
-   "title": "Sanguinius vs Ka’Bandha REMATCH",
-   "creator": "abatilus",
-   "caption": "Sanguinius vs Ka’Bandha REMATCH\nAll credits to @abatilus\n#sanguinius #chaosdemon #horusheresy #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7687202700475305234.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7687202700475305234.jpg",
-   "bytes": 12174057,
-   "sha256": "b2d2e1f60e0ddfce1e1246517cde00e43da04e084a795c10b5ab053a29bd7d4f",
-   "duration": 25.8,
-   "source": "https://www.tiktok.com/@abatilus/video/7687202700475305234",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725067195897679143",
-   "published_at": "2026-12-30T13:05:48+01:00",
-   "key": "tiktok:7687202700475305234",
-   "tags": "Sanguinius vs Ka’Bandha REMATCH #warhammer40k #sanguinius #chaosdemon #horusheresy #bloodangels ",
-   "hashes": [
-    "9b96a4c99b625666",
-    "9b8da647ea624a59",
-    "eca8c318acec2fc5",
-    "ecede10ab8e43487",
-    "eceda338b0e4a8b2"
-   ],
-   "label": "warhammer",
-   "fit_score": 100,
-   "added": "2026-12-23T15:03:53+00:00",
-   "auto": true,
-   "buffer": "6b3167ac65381f754b5604f2",
-   "channel": "6b2a8f2301be4a856cb2a7e7",
-   "kind": "animation"
-  },
   {
    "id": "t7404117339110640928",
    "at": "2026-12-30T16:00:00+01:00",
@@ -281,6 +248,43 @@
    "added": "2026-12-30T18:22:18+00:00",
    "auto": true,
    "buffer": "6b354d21efeef029ca31a930",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7596739933792931094",
+   "at": "2027-01-01T13:00:00+01:00",
+   "ts": 1798804800,
+   "state": "published",
+   "title": "Fulgrim and Konrad Curze discuss each of their own methods with each other!",
+   "creator": "voicesof40k",
+   "caption": "Fulgrim and Konrad Curze discuss each of their own methods with each other!\nAll credits to @voicesof40k\n#fulgrim #konradcurze #warhammer40klore #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7596739933792931094.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7596739933792931094.jpg",
+   "bytes": 23529858,
+   "sha256": "d94696f27e596457997ac7e769e2a639947f9e970259d0f0590328d5b9c2678a",
+   "duration": 135.8,
+   "source": "https://www.tiktok.com/@voicesof40k/video/7596739933792931094",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725808751726333217",
+   "published_at": "2027-01-01T13:03:35+01:00",
+   "key": "tiktok:7596739933792931094",
+   "tags": "Fulgrim and Konrad Curze discuss each of their own methods with each other!  A battle of words between Fear and Love... Credit to @Seth caz for the work used in this video! #fulgrim #konradcurze #warh",
+   "names": [
+    "Seth"
+   ],
+   "hashes": [
+    "c9c71e2e70383679",
+    "c9c1836558e471df",
+    "c3523c7f8dd188c6",
+    "836b3470972bd33c",
+    "834b3c6c954bc72e"
+   ],
+   "kind": "voice-over",
+   "label": "warhammer",
+   "fit_score": 100,
+   "number": "7565582564385031190",
+   "added": "2026-12-31T07:22:23+00:00",
+   "auto": true,
+   "buffer": "6b360405066df54c82f0003a",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
@@ -1285,43 +1289,6 @@
   }
  ],
  "auto": [
-  {
-   "id": "t7596739933792931094",
-   "at": "2027-01-01T13:00:00+01:00",
-   "ts": 1798804800,
-   "state": "ready",
-   "title": "Fulgrim and Konrad Curze discuss each of their own methods with each other!",
-   "creator": "voicesof40k",
-   "caption": "Fulgrim and Konrad Curze discuss each of their own methods with each other!\nAll credits to @voicesof40k\n#fulgrim #konradcurze #warhammer40klore #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7596739933792931094.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7596739933792931094.jpg",
-   "bytes": 23529858,
-   "sha256": "d94696f27e596457997ac7e769e2a639947f9e970259d0f0590328d5b9c2678a",
-   "duration": 135.8,
-   "source": "https://www.tiktok.com/@voicesof40k/video/7596739933792931094",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7596739933792931094",
-   "tags": "Fulgrim and Konrad Curze discuss each of their own methods with each other!  A battle of words between Fear and Love... Credit to @Seth caz for the work used in this video! #fulgrim #konradcurze #warh",
-   "names": [
-    "Seth"
-   ],
-   "hashes": [
-    "c9c71e2e70383679",
-    "c9c1836558e471df",
-    "c3523c7f8dd188c6",
-    "836b3470972bd33c",
-    "834b3c6c954bc72e"
-   ],
-   "kind": "voice-over",
-   "label": "warhammer",
-   "fit_score": 100,
-   "number": "7565582564385031190",
-   "added": "2026-12-31T07:22:23+00:00",
-   "auto": true,
-   "buffer": "6b360405066df54c82f0003a",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7420215306095742213",
    "at": "2027-01-01T16:00:00+01:00",

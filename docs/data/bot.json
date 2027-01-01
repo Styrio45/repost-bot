@@ -1,12 +1,7 @@
 {
- "updated": "2026-12-31T22:31:42+01:00",
+ "updated": "2027-01-01T13:40:39+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2027-01-01T13:00:00+01:00",
-   "title": "Fulgrim and Konrad Curze discuss each of their own methods with each other!",
-   "creator": "voicesof40k"
-  },
   {
    "at": "2027-01-01T16:00:00+01:00",
    "title": "You NEED to Choose The Salamanders in Warhammer 40K",
@@ -205,6 +200,14 @@
  ],
  "recent": [
   {
+   "at": "2027-01-01T13:03:35+01:00",
+   "title": "Fulgrim and Konrad Curze discuss each of their own methods with each other!",
+   "creator": "voicesof40k",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725808751726333217",
+   "error": null
+  },
+  {
    "at": "2026-12-31T22:02:49+01:00",
    "title": "Amazon Warhammer updates! Mike Flanagan’s “Unexpected on-ramp”?",
    "creator": "hoodguard",
@@ -265,7 +268,7 @@
    "title": "Sanguinius vs Ka’Bandha REMATCH",
    "creator": "abatilus",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725067195897679143",
+   "link": null,
    "error": null
   },
   {
@@ -435,14 +438,6 @@
    "state": "published",
    "link": null,
    "error": null
-  },
-  {
-   "at": "2026-12-23T22:02:41+01:00",
-   "title": "I need a hero 🗣🔥",
-   "creator": "doodxyy",
-   "state": "published",
-   "link": null,
-   "error": null
   }
  ],
  "reserve": {
@@ -467,7 +462,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 35,
+  "posted_30d": 36,
   "failed_30d": 0
  }
 }

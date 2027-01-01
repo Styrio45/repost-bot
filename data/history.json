@@ -11355,6 +11355,30 @@
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725576640469765415",
       "buffer": "6b354d21efeef029ca31a930",
       "kind": "other"
+    },
+    {
+      "key": "tiktok:7596739933792931094",
+      "url": "https://www.tiktok.com/@voicesof40k/video/7596739933792931094",
+      "title": "Fulgrim and Konrad Curze discuss each of their own methods with each other!",
+      "uploader": "voicesof40k",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "c9c71e2e70383679",
+        "c9c1836558e471df",
+        "c3523c7f8dd188c6",
+        "836b3470972bd33c",
+        "834b3c6c954bc72e"
+      ],
+      "posted_at": "2027-01-01T13:03:35+01:00",
+      "results": {
+        "tiktok": "7725808751726333217"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725808751726333217",
+      "buffer": "6b360405066df54c82f0003a",
+      "kind": "voice-over",
+      "number": "7565582564385031190"
     }
   ],
   "rejected": {
@@ -11913,7 +11937,8 @@
     "2026-12-31T13:00:00+01:00",
     "2026-12-31T16:00:00+01:00",
     "2026-12-31T20:00:00+01:00",
-    "2026-12-31T22:00:00+01:00"
+    "2026-12-31T22:00:00+01:00",
+    "2027-01-01T13:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
