@@ -1,12 +1,7 @@
 {
- "updated": "2027-01-01T21:12:34+01:00",
+ "updated": "2027-01-01T22:47:46+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2027-01-01T22:00:00+01:00",
-   "title": "I AM THE 4TH LEGION",
-   "creator": "warriortier"
-  },
   {
    "at": "2027-01-02T13:00:00+01:00",
    "title": "Tyranids edit",
@@ -193,6 +188,11 @@
    "creator": "lordbepismaximus"
   },
   {
+   "at": "2027-01-11T16:00:00+01:00",
+   "title": "Dante has a vision of Sanguinius from \"The Devastation of Baal\"",
+   "creator": "rufusjuice"
+  },
+  {
    "at": "2027-01-14T13:00:00+01:00",
    "title": "The Avenging Son",
    "creator": "femboy_licker"
@@ -204,6 +204,14 @@
   }
  ],
  "recent": [
+  {
+   "at": "2027-01-01T22:03:11+01:00",
+   "title": "I AM THE 4TH LEGION",
+   "creator": "warriortier",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725947871727504679",
+   "error": null
+  },
   {
    "at": "2027-01-01T20:04:55+01:00",
    "title": "Aeldari edit",
@@ -265,7 +273,7 @@
    "title": "The World Eaters, gladiators and berserkers",
    "creator": "kharn.13.7",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725205876646186273",
+   "link": null,
    "error": null
   },
   {
@@ -435,19 +443,11 @@
    "state": "published",
    "link": null,
    "error": null
-  },
-  {
-   "at": "2026-12-24T22:03:13+01:00",
-   "title": "Blood angels namemog",
-   "creator": "gleephammer",
-   "state": "published",
-   "link": null,
-   "error": null
   }
  ],
  "reserve": {
-  "ready": 198,
-  "later": 418,
+  "ready": 190,
+  "later": 425,
   "creators": 80
  },
  "aside": {
@@ -467,7 +467,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 38,
+  "posted_30d": 39,
   "failed_30d": 0
  }
 }

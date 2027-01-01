@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T20:59:39+00:00",
+ "updated": "2027-01-01T21:45:46+00:00",
  "release": 505074495,
  "ready": 0,
  "waiting": 0,
@@ -40,10 +40,10 @@
    "list": true
   },
   {
-   "id": "v23WN_Y_NVk",
-   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
-   "by": "The Remembrancer",
-   "sec": 155,
+   "id": "Y5FrhvWnuc0",
+   "title": "BLACK TEMPLAR   워해머Warhammer40K SODAZ Reupload 1080p",
+   "by": "ChaplinWrecker",
+   "sec": 164,
    "kind": "lore",
    "list": false
   },
@@ -88,19 +88,19 @@
    "list": true
   },
   {
+   "id": "v23WN_Y_NVk",
+   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
+   "by": "The Remembrancer",
+   "sec": 155,
+   "kind": "lore",
+   "list": false
+  },
+  {
    "id": "b8HXiHvWiL0",
    "title": "Guilliman, Lorgar and Angron from \"Betrayer\" - A 40k Dramatic Reading",
    "by": "RufusJuice",
    "sec": 149,
    "kind": "voice-over",
-   "list": false
-  },
-  {
-   "id": "Y5FrhvWnuc0",
-   "title": "BLACK TEMPLAR   워해머Warhammer40K SODAZ Reupload 1080p",
-   "by": "ChaplinWrecker",
-   "sec": 164,
-   "kind": "lore",
    "list": false
   },
   {
@@ -144,10 +144,10 @@
    "list": false
   },
   {
-   "id": "kKMcxgwb0J8",
-   "title": "IGNIS - Slumbered Vengeance - #Shorts | Warhammer 40k Lore",
-   "by": "The Remembrancer",
-   "sec": 68,
+   "id": "9wQQ07VH-bU",
+   "title": "ADEPTUS MECHANICUS and the QUEST FOR KNOWLEDGE explained in 60s - Warhammer 40k Lore",
+   "by": "dingus40k",
+   "sec": 60,
    "kind": "lore",
    "list": false
   },
@@ -192,10 +192,10 @@
    "list": true
   },
   {
-   "id": "6HJdU9GkscM",
-   "title": "LORE - Warhammer 40k Lore in a Minute!",
-   "by": "RacsoDeadly",
-   "sec": 76,
+   "id": "c-IHnH2hPds",
+   "title": "FEL ZHAROST - Loyalist Night Lord - #Shorts | Warhammer 40k Lore",
+   "by": "The Remembrancer",
+   "sec": 152,
    "kind": "lore",
    "list": false
   },
@@ -280,10 +280,10 @@
    "list": true
   },
   {
-   "id": "fRh2G_9ysrw",
-   "title": "MALUM CAEDO - Sternguard Crusader - #Shorts | Warhammer 40k Lore",
+   "id": "kKMcxgwb0J8",
+   "title": "IGNIS - Slumbered Vengeance - #Shorts | Warhammer 40k Lore",
    "by": "The Remembrancer",
-   "sec": 116,
+   "sec": 68,
    "kind": "lore",
    "list": false
   },
@@ -320,19 +320,19 @@
    "list": true
   },
   {
-   "id": "ttzg0-4IR44",
-   "title": "Cadian 8th Speech Before Battle",
-   "by": "Locken",
-   "sec": 69,
-   "kind": "edit",
-   "list": true
-  },
-  {
    "id": "aeNvLRrQnaQ",
    "title": "Terminus Decree In Practice | Warhammer 40000 animation",
    "by": "TheDiamondMan3",
    "sec": 35,
    "kind": "animation",
+   "list": true
+  },
+  {
+   "id": "ttzg0-4IR44",
+   "title": "Cadian 8th Speech Before Battle",
+   "by": "Locken",
+   "sec": 69,
+   "kind": "edit",
    "list": true
   }
  ]

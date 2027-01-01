@@ -1,33 +1,33 @@
 {
- "updated": "2027-01-01T20:59:39+00:00",
+ "updated": "2027-01-01T21:45:46+00:00",
  "days": 42,
  "posts": 28,
- "videos": 36,
+ "videos": 37,
  "aside": 234,
  "kinds": [
   {
    "kind": "voice-over",
    "videos": 6,
-   "attraction": 1.26,
+   "attraction": 1.23,
    "trend": null,
-   "views": 272,
-   "reactions": 20,
+   "views": 274,
+   "reactions": 21,
    "week": 10,
    "usual": 9,
    "ready": 15,
    "best": {
     "title": "Guilliman and The Cawl Inferior talk gods from \"Dark Imperium : Godblight\" All credits to @rufusjuice #robouteguilliman #ultramarines #cawl #astraqua…",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725113767473728807",
-    "views": 1616,
+    "views": 1617,
     "reactions": 188
    }
   },
   {
    "kind": "lore",
    "videos": 4,
-   "attraction": 0.84,
+   "attraction": 0.83,
    "trend": null,
-   "views": 274,
+   "views": 276,
    "reactions": 13,
    "week": 4,
    "usual": 6,
@@ -35,16 +35,16 @@
    "best": {
     "title": "False Gods | Origins of Evil All credits to @imm0rtalistenebris #warhammer #warhammercommunity #warhammer30k #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725175165197290791",
-    "views": 330,
+    "views": 332,
     "reactions": 31
    }
   },
   {
    "kind": "animation",
    "videos": 1,
-   "attraction": 1.28,
+   "attraction": 1.26,
    "trend": null,
-   "views": 533,
+   "views": 534,
    "reactions": 89,
    "week": 5,
    "usual": 4,
@@ -52,16 +52,16 @@
    "best": {
     "title": "Sanguinius vs Ka’Bandha REMATCH All credits to @abatilus #sanguinius #chaosdemon #horusheresy #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725067195897679143",
-    "views": 533,
+    "views": 534,
     "reactions": 89
    }
   },
   {
    "kind": "edit",
    "videos": 17,
-   "attraction": 1.14,
+   "attraction": 1.1,
    "trend": "same",
-   "views": 283,
+   "views": 284,
    "reactions": 19,
    "week": 6,
    "usual": 6,
@@ -69,14 +69,14 @@
    "best": {
     "title": "The Hateful Eighth All credits to @primarchs.on.top #wahammer40k #nightlords #warhammercommunity #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725484922051333409",
-    "views": 3826,
-    "reactions": 895
+    "views": 3852,
+    "reactions": 903
    }
   },
   {
    "kind": "meme",
    "videos": 3,
-   "attraction": 0.96,
+   "attraction": 0.95,
    "trend": null,
    "views": 197,
    "reactions": 4,
@@ -92,22 +92,27 @@
   },
   {
    "kind": "other",
-   "videos": 0,
-   "attraction": 1.0,
+   "videos": 1,
+   "attraction": 1.06,
    "trend": null,
-   "views": null,
-   "reactions": null,
+   "views": 275,
+   "reactions": 28,
    "week": 1,
    "usual": 1,
    "ready": 1,
-   "best": null
+   "best": {
+    "title": "Amazon Warhammer updates! Mike Flanagan’s “Unexpected on-ramp”? All credits to @hoodguard #warhammer #news #hoodguard #astraquantinutum40k #warhammer…",
+    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725576640469765415",
+    "views": 275,
+    "reactions": 28
+   }
   },
   {
    "kind": "dub",
    "videos": 5,
-   "attraction": 0.82,
+   "attraction": 0.81,
    "trend": "down",
-   "views": 46,
+   "views": 47,
    "reactions": 7,
    "week": 0,
    "usual": 0,

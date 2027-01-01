@@ -11425,6 +11425,30 @@
       "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725917698546257185",
       "buffer": "6b3522110ddb17bb3eec82e2",
       "kind": "edit"
+    },
+    {
+      "key": "tiktok:7246856471370059050",
+      "url": "https://www.tiktok.com/@warriortier/video/7246856471370059050",
+      "title": "I AM THE 4TH LEGION",
+      "uploader": "warriortier",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "f729d3e747580306",
+        "ccc3fc30330e333d",
+        "e3bc911cc8ec652d",
+        "cd302d69d3d73443",
+        "99db5386a66e4899"
+      ],
+      "posted_at": "2027-01-01T22:03:11+01:00",
+      "results": {
+        "tiktok": "7725947871727504679"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725947871727504679",
+      "buffer": "6b36040abb0f54f22dbb5d7b",
+      "kind": "voice-over",
+      "number": "7092422669701874730"
     }
   ],
   "rejected": {
@@ -11986,7 +12010,8 @@
     "2026-12-31T22:00:00+01:00",
     "2027-01-01T13:00:00+01:00",
     "2027-01-01T16:00:00+01:00",
-    "2027-01-01T20:00:00+01:00"
+    "2027-01-01T20:00:00+01:00",
+    "2027-01-01T22:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
