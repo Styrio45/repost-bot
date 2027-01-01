@@ -2,32 +2,6 @@
  "accounts": {
   "anime": [
    {
-    "id": "anime-quiz-0015",
-    "kind": "ask",
-    "title": "Culture animé",
-    "creator": "",
-    "caption": "4 anime questions, 4 levels 🔥 No Google 👀 #anime #manga #animequiz #quiz #challenge #animefan #otaku",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0015.mp4",
-    "sha256": "8f00189646f097b54941c91fd787da159293a33871fad6f3bbb74366b8faf776",
-    "bytes": 29058698,
-    "duration": 34,
-    "made": "2026-12-30T09:53:20+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0015.jpg"
-   },
-   {
-    "id": "anime-quiz-0016",
-    "kind": "emoji",
-    "title": "Devine le héros avec 3 emojis",
-    "creator": "",
-    "caption": "Guess the anime hero with 3 emojis 🔥 How many did you get? #anime #manga #animequiz #quiz #guesstheanime #otaku #animetrivia",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0016.mp4",
-    "sha256": "ffce60ac0d945d7d0067b798d65d41e517d6d75833861edee471b4ffeb5cd039",
-    "bytes": 13842352,
-    "duration": 30,
-    "made": "2026-12-30T09:54:24+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0016.jpg"
-   },
-   {
     "id": "anime-quiz-0017",
     "kind": "makers",
     "title": "Qui l'a créé ?",
@@ -78,35 +52,35 @@
     "duration": 33,
     "made": "2026-12-31T20:56:13+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0020.jpg"
+   },
+   {
+    "id": "anime-quiz-0021",
+    "kind": "first",
+    "title": "Quel anime est sorti en premier ?",
+    "creator": "",
+    "caption": "Which anime came first? 🔥 How many did you get? #anime #manga #animequiz #quiz #challenge #animetrivia #otaku",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0021.mp4",
+    "sha256": "c8603940a4689822143422ef6f5f92714e2d52ec01c6531a4240901b75f808a2",
+    "bytes": 18641672,
+    "duration": 36,
+    "made": "2027-01-01T10:12:47+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0021.jpg"
+   },
+   {
+    "id": "anime-quiz-0022",
+    "kind": "letters",
+    "title": "Complète le nom du héros",
+    "creator": "",
+    "caption": "Can you complete the name of the hero? 🔥 Send it to a friend who thinks they know everything #anime #manga #animequiz #quiz #guesstheanime #animetrivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0022.mp4",
+    "sha256": "03e2450e270bd17382f7d20d42b381c56253f2d72eff35f4a32b8c51af78a450",
+    "bytes": 12863832,
+    "duration": 30,
+    "made": "2027-01-01T10:13:33+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0022.jpg"
    }
   ],
   "foot": [
-   {
-    "id": "foot-quiz-0015",
-    "kind": "titles",
-    "title": "Quel club a le plus de titres ?",
-    "creator": "",
-    "caption": "Which club was champion more often? ⚽ The last one is evil 😈 #football #soccer #footballquiz #quiz #challenge #trivia #ballknowledge",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0015.mp4",
-    "sha256": "eef9c34bdadbbddcd88474d87f1ac7d1a414ddc3f05959d9e122341a4734f224",
-    "bytes": 20125860,
-    "duration": 36,
-    "made": "2026-12-30T09:55:33+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0015.jpg"
-   },
-   {
-    "id": "foot-quiz-0016",
-    "kind": "record",
-    "title": "Le meilleur buteur de l'histoire",
-    "creator": "",
-    "caption": "Who is the best scorer ever? ⚽ Comment your score! #football #soccer #footballquiz #quiz #challenge #ballknowledge #trivia",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0016.mp4",
-    "sha256": "fe8f49f9c3e3829f109a937bd5e1c11b1aee18d16be3239d271b33af8edf260e",
-    "bytes": 13417813,
-    "duration": 34,
-    "made": "2026-12-30T09:56:25+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0016.jpg"
-   },
    {
     "id": "foot-quiz-0017",
     "kind": "older",
@@ -158,8 +132,34 @@
     "duration": 34,
     "made": "2026-12-31T20:57:07+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0020.jpg"
+   },
+   {
+    "id": "foot-quiz-0021",
+    "kind": "trophies",
+    "title": "Quel club a le plus de Ligues des champions ?",
+    "creator": "",
+    "caption": "Which club has more Champions Leagues? ⚽ The last one is evil 😈 #football #soccer #footballquiz #quiz #challenge #ballknowledge #footballtrivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0021.mp4",
+    "sha256": "dc637ef2fed71a2dea73e1c7aef6a729487cb8c4e1f74f7dba363a63253bdee4",
+    "bytes": 20925468,
+    "duration": 36,
+    "made": "2027-01-01T10:14:40+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0021.jpg"
+   },
+   {
+    "id": "foot-quiz-0022",
+    "kind": "cups",
+    "title": "Qui a gagné la coupe ?",
+    "creator": "",
+    "caption": "Euro, Copa America, Europa League: who won? ⚽ Comment your score! #football #soccer #footballquiz #quiz #challenge #trivia #footballfans",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0022.mp4",
+    "sha256": "e7c9413d45cb66994db7ed63de8322b14de226e1e0298b61847a3902b95d781b",
+    "bytes": 15484578,
+    "duration": 34,
+    "made": "2027-01-01T10:15:26+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0022.jpg"
    }
   ]
  },
- "updated": "2026-12-31T20:57:07+00:00"
+ "updated": "2027-01-01T10:15:27+00:00"
 }

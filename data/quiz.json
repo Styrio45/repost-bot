@@ -72,7 +72,16 @@
 "land:sevilla": 20,
 "land:como": 20,
 "land:hertha": 20,
-"land:albacete": 20
+"land:albacete": 20,
+"cups:PSV EINDHOVEN:REAL MADRID": 21,
+"cups:ARSENAL:LIVERPOOL": 21,
+"cups:INTER MILAN:STEAUA BUCHAREST": 21,
+"cups:ATLETICO MADRID:CHELSEA": 21,
+"cups:ASTON VILLA:LEVERKUSEN": 21,
+"el:2024": 22,
+"el:2025": 22,
+"copa:2011": 22,
+"el:2008": 22
 },
 "videos": [
 {
@@ -313,6 +322,34 @@
 "hertha",
 "sevilla"
 ]
+},
+{
+"id": "foot-quiz-0021",
+"kind": "trophies",
+"look": "gold",
+"who": [
+"ARSENAL",
+"ASTON VILLA",
+"ATLETICO MADRID",
+"CHELSEA",
+"INTER MILAN",
+"LEVERKUSEN",
+"LIVERPOOL",
+"PSV EINDHOVEN",
+"REAL MADRID",
+"STEAUA BUCHAREST"
+]
+},
+{
+"id": "foot-quiz-0022",
+"kind": "cups",
+"look": "street",
+"who": [
+"atalanta",
+"spurs",
+"uy",
+"zenit"
+]
 }
 ],
 "clips": {}
@@ -386,7 +423,15 @@
 "tech:BENIHIME": 19,
 "clues:PICCOLO": 20,
 "clues:IPPO MAKUNOUCHI": 20,
-"clues:KAGURA": 20
+"clues:KAGURA": 20,
+"first:DR. STONE:FAIRY TAIL": 21,
+"first:ATTACK ON TITAN:INUYASHA": 21,
+"first:CARDCAPTOR SAKURA:CODE GEASS": 21,
+"first:INITIAL D:MONSTER": 21,
+"first:GTO:NARUTO": 21,
+"letters:ARMIN ARLERT": 22,
+"letters:TSUNADE": 22,
+"letters:ASTRO BOY": 22
 },
 "videos": [
 {
@@ -606,6 +651,33 @@
 "IPPO MAKUNOUCHI",
 "KAGURA",
 "PICCOLO"
+]
+},
+{
+"id": "anime-quiz-0021",
+"kind": "first",
+"look": "neon",
+"who": [
+"ATTACK ON TITAN",
+"CARDCAPTOR SAKURA",
+"CODE GEASS",
+"DR. STONE",
+"FAIRY TAIL",
+"GTO",
+"INITIAL D",
+"INUYASHA",
+"MONSTER",
+"NARUTO"
+]
+},
+{
+"id": "anime-quiz-0022",
+"kind": "letters",
+"look": "sakura",
+"who": [
+"ARMIN ARLERT",
+"ASTRO BOY",
+"TSUNADE"
 ]
 }
 ],
