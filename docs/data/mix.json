@@ -1,65 +1,65 @@
 {
- "updated": "2027-01-02T14:44:38+00:00",
+ "updated": "2027-01-02T15:46:29+00:00",
  "days": 42,
  "posts": 28,
- "videos": 38,
+ "videos": 39,
  "aside": 234,
  "kinds": [
   {
    "kind": "voice-over",
    "videos": 7,
-   "attraction": 1.53,
+   "attraction": 1.51,
    "trend": null,
-   "views": 290,
+   "views": 291,
    "reactions": 33,
    "week": 17,
    "usual": 14,
-   "ready": 22,
+   "ready": 21,
    "best": {
     "title": "Fulgrim and Konrad Curze discuss each of their own methods with each other! All credits to @voicesof40k #fulgrim #konradcurze #warhammer40klore #astr…",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725808751726333217",
-    "views": 1487,
-    "reactions": 229
+    "views": 1573,
+    "reactions": 257
    }
   },
   {
    "kind": "lore",
-   "videos": 4,
-   "attraction": 0.82,
+   "videos": 5,
+   "attraction": 0.89,
    "trend": null,
-   "views": 278,
-   "reactions": 13,
+   "views": 280,
+   "reactions": 14,
    "week": 2,
    "usual": 3,
    "ready": 3,
    "best": {
-    "title": "False Gods | Origins of Evil All credits to @imm0rtalistenebris #warhammer #warhammercommunity #warhammer30k #astraquantinutum40k #warhammer40k",
-    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725175165197290791",
-    "views": 343,
-    "reactions": 31
+    "title": "You NEED to Choose The Salamanders in Warhammer 40K All credits to @operatordraco #spacemarine2 #salamanders #astraquantinutum40k #warhammer40k #warh…",
+    "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725855630069746977",
+    "views": 372,
+    "reactions": 36
    }
   },
   {
    "kind": "animation",
    "videos": 1,
-   "attraction": 1.25,
+   "attraction": 1.24,
    "trend": null,
-   "views": 562,
-   "reactions": 93,
+   "views": 564,
+   "reactions": 94,
    "week": 4,
    "usual": 4,
    "ready": 6,
    "best": {
     "title": "Sanguinius vs Ka’Bandha REMATCH All credits to @abatilus #sanguinius #chaosdemon #horusheresy #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725067195897679143",
-    "views": 562,
-    "reactions": 93
+    "views": 564,
+    "reactions": 94
    }
   },
   {
    "kind": "edit",
    "videos": 17,
-   "attraction": 1.08,
+   "attraction": 1.06,
    "trend": "same",
    "views": 287,
    "reactions": 19,
@@ -69,8 +69,8 @@
    "best": {
     "title": "The Hateful Eighth All credits to @primarchs.on.top #wahammer40k #nightlords #warhammercommunity #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725484922051333409",
-    "views": 6678,
-    "reactions": 1738
+    "views": 7118,
+    "reactions": 1889
    }
   },
   {
@@ -86,14 +86,14 @@
    "best": {
     "title": "Blood angels namemog All credits to @gleephammer #warhammer #40k #warhammercommunity #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7722979147076701473",
-    "views": 699,
+    "views": 701,
     "reactions": 70
    }
   },
   {
    "kind": "other",
    "videos": 1,
-   "attraction": 1.05,
+   "attraction": 1.04,
    "trend": null,
    "views": 285,
    "reactions": 28,

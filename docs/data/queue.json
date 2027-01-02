@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T15:43:03+01:00",
+ "updated": "2027-01-02T16:46:35+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -12,46 +12,13 @@
   "start": "2026-12-22",
   "days": 190,
   "per_day": 4,
-  "done": 40,
+  "done": 41,
   "before": {
    "until": "2026-12-27",
    "per_day": 3
   }
  },
  "items": [
-  {
-   "id": "t7700237257801846037",
-   "at": "2026-12-31T16:00:00+01:00",
-   "ts": 1798729200,
-   "state": "published",
-   "title": "The Hateful Eighth",
-   "creator": "primarchs.on.top",
-   "caption": "The Hateful Eighth\nAll credits to @primarchs.on.top\n#wahammer40k #nightlords #warhammercommunity #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7700237257801846037.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7700237257801846037.jpg",
-   "bytes": 18860169,
-   "sha256": "da77bc8502e68cf6779ea47d4db7ea4c722bf6c6310ddddae1efeb6affd66007",
-   "duration": 37.9,
-   "source": "https://www.tiktok.com/@primarchs.on.top/video/7700237257801846037",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725484922051333409",
-   "published_at": "2026-12-31T16:06:56+01:00",
-   "key": "tiktok:7700237257801846037",
-   "tags": "The Hateful Eighth.  || #fyp #wahammer40k #edit #nightlords #warhammercommunity ",
-   "hashes": [
-    "c14f3ee05d34609f",
-    "99b5625a6425adda",
-    "aeafd7d6868aa0a0",
-    "a0808f95bd1b3ab7",
-    "b14c0f25f16996f2"
-   ],
-   "label": "aside",
-   "fit_score": null,
-   "added": "2026-12-24T01:01:59+00:00",
-   "auto": true,
-   "buffer": "6b33c69c83506ddaddc501c3",
-   "channel": "6b2a8f2301be4a856cb2a7e7",
-   "kind": "edit"
-  },
   {
    "id": "t7694649429189545246",
    "at": "2026-12-31T20:00:00+01:00",
@@ -287,6 +254,42 @@
    "kind": "edit",
    "auto": true,
    "buffer": "6b357836bb0f54f22d85a9f4",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7705765225429077270",
+   "at": "2027-01-02T16:00:00+01:00",
+   "ts": 1798902000,
+   "state": "published",
+   "title": "Perturabo and Angron",
+   "creator": "scaraboccult",
+   "caption": "Perturabo and Angron\nAll credits to @scaraboccult\n#40k #warhammer40000 #perturabo #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7705765225429077270.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7705765225429077270.jpg",
+   "bytes": 56723056,
+   "sha256": "44056954a7fe3a28c0bc9371d9075322669e9de30e5c80678de1a8e6da6b93d1",
+   "duration": 189.8,
+   "source": "https://www.tiktok.com/@scaraboccult/video/7705765225429077270",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7726226657819823399",
+   "published_at": "2027-01-02T16:05:17+01:00",
+   "key": "tiktok:7705765225429077270",
+   "tags": "Perturabo and Angron #warhammer40k #40k #warhammer40000 #perturabo #angron ",
+   "names": [],
+   "hashes": [
+    "9b1466b35d6621cd",
+    "9b1466b3556621ed",
+    "9b1466b35de621cc",
+    "9b1466b3556621ed",
+    "9b1466335d6621ed"
+   ],
+   "kind": "voice-over",
+   "label": "warhammer",
+   "fit_score": 100,
+   "number": "7162642904573002758",
+   "added": "2026-12-31T07:24:59+00:00",
+   "stay": "2026-12-31",
+   "auto": true,
+   "buffer": "6b3669945871fb99d5e7b225",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
@@ -1298,42 +1301,6 @@
   }
  ],
  "auto": [
-  {
-   "id": "t7705765225429077270",
-   "at": "2027-01-02T16:00:00+01:00",
-   "ts": 1798902000,
-   "state": "ready",
-   "title": "Perturabo and Angron",
-   "creator": "scaraboccult",
-   "caption": "Perturabo and Angron\nAll credits to @scaraboccult\n#40k #warhammer40000 #perturabo #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7705765225429077270.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7705765225429077270.jpg",
-   "bytes": 56723056,
-   "sha256": "44056954a7fe3a28c0bc9371d9075322669e9de30e5c80678de1a8e6da6b93d1",
-   "duration": 189.8,
-   "source": "https://www.tiktok.com/@scaraboccult/video/7705765225429077270",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7705765225429077270",
-   "tags": "Perturabo and Angron #warhammer40k #40k #warhammer40000 #perturabo #angron ",
-   "names": [],
-   "hashes": [
-    "9b1466b35d6621cd",
-    "9b1466b3556621ed",
-    "9b1466b35de621cc",
-    "9b1466b3556621ed",
-    "9b1466335d6621ed"
-   ],
-   "kind": "voice-over",
-   "label": "warhammer",
-   "fit_score": 100,
-   "number": "7162642904573002758",
-   "added": "2026-12-31T07:24:59+00:00",
-   "stay": "2026-12-31",
-   "auto": true,
-   "buffer": "6b3669945871fb99d5e7b225",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7521266797190876423",
    "at": "2027-01-02T20:00:00+01:00",

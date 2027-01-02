@@ -11473,6 +11473,31 @@
       "buffer": "6b357836bb0f54f22d85a9f4",
       "kind": "edit",
       "duration": 21.0
+    },
+    {
+      "key": "tiktok:7705765225429077270",
+      "url": "https://www.tiktok.com/@scaraboccult/video/7705765225429077270",
+      "title": "Perturabo and Angron",
+      "uploader": "scaraboccult",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "9b1466b35d6621cd",
+        "9b1466b3556621ed",
+        "9b1466b35de621cc",
+        "9b1466b3556621ed",
+        "9b1466335d6621ed"
+      ],
+      "posted_at": "2027-01-02T16:05:17+01:00",
+      "results": {
+        "tiktok": "7726226657819823399"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7726226657819823399",
+      "buffer": "6b3669945871fb99d5e7b225",
+      "kind": "voice-over",
+      "number": "7162642904573002758",
+      "duration": 189.8
     }
   ],
   "rejected": {
@@ -11967,7 +11992,8 @@
     "2027-01-01T16:00:00+01:00",
     "2027-01-01T20:00:00+01:00",
     "2027-01-01T22:00:00+01:00",
-    "2027-01-02T13:00:00+01:00"
+    "2027-01-02T13:00:00+01:00",
+    "2027-01-02T16:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
