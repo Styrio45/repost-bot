@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T18:37:45+00:00",
+ "updated": "2027-01-02T18:38:51+00:00",
  "slots": {
   "2026-12-29T13:00:00+01:00": {
    "state": "posted",
@@ -367,6 +367,13 @@
    "updated": "2027-01-02T14:43:03+00:00",
    "title": "Space Marines Are Terrifying Karl Casey",
    "creator": "astartesanonymous",
+   "detail": "prêt : partira tout seul"
+  },
+  "2027-01-11T22:00:00+01:00": {
+   "state": "pending",
+   "updated": "2027-01-02T18:38:51+00:00",
+   "title": "Kharn the Betrayer",
+   "creator": "scaraboccult",
    "detail": "prêt : partira tout seul"
   },
   "2027-01-14T13:00:00+01:00": {
