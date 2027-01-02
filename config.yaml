@@ -35,7 +35,7 @@ off_topic:
     - "#(dexter\\w*|brianmoser\\w*|skiing|dune\\d*\\b|kpopdemon\\w*|asoiaf|aknightofthesevenkingdoms|theodyssey)"
     - "#(warhammerfantasy|totalwar\\w*|warhammeraos|aos\\b|\\w*oldworld|flesheater\\w*|grandcathay|kislev|brettonia|vermintide\\w*|ogres\\b)|age\\s*of\\s*sigmar"
     - "boltgun edit|space\\s*marine\\s*2 edit"
-    - "video isn.?t mine|not my video|#reaction\\b|non.?warhammer"
+    - "video isn.?t mine|not my video|#reaction\\b|non.?warhammer|theoretical voice"
     - "#[а-яё]+|lindsay\\s*clancy"
   # not asked of the creators of stories and animations (variety.makers): they put these hashtags under
   # every video, and the bot looks at the pictures anyway
@@ -356,7 +356,7 @@ variety:
   long_sec: 240                # a video longer than this, like the example you gave: one a day at most
   # they read or play the novels, even when the text under the video does not say it
   voice_creators: ["voicesof40k", "rufusjuice", "scaraboccult", "hanvoiceover", "chrisnaturallyrp", "naturallyrpvoiceover", "dvqo",
-                   "talesofterrava", "heresyhotline"]
+                   "talesofterrava", "heresyhotline", "chrisglass", "chrisglassva"]
   joke_limit: 0.35             # a clip found by the bot is a meme when its pictures look like one that much (0 to 1):
                                # 8 memes in 10 are recognised, and 1 serious clip in 14 is taken for a meme
   style_cooldown_days: {voice-over: 3, lore: 3, animation: 3}   # days before the same creator comes back; the others: creator_cooldown_days

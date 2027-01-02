@@ -134,7 +134,7 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
     like = youtube.liked(aside.load()["clips"])
     for it in items.values():
         it["like"] = next((like[n] for n in (variety.creator(it.get("uploader")), variety.creator(it.get("uploader_handle"))) if n in like), None)
-        if not it["like"] or it["like"] == "voice-over" and not variety.of_the_novels(it):      # (they may play video games too)
+        if not it["like"] or it["like"] == "voice-over" and not variety.like_the_example(it):
             del it["like"]
         it["status"], it["why"] = evaluate(cfg, hist, it, today_posts)
         it["checked"] = now_iso()

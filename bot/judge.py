@@ -80,6 +80,7 @@ def judge(client: anthropic.Anthropic, cfg: dict, history: dict, clip: dict,
 def judge_free(cfg: dict, clip: dict) -> dict:
     """Free mode (no AI): keyword match on title/description, caption = cleaned title."""
     import re
+    from . import variety
     style = cfg["style"]
     text = f"{clip.get('title','')} {clip.get('description','')}".lower()
     bad = [k for k in style.get("exclude_keywords", []) if k.lower() in text]
@@ -90,7 +91,8 @@ def judge_free(cfg: dict, clip: dict) -> dict:
                          + r"(?:s|es|\d\w*)?(?![a-z])", words)]
     if bad:
         return {"label": "excluded", "fit_score": 0, "reason": f"contains {bad[0]!r}", "caption": ""}
-    if good and not set(good) - set(style.get("weak_keywords", [])):
+    novels = variety.reader(cfg, clip) and variety.of_the_novels(clip)     # ("Ferrus rejects his sons", by who reads them)
+    if good and not set(good) - set(style.get("weak_keywords", [])) and not novels:
         return {"label": "excluded", "fit_score": 0, "caption": "",
                 "reason": f"no word that is only Warhammer (just {', '.join(good)})"}
     score = min(100, 60 + 20 * len(good)) if good else 0

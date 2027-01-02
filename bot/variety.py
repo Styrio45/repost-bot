@@ -115,7 +115,8 @@ VOICE = re.compile(r"voice[\s-]*(over|acting|acted|act(or|ress)s?\s*[:=@-])|voic
 BOOK = re.compile(r"dramatic reading|\bexcerpts?\b|\b(from|in) the (book|novel)s?\b|\bpassages? (of|from)\b|\bnovels?\b|\bread by\b|"
                   r"black library|\bfrom [\"“«][^\"”»]{3,60}[\"”»]", re.I)
 DUB = re.compile(r"\bdub(s|bed|bing)?\b|#\w*dub(s|bed)?\b", re.I)
-RULERS = re.compile(r"\b(the emperor|primarchs?)\b", re.I)
+RULERS = re.compile(r"\bthe (emperor|(\w+ )?primarchs?)\b", re.I)
+EMOJI = re.compile("[\u2600-\u27bf\U0001f000-\U0001faff]")
 COMIC = re.compile(r"\b(web ?)?(comic|manga)s?\b", re.I)
 JOKE = re.compile(r"meme|parody|be like|virgin|\bchad\b|when you|😂|🤣|\blol\b|lmao|funny|skit|comedy|joke", re.I)
 PART = re.compile(r"\b(?:part|pt)\b\.?\s*#?(?:\d|[iv]+\b)|\bp\.?[1-9]\b", re.I)
@@ -208,11 +209,17 @@ def long(cfg: dict, clip: dict) -> bool:
 
 
 def of_the_novels(clip: dict) -> bool:
-    """Its text names somebody of the novels, or speaks of a voice or of a book. (Who plays a scene that you like
-    may also show video games.)"""
+    """Its text names somebody of the novels, or speaks of a voice or of a book."""
     from . import captions
     said = _said(clip)
     return bool(captions.people(re.sub(r"horus heresy", " ", said, flags=re.I))) or any(_says(x, said) for x in ("VOICE", "BOOK", "RULERS"))
+
+
+def like_the_example(clip: dict) -> bool:
+    """Another scene by the creator of a scene that you gave as an example? They may show their video games too, with
+    little pictures in the titles ("Royal Gaming ⚔️🛡️", "2 (Maybe) Primarchs VS 1 Champion 💥")."""
+    said = _said(clip)
+    return of_the_novels(clip) and (_says("VOICE", said) or _says("BOOK", said) or not EMOJI.search(clip.get("title") or ""))
 
 
 def good_voice(cfg: dict, clip: dict) -> bool:
