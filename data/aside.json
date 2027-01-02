@@ -8787,14 +8787,15 @@
    "key": "youtube:AsvWOItWRZc",
    "platform": "youtube",
    "url": "https://www.youtube.com/watch?v=AsvWOItWRZc",
-   "title": "",
-   "uploader": "",
-   "uploader_handle": "",
-   "duration": null,
-   "views": 0,
+   "title": "The Emperor Explains Foresight",
+   "uploader": "Blood Apostle Kailo",
+   "uploader_handle": "@Blood4The_Fallen_Angel",
+   "duration": 413,
+   "views": 3200,
    "description": "",
    "rank": 0,
-   "example": true
+   "example": true,
+   "kind": "voice-over"
   }
  ],
  "watch": {
