@@ -82,7 +82,9 @@ def _part(text: str) -> str:
         first = re.split(r"(?<=[.!?…])\s+", text)[0]
         text = first if len(first.split()) >= 3 else text
     if len(text) > 120:
-        text = text[:119].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+        text = text[:119].rsplit(" ", 1)[0].rstrip(" ,;:")
+        pause = max(text.rfind(x) for x in (", ", "; ", " - ", " – ", " | "))
+        text = text[:pause] if pause >= 60 else text + "…"      # ('..., from the book "Betrayer", all rights to Games…')
     text = re.sub(r"\s+", " ", text).strip(" -|·:,;/\\\"“”" if text.count('"') % 2 else " -|·:,;/\\")
     text = re.sub(r"(?<!\.)\.$|\s*(\.\.\.)$", "", text).strip()
     words = re.findall(r"[^\W\d_]+", text)

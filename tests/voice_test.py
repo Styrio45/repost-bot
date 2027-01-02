@@ -75,6 +75,8 @@ def kinds():
     for text, title in (("“The emperor returns” art by @someone on insta! BUT I VOICED IT! #voiceacting", "“The emperor returns”"), ("“A perfect father” art by @someone and voiced by me. #sanguinius", "“A perfect father”"), ("Chuck that servo skull inside a warp storm Voice acted by yours truly Comic credits - unknown sadly", "Chuck that servo skull inside a warp storm"),
                         ("NightLords comic by @someone on instagram. Voiced by me. #nightlords40k", "Night Lords voice over"), ("Found this super cool nightlords short comic on insta. Voiced by me", "Night Lords voice over"), ('"Based on What?" Warhammer 40K Meme Dub', '"Based on What?"')):
         check(f"title: {title}", t(c(text))[0] == title, t(c(text))[0])
+    long = 'Angron is Confronted by Argel Tal and Khârn, from the book "Betrayer" from the Horus Heresy'; words = "A sentence without any pause that goes on about the Emperor of Mankind and about his many sons who never listen to him, never"
+    check("a long title is cut at a pause, or else says that it goes on", t(c(long + ", all rights to Games Workshop #angron"))[0] == long and t(c(words))[0] == words[:words.index(" him, never")] + "…", (t(c(long + ", all rights to Games Workshop #angron"))[0], t(c(words))[0]))
     check("credit and five hashtags at most", all(t(x)[1].split("\n")[1].startswith("All credits to @") and t(x)[1].count("#") <= 5 for x in titled), t(titled[4])[1])
     check("a title you used with something added is the same video", variety.same_title("dante meets roboute guilliman", "dante meets roboute guilliman part 2") and not variety.same_title("angron edit", "angron edit with music"))
 
