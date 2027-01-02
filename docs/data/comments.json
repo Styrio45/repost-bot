@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T15:48:17+00:00",
+ "updated": "2027-01-02T15:53:42+00:00",
  "total": 188,
  "week": 165,
  "kinds": {
   "ask": 3,
-  "maybe": 2,
+  "maybe": 1,
   "question": 10,
   "bad": 2,
-  "nice": 30,
-  "other": 64,
+  "nice": 32,
+  "other": 63,
   "sticker": 77
  },
  "wishes": {},
@@ -63,15 +63,15 @@
    "sticker": 2
   },
   "7725484922051333409": {
-   "nice": 28,
+   "nice": 29,
    "sticker": 54,
-   "other": 50,
+   "other": 49,
    "question": 7,
    "bad": 2
   },
   "7725546368785272097": {
    "sticker": 1,
-   "maybe": 1
+   "nice": 1
   },
   "7725576640469765415": {
    "sticker": 2
@@ -89,16 +89,7 @@
    "other": 1
   }
  },
- "todo": [
-  {
-   "id": "7725546368785272097",
-   "title": "Konrad rebukes his brother Sanguinius by reminding him of what they were bred to be",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725546368785272097",
-   "on": "2026-12-31",
-   "sure": false,
-   "out": false
-  }
- ],
+ "todo": [],
  "gone": [
   "7724432710588058913",
   "7724804089753701665"
