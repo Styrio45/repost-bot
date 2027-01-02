@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T19:38:51+01:00",
+ "updated": "2027-01-02T20:05:30+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -12,46 +12,13 @@
   "start": "2026-12-22",
   "days": 190,
   "per_day": 4,
-  "done": 41,
+  "done": 42,
   "before": {
    "until": "2026-12-27",
    "per_day": 3
   }
  },
  "items": [
-  {
-   "id": "t7694649429189545246",
-   "at": "2026-12-31T20:00:00+01:00",
-   "ts": 1798743600,
-   "state": "published",
-   "title": "Konrad rebukes his brother Sanguinius by reminding him of what they were bred to be",
-   "creator": "the_barberik2.0",
-   "caption": "Konrad rebukes his brother Sanguinius by reminding him of what they were bred to be\nAll credits to @the_barberik2.0\n#warhammer40000 #horusheresy #nightlords #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7694649429189545246.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7694649429189545246.jpg",
-   "bytes": 2567291,
-   "sha256": "be7582ebad6f5bb9fdd8de8926eebddcec5e901a7e79500651bade80cab05209",
-   "duration": 23.3,
-   "source": "https://www.tiktok.com/@the_barberik2.0/video/7694649429189545246",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725546368785272097",
-   "published_at": "2026-12-31T20:05:17+01:00",
-   "key": "tiktok:7694649429189545246",
-   "tags": "Konrad rebukes his brother Sanguinius words by reminding him of what they were bred to be Song is For the Last time VA by artstotzka #warhammer40000 #horusheresy #nightlords #konradkurze #fyp",
-   "hashes": [
-    "8972652f1e65d9c1",
-    "897265271e65d9c9",
-    "897265271ae5d9c9",
-    "87872d87c7833993",
-    "dc0687c78d93b391"
-   ],
-   "label": "aside",
-   "fit_score": null,
-   "added": "2026-12-26T23:36:07+00:00",
-   "auto": true,
-   "buffer": "6b33d7dbee76f8b08e03e59b",
-   "channel": "6b2a8f2301be4a856cb2a7e7",
-   "kind": "voice-over"
-  },
   {
    "id": "t7704792235459529997",
    "at": "2026-12-31T22:00:00+01:00",
@@ -290,6 +257,42 @@
    "stay": "2026-12-31",
    "auto": true,
    "buffer": "6b3669945871fb99d5e7b225",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7521266797190876423",
+   "at": "2027-01-02T20:00:00+01:00",
+   "ts": 1798916400,
+   "state": "published",
+   "title": "Perturabo",
+   "creator": "bkd_doshik",
+   "caption": "Perturabo\nAll credits to @bkd_doshik\n#animatic #warhammer #doshik #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7521266797190876423.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7521266797190876423.jpg",
+   "bytes": 3200173,
+   "sha256": "3727bced7b09b95f2fdaa24b299c181f3f0e607a5af4dec2e27b4aeba5390a57",
+   "duration": 28.7,
+   "source": "https://www.tiktok.com/@bkd_doshik/video/7521266797190876423",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7726288285965880609",
+   "published_at": "2027-01-02T20:04:18+01:00",
+   "key": "tiktok:7521266797190876423",
+   "tags": "Perturabo. I'm slowly continuing to post old animatics #animatic #warhammer40k #warhammer #doshik:3",
+   "names": [],
+   "hashes": [
+    "afe1d04fb13c43a1",
+    "e9a2b658e3a418f3",
+    "f9869c356a9463ca",
+    "84e58fc9f1b8f2c0",
+    "8000000000000000"
+   ],
+   "kind": "animation",
+   "label": "warhammer",
+   "fit_score": 100,
+   "number": "7249413919940543489",
+   "added": "2026-12-31T07:25:13+00:00",
+   "stay": "2026-12-31",
+   "auto": true,
+   "buffer": "6b3675f36fcef7f14c9b3382",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   },
   {
@@ -1296,42 +1299,6 @@
   }
  ],
  "auto": [
-  {
-   "id": "t7521266797190876423",
-   "at": "2027-01-02T20:00:00+01:00",
-   "ts": 1798916400,
-   "state": "ready",
-   "title": "Perturabo",
-   "creator": "bkd_doshik",
-   "caption": "Perturabo\nAll credits to @bkd_doshik\n#animatic #warhammer #doshik #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7521266797190876423.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7521266797190876423.jpg",
-   "bytes": 3200173,
-   "sha256": "3727bced7b09b95f2fdaa24b299c181f3f0e607a5af4dec2e27b4aeba5390a57",
-   "duration": 28.7,
-   "source": "https://www.tiktok.com/@bkd_doshik/video/7521266797190876423",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7521266797190876423",
-   "tags": "Perturabo. I'm slowly continuing to post old animatics #animatic #warhammer40k #warhammer #doshik:3",
-   "names": [],
-   "hashes": [
-    "afe1d04fb13c43a1",
-    "e9a2b658e3a418f3",
-    "f9869c356a9463ca",
-    "84e58fc9f1b8f2c0",
-    "8000000000000000"
-   ],
-   "kind": "animation",
-   "label": "warhammer",
-   "fit_score": 100,
-   "number": "7249413919940543489",
-   "added": "2026-12-31T07:25:13+00:00",
-   "stay": "2026-12-31",
-   "auto": true,
-   "buffer": "6b3675f36fcef7f14c9b3382",
-   "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
   {
    "id": "t7421368812424957192",
    "at": "2027-01-02T22:00:00+01:00",

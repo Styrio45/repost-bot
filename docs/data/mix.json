@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T18:37:38+00:00",
+ "updated": "2027-01-02T19:05:22+00:00",
  "days": 42,
  "posts": 28,
- "videos": 39,
+ "videos": 40,
  "aside": 234,
  "kinds": [
   {
    "kind": "voice-over",
    "videos": 7,
-   "attraction": 1.52,
+   "attraction": 1.51,
    "trend": null,
    "views": 295,
    "reactions": 34,
@@ -18,16 +18,16 @@
    "best": {
     "title": "Fulgrim and Konrad Curze discuss each of their own methods with each other! All credits to @voicesof40k #fulgrim #konradcurze #warhammer40klore #astr…",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725808751726333217",
-    "views": 1952,
-    "reactions": 354
+    "views": 2014,
+    "reactions": 373
    }
   },
   {
    "kind": "lore",
    "videos": 5,
-   "attraction": 0.89,
+   "attraction": 0.88,
    "trend": null,
-   "views": 280,
+   "views": 281,
    "reactions": 14,
    "week": 2,
    "usual": 3,
@@ -44,39 +44,39 @@
    "videos": 1,
    "attraction": 1.24,
    "trend": null,
-   "views": 571,
+   "views": 572,
    "reactions": 94,
    "week": 4,
    "usual": 4,
-   "ready": 6,
+   "ready": 5,
    "best": {
     "title": "Sanguinius vs Ka’Bandha REMATCH All credits to @abatilus #sanguinius #chaosdemon #horusheresy #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725067195897679143",
-    "views": 571,
+    "views": 572,
     "reactions": 94
    }
   },
   {
    "kind": "edit",
-   "videos": 17,
-   "attraction": 1.06,
+   "videos": 18,
+   "attraction": 1.05,
    "trend": "same",
    "views": 288,
-   "reactions": 19,
+   "reactions": 22,
    "week": 3,
    "usual": 4,
    "ready": 5,
    "best": {
     "title": "The Hateful Eighth All credits to @primarchs.on.top #wahammer40k #nightlords #warhammercommunity #astraquantinutum40k #warhammer40k",
     "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725484922051333409",
-    "views": 7935,
-    "reactions": 2192
+    "views": 8101,
+    "reactions": 2238
    }
   },
   {
    "kind": "meme",
    "videos": 3,
-   "attraction": 0.94,
+   "attraction": 0.93,
    "trend": null,
    "views": 198,
    "reactions": 4,
@@ -110,7 +110,7 @@
   {
    "kind": "dub",
    "videos": 5,
-   "attraction": 0.8,
+   "attraction": 0.79,
    "trend": "down",
    "views": 49,
    "reactions": 7,

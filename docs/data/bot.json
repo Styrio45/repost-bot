@@ -1,12 +1,7 @@
 {
- "updated": "2027-01-02T19:38:54+01:00",
+ "updated": "2027-01-02T20:05:30+01:00",
  "mode": "buffer",
  "queue": [
-  {
-   "at": "2027-01-02T20:00:00+01:00",
-   "title": "Perturabo",
-   "creator": "bkd_doshik"
-  },
   {
    "at": "2027-01-02T22:00:00+01:00",
    "title": "This Is Why We Need to Follow the Sacred Rites of Ladder Safety",
@@ -205,6 +200,14 @@
  ],
  "recent": [
   {
+   "at": "2027-01-02T20:04:18+01:00",
+   "title": "Perturabo",
+   "creator": "bkd_doshik",
+   "state": "published",
+   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7726288285965880609",
+   "error": null
+  },
+  {
    "at": "2027-01-02T16:05:17+01:00",
    "title": "Perturabo and Angron",
    "creator": "scaraboccult",
@@ -265,7 +268,7 @@
    "title": "Konrad rebukes his brother Sanguinius by reminding him of what they were bred to be",
    "creator": "the_barberik2.0",
    "state": "published",
-   "link": "https://www.tiktok.com/@astraquantinutum40k/video/7725546368785272097",
+   "link": null,
    "error": null
   },
   {
@@ -435,14 +438,6 @@
    "state": "published",
    "link": null,
    "error": null
-  },
-  {
-   "at": "2026-12-25T22:02:16+01:00",
-   "title": "So jolly | Night Lords Christmas",
-   "creator": "kinofanboy",
-   "state": "published",
-   "link": null,
-   "error": null
   }
  ],
  "reserve": {
@@ -467,7 +462,7 @@
   "22:00"
  ],
  "totals": {
-  "posted_30d": 41,
+  "posted_30d": 42,
   "failed_30d": 0
  }
 }

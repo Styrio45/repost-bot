@@ -11498,6 +11498,31 @@
       "kind": "voice-over",
       "number": "7162642904573002758",
       "duration": 189.8
+    },
+    {
+      "key": "tiktok:7521266797190876423",
+      "url": "https://www.tiktok.com/@bkd_doshik/video/7521266797190876423",
+      "title": "Perturabo",
+      "uploader": "bkd_doshik",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "afe1d04fb13c43a1",
+        "e9a2b658e3a418f3",
+        "f9869c356a9463ca",
+        "84e58fc9f1b8f2c0",
+        "8000000000000000"
+      ],
+      "posted_at": "2027-01-02T20:04:18+01:00",
+      "results": {
+        "tiktok": "7726288285965880609"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7726288285965880609",
+      "buffer": "6b3675f36fcef7f14c9b3382",
+      "kind": "animation",
+      "number": "7249413919940543489",
+      "duration": 28.7
     }
   ],
   "rejected": {
@@ -11993,7 +12018,8 @@
     "2027-01-01T20:00:00+01:00",
     "2027-01-01T22:00:00+01:00",
     "2027-01-02T13:00:00+01:00",
-    "2027-01-02T16:00:00+01:00"
+    "2027-01-02T16:00:00+01:00",
+    "2027-01-02T20:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
