@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-02T16:46:35+01:00",
+ "updated": "2027-01-02T16:48:21+01:00",
  "account": {
   "username": "astraquantinutum40k",
   "followers": 276,
   "following": 0,
-  "likes": 7060,
+  "likes": 7062,
   "videos": 49
  },
  "history": [
@@ -110,8 +110,8 @@
   {
    "d": "2027-01-02",
    "followers": 276,
-   "likes": 7060,
-   "views": 82602,
+   "likes": 7062,
+   "views": 82622,
    "videos": 51,
    "up": 11,
    "down": 0
@@ -345,6 +345,10 @@
   {
    "t": "2027-01-02T16:46:35+01:00",
    "followers": 276
+  },
+  {
+   "t": "2027-01-02T16:48:21+01:00",
+   "followers": 276
   }
  ],
  "videos": [
@@ -352,8 +356,8 @@
    "id": "7726226657819823399",
    "t": "2027-01-02T16:05:17+01:00",
    "title": "Perturabo and Angron All credits to @scaraboccult #40k #warhammer40000 #perturabo #astraquantinutum40k #warhammer40k",
-   "views": 83,
-   "likes": 7,
+   "views": 84,
+   "likes": 8,
    "comments": 0,
    "shares": 0,
    "saves": 1,
@@ -366,7 +370,7 @@
    "id": "7726180190136634663",
    "t": "2027-01-02T13:04:59+01:00",
    "title": "Tyranids edit All credits to @kinofanboy #warhammer #tyranids #40k #astraquantinutum40k #warhammer40k",
-   "views": 204,
+   "views": 205,
    "likes": 8,
    "comments": 0,
    "shares": 0,
@@ -422,7 +426,7 @@
    "id": "7725808751726333217",
    "t": "2027-01-01T13:03:35+01:00",
    "title": "Fulgrim and Konrad Curze discuss each of their own methods with each other! All credits to @voicesof40k #fulgrim #konradcurze #warhammer40klore #astr…",
-   "views": 1573,
+   "views": 1577,
    "likes": 200,
    "comments": 3,
    "shares": 12,
@@ -464,8 +468,8 @@
    "id": "7725484922051333409",
    "t": "2026-12-31T16:06:56+01:00",
    "title": "The Hateful Eighth All credits to @primarchs.on.top #wahammer40k #nightlords #warhammercommunity #astraquantinutum40k #warhammer40k",
-   "views": 7118,
-   "likes": 1420,
+   "views": 7132,
+   "likes": 1421,
    "comments": 102,
    "shares": 62,
    "saves": 305,
