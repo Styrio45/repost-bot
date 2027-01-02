@@ -68,10 +68,11 @@
             try { Start-Process $page } catch { }
             try { [Console]::Beep() } catch { }
             Write-Host '      La page de GitHub vient de s''ouvrir dans ton navigateur :' -ForegroundColor Yellow
-            Write-Host '        1. Colle ce code avec Ctrl+V (il est déjà copié) :  ' -ForegroundColor Yellow -NoNewline
+            Write-Host '        1. Si elle montre ton compte, clique sur « Continue ».' -ForegroundColor Yellow
+            Write-Host '        2. Colle ce code avec Ctrl+V (il est déjà copié) :  ' -ForegroundColor Yellow -NoNewline
             Write-Host $code -ForegroundColor White
-            Write-Host '        2. Clique sur les boutons verts, jusqu''au bout. S''il demande ton mot de passe, c''est normal.' -ForegroundColor Yellow
-            Write-Host "      Rien ne s'ouvre ? Va sur $($page.Substring(8))" -ForegroundColor DarkGray
+            Write-Host '        3. Clique sur « Continue », puis sur « Authorize github ».' -ForegroundColor Yellow
+            Write-Host "      S'il demande ton mot de passe, c'est normal. Rien ne s'ouvre ? Va sur $($page.Substring(8))" -ForegroundColor Gray
             while (-not $p.HasExited) { Start-Sleep -Milliseconds 500 }
             $text = [string](Get-Content $said -Raw -ErrorAction SilentlyContinue)
             Remove-Item $said, "$said.2" -Force -ErrorAction SilentlyContinue
