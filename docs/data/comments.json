@@ -1,15 +1,16 @@
 {
- "updated": "2027-01-02T15:53:42+00:00",
- "total": 188,
- "week": 165,
+ "updated": "2027-01-02T18:37:38+00:00",
+ "total": 220,
+ "week": 197,
  "kinds": {
   "ask": 3,
   "maybe": 1,
-  "question": 10,
+  "wish": 1,
+  "question": 12,
   "bad": 2,
-  "nice": 32,
-  "other": 63,
-  "sticker": 77
+  "nice": 37,
+  "other": 82,
+  "sticker": 82
  },
  "wishes": {},
  "videos": {
@@ -63,15 +64,16 @@
    "sticker": 2
   },
   "7725484922051333409": {
-   "nice": 29,
-   "sticker": 54,
-   "other": 49,
-   "question": 7,
+   "nice": 34,
+   "sticker": 58,
+   "other": 65,
+   "question": 9,
    "bad": 2
   },
   "7725546368785272097": {
    "sticker": 1,
-   "nice": 1
+   "nice": 1,
+   "other": 1
   },
   "7725576640469765415": {
    "sticker": 2
@@ -85,8 +87,9 @@
   },
   "7725808751726333217": {
    "question": 1,
-   "sticker": 1,
-   "other": 1
+   "sticker": 2,
+   "other": 3,
+   "wish": 1
   }
  },
  "todo": [],

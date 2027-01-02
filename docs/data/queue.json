@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T16:46:35+01:00",
+ "updated": "2027-01-02T19:38:51+01:00",
  "account": "astraquantinutum40k",
  "times": [
   "13:00",
@@ -291,41 +291,6 @@
    "auto": true,
    "buffer": "6b3669945871fb99d5e7b225",
    "channel": "6b2a8f2301be4a856cb2a7e7"
-  },
-  {
-   "id": "t7629548981839858966",
-   "at": "2027-01-04T20:00:00+01:00",
-   "ts": 1799089200,
-   "state": "ready",
-   "title": "The Night Lords 💀🦇 Warhammer 40k \"My sons, the galaxy is burning",
-   "creator": "adwordx",
-   "caption": "The Night Lords 💀🦇 Warhammer 40k \"My sons, the galaxy is burning\nAll credits to @adwordx\n#warhammer40000 #warhammertok #warhammerpainting #astraquantinutum40k #warhammer40k",
-   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7629548981839858966.mp4",
-   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7629548981839858966.jpg",
-   "bytes": 22807476,
-   "sha256": "3dcc9de24eef5aad1ffcd70b2a462d95e8c0f225a8627775d74e67cb973bcb6b",
-   "duration": 60.5,
-   "source": "https://www.tiktok.com/@adwordx/video/7629548981839858966",
-   "link": null,
-   "published_at": null,
-   "key": "tiktok:7629548981839858966",
-   "tags": "The Night Lords 💀🦇 Warhammer 40k \"My sons, the galaxy is burning. We all bear witness to a final truth -- our way is not the way of the Imperium. You have never stood in the Emperor's light. Never wor",
-   "names": [
-    "artstotzka"
-   ],
-   "hashes": [
-    "c7c138383e2e65e3",
-    "934c4cb768ab6caa",
-    "d82d27b2cb4c9cc3",
-    "fc89827f05326e4b",
-    "9ae2a19d25999ea3"
-   ],
-   "kind": "voice-over",
-   "label": "warhammer",
-   "fit_score": 100,
-   "number": "7465889049615942688",
-   "added": "2027-01-02T00:41:00+00:00",
-   "stay": "2027-01-02"
   },
   {
    "id": "t7175538541622086954",
@@ -1237,6 +1202,36 @@
    "added": "2027-01-02T14:43:03+00:00"
   },
   {
+   "id": "t7712929982053403926",
+   "at": "2027-01-11T22:00:00+01:00",
+   "ts": 1799701200,
+   "state": "ready",
+   "title": "Kharn the Betrayer",
+   "creator": "scaraboccult",
+   "caption": "Kharn the Betrayer\nAll credits to @scaraboccult\n#40k #worldeaters #kharnthebetrayer #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7712929982053403926.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7712929982053403926.jpg",
+   "bytes": 20174575,
+   "sha256": "b4cb520ec4ed449634b45e52837ef839515b86120915b17254d8cc3aa2f3217f",
+   "duration": 215.5,
+   "source": "https://www.tiktok.com/@scaraboccult/video/7712929982053403926",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7712929982053403926",
+   "tags": "Kharn the Betrayer#warhammer40k #40k #worldeaters #kharnthebetrayer #chaosspacemarines ",
+   "names": [],
+   "hashes": [
+    "944b2be452b54bda",
+    "944b2be452b54bda",
+    "944b2be452b54bda"
+   ],
+   "kind": "voice-over",
+   "label": "warhammer",
+   "fit_score": 100,
+   "number": "7162642904573002758",
+   "added": "2027-01-02T18:38:51+00:00"
+  },
+  {
    "id": "t7517361647472692493",
    "at": "2027-01-14T13:00:00+01:00",
    "ts": 1799928000,
@@ -1584,6 +1579,44 @@
    "stay": "2027-01-02",
    "auto": true,
    "buffer": "6b390c9a5871fb99d50a5653",
+   "channel": "6b2a8f2301be4a856cb2a7e7"
+  },
+  {
+   "id": "t7629548981839858966",
+   "at": "2027-01-04T20:00:00+01:00",
+   "ts": 1799089200,
+   "state": "ready",
+   "title": "The Night Lords 💀🦇 Warhammer 40k \"My sons, the galaxy is burning",
+   "creator": "adwordx",
+   "caption": "The Night Lords 💀🦇 Warhammer 40k \"My sons, the galaxy is burning\nAll credits to @adwordx\n#warhammer40000 #warhammertok #warhammerpainting #astraquantinutum40k #warhammer40k",
+   "video": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7629548981839858966.mp4",
+   "thumb": "https://github.com/Styrio45/repost-bot/releases/download/queue/t7629548981839858966.jpg",
+   "bytes": 22807476,
+   "sha256": "3dcc9de24eef5aad1ffcd70b2a462d95e8c0f225a8627775d74e67cb973bcb6b",
+   "duration": 60.5,
+   "source": "https://www.tiktok.com/@adwordx/video/7629548981839858966",
+   "link": null,
+   "published_at": null,
+   "key": "tiktok:7629548981839858966",
+   "tags": "The Night Lords 💀🦇 Warhammer 40k \"My sons, the galaxy is burning. We all bear witness to a final truth -- our way is not the way of the Imperium. You have never stood in the Emperor's light. Never wor",
+   "names": [
+    "artstotzka"
+   ],
+   "hashes": [
+    "c7c138383e2e65e3",
+    "934c4cb768ab6caa",
+    "d82d27b2cb4c9cc3",
+    "fc89827f05326e4b",
+    "9ae2a19d25999ea3"
+   ],
+   "kind": "voice-over",
+   "label": "warhammer",
+   "fit_score": 100,
+   "number": "7465889049615942688",
+   "added": "2027-01-02T00:41:00+00:00",
+   "stay": "2027-01-02",
+   "auto": true,
+   "buffer": "6b3943f95871fb99d5278510",
    "channel": "6b2a8f2301be4a856cb2a7e7"
   }
  ],

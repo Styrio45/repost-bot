@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T15:53:42+00:00",
+ "updated": "2027-01-02T18:37:38+00:00",
  "release": 505074495,
  "ready": 0,
  "waiting": 0,
@@ -64,10 +64,10 @@
    "list": false
   },
   {
-   "id": "MTF8B4Z0XNM",
-   "title": "EMPEROR of MANKIND explained in 60 SECONDS - Warhammer 40k Lore",
-   "by": "dingus40k",
-   "sec": 60,
+   "id": "v23WN_Y_NVk",
+   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
+   "by": "The Remembrancer",
+   "sec": 155,
    "kind": "lore",
    "list": false
   },
@@ -176,10 +176,10 @@
    "list": false
   },
   {
-   "id": "v23WN_Y_NVk",
-   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
-   "by": "The Remembrancer",
-   "sec": 155,
+   "id": "MTF8B4Z0XNM",
+   "title": "EMPEROR of MANKIND explained in 60 SECONDS - Warhammer 40k Lore",
+   "by": "dingus40k",
+   "sec": 60,
    "kind": "lore",
    "list": false
   },
@@ -232,20 +232,20 @@
    "list": false
   },
   {
-   "id": "y1qzyJ3c5Q4",
-   "title": "\"The eighth Legion's way\"",
-   "by": "Art_Va",
-   "sec": 318,
-   "kind": "voice-over",
-   "list": false
-  },
-  {
    "id": "yrJ-XjvFaAU",
    "title": "Orks when fighting (Mr Incredible becoming canny)",
    "by": "Tonderai Nomad",
    "sec": 49,
    "kind": "meme",
    "list": true
+  },
+  {
+   "id": "y1qzyJ3c5Q4",
+   "title": "\"The eighth Legion's way\"",
+   "by": "Art_Va",
+   "sec": 318,
+   "kind": "voice-over",
+   "list": false
   },
   {
    "id": "GEVTGNArSok",
@@ -288,10 +288,10 @@
    "list": false
   },
   {
-   "id": "COgcKLx47xA",
-   "title": "TYRANIDS and the OCTARIUS WAR explained in 60 SECONDS - Warhammer 40k Lore",
-   "by": "dingus40k",
-   "sec": 59,
+   "id": "V5slncal0aY",
+   "title": "The Story of Warhammer 40k in less than 3 minutes",
+   "by": "GrimDark Sun",
+   "sec": 152,
    "kind": "lore",
    "list": false
   },

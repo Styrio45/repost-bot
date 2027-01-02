@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T16:46:35+01:00",
+ "updated": "2027-01-02T19:38:54+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -186,6 +186,11 @@
    "at": "2027-01-11T20:00:00+01:00",
    "title": "Space Marines Are Terrifying Karl Casey",
    "creator": "astartesanonymous"
+  },
+  {
+   "at": "2027-01-11T22:00:00+01:00",
+   "title": "Kharn the Betrayer",
+   "creator": "scaraboccult"
   },
   {
    "at": "2027-01-14T13:00:00+01:00",
@@ -441,9 +446,9 @@
   }
  ],
  "reserve": {
-  "ready": 203,
-  "later": 415,
-  "creators": 80
+  "ready": 212,
+  "later": 408,
+  "creators": 81
  },
  "aside": {
   "total": 226,
