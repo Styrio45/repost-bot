@@ -44,14 +44,23 @@ function Save-Text([string]$path, [string]$text) {
     [IO.File]::WriteAllText($path, $text, (New-Object Text.UTF8Encoding $true))         # (Windows PowerShell needs the mark at the start)
 }
 
-# The GitHub key, closed by Windows: only this account of this computer can open it.
+# The GitHub key, closed by Windows: only this account of this computer can open it. "gh": it stays with GitHub's own
+# tool, where you signed in, which renews it when it has to.
 function Save-Key([string]$key) {
     [IO.File]::WriteAllBytes("$Here\acces.bin", [Security.Cryptography.ProtectedData]::Protect([Text.Encoding]::UTF8.GetBytes($key), $null, 'CurrentUser'))
 }
 
-function Read-Key {
+function Get-Kept {
     if ($Key) { return $Key }
     [Text.Encoding]::UTF8.GetString([Security.Cryptography.ProtectedData]::Unprotect([IO.File]::ReadAllBytes("$Here\acces.bin"), $null, 'CurrentUser'))
+}
+
+function Read-Key {
+    $kept = Get-Kept
+    if ($kept -ne 'gh') { return $kept }
+    $r = Run-Tool "$Here\gh.exe" @('auth', 'token', '--hostname', 'github.com') 2
+    if ($r.code -ne 0 -or -not $r.out.Trim()) { throw "GitHub demande de te reconnecter ($($r.err))" }
+    $r.out.Trim()
 }
 
 function Ask-GitHub([string]$method, [string]$url, [string]$file, [string]$type) {
@@ -99,7 +108,7 @@ function Run-Tool([string]$exe, [string[]]$list, [int]$minutes) {
 function Tell-Robot([string]$say, [string]$why) {
     $box = [string](Read-Text "$Raw/docs/data/youtube.json" | ConvertFrom-Json).release
     $r = Invoke-WebRequest "https://api.github.com/repos/$Repo/releases/$box" -UseBasicParsing -UserAgent AstraPC -TimeoutSec 120 -Headers @{ Authorization = "Bearer $(Read-Key)" }
-    $end = [regex]::Match([string]$r.Headers['github-authentication-token-expiration'], '^\d{4}-\d\d-\d\d').Value    # (empty: the key never ends)
+    $end = if ((Get-Kept) -eq 'gh') { '' } else { [regex]::Match([string]$r.Headers['github-authentication-token-expiration'], '^\d{4}-\d\d-\d\d').Value }    # (empty: it has no end)
     $s = Read-State
     $log = @(if (Test-Path "$Here\journal.txt") { [IO.File]::ReadAllLines("$Here\journal.txt") | Select-Object -Last 15 })
     $me = [ordered]@{ seen = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss+00:00'); given = $s.given; say = $say; version = $Version; until = $end

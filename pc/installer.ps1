@@ -18,7 +18,11 @@
         $web.Encoding = [Text.Encoding]::UTF8
         try { $web.DownloadString($url) } finally { $web.Dispose() }
     }
-    function Get-File([string]$url, [string]$to) { Invoke-WebRequest $url -OutFile $to -UseBasicParsing }
+    function Get-File([string]$url, [string]$to) {
+        for ($try = 1; ; $try++) {
+            try { Invoke-WebRequest $url -OutFile $to -UseBasicParsing; return } catch { if ($try -ge 3) { throw }; Start-Sleep -Seconds 3 }
+        }
+    }
     function Get-Program([string]$url, [string]$name) {                            # one program out of a ZIP
         Get-File $url "$dir\neuf.zip"
         Remove-Item "$dir\neuf" -Recurse -Force -ErrorAction SilentlyContinue
@@ -26,11 +30,11 @@
         Move-Item (Get-ChildItem "$dir\neuf" -Filter $name -Recurse | Select-Object -First 1).FullName "$dir\$name" -Force
         Remove-Item "$dir\neuf", "$dir\neuf.zip" -Recurse -Force
     }
-    function Invoke-Astra([string]$key, [string[]]$what) {                         # true: all went well
+    function Invoke-Astra([string]$key, [string]$what) {                           # true: all went well
         $env:ASTRA_KEY = $key
-        & $ps -NoProfile -ExecutionPolicy Bypass -File "$dir\astra.ps1" @what | Out-Host
+        $p = Start-Process $ps "-NoProfile -ExecutionPolicy Bypass -File `"$dir\astra.ps1`" $what" -NoNewWindow -Wait -PassThru
         $env:ASTRA_KEY = ''
-        $LASTEXITCODE -eq 0
+        $p.ExitCode -eq 0
     }
     function Find-Keys {
         $places = @("$env:USERPROFILE\Downloads", "$env:USERPROFILE\Desktop", "$env:USERPROFILE\Documents", "$env:USERPROFILE\OneDrive",
@@ -41,16 +45,42 @@
         }
         $keys | Select-Object -Unique
     }
-    function Request-Key {                                                         # GitHub's own sign-in, in your browser
+    function Connect-GitHub([string]$say) {                                        # GitHub's own tool and its page, in your browser: it keeps the key
         if (-not (Test-Path "$dir\gh.exe")) {
             $name = (Invoke-RestMethod 'https://api.github.com/repos/cli/cli/releases/latest' -UserAgent AstraPC).assets | Where-Object { $_.name -like '*_windows_amd64.zip' } | Select-Object -First 1
             Get-Program $name.browser_download_url 'gh.exe'
         }
-        Write-Host '      1. Appuie sur Entrée : la page de GitHub s''ouvre.' -ForegroundColor Yellow
-        Write-Host '      2. Colle le code avec Ctrl+V (il est déjà copié), puis clique sur les boutons verts.' -ForegroundColor Yellow
-        try { [Console]::Beep() } catch { }
-        & "$dir\gh.exe" auth login --hostname github.com --git-protocol https --skip-ssh-key --web --clipboard | Out-Host
-        ([string](& "$dir\gh.exe" auth token)).Trim()
+        $page, $said, $lasting = 'https://github.com/login/device', "$dir\github.txt", ' --no-expiring'
+        for ($try = 1; $try -le 10; $try++) {
+            $p = Start-Process "$dir\gh.exe" "auth login --hostname github.com --git-protocol https --skip-ssh-key --web$lasting" -NoNewWindow -PassThru -RedirectStandardError $said -RedirectStandardOutput "$said.2"
+            $code = ''
+            for ($i = 0; $i -lt 60 -and -not $code; $i++) {
+                Start-Sleep -Milliseconds 500
+                $ended, $text = $p.HasExited, [string](Get-Content $said -Raw -ErrorAction SilentlyContinue)
+                $code = [regex]::Match($text, '\b[0-9A-Z]{4}-[0-9A-Z]{4}\b').Value
+                if ($ended) { break }
+            }
+            if (-not $code) {
+                if ($lasting) { $lasting = ''; continue }                          # (an older tool does not know this word)
+                throw "GitHub n'a pas donné de code. $text"
+            }
+            try { Set-Clipboard $code } catch { }
+            try { Start-Process $page } catch { }
+            try { [Console]::Beep() } catch { }
+            Write-Host '      La page de GitHub vient de s''ouvrir dans ton navigateur :' -ForegroundColor Yellow
+            Write-Host '        1. Colle ce code avec Ctrl+V (il est déjà copié) :  ' -ForegroundColor Yellow -NoNewline
+            Write-Host $code -ForegroundColor White
+            Write-Host '        2. Clique sur les boutons verts, jusqu''au bout. S''il demande ton mot de passe, c''est normal.' -ForegroundColor Yellow
+            Write-Host "      Rien ne s'ouvre ? Va sur $($page.Substring(8))" -ForegroundColor DarkGray
+            while (-not $p.HasExited) { Start-Sleep -Milliseconds 500 }
+            $text = [string](Get-Content $said -Raw -ErrorAction SilentlyContinue)
+            Remove-Item $said, "$said.2" -Force -ErrorAction SilentlyContinue
+            if (Invoke-Astra 'gh' "-Tell $say") { return $true }
+            if ($text -match 'Authentication complete|Logged in') { Write-Host '      Ce compte n''a pas accès à ton robot : il faut le compte Styrio45.' -ForegroundColor Red }
+            else { Write-Host '      Le code n''a pas servi.' -ForegroundColor Red }
+            if ($null -eq (Read-Host '      Appuie sur Entrée pour recommencer')) { break }
+        }
+        $false
     }
 
     Write-Host ''
@@ -66,14 +96,12 @@
         foreach ($p in $running) { Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue }              # (an earlier Astra: this one takes its place)
         if ($running) { Start-Sleep -Seconds 2 }
         [IO.File]::WriteAllText("$dir\astra.ps1", (Get-Text "$raw/pc/astra.ps1"), (New-Object Text.UTF8Encoding $true))
-        $linked = (Test-Path "$dir\acces.bin") -and (Invoke-Astra '' '-Tell', 'start')
+        $keys = @(if (Test-Path "$dir\acces.bin") { '' }) + @(if (Test-Path "$dir\gh.exe") { 'gh' }) + @(Find-Keys)
+        foreach ($key in $keys) { if (Invoke-Astra $key '-Tell start') { $linked = $true; break } }
         if (-not $linked) {
-            foreach ($key in Find-Keys) { if (Invoke-Astra $key '-Tell', 'start') { $linked = $true; break } }
-        }
-        if (-not $linked) {
-            Write-Host '      Il faut ton accord sur GitHub, une seule fois :' -ForegroundColor Yellow
-            $linked = Invoke-Astra (Request-Key) '-Tell', 'start'
-            if (-not $linked) { throw 'GitHub ne donne pas accès à ton robot. Il faut te connecter avec le compte Styrio45.' }
+            Write-Host '      Il faut ton accord sur GitHub, une seule fois. Attends...' -ForegroundColor Yellow
+            $linked = Connect-GitHub 'start'
+            if (-not $linked) { throw 'GitHub n''a pas donné accès à ton robot.' }
         }
         Write-Host '      C''est bon, la suite se fait toute seule.' -ForegroundColor Green
 
@@ -95,7 +123,7 @@
 
         $step = '4/4 Les premières vidéos'
         Write-Host "  $step (quelques minutes)"
-        $good = Invoke-Astra '' '-Once', '-Talk', '-Most', '3'
+        $good = Invoke-Astra '' '-Once -Talk -Most 3'
         Start-Process $ps -WindowStyle Hidden -ArgumentList $run
 
         Write-Host ''
@@ -111,21 +139,20 @@
         Write-Host ''
         Write-Host "  Ça bloque ici : $why" -ForegroundColor Red
         $told = $false
-        if ($linked) { try { $told = Invoke-Astra '' '-Tell', 'blocked', '-Why', ($why -replace '"', '''') } catch { } }
+        if ($linked) { try { $told = Invoke-Astra '' "-Tell blocked -Why `"$(($why -replace '["\r\n]+', ' ').TrimEnd('\', ' '))`"" } catch { } }
         if ($told) { Write-Host '  Le robot le sait déjà. Écris juste « bloqué » à Claude, pas besoin de photo.' -ForegroundColor Red }
         else { Write-Host '  Envoie une photo de cette fenêtre à Claude.' -ForegroundColor Red }
         if ($env:ASTRA_RAW) { throw }
         return
     }
 
-    # a key made by hand can have an end: GitHub's sign-in has none
+    # a key made by hand can have an end: with GitHub's sign-in, it has none
     try {
         $end = ([IO.File]::ReadAllText("$dir\pc.json") | ConvertFrom-Json).until
         if ($end) {
             Write-Host ''
             Write-Host "  Encore mieux, en 30 secondes : ton accès actuel finit le $($end.Substring(8, 2))/$($end.Substring(5, 2)). Pour qu'il ne finisse jamais :" -ForegroundColor Yellow
-            $key = Request-Key
-            if (-not $key -or -not (Invoke-Astra $key '-Tell', 'ok') -or ([IO.File]::ReadAllText("$dir\pc.json") | ConvertFrom-Json).until) { throw 'non' }
+            if (-not (Connect-GitHub 'ok')) { throw 'non' }
             Write-Host '  C''est bon, pour toujours. Tu peux fermer cette fenêtre.' -ForegroundColor Green
         }
     } catch { Write-Host '  Pas grave : tout marche jusque-là, et l''application te le redira.' -ForegroundColor Yellow }
