@@ -94,7 +94,11 @@
 "founded:AS ROMA:MIDDLESBROUGH": 25,
 "founded:FULHAM:RIVER PLATE": 25,
 "founded:BESIKTAS:BURNLEY": 25,
-"founded:BARCELONA:HAMBURG": 25
+"founded:BARCELONA:HAMBURG": 25,
+"both:DAVID LUIZ:arsenal:benfica": 26,
+"both:PHILIPPE COUTINHO:inter:villa": 26,
+"both:EMRE CAN:dortmund:liverpool": 26,
+"both:SERHOU GUIRASSY:dortmund:lille": 26
 },
 "videos": [
 {
@@ -402,6 +406,17 @@
 "QPR",
 "RIVER PLATE"
 ]
+},
+{
+"id": "foot-quiz-0026",
+"kind": "both",
+"look": "night",
+"who": [
+"DAVID LUIZ",
+"EMRE CAN",
+"PHILIPPE COUTINHO",
+"SERHOU GUIRASSY"
+]
 }
 ],
 "clips": {}
@@ -494,7 +509,8 @@
 "truth:PIKACHU IS NAMED AFTER A REAL ANIMAL, THE PIKA": 24,
 "odd:swan:eagle:0": 25,
 "odd:lion:hamster:28": 25,
-"odd:hedgehog:<:13": 25
+"odd:hedgehog:<:13": 25,
+"rank-film:CASTLE IN THE SKY+GHOST IN THE SHELL+NAUSICAA+PONYO+WEATHERING WITH YOU": 26
 },
 "videos": [
 {
@@ -775,6 +791,14 @@
 "eyes hedgehog",
 "eyes lion",
 "eyes swan"
+]
+},
+{
+"id": "anime-quiz-0026",
+"kind": "rank",
+"look": "neon",
+"who": [
+"NAUSICAA"
 ]
 }
 ],

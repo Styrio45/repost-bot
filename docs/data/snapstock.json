@@ -2,19 +2,6 @@
  "accounts": {
   "anime": [
    {
-    "id": "anime-quiz-0020",
-    "kind": "clues",
-    "title": "3 indices, un héros",
-    "creator": "",
-    "caption": "3 clues, 1 hero. How many points do you get? 🔥 Comment your score! #anime #manga #animequiz #quiz #guesstheanime #animefan #otaku",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0020.mp4",
-    "sha256": "092f5dd09dfdceefc57ce5b18e6ed5ac81b6337c8760871aaf1db14c5a223475",
-    "bytes": 29328970,
-    "duration": 33,
-    "made": "2026-12-31T20:56:13+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0020.jpg"
-   },
-   {
     "id": "anime-quiz-0021",
     "kind": "first",
     "title": "Quel anime est sorti en premier ?",
@@ -78,22 +65,22 @@
     "duration": 27,
     "made": "2027-01-02T09:36:20+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0025.jpg"
+   },
+   {
+    "id": "anime-quiz-0026",
+    "kind": "rank",
+    "title": "Remets-les dans l'ordre",
+    "creator": "",
+    "caption": "Can you put these 5 in the right order? 🔥 How many did you get? #anime #manga #animequiz #quiz #challenge #trivia #animefan",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0026.mp4",
+    "sha256": "ed871b8a9067e63d3e567a43b79bdeb0fb5efc150300414a908723052c76f8d7",
+    "bytes": 11413788,
+    "duration": 28,
+    "made": "2027-01-02T19:24:59+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/anime-quiz-0026.jpg"
    }
   ],
   "foot": [
-   {
-    "id": "foot-quiz-0020",
-    "kind": "land",
-    "title": "De quel pays vient ce club ?",
-    "creator": "",
-    "caption": "Which country is this club from? ⚽ How many did you get? #football #soccer #footballquiz #quiz #challenge #footballfans #trivia",
-    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0020.mp4",
-    "sha256": "0afea40e508c6079c858aca8e5b2a48cf7201f99dfa521e597f10ff62b5b8b84",
-    "bytes": 17438236,
-    "duration": 34,
-    "made": "2026-12-31T20:57:07+00:00",
-    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0020.jpg"
-   },
    {
     "id": "foot-quiz-0021",
     "kind": "trophies",
@@ -158,8 +145,21 @@
     "duration": 36,
     "made": "2027-01-02T09:38:14+00:00",
     "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0025.jpg"
+   },
+   {
+    "id": "foot-quiz-0026",
+    "kind": "both",
+    "title": "Qui a joué pour les deux clubs ?",
+    "creator": "",
+    "caption": "Who played for both clubs? ⚽ No Google 👀 #football #soccer #footballquiz #quiz #challenge #footballfans #footballtrivia",
+    "video": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0026.mp4",
+    "sha256": "37872e8c135e2af4dccdac2e560241136a4c064f7f8f8ab52273f46db166d61c",
+    "bytes": 17878342,
+    "duration": 34,
+    "made": "2027-01-02T19:25:50+00:00",
+    "thumb": "https://github.com/Styrio45/repost-bot/releases/download/snap/foot-quiz-0026.jpg"
    }
   ]
  },
- "updated": "2027-01-02T09:38:15+00:00"
+ "updated": "2027-01-02T19:25:51+00:00"
 }
