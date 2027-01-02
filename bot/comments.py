@@ -29,7 +29,7 @@ from .posters import buffer
 from .state import COMMENTS as FILE, ROOT
 
 APP, WORDS = (ROOT / "docs" / "data" / f"{name}.json" for name in ("comments", "words"))
-RULES = 1               # +1 when the rules change: every comment is read and sorted again
+RULES = 2               # +1 when the rules change: every comment is read and sorted again
 AGAIN = 3               # days read again each time: a comment can reach Buffer late
 KEPT = 10               # days a comment stays in "seen"
 LAST = 500              # comments you can read in the app
@@ -125,6 +125,7 @@ def take(cfg: dict, hist: dict, new: list[dict] | None, now: datetime, link: dic
     boxes, fresh = closed() or {}, _fresh(c)
     if not fresh:                                           # all of them again
         boxes, c = {}, {k: v for k, v in c.items() if k in ("org", "channel", "left", "asked", "out")} | {"rules": RULES}
+        c["asked"] = {v: a for v, a in c.get("asked", {}).items() if a["sure"]}     # (a doubt may be gone with the new rules)
     c.pop("silent", None)
     seen, videos, asked = c.setdefault("seen", {}), c.setdefault("videos", {}), c.setdefault("asked", {})
     posts = {i["key"].split(":")[-1]: i for i in manual.load()} | {str((p.get("results") or {}).get("tiktok")): p for p in hist["posted"]}

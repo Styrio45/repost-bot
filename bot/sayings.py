@@ -100,9 +100,9 @@ BAD = _any(
     r"clickbait|misinformation|(?:this|that|it)(?:'s| is) (?:bad|wrong|fake|ass|mid|shit)|so bad|really bad|wrong lore|not (?:even )?(?:canon|true|accurate|good|funny)|hate (?:this|these|your|ai)|unfollow\w*|stop (?:posting|making|using))\b",
     r"\b(?:nul|naze|pourri|c'est faux|de la merde|c'est moche|n'importe quoi|chiant)\b", r"\b(?:malisimo|basura|aburrido|que asco|lixo|horrivel|pessimo|schlecht|langweilig|schrott|mull|brutto|schifo|noioso)\b|говно|отстои|ужасн|скучн")
 NICE = _any(
-    r"[❤♥🔥😍🥰😘👏💯🙌🫡👑🤩😎💪⚔🗡👍🙏✨⭐🌟💖💗💙🖤💛🧡💚💜🤍🤎👌🤝😮😲🤯🥵🥶😱🎉🏆😊😁😄😃🙂☺]", r"\b(?:love\w*|awesome|ama[sz]ing|epic|great|good|best|better|cool\w*|fire|lit|goat\w*|peak\w*|banger|beaut\w+|nice|masterpiece|perfect\w*|badass|sick|insane|crazy|goosebumps|chills|"
+    r"[🎖🏅❤♥🔥😍🥰😘👏💯🙌🫡👑🤩😎💪⚔🗡👍🙏✨⭐🌟💖💗💙🖤💛🧡💚💜🤍🤎👌🤝😮😲🤯🥵🥶😱🎉🏆😊😁😄😃🙂☺]", r"\b(?:love\w*|awesome|ama[sz]ing|epic|great|good|best|better|cool\w*|fire|lit|goat\w*|peak\w*|banger|beaut\w+|nice|masterpiece|perfect\w*|badass|sick|insane|crazy|goosebumps|chills|"
     r"incredible|fantastic|well done|thanks?|based|glorious|legend\w*|underrated|favou?rite|brilliant|excellent|stunning|gorgeous|magnificent|wow|w|hard|tuff|tough|clean|smooth|dope|wonderful|impressive|respect|cinema|for the emperor|ave (?:imperator|dominus nox)|blood for the blood god|hell yeah|yes+|"
-    r"let'?s go+|so real|facts|true|can'?t wait|keep (?:it up|them coming|going|posting))\b",
+    r"let'?s go+|so real|facts|true|honou?red|flattered|enjoyed|can'?t wait|keep (?:it up|them coming|going|posting))\b",
     r"\b(?:super|genial\w*|magnifique|trop (?:bien|fort|beau)|excellent\w*|j'(?:adore|aime)|incroyable|parfait|bravo|merci|stylee?|lourd|masterclass)\b", r"\b(?:increible|buenisim\w+|buen[oa]?|hermos\w+|excelente|me (?:gusta|encanta)|gracias|incrivel|muito bom|otim\w+|bom|boa|lindo|obrigad\w+|perfeito|foda|top)\b",
     r"\b(?:geil|krass|klasse|toll|prima|gut|danke|stark|bellissim\w+|bell[oa]|grazie|stupendo|fantastic\w+|swietn\w+|dziekuj\w+|mooi|mantap|keren|harika|efsane)\b|класс|крут|топ|огонь|шикарн|красив|спасибо|супер|люблю|имба")
 

@@ -37,7 +37,7 @@ def words():
         wrong = [(t, k) for t in "|".join(said.splitlines()).split("|") if (k := sayings.kind(t)) != name]
         check(f"{name}: understood", not wrong, wrong[:5])
     mine = {"ask": "remove this|delete this bro 😂|why did you repost without permission|HERESY DELETE THIS|reported|supprime|how do I ask for a removal, your messages are closed|great, now make your own videos|people should stop stealing my work",
-            "maybe": "yo that's my edit, thanks for the credit!|please credit me|where did you find it?|hmm|this is cringe", "nice": "thanks for sharing!|🔥🔥", "wish": "you should post part 2"}
+            "maybe": "yo that's my edit, thanks for the credit!|please credit me|where did you find it?|hmm|this is cringe", "nice": "thanks for sharing!|🔥🔥|honored to be here 🎖|I'm flattered|we enjoyed recording this one", "wish": "you should post part 2"}
     wrong = [(t, k) for name, said in mine.items() for t in said.split("|") if (k := sayings.kind(t, mine=True)) != name]
     check("the creator of the video: asked for, even as a joke; thanks stay thanks; the rest is to look at", not wrong, wrong)
     reply = {"maybe": "please delete this video", "ask": "this is my video, please delete it", "other": "delete your comment|delete this comment"}
@@ -297,8 +297,10 @@ def counts():
     say(w, video, "wow", "late"); T.run(w, hist, 60, prepare=False); check("a new one is added, the others stay as they are", app()["total"] == 131 and mine()[-1]["by"] == "late" and json.loads(comments.WORDS.read_text())["boxes"][:-1] == json.loads(boxes)["boxes"])
     for _ in range(3): T.run(w, hist, 60 * 24, prepare=False)
     check("a wish counts for two weeks", app()["wishes"] == {}, app()["wishes"])
+    c = comments.load(); c["asked"] = {v: {"on": T.Clock.T.date().isoformat(), "sure": sure, "title": "t", "found": T.Clock.T.isoformat()} for v, sure in ((video, False), (other, True))}; comments.save(c)
     comments.RULES += 1; T.run(w, hist, 60, prepare=False)
     check("better rules: every comment sorted again, nothing lost", app()["total"] == 131 and comments.load()["rules"] == comments.RULES and len(mine()) == 131, app()["total"])
+    check("...a doubt that was none goes away, a request stays", list(comments.load()["asked"]) == [other], comments.load()["asked"])
     first, before = vault.READER, comments.load(); vault.READER = vault.reader("AN0T-HER0-NE00-0000"); T.run(w, hist, 60, prepare=False); same = lambda: all(comments.load()[k] == before[k] for k in ("videos", "seen", "taste"))
     check("a new code: all of them closed again for it, nothing counted twice", len(mine("AN0T-HER0-NE00-0000")) == 131 and same(), app()["total"])
     vault.READER = first; comments.WORDS.write_text('{"for": "' + first + '", "boxes": [{"id"'); T.run(w, hist, 60, prepare=False); check("a damaged file: written again", len(mine()) == 131 and same())
