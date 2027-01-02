@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T14:41:25+00:00",
+ "updated": "2027-01-02T14:41:31+00:00",
  "slots": {
   "2026-12-29T13:00:00+01:00": {
    "state": "posted",
@@ -195,10 +195,10 @@
   },
   "2027-01-04T16:00:00+01:00": {
    "state": "pending",
-   "updated": "2027-01-02T00:41:42+00:00",
+   "updated": "2027-01-02T14:41:31+00:00",
    "title": "“Strife of the Lamenter”",
    "creator": "artstotzka",
-   "detail": "prêt : partira tout seul"
+   "detail": "programmé : part tout seul"
   },
   "2027-01-04T20:00:00+01:00": {
    "state": "pending",
