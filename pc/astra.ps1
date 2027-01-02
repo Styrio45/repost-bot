@@ -5,9 +5,11 @@
 # of the repository, a draft that only you can see: <id>.zip with video.mp4, sound.m4a and info.json. Nothing is
 # published from here.
 #
+# pc.json, in the same box, says where your computer stands: linked, at work, stopped by something, and why.
+#
 # Everything is in %LOCALAPPDATA%\AstraPC (journal.txt says what was done). To remove it: delete that folder, and
 # "Astra" in the Startup folder of Windows (Win+R, shell:startup).
-param([switch]$Once, [switch]$Talk, [int]$Most = 40)
+param([switch]$Once, [switch]$Talk, [int]$Most = 40, [string]$Tell, [string]$Why)           # (-Tell: only says where it stands)
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -19,14 +21,18 @@ $Here = Split-Path -Parent $PSCommandPath
 $Raw = if ($env:ASTRA_RAW) { $env:ASTRA_RAW } else { "https://raw.githubusercontent.com/$Repo/main" }        # (ASTRA_*: the tests)
 $Watch = if ($env:ASTRA_WATCH) { $env:ASTRA_WATCH } else { 'https://www.youtube.com/watch?v={0}' }
 $Pause = if ($env:ASTRA_RAW) { 0 } else { 8 }           # seconds between two videos: YouTube is not hurried
-$Version = 1
+$Version = 2
+$Key = $env:ASTRA_KEY              # (from pc/installer.ps1: kept once it has worked)
+$env:ASTRA_KEY = ''
 $Gone = 'Private video|Video unavailable|has been removed|no longer available|terminated|members.only|confirm your age|in your country|copyright'
 $Wait = 'not a bot|HTTP Error 429|rate.limit|try again later'
 
-function Say([string]$text) {
+function Say([string]$text, [switch]$Quiet) {
     Add-Content -Path "$Here\journal.txt" -Value ('{0:dd/MM HH:mm} {1}' -f (Get-Date), $text) -Encoding UTF8
-    if ($Talk) { Write-Host "      $text" }
+    if ($Talk -and -not $Quiet) { Write-Host "      $text" }
 }
+
+function Show([string]$text, [switch]$More) { if ($Talk) { Write-Host $text -NoNewline:$More } }
 
 function Read-Text([string]$url) {
     $web = New-Object Net.WebClient
@@ -44,12 +50,13 @@ function Save-Key([string]$key) {
 }
 
 function Read-Key {
+    if ($Key) { return $Key }
     [Text.Encoding]::UTF8.GetString([Security.Cryptography.ProtectedData]::Unprotect([IO.File]::ReadAllBytes("$Here\acces.bin"), $null, 'CurrentUser'))
 }
 
 function Ask-GitHub([string]$method, [string]$url, [string]$file, [string]$type) {
-    $k = @{ Method = $method; Uri = $url; UserAgent = 'AstraPC'; Headers = @{ Authorization = "Bearer $(Read-Key)"; Accept = 'application/vnd.github+json' } }
-    if ($file) { $k.InFile = $file; $k.ContentType = $type; $k.TimeoutSec = 1800 }
+    $k = @{ Method = $method; Uri = $url; UserAgent = 'AstraPC'; Headers = @{ Authorization = "Bearer $(Read-Key)"; Accept = 'application/vnd.github+json' }; TimeoutSec = 120 }
+    if ($file) { $k.InFile = $file; $k.ContentType = $type; $k.TimeoutSec = 3600 }
     Invoke-RestMethod @k
 }
 
@@ -86,6 +93,19 @@ function Run-Tool([string]$exe, [string[]]$list, [int]$minutes) {
     }
     $p.WaitForExit()
     @{ code = $p.ExitCode; out = $out.Result; err = $err.Result }
+}
+
+# Where your computer stands, in the same box.
+function Tell-Robot([string]$say, [string]$why) {
+    $box = [string](Read-Text "$Raw/docs/data/youtube.json" | ConvertFrom-Json).release
+    $r = Invoke-WebRequest "https://api.github.com/repos/$Repo/releases/$box" -UseBasicParsing -UserAgent AstraPC -TimeoutSec 120 -Headers @{ Authorization = "Bearer $(Read-Key)" }
+    $end = [regex]::Match([string]$r.Headers['github-authentication-token-expiration'], '^\d{4}-\d\d-\d\d').Value    # (empty: the key never ends)
+    $s = Read-State
+    $log = @(if (Test-Path "$Here\journal.txt") { [IO.File]::ReadAllLines("$Here\journal.txt") | Select-Object -Last 15 })
+    $me = [ordered]@{ seen = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss+00:00'); given = $s.given; say = $say; version = $Version; until = $end
+                      why = $why; windows = [string][Environment]::OSVersion.Version; no = $s.no; log = $log }
+    Save-Text "$Here\pc.json" ($me | ConvertTo-Json -Depth 4)
+    Give $box 'pc.json' "$Here\pc.json" 'application/json' (Get-Given $box)['pc.json']
 }
 
 # One video in a ZIP: its path, or why there is none.
@@ -129,6 +149,7 @@ function Read-State {
     $s
 }
 
+# Takes the list, gives the videos: how many, and why the last one that did not pass did not.
 function Invoke-Pass {
     $want = Read-Text "$Raw/docs/data/youtube.json" | ConvertFrom-Json
     $box = [string]$want.release
@@ -136,29 +157,38 @@ function Invoke-Pass {
     $s = Read-State
     $today = Get-Date -Format 'yyyy-MM-dd'
     if ($s.updated -ne $today -and -not $env:ASTRA_RAW) {                          # YouTube changes often, and yt-dlp follows it
-        [void](Run-Tool "$Here\yt-dlp.exe" @('-U') 5)
+        if (Test-Path "$Here\yt-dlp.exe") { [void](Run-Tool "$Here\yt-dlp.exe" @('-U') 5) }
+        else { Invoke-WebRequest 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe' -OutFile "$Here\yt-dlp.exe" -UseBasicParsing }
         $s.updated = $today
+        Save-Text "$Here\etat.json" ($s | ConvertTo-Json -Depth 4)
     }
     $given = Get-Given $box
     $todo = @($want.wanted | Where-Object { $_.id -match '^[\w-]{11}$' -and $given["$($_.id).zip"].state -ne 'uploaded' -and -not $s.no[$_.id] })
-    $note, $done = 'ok', 0
+    $note, $done, $why = 'ok', 0, ''
     if ($s.until -and [DateTime]::UtcNow -lt [DateTime]::Parse($s.until).ToUniversalTime()) { $todo, $note = @(), 'pause' }
     foreach ($v in $todo) {
         if ($done -ge $Most) { break }
+        Show "      $($v.title)"
+        Show '        je la télécharge...' -More
         $got = Get-Video $v.id
         if ($got.zip) {
+            Show (' {0:N0} Mo, je la donne au robot...' -f [Math]::Ceiling((Get-Item $got.zip).Length / 1MB)) -More
             Give $box "$($v.id).zip" $got.zip 'application/zip' $given["$($v.id).zip"]             # (an upload that was cut: again)
             $done++
             $s.given++
             $s.fails.Remove($v.id)
-            Say "$done. $($v.title)"
+            Say "$done. $($v.title)" -Quiet
+            Show ' c''est fait.'
         } elseif ($got.why -match $Wait) {
-            $note, $s.until = 'pause', [DateTime]::UtcNow.AddHours(3).ToString('o')
-            Say "YouTube demande une pause ($($got.why))"
+            $note, $s.until, $why = 'pause', [DateTime]::UtcNow.AddHours(3).ToString('o'), $got.why
+            Show ''
+            Say "YouTube demande une pause ($why)"
         } else {
             $s.fails[$v.id] = 1 + [int]$s.fails[$v.id]
-            if ($got.why -match $Gone -or $s.fails[$v.id] -ge 3) { $s.no[$v.id] = $got.why.Substring(0, [Math]::Min(120, $got.why.Length)) }
-            Say "pas possible : $($v.title) ($($got.why))"
+            $why = $got.why.Substring(0, [Math]::Min(200, $got.why.Length))
+            if ($why -match $Gone -or $s.fails[$v.id] -ge 3) { $s.no[$v.id] = $why }
+            Show ''
+            Say "pas possible : $($v.title) ($why)"
         }
         Get-ChildItem "$Here\travail" | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
         Save-Text "$Here\etat.json" ($s | ConvertTo-Json -Depth 4)
@@ -166,9 +196,8 @@ function Invoke-Pass {
         Start-Sleep -Seconds $Pause
     }
     Save-Text "$Here\etat.json" ($s | ConvertTo-Json -Depth 4)
-    $me = @{ seen = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss+00:00'); given = $s.given; say = $note; version = $Version; no = $s.no }
-    Save-Text "$Here\pc.json" ($me | ConvertTo-Json -Depth 4)
-    Give $box 'pc.json' "$Here\pc.json" 'application/json' $given['pc.json']
+    Tell-Robot $note $why
+    @{ done = $done; why = $why }
 }
 
 # The new version of this file, when there is one: it takes the place of this one.
@@ -180,7 +209,13 @@ function Update-Self {
     $true
 }
 
-if ($env:ASTRA_KEY) { Save-Key $env:ASTRA_KEY; $env:ASTRA_KEY = '' }                 # (from pc/installer.ps1)
+if ($Tell) {
+    try { Tell-Robot $Tell $Why } catch { Say "GitHub ne répond pas oui : $($_.Exception.Message)"; exit 1 }
+    Say $(if ($Why) { "bloqué : $Why" } else { 'relié au robot' })
+    if ($Key) { Save-Key $Key }
+    exit 0
+}
+if ($Key) { Save-Key $Key }
 $alone = New-Object Threading.Mutex($false, 'Local\AstraPC')
 try { $free = $alone.WaitOne(0) } catch { $free = $true }                          # (the last one stopped without saying so)
 if (-not $free) { exit }
@@ -190,10 +225,14 @@ while ($true) {
     try {
         if (-not $Once) { $again = Update-Self }
         if ($again) { break }
-        Invoke-Pass
+        $pass = Invoke-Pass
+        if ($Once -and $pass.why -and -not $pass.done) { exit 2 }                   # (the robot knows why)
     } catch {
-        Say "souci : $($_.Exception.Message)"
-        if ($Once) { throw }
+        $trouble = $_.Exception.Message
+        Show ''
+        Say "souci : $trouble"
+        try { Tell-Robot 'trouble' $trouble } catch { }                            # (without the Internet it tells nobody)
+        if ($Once) { exit 1 }
         $minutes = 15
     }
     if ($Once) { break }
