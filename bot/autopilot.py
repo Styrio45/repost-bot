@@ -26,6 +26,8 @@ TRIES = 3                               # refusals before a clip is dropped
 LINK = re.compile(r"connect|token|permission|authori[sz]|expired|log ?in|account", re.I)        # not the clip's fault
 VIDEO = re.compile(r"duration|too (long|short|large|big)|format|file size|resolution|aspect|codec|frame ?rate|"
                    r"unsupported|not supported|copyright|guideline|violat", re.I)               # will never work
+LENGTH = re.compile(r"^(?!.*(?:caption|character|hashtag|title|\btext\b)).*(?:duration|too long|\blength\b)", re.I | re.S)
+STEPS = (300, 180)                      # seconds: what TikTok allows, below its 10 minutes. Up to 3 minutes: always fine
 
 
 def _text(caption) -> str:
@@ -95,6 +97,17 @@ def back(i: dict) -> None:
         i.pop(k, None)
 
 
+def too_long(hist: dict, i: dict, why: str) -> bool:
+    """TikTok does not want it because of its length ("... for this account", it may add: LINK does not count here).
+    It is remembered: no other one as long is tried (variety.learned)."""
+    most = next((s for s in STEPS if s < (i.get("duration") or 0)), None)
+    if not most or not LENGTH.search(why) or re.search(r"token|expired|connect", why, re.I):
+        return False
+    hist["longest"] = min(most, hist.get("longest") or most)
+    print(f"videos of more than {hist['longest'] // 60} minutes are not tried any more")
+    return True
+
+
 def check(cfg: dict, hist: dict, q: dict, now: datetime, link: dict, profile_read: bool) -> None:
     """What Buffer did with the clips it has: published, refused by TikTok, still waiting, deleted by you."""
     tz = ZoneInfo(cfg["timezone"])
@@ -127,9 +140,10 @@ def check(cfg: dict, hist: dict, q: dict, now: datetime, link: dict, profile_rea
             print(f"NOT published: {i['key']}: {why}")
             incidents.record("tiktok", why, "unresolved")
             back(i)
+            long = too_long(hist, i, why)
             if not LINK.search(why):
                 i["refused"] = i.get("refused", 0) + 1
-            if i.get("refused", 0) >= TRIES or VIDEO.search(why) and not LINK.search(why):
+            if long or i.get("refused", 0) >= TRIES or VIDEO.search(why) and not LINK.search(why):
                 q["items"].remove(i)
                 hist["rejected"][i["key"]] = f"TikTok refused it: {why}"
             else:
@@ -217,6 +231,10 @@ def hand_over(cfg: dict, hist: dict, q: dict, now: datetime, link: dict) -> int:
                     break
                 print(f"not given to Buffer: {i['key']}: {why}")
                 incidents.record("tiktok", why, "unresolved")
+                if too_long(hist, i, why):                  # Buffer says it before TikTok: its time goes to another one
+                    q["items"].remove(i)
+                    hist["rejected"][i["key"]] = f"TikTok refused it: {why}"
+                    continue
                 failures += 1
                 if failures >= 2:
                     break

@@ -94,8 +94,8 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
     """Search all sources, add new clips, re-check every clip. Returns the pool."""
     from .main import preference_score
     import random
-    cfg = cfg or load_config()
     hist = hist or load_history()
+    cfg = variety.learned(cfg or load_config(), hist)
     p = load()
     items = p["items"]
     on_github = os.environ.get("GITHUB_ACTIONS") == "true"      # (YouTube can be searched from there, not downloaded)
@@ -134,7 +134,7 @@ def refresh(cfg=None, hist=None, search=True) -> dict:
     like = youtube.liked(aside.load()["clips"])
     for it in items.values():
         it["like"] = next((like[n] for n in (variety.creator(it.get("uploader")), variety.creator(it.get("uploader_handle"))) if n in like), None)
-        if not it["like"]:
+        if not it["like"] or it["like"] == "voice-over" and not variety.of_the_novels(it):      # (they may play video games too)
             del it["like"]
         it["status"], it["why"] = evaluate(cfg, hist, it, today_posts)
         it["checked"] = now_iso()

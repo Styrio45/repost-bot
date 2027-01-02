@@ -33,12 +33,15 @@ l'est, rapporte les vidéos de YouTube.
    attend ton accord.
    **Le mélange suit tes statistiques** (`bot/trends.py`, depuis le 31 décembre 2026) : chaque vidéo d'un jour ou
    plus est comparée à celles publiées autour (vues, likes, commentaires, partages, enregistrements), et chaque genre
-   reçoit plus ou moins de places dans la semaine. Départ : 9 narrations des livres, 6 edits, 6 vidéos de lore,
-   4 animations, 2 mèmes et 1 autre, avec un minimum et un maximum pour chacun (`per_week` dans `config.yaml`). Si la
+   reçoit plus ou moins de places dans la semaine. Départ : 14 narrations des livres (deux par jour, depuis le
+   2 janvier 2027), 4 edits, 4 animations, 3 vidéos de lore, 2 mèmes et 1 autre, avec un minimum et un maximum pour
+   chacun (`per_week` dans `config.yaml`). Si la
    narration baisse, les mèmes remontent. Un clip déjà dans la file cède sa place quand son genre y est trop présent.
    La carte « Ce qui marche » de l'onglet « Stats » montre tout ; `python -m bot.trends` aussi.
    **Narration** : des textes et des scènes des romans, lus ou joués (`voice_creators`, et `bot/ears.py` qui reconnaît
-   à l'oreille une scène d'une explication). Les nouvelles passent d'abord, puis celles de ta liste.
+   à l'oreille une scène d'une explication). Les nouvelles passent d'abord, puis celles de ta liste. Une scène peut
+   durer jusqu'à dix minutes, la limite de TikTok ; une seule de plus de 4 minutes par jour (`long_sec`). Si TikTok
+   refuse une vidéo pour sa durée, le bot la remplace, le retient et ne propose plus que des plus courtes.
    **Jamais de mème ni de BD doublés par des voix** (`never: [dub]`) : ceux de ta liste restent de côté, rien n'est perdu.
    Le bot regarde et écoute chaque clip qu'il trouve pour savoir ce que c'est.
    **Tes propres posts** : le bot note les vidéos que tu publies toi-même et ne les ressort jamais.

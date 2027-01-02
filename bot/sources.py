@@ -191,6 +191,8 @@ def learn_creators(cfg: dict, candidates: list[dict]) -> int:
 
 
 def _list_one(platform: str, url: str, limit: int) -> list[dict]:
+    if platform == "youtube" and "/@" in url:       # (a scene of the novels is as good three years later)
+        limit = max(limit, 60)
     opts = _base_opts() | {"extract_flat": "in_playlist", "playlistend": limit, "socket_timeout": 20}
     try:
         info = _extract(url, opts)

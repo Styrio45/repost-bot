@@ -43,6 +43,8 @@ def merge_history(remote: dict, local: dict) -> dict:
     for k in ("post_days", "post_slots", "checkpoints_done", "replacements"):
         out[k] = sorted(set(remote.get(k, [])) | set(local.get(k, [])))
     out["campaign_start"] = remote.get("campaign_start") or local.get("campaign_start")
+    if remote.get("longest") and local.get("longest"):
+        out["longest"] = min(remote["longest"], local["longest"])
     for k, v in local.items():          # any other key only the PC knows
         out.setdefault(k, v)
     return out

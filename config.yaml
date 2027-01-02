@@ -49,7 +49,8 @@ official_block:
              "fatshark", "darktide", "owlcatgames", "creativeassembly", "totalwar",
              "frontierdevelopments", "relicentertainment", "relic", "dawnofwar", "boltgungame",
              "secretlevel", "primevideo", "amazonprimevideo",
-             "tsorby27", "harkyn82", "_maasi_"]  # their edits are made of official animations
+             "tsorby27", "harkyn82", "_maasi_",  # their edits are made of official animations
+             "thecommissargeneral"]              # extracts of audiobooks
   patterns: ["warhammer\\s*\\+", "warhammer\\s*plus", "\\btrailers?\\b", "\\bteasers?\\b",
              "\\bofficial\\b", "\\bcinematic trailer\\b", "\\bcinematics\\b", "\\bannouncement\\b", "\\breveal\\b",
              "astartes\\s*(ii|2)\\b", "astartes\\s*(episode|ep\\.?|part)\\s*\\d", "syama", "secret level",
@@ -99,7 +100,18 @@ sources:
   youtube:
     # Searches, or pages (https://www.youtube.com/@channel/videos). They are read once a day, with the pages of the
     # creators who have already given several good videos; what fits goes to your computer (youtube, above).
-    # "sp=EgYIBBABGAE%3D" at the end of a page: the videos of the month, shorter than 4 minutes.
+    # "sp=EgYIBBABGAE%3D" at the end of a page: the videos of the month, shorter than 4 minutes;
+    # "sp=EgQQARgD": the videos of 4 to 20 minutes.
+    # Whole scenes of the novels, like the example you gave: the pages of those who play them, then searches
+    - "https://www.youtube.com/@TalesOfTerraVA/videos"
+    - "https://www.youtube.com/@Voicesof40k/videos"
+    - "https://www.youtube.com/@RufusJuice/videos"
+    - "https://www.youtube.com/@HeresyHotline/videos"
+    - "https://www.youtube.com/@GantuVoices/videos"
+    - "https://www.youtube.com/results?search_query=warhammer+40k+voice+over&sp=EgQQARgD"
+    - "https://www.youtube.com/results?search_query=horus+heresy+voice+over+excerpt&sp=EgQQARgD"
+    - "https://www.youtube.com/results?search_query=warhammer+40k+dramatic+reading&sp=EgQQARgD"
+    - "https://www.youtube.com/results?search_query=primarchs+voice+acting+scene&sp=EgQQARgD"
     # Scenes of the novels, read or played by fans
     - "ytsearch25:warhammer 40k book excerpt voice over #shorts"
     - "ytsearch25:warhammer 40k novel dramatic reading"
@@ -324,25 +336,27 @@ language:
 
 # Variety: never recycled, never repetitive
 variety:
-  # The mix, since 31 December 2026: how many videos of each kind go out in a week: the usual number, the
-  # least, the most. The bot moves them by itself with your statistics (bot/trends.py): a kind that does
-  # better than the others on your TikTok gets more posts, one that does less well gets fewer; and when the
-  # scenes of the novels bring less than usual, the memes get that much more.
+  # The mix: how many videos of each kind go out in a week: the usual number, the least, the most. The bot moves
+  # them by itself with your statistics (bot/trends.py): a kind that does better than the others on your TikTok
+  # gets more posts, one that does less well gets fewer; and when the scenes of the novels bring less than usual,
+  # the memes get that much more. Since 2 January 2027 half of the videos are scenes of the novels: two a day.
   per_week:
-    voice-over: [9, 4, 14]     # a voice reads or plays a scene of the novels
-    lore: [6, 3, 10]           # a voice tells a story
+    voice-over: [14, 7, 18]    # a voice reads or plays a scene of the novels
+    lore: [3, 2, 8]            # a voice tells a story
     animation: [4, 2, 8]
-    edit: [6, 3, 11]
+    edit: [4, 2, 9]
     meme: [2, 1, 7]            # pictures and gags
     other: [1, 0, 2]
   # Never: a meme, a comic or a joke told by voices (LichkeanVO's kind of videos). Those of your list stay in
   # it, put aside; with [] they go out again.
   never: [dub]
-  voice_min_views: 5000        # a scene that the bot finds needs at least this many views at its creator's
+  voice_min_views: 5000        # a scene that the bot finds needs this many views (or a reader that it knows, voice_creators, and a hero in its title)
   voice_min_sec: 25            # and to last this long: shorter ones are gags
-  voice_max_sec: 240           # and may last this long (the other finds: max_duration_sec)
+  voice_max_sec: 595           # and may last this long: TikTok takes ten minutes (the other finds: max_duration_sec)
+  long_sec: 240                # a video longer than this, like the example you gave: one a day at most
   # they read or play the novels, even when the text under the video does not say it
-  voice_creators: ["voicesof40k", "rufusjuice", "scaraboccult", "hanvoiceover", "chrisnaturallyrp", "naturallyrpvoiceover", "dvqo"]
+  voice_creators: ["voicesof40k", "rufusjuice", "scaraboccult", "hanvoiceover", "chrisnaturallyrp", "naturallyrpvoiceover", "dvqo",
+                   "talesofterrava", "heresyhotline"]
   joke_limit: 0.35             # a clip found by the bot is a meme when its pictures look like one that much (0 to 1):
                                # 8 memes in 10 are recognised, and 1 serious clip in 14 is taken for a meme
   style_cooldown_days: {voice-over: 3, lore: 3, animation: 3}   # days before the same creator comes back; the others: creator_cooldown_days

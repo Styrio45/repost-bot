@@ -87,7 +87,7 @@ def files(q: dict) -> set[str]:
 def as_history_entries(q: dict) -> list[dict]:
     """Queued clips count for the duplicate and variety rules as if they were already posted."""
     return [{"key": i["key"], "url": i["source"], "title": i["title"], "uploader": i["creator"],
-             "description": i.get("tags", ""), "hashes": i.get("hashes", []), "posted_at": i["at"], "kind": i.get("kind")}
+             "description": i.get("tags", ""), "hashes": i.get("hashes", []), "posted_at": i["at"], "kind": i.get("kind"), "duration": i.get("duration")}
             for i in waiting(q)]
 
 
@@ -141,7 +141,7 @@ def published(cfg: dict, hist: dict, i: dict, at: datetime, link: str | None, vi
         "key": i["key"], "url": i["source"], "title": i["title"], "uploader": i["creator"],
         "label": i.get("label"), "fit_score": i.get("fit_score"), "hashes": i.get("hashes", []),
         "posted_at": i["published_at"], "results": {"tiktok": video_id}, "errors": {}, "link": link,
-        **{k: i[k] for k in ("buffer", "kind", "number") if i.get(k)}})
+        **{k: i[k] for k in ("buffer", "kind", "number", "duration") if i.get(k)}})
     hist.setdefault("post_slots", []).append(i["at"])
     status.update(when(i["at"]).astimezone(tz), "posted", i["title"], i["creator"],
                   detail="publié sur TikTok", link=link or "")
@@ -565,7 +565,10 @@ def run(cfg: dict, hist: dict, now_count: int = 0, prepare: bool = True) -> None
         print(f"::warning::your videos were not watched this time: {str(e)[:200]}")
     if link:
         autopilot.check(cfg, hist, q, now, link, bool(profile))
-        autopilot.take_back(q, link, aside.risky() | yours | never | left)
+        cfg = variety.learned(cfg, hist)                    # (TikTok has just refused one for its length: those that are as long leave too)
+        long = {i["key"] for i in waiting(q) if (i.get("duration") or 0) > (cfg.get("longest") or variety.LONGEST) + 2}
+        q["items"] = [i for i in q["items"] if i.get("auto") or i["key"] not in long]
+        autopilot.take_back(q, link, aside.risky() | yours | never | left | long)
         autopilot.take_back(q, link, echo, keep=True)
         plan = planned.load()                               # a clip you planned takes its time
         if autopilot.take_back(q, link, in_the_way(q, plan, now), keep=True):

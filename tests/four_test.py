@@ -1,5 +1,5 @@
 """From three to four videos a day, starting from the queue and the Buffer posts of 26/12/2026 (tests/run.sh takes them).
-usage: four_test.py now|late|refused (in a copy of the repo)"""
+usage: four_test.py now|late|refused|long (in a copy of the repo)"""
 import json, os, sys, types
 sys.path.insert(0, os.getcwd()); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.update(IG_USER_ID="1", IG_ACCESS_TOKEN="EAGx")
@@ -64,4 +64,27 @@ def refused():
     w, hist, _ = begin(); T.run(w, hist, 3); q = json.loads(pq.QUEUE.read_text()); one = next(i for i in q["auto"] if i["at"].startswith("2026-12-28T16:00")); w.posts[one["buffer"]]["status"] = "deleted"
     worst = live(w, hist, 5); result("a video deleted in Buffer", w, hist, worst); check("it does not come back", one["caption"] not in [v["title"] for v in w.videos])
 
-{"now": now, "late": late, "refused": refused}[sys.argv[1]](); print(f"{ok[0]} passed, {ok[1]} failed")
+def long():
+    """Long videos: nobody knows what TikTok allows this account. It is asked once, and the answer is remembered."""
+    def lengths(w, hist, **sec):                            # clips that wait, with another length: in Buffer (a...) or only here (b...)
+        q = json.loads(pq.QUEUE.read_text()); got = {}
+        for name, s in sec.items(): i = [x for x in q["auto" if name[0] == "a" else "items"] if x["state"] == "ready"][int(name[1:])]; i["duration"] = s; got[name] = (i["key"], i["caption"], i.get("buffer"))
+        pq.QUEUE.write_text(json.dumps(q)); return got
+    left = lambda: {i["key"] for l in (json.loads(pq.QUEUE.read_text()),) for i in l["items"] + l["auto"] if i["state"] != "published"}
+    w, hist, _ = begin(); T.run(w, hist, 3); clips = lengths(w, hist, a0=413, a4=380, a6=250, b2=520, b5=170)
+    w.refuse[clips["a0"][1]] = "Video duration is too long for this account"; worst = live(w, hist, 1); keys = left()
+    check("TikTok refuses a video of seven minutes: no other one of more than five is tried", hist["longest"] == 300 and not {clips[x][0] for x in ("a0", "a4", "b2")} & keys and {clips[x][0] for x in ("a6", "b5")} <= keys, (hist.get("longest"), {k: v[0] in keys for k, v in clips.items()}))
+    check("...it leaves Buffer too; only the refused one is given up, the other ones may wait for a better day", clips["a4"][1] in w.deleted and clips["a0"][0] in hist["rejected"] and not {clips[x][0] for x in ("a4", "b2")} & hist["rejected"].keys(), w.deleted)
+    w.refuse[clips["a6"][1]] = "The video is too long"; worst = max(worst, live(w, hist, 4)); result("two of them are refused", w, hist, worst, lost=2); check("...then none of more than three", hist["longest"] == 180 and clips["a6"][0] not in left(), hist["longest"])
+    # Buffer itself says it, before TikTok
+    w, hist, _ = begin(); T.run(w, hist, 3); clips = lengths(w, hist, b0=413, b1=90); real_schedule = T.buffer.schedule; asked = []
+    def schedule(channel, asset, text, due):
+        asked.append(text)
+        if text == clips["b0"][1]: raise RuntimeError("Buffer refused the post (InvalidInputError): TikTok: video duration must be under 300 seconds")
+        return real_schedule(channel, asset, text, due)
+    T.buffer.schedule = schedule; worst = live(w, hist, 5); T.buffer.schedule = real_schedule
+    check("Buffer does not take it: asked once, its time goes to another one", asked.count(clips["b0"][1]) == 1 and hist["longest"] == 300 and clips["b0"][0] in hist["rejected"] and clips["b1"][1] in [v["title"] for v in w.videos], (asked.count(clips["b0"][1]), hist.get("longest"))); result("Buffer refuses a length", w, hist, worst)
+    why = T.autopilot.too_long; h = {}; check("a short video, a text that is too long, a key that has expired: nothing to learn", not why(h, {"duration": 90}, "Video duration is not supported") and not why(h, {"duration": 400}, "The caption is too long") and not why(h, {"duration": 400}, "token duration expired") and not why(h, {"duration": 400}, "Something went wrong") and not h, h)
+    from bot.pcsync import merge_history; a = lambda **k: {"posted": [], "rejected": {}} | k; check("two runs at the same time: the shorter length counts", [merge_history(a(longest=300), a(longest=180))["longest"], merge_history(a(), a(longest=300))["longest"], merge_history(a(longest=180), a())["longest"]] == [180, 300, 180])
+
+{"now": now, "late": late, "refused": refused, "long": long}[sys.argv[1]](); print(f"{ok[0]} passed, {ok[1]} failed")

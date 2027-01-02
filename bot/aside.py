@@ -25,7 +25,6 @@ from . import dedupe, leftout, media, sources, variety, youtube
 from .state import ROOT
 
 FILE = ROOT / "data" / "aside.json"
-LONGEST = 600       # seconds: TikTok takes 10 minutes at most
 TRIES = 3           # days a clip could not be downloaded, before it is given up
 SILENT = 5          # failed downloads in a row: TikTok does not answer, the clips are not to blame
 GONE = 3            # checks in a row without one of your videos, before the alarm
@@ -119,7 +118,7 @@ def _unfit(cfg: dict, clip: dict, online: list[dict], work) -> str:
         seconds = media.probe(clip["path"])["duration"]
     except media.NoVideo as e:
         return str(e)
-    if seconds > LONGEST:
+    if seconds > (cfg.get("longest") or variety.LONGEST):
         return f"too long for TikTok ({seconds / 60:.0f} min)"
     frames, d = media.frames(clip["path"], work / "frames"), cfg["dedupe"]
     clip["hashes"], mirrored = dedupe.frame_hashes(frames), dedupe.frame_hashes(frames, mirrored=True)

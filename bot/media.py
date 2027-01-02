@@ -64,8 +64,10 @@ def make_vertical(path: str) -> str:
         vf = ["-vf", "scale=1080:-2:flags=lanczos,fps=30,format=yuv420p"]
         maps = ["-map", "0:v:0", "-map", "0:a:0?"]
     else:
-        fc = ("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
-              "boxblur=20:5[bg];[0:v]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,"
+        # (the background is blurred small, then enlarged: it looks the same, and a scene of seven minutes is
+        # ready in two minutes instead of eight)
+        fc = ("[0:v]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=5:5,"
+              "scale=1080:1920:flags=bicubic[bg];[0:v]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,"
               "fps=30,format=yuv420p[v]")
         vf = ["-filter_complex", fc]
         maps = ["-map", "[v]", "-map", "0:a:0?"]

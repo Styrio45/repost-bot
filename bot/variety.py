@@ -9,6 +9,7 @@ from functools import lru_cache
 
 GENERIC = {"warhammer", "40k", "40000", "lore", "grimdark", "imperium", "emperor", "astartes",
            "space marine", "chaos", "heresy", "primarch", "edit"}
+LONGEST = 600       # seconds: TikTok takes 10 minutes at most
 
 
 @lru_cache(maxsize=50_000)                                  # (the same titles and names come back at each check)
@@ -114,6 +115,7 @@ VOICE = re.compile(r"voice[\s-]*(over|acting|acted|act(or|ress)s?\s*[:=@-])|voic
 BOOK = re.compile(r"dramatic reading|\bexcerpts?\b|\b(from|in) the (book|novel)s?\b|\bpassages? (of|from)\b|\bnovels?\b|\bread by\b|"
                   r"black library|\bfrom [\"“«][^\"”»]{3,60}[\"”»]", re.I)
 DUB = re.compile(r"\bdub(s|bed|bing)?\b|#\w*dub(s|bed)?\b", re.I)
+RULERS = re.compile(r"\b(the emperor|primarchs?)\b", re.I)
 COMIC = re.compile(r"\b(web ?)?(comic|manga)s?\b", re.I)
 JOKE = re.compile(r"meme|parody|be like|virgin|\bchad\b|when you|😂|🤣|\blol\b|lmao|funny|skit|comedy|joke", re.I)
 PART = re.compile(r"\b(?:part|pt)\b\.?\s*#?(?:\d|[iv]+\b)|\bp\.?[1-9]\b", re.I)
@@ -190,14 +192,35 @@ def refused(cfg: dict, clip: dict) -> bool:
 
 def longest(cfg: dict, clip: dict) -> int:
     """Seconds at most for a clip that the bot finds: a scene needs more time than an edit (config: voice_max_sec)."""
-    return max(cfg["max_duration_sec"], (cfg.get("variety") or {}).get("voice_max_sec", 0) if acted(cfg, clip) else 0)
+    return min(max(cfg["max_duration_sec"], (cfg.get("variety") or {}).get("voice_max_sec", 0) if acted(cfg, clip) else 0), cfg.get("longest") or LONGEST)
+
+
+def learned(cfg: dict, hist: dict) -> dict:
+    """The settings, with what TikTok said: once it has refused a video for its length, only shorter ones are tried
+    (bot/autopilot.py; seconds, in the history)."""
+    return cfg | {"longest": min(LONGEST, hist["longest"])} if hist.get("longest") else cfg
+
+
+def long(cfg: dict, clip: dict) -> bool:
+    """A long video, like the scene that you gave as an example: one a day at most (config: variety.long_sec)."""
+    most = (cfg.get("variety") or {}).get("long_sec") or 0
+    return bool(most) and (clip.get("duration") or 0) > most
+
+
+def of_the_novels(clip: dict) -> bool:
+    """Its text names somebody of the novels, or speaks of a voice or of a book. (Who plays a scene that you like
+    may also show video games.)"""
+    from . import captions
+    said = _said(clip)
+    return bool(captions.people(re.sub(r"horus heresy", " ", said, flags=re.I))) or any(_says(x, said) for x in ("VOICE", "BOOK", "RULERS"))
 
 
 def good_voice(cfg: dict, clip: dict) -> bool:
-    """An acted scene that the bot may choose by itself: seen enough at its creator's (or by the creator of one of your
-    examples), long enough to be a scene, whole (no "part 2"), and that anybody can watch."""
+    """An acted scene that the bot may choose by itself: seen enough at its creator's (or by somebody known to read the
+    novels, when its text names one of their heroes), long enough to be a scene, whole (no "part 2"), and that
+    anybody can watch."""
     said, v = re.sub(r"#\S+", " ", _said(clip)), cfg.get("variety") or {}
-    return (acted(cfg, clip) and (clip.get("like") or (clip.get("views") or 0) >= v.get("voice_min_views", 0)) and
+    return (acted(cfg, clip) and ((clip.get("views") or 0) >= v.get("voice_min_views", 0) or reader(cfg, clip) and of_the_novels(clip)) and
             (clip.get("duration") or 0) >= v.get("voice_min_sec", 0) and not PART.search(said) and not RUDE.search(said))
 
 
@@ -407,6 +430,8 @@ def check(cfg: dict, clip: dict, posted: list[dict], today_picks: list[dict], da
             return f"creator {clip.get('uploader')} posted less than {days} days ago"
     if same := same_scene(cfg, clip, posted, now):
         return f"same scene as another post of these days ({same.get('key')})"
+    if long(cfg, clip) and any(long(cfg, p) for p in today_picks):
+        return "a long video already picked today"
 
     # 3. the mix: a meme from time to time, and a day never made of one style
     if st == "meme" and (near := another_meme(cfg, now.date().isoformat(), posted)):

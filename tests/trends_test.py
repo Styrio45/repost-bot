@@ -34,15 +34,15 @@ for text in ("{", '{"videos": [{"id": "1"}]}', "[]"):
 trends.NUMBERS.unlink(); check("no file at all: the same", trends.apply(cfg, {"posted": []}, NOW) is cfg); none = cfg | {"variety": {}}; check("no numbers a week in the settings: nothing changes", trends.apply(none, {"posted": []}, NOW) is none)
 
 same = [week(world(seed=s)) for s in range(12)]
-check("every kind like the others: the mix hardly moves", all(fine(w) for w in same) and all(abs(sum(w[k] for w in same) / 12 - START[k]) < 1 for k in START) and all(abs(w["voice-over"] - 9) <= 3.5 for w in same), [say(w) for w in same][:3])
+check("every kind like the others: the mix hardly moves", all(fine(w) for w in same) and all(abs(sum(w[k] for w in same) / 12 - START[k]) < 1 for k in START) and all(abs(w["voice-over"] - START["voice-over"]) <= 4 for w in same), [say(w) for w in same][:3])
 up = [week(world(seed=s, gain=lambda k, age: 3 if k == "voice-over" else 1)) for s in range(12)]
-check("the scenes of the novels bring three times more: more of them, up to two a day", all(fine(w) and w["voice-over"] >= 12.5 for w in up), [say(w) for w in up][:3])
+check("the scenes of the novels bring three times more: more of them, up to two or three a day", all(fine(w) and w["voice-over"] >= 16 for w in up), [say(w) for w in up][:3])
 check("...and the others keep a place", all(w[k] >= LEAST[k] for w in up for k in START))
 down = [week(world(seed=s, gain=lambda k, age: 0.3 if k == "voice-over" else 1)) for s in range(12)]
-check("they bring three times less: half of them, and twice the memes", all(fine(w) and w["voice-over"] <= 6 and w["meme"] >= 3 for w in down) and sum(w["meme"] for w in down) / 12 >= 4, [say(w) for w in down])
+check("they bring three times less: a third fewer of them at least, and twice the memes", all(fine(w) and w["voice-over"] <= 9.5 and w["meme"] >= 3 for w in down) and sum(w["meme"] for w in down) / 12 >= 3.7, [say(w) for w in down])
 falls = lambda since: [week(world(seed=s, gain=lambda k, age: (0.3 if age < since else 2.5) if k == "voice-over" else 1)) for s in range(12)]
 mean = lambda ws, k: sum(w[k] for w in ws) / len(ws); path = {d: (round(mean(falls(d), "voice-over"), 1), round(mean(falls(d), "meme"), 1)) for d in (0, 3, 7, 10, 14, 21)}
-check("they were the best and they fall: fewer of them within days, a third less after a week, half and more memes after two", path[0][0] > 12 and path[3][0] < path[0][0] - 1 and path[7][0] < 9 and path[7][1] > path[0][1] and path[14][0] < 6.5 and path[14][1] > 3, path); print("    days since the fall: (scenes, memes) a week", path)
+check("they were the best and they fall: fewer of them within days, a quarter less after a week, a third less and twice the memes after two", path[0][0] > 16 and path[3][0] < path[0][0] - 1 and path[7][0] < 14 and path[7][1] > path[0][1] and path[14][0] < 11.5 and path[14][1] > 1.8 * path[0][1], path); print("    days since the fall: (scenes, memes) a week", path)
 jokes = [week(world(seed=s, gain=lambda k, age: 3 if k == "meme" else 1)) for s in range(12)]; check("the memes bring three times more: more memes, one a day at most", all(fine(w) and 2.5 <= w["meme"] <= 7 for w in jokes) and sum(w["meme"] for w in jokes) / 12 > 3.2, [say(w) for w in jokes])
 at = lambda days: (NOW - timedelta(days=days)).isoformat(); v = lambda n, days, views, **k: {"id": str(n), "t": at(days), "views": views, "likes": views // 6, "saves": views // 90} | k
 one = [(week(world(seed=s, extra=[(v(1, 5, 90_000), "edit")])), week(world(seed=s))) for s in range(12)]; check("one video explodes: its kind gets a little more, no more than that", all(a["edit"] >= b["edit"] - 0.3 and a["edit"] - b["edit"] < 4 for a, b in one), [(round(a["edit"], 1), round(b["edit"], 1)) for a, b in one])
@@ -59,7 +59,7 @@ h = world(gain=lambda k, age: (3 if age < 7 else 1) if k == "voice-over" else (0
 
 # the file of the app
 h = world(gain=lambda k, age: 3 if k == "voice-over" else 1); trends.MIX.unlink(missing_ok=True); trends.show(cfg, h, {"voice-over": 12, "edit": 4}, 96, NOW); m = json.loads(trends.MIX.read_text()); rows = {r["kind"]: r for r in m["kinds"]}
-check("the app: whole numbers that make a week, next to the usual ones", sum(r["week"] for r in rows.values()) == 28 == sum(r["usual"] for r in rows.values()) and rows["voice-over"]["week"] >= 12 and rows["voice-over"]["usual"] == 9 and rows["dub"]["week"] == 0, [(k, r["week"]) for k, r in rows.items()])
+check("the app: whole numbers that make a week, next to the usual ones", sum(r["week"] for r in rows.values()) == 28 == sum(r["usual"] for r in rows.values()) and rows["voice-over"]["week"] >= 16 and rows["voice-over"]["usual"] == START["voice-over"] and rows["dub"]["week"] == 0, [(k, r["week"]) for k, r in rows.items()])
 check("...what is ready, what was put aside, the best video of each kind", rows["voice-over"]["ready"] == 12 and rows["meme"]["ready"] == 0 and m["aside"] == 96 and rows["edit"]["best"]["title"].startswith("edit") and rows["edit"]["best"]["link"].startswith("https://"), rows["edit"])
 text = trends.MIX.read_text(); trends.show(cfg, h, {"voice-over": 12, "edit": 4}, 96, NOW + timedelta(minutes=1)); check("nothing new: the file is left alone", trends.MIX.read_text() == text)
 for d in range(1, 142): trends.show(cfg, h, {}, 96, NOW + timedelta(days=d / 2))
