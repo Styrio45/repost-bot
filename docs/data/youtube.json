@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T21:45:46+00:00",
+ "updated": "2027-01-02T00:39:55+00:00",
  "release": 505074495,
  "ready": 0,
  "waiting": 0,
@@ -8,10 +8,10 @@
  "wanted": [
   {
    "id": "AsvWOItWRZc",
-   "title": "La vidéo que tu as donnée en exemple",
-   "by": "",
-   "sec": null,
-   "kind": "",
+   "title": "The Emperor Explains Foresight",
+   "by": "Blood Apostle Kailo",
+   "sec": 413,
+   "kind": "voice-over",
    "list": true,
    "example": true
   },
@@ -24,14 +24,6 @@
    "list": true
   },
   {
-   "id": "mr4omT2I3z8",
-   "title": "[4K] FOR THE EMPEROR | (SONNE)🎶 | Space Marine 2 Edit",
-   "by": "Kira",
-   "sec": 62,
-   "kind": "edit",
-   "list": true
-  },
-  {
    "id": "sbO8BGr0Tgs",
    "title": "40k Titan Sound Animated | Warhammer 40000 Animation",
    "by": "TheDiamondMan3",
@@ -40,12 +32,52 @@
    "list": true
   },
   {
-   "id": "Y5FrhvWnuc0",
-   "title": "BLACK TEMPLAR   워해머Warhammer40K SODAZ Reupload 1080p",
-   "by": "ChaplinWrecker",
-   "sec": 164,
+   "id": "Wi8iGMUVT2o",
+   "title": "Guilliman and Mortarion Confrontation from \"Dark Imperium: Plague War\" - A 40k Dramatic Reading",
+   "by": "RufusJuice",
+   "sec": 569,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
+   "id": "mr4omT2I3z8",
+   "title": "[4K] FOR THE EMPEROR | (SONNE)🎶 | Space Marine 2 Edit",
+   "by": "Kira",
+   "sec": 62,
+   "kind": "edit",
+   "list": true
+  },
+  {
+   "id": "QagjKe497A0",
+   "title": "Rogal Dorn and Fulgrim Confrontation from \"Saturnine\" - A 40k Dramatic Reading",
+   "by": "RufusJuice",
+   "sec": 314,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
+   "id": "v23WN_Y_NVk",
+   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
+   "by": "The Remembrancer",
+   "sec": 155,
    "kind": "lore",
    "list": false
+  },
+  {
+   "id": "-4jJGd6t8KU",
+   "title": "Angron and Lorgar talk on Nuceria from \"Betrayer\" - A 40k Dramatic Reading",
+   "by": "RufusJuice",
+   "sec": 340,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
+   "id": "wIqghOI8Yj0",
+   "title": "When Tau realize Imperator Class Titan isn't a propaganda (40k meme)",
+   "by": "Powfe",
+   "sec": 18,
+   "kind": "meme",
+   "list": true
   },
   {
    "id": "Kjr2RUITDTM",
@@ -56,11 +88,11 @@
    "list": false
   },
   {
-   "id": "wIqghOI8Yj0",
-   "title": "When Tau realize Imperator Class Titan isn't a propaganda (40k meme)",
-   "by": "Powfe",
-   "sec": 18,
-   "kind": "meme",
+   "id": "El9etWatke4",
+   "title": "Tech-priest sales pitch | Space Marine II animation",
+   "by": "Spud",
+   "sec": 43,
+   "kind": "animation",
    "list": true
   },
   {
@@ -80,42 +112,18 @@
    "list": true
   },
   {
-   "id": "El9etWatke4",
-   "title": "Tech-priest sales pitch | Space Marine II animation",
-   "by": "Spud",
-   "sec": 43,
-   "kind": "animation",
-   "list": true
-  },
-  {
-   "id": "v23WN_Y_NVk",
-   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
-   "by": "The Remembrancer",
-   "sec": 155,
-   "kind": "lore",
-   "list": false
-  },
-  {
-   "id": "b8HXiHvWiL0",
-   "title": "Guilliman, Lorgar and Angron from \"Betrayer\" - A 40k Dramatic Reading",
-   "by": "RufusJuice",
-   "sec": 149,
+   "id": "DWjP3Kw5Zuc",
+   "title": "Talos Valcoran Speech - Night Lords | Warhammer 40K",
+   "by": "Chris Glass",
+   "sec": 129,
    "kind": "voice-over",
    "list": false
   },
   {
-   "id": "1mOj3b60HAU",
-   "title": "MARINES (Warhammer Edit)",
-   "by": "Jäger",
-   "sec": 96,
-   "kind": "edit",
-   "list": true
-  },
-  {
-   "id": "urpmmutO5PY",
-   "title": "Khârn talks to Daemon Primarch Angron from \"Prince of Blood\" - A 40k Dramatic Reading",
-   "by": "RufusJuice",
-   "sec": 143,
+   "id": "5hNDDcJ8w3A",
+   "title": "🎙️ ANGRON & LORGAR - (Excerpt from ‘BETRAYER’) 🎙️",
+   "by": "Tales Of Terra VA",
+   "sec": 454,
    "kind": "voice-over",
    "list": false
   },
@@ -128,6 +136,14 @@
    "list": true
   },
   {
+   "id": "QlTBoVbBPEs",
+   "title": "KONRAD CURZE & SANGUINIUS - Warhammer 40k Voice Over (Excerpt from PHAROS)",
+   "by": "Tales Of Terra VA",
+   "sec": 588,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
    "id": "7zV665ELbnc",
    "title": "Blood Raven vs Ultramarine",
    "by": "FoxGear",
@@ -136,42 +152,18 @@
    "list": true
   },
   {
-   "id": "pAeElkkpsTU",
-   "title": "Guilliman's Message to Sanguinius from \"Echoes of Eternity\" - A 40k Dramatic Reading",
-   "by": "RufusJuice",
-   "sec": 62,
+   "id": "y_ZQIvjgTec",
+   "title": "MORTARION & JAGHATAI KHAN - Warhammer 40k Voice Over (Excerpt from SCARS)",
+   "by": "Tales Of Terra VA",
+   "sec": 546,
    "kind": "voice-over",
    "list": false
   },
   {
-   "id": "9wQQ07VH-bU",
-   "title": "ADEPTUS MECHANICUS and the QUEST FOR KNOWLEDGE explained in 60s - Warhammer 40k Lore",
-   "by": "dingus40k",
-   "sec": 60,
-   "kind": "lore",
-   "list": false
-  },
-  {
-   "id": "Fbp00G8pixY",
-   "title": "CURSE! (Warhammer40K Edit)",
+   "id": "1mOj3b60HAU",
+   "title": "MARINES (Warhammer Edit)",
    "by": "Jäger",
-   "sec": 87,
-   "kind": "edit",
-   "list": true
-  },
-  {
-   "id": "DWjP3Kw5Zuc",
-   "title": "Talos Valcoran Speech - Night Lords | Warhammer 40K",
-   "by": "Chris Glass",
-   "sec": 129,
-   "kind": "voice-over",
-   "list": false
-  },
-  {
-   "id": "GwgNS23SiXM",
-   "title": "Cadia Stands — Inspection  |  Beholder OST [Warhammer 40k]",
-   "by": "Atheneus",
-   "sec": 244,
+   "sec": 96,
    "kind": "edit",
    "list": true
   },
@@ -184,6 +176,22 @@
    "list": false
   },
   {
+   "id": "MYu4xbdsY98",
+   "title": "FALL OF THE ELDAR explained in 60 SECONDS - Warhammer 40k Lore",
+   "by": "dingus40k",
+   "sec": 60,
+   "kind": "lore",
+   "list": false
+  },
+  {
+   "id": "m8cob5tI8CE",
+   "title": "🎙️ Magnus The Red and Perturabo - (Excerpt from ‘Master of Prospero’) 🎙️",
+   "by": "Tales Of Terra VA",
+   "sec": 469,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
    "id": "qhpwENnbFvc",
    "title": "Creed's Last Stand - A Warhammer 40k Imperial Guard Animation",
    "by": "DukeNuked",
@@ -192,18 +200,10 @@
    "list": true
   },
   {
-   "id": "c-IHnH2hPds",
-   "title": "FEL ZHAROST - Loyalist Night Lord - #Shorts | Warhammer 40k Lore",
-   "by": "The Remembrancer",
-   "sec": 152,
-   "kind": "lore",
-   "list": false
-  },
-  {
-   "id": "wCxc3J8T_3Y",
-   "title": "Konrad Curze confronts Sanguinius on Ultramar - Powerful Voice Acting",
-   "by": "The Voice of 40k",
-   "sec": 189,
+   "id": "778gUHQG1hg",
+   "title": "Son of the Forest - The Lion meets Dante  || Voice Over",
+   "by": "Christoffer Skoog",
+   "sec": 378,
    "kind": "voice-over",
    "list": false
   },
@@ -216,18 +216,26 @@
    "list": true
   },
   {
-   "id": "G6lfrEx2bw4",
-   "title": "Sanguinius vs Angron | Judas [AMV]",
-   "by": "Arg8sha",
-   "sec": 180,
+   "id": "a8zjU695ZdE",
+   "title": "The Angel Falls  - Sanguinius and Horus",
+   "by": "Naturally RP Voiceover",
+   "sec": 326,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
+   "id": "Fbp00G8pixY",
+   "title": "CURSE! (Warhammer40K Edit)",
+   "by": "Jäger",
+   "sec": 87,
    "kind": "edit",
    "list": true
   },
   {
-   "id": "LcpFigq4hwE",
-   "title": "KONRAD CURZE speaks with THE EMPEROR | Warhammer 40k Voice Acting",
-   "by": "Alpharegon",
-   "sec": 163,
+   "id": "wCxc3J8T_3Y",
+   "title": "Konrad Curze confronts Sanguinius on Ultramar - Powerful Voice Acting",
+   "by": "The Voice of 40k",
+   "sec": 189,
    "kind": "voice-over",
    "list": false
   },
@@ -240,34 +248,50 @@
    "list": true
   },
   {
-   "id": "MTF8B4Z0XNM",
-   "title": "EMPEROR of MANKIND explained in 60 SECONDS - Warhammer 40k Lore",
-   "by": "dingus40k",
-   "sec": 60,
-   "kind": "lore",
-   "list": false
-  },
-  {
-   "id": "HUDQKYNaIr8",
-   "title": "EPIK VOICE ACTING: Keeping People Safe | LION EL'JOHNSON",
-   "by": "EPÏKUS",
-   "sec": 121,
+   "id": "y1qzyJ3c5Q4",
+   "title": "\"The eighth Legion's way\"",
+   "by": "Art_Va",
+   "sec": 318,
    "kind": "voice-over",
    "list": false
   },
   {
-   "id": "k3UhLEtc08w",
-   "title": "Warhammer 40k: Enemies of The Imperium Hear Me Speech",
-   "by": "Just Garbage",
-   "sec": 42,
+   "id": "GEVTGNArSok",
+   "title": "THE 8TH LEGION - Konrad Curze & Sevatar",
+   "by": "Naturally RP Voiceover",
+   "sec": 288,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
+   "id": "V5slncal0aY",
+   "title": "The Story of Warhammer 40k in less than 3 minutes",
+   "by": "GrimDark Sun",
+   "sec": 152,
+   "kind": "lore",
+   "list": false
+  },
+  {
+   "id": "6PcwPRFYwyc",
+   "title": "EPIK VOICE ACTING: Only In Death Does Duty End | GUILLIMAN and THE EMPEROR",
+   "by": "EPÏKUS",
+   "sec": 271,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
+   "id": "GwgNS23SiXM",
+   "title": "Cadia Stands — Inspection  |  Beholder OST [Warhammer 40k]",
+   "by": "Atheneus",
+   "sec": 244,
    "kind": "edit",
    "list": true
   },
   {
-   "id": "t9nsCopHazU",
-   "title": "KHARN THE BETRAYER fights EREBUS | Warhammer 40k Voice Acting",
+   "id": "LcpFigq4hwE",
+   "title": "KONRAD CURZE speaks with THE EMPEROR | Warhammer 40k Voice Acting",
    "by": "Alpharegon",
-   "sec": 131,
+   "sec": 163,
    "kind": "voice-over",
    "list": false
   },
@@ -280,60 +304,36 @@
    "list": true
   },
   {
-   "id": "kKMcxgwb0J8",
-   "title": "IGNIS - Slumbered Vengeance - #Shorts | Warhammer 40k Lore",
-   "by": "The Remembrancer",
-   "sec": 68,
-   "kind": "lore",
-   "list": false
-  },
-  {
-   "id": "mNGv-_2N8Gg",
-   "title": "ORK DIPLOMAT give the IMPERIUM an Ultimatum | Warhammer 40k Voice Acting",
-   "by": "Alpharegon",
-   "sec": 116,
+   "id": "oJuYw8j73_k",
+   "title": "‘HE IS NOT MY FATHER’ - Guilliman & Frator Mathieu",
+   "by": "Naturally RP Voiceover",
+   "sec": 364,
    "kind": "voice-over",
    "list": false
   },
   {
-   "id": "ChEKLrBexy4",
-   "title": "Night Lord reflecting on his life in the 8th legion.",
-   "by": "A Night Lord",
-   "sec": 90,
-   "kind": "edit",
-   "list": true
-  },
-  {
-   "id": "s2hrWDLxYKI",
-   "title": "EPIK VOICE ACTING: Compassionate Hearts | Speech of Sanguinius",
+   "id": "HUDQKYNaIr8",
+   "title": "EPIK VOICE ACTING: Keeping People Safe | LION EL'JOHNSON",
    "by": "EPÏKUS",
-   "sec": 177,
+   "sec": 121,
    "kind": "voice-over",
    "list": false
   },
   {
-   "id": "HrTWHvyCqqk",
-   "title": "Warhammer 40k Battles be like",
-   "by": "MasterofRoflness",
-   "sec": 206,
-   "kind": "meme",
-   "list": true
-  },
-  {
-   "id": "aeNvLRrQnaQ",
-   "title": "Terminus Decree In Practice | Warhammer 40000 animation",
-   "by": "TheDiamondMan3",
-   "sec": 35,
-   "kind": "animation",
-   "list": true
-  },
-  {
-   "id": "ttzg0-4IR44",
-   "title": "Cadian 8th Speech Before Battle",
-   "by": "Locken",
-   "sec": 69,
+   "id": "G6lfrEx2bw4",
+   "title": "Sanguinius vs Angron | Judas [AMV]",
+   "by": "Arg8sha",
+   "sec": 180,
    "kind": "edit",
    "list": true
+  },
+  {
+   "id": "t9nsCopHazU",
+   "title": "KHARN THE BETRAYER fights EREBUS | Warhammer 40k Voice Acting",
+   "by": "Alpharegon",
+   "sec": 131,
+   "kind": "voice-over",
+   "list": false
   }
  ]
 }
