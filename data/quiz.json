@@ -85,7 +85,16 @@
 "num:HOW MANY LEAGUE GAMES WITHOUT DEFEAT FOR ARSENAL?": 23,
 "num:HOW OLD WAS PELE IN THE 1958 FINAL?": 23,
 "wcg:JUDE BELLINGHAM": 23,
-"num:HOW MANY MATCHES DID GIGGS PLAY FOR UNITED?": 23
+"num:HOW MANY MATCHES DID GIGGS PLAY FOR UNITED?": 23,
+"coach:barca:CHAMPIONS LEAGUE:2015": 24,
+"coach:chelsea:CHAMPIONS LEAGUE:2021": 24,
+"coach:juve:CHAMPIONS LEAGUE:1996": 24,
+"coach:milan:CHAMPIONS LEAGUE:1994": 24,
+"founded:CAGLIARI:QPR": 25,
+"founded:AS ROMA:MIDDLESBROUGH": 25,
+"founded:FULHAM:RIVER PLATE": 25,
+"founded:BESIKTAS:BURNLEY": 25,
+"founded:BARCELONA:HAMBURG": 25
 },
 "videos": [
 {
@@ -365,6 +374,34 @@
 "HOW OLD WAS PELE IN THE 1958 FINAL?",
 "JUDE BELLINGHAM"
 ]
+},
+{
+"id": "foot-quiz-0024",
+"kind": "coach",
+"look": "beach",
+"who": [
+"FABIO CAPELLO",
+"LUIS ENRIQUE",
+"MARCELLO LIPPI",
+"THOMAS TUCHEL"
+]
+},
+{
+"id": "foot-quiz-0025",
+"kind": "founded",
+"look": "ice",
+"who": [
+"AS ROMA",
+"BARCELONA",
+"BESIKTAS",
+"BURNLEY",
+"CAGLIARI",
+"FULHAM",
+"HAMBURG",
+"MIDDLESBROUGH",
+"QPR",
+"RIVER PLATE"
+]
 }
 ],
 "clips": {}
@@ -449,7 +486,15 @@
 "letters:ASTRO BOY": 22,
 "under:dagger:2:1020012012": 23,
 "under:cherry-blossom:1:0121102102010210": 23,
-"under:ghost:1:0213300232202301213102": 23
+"under:ghost:1:0213300232202301213102": 23,
+"truth:RUKIA IS A FAMOUS PAINTER": 24,
+"truth:PICCOLO IS ALSO A MUSICAL INSTRUMENT": 24,
+"truth:BULMA'S NAME MEANS SPORTS SHORTS": 24,
+"truth:LELOUCH'S POWER WORKS ONLY ONCE PER PERSON": 24,
+"truth:PIKACHU IS NAMED AFTER A REAL ANIMAL, THE PIKA": 24,
+"odd:swan:eagle:0": 25,
+"odd:lion:hamster:28": 25,
+"odd:hedgehog:<:13": 25
 },
 "videos": [
 {
@@ -706,6 +751,30 @@
 "under 1",
 "under 2",
 "under 3"
+]
+},
+{
+"id": "anime-quiz-0024",
+"kind": "truth",
+"look": "manga",
+"who": [
+"BULMA'S NAME MEANS SPORTS SHORTS",
+"LELOUCH'S POWER WORKS ONLY ONCE PER PERSON",
+"PICCOLO IS ALSO A MUSICAL INSTRUMENT",
+"PIKACHU IS NAMED AFTER A REAL ANIMAL, THE PIKA",
+"RUKIA IS A FAMOUS PAINTER"
+]
+},
+{
+"id": "anime-quiz-0025",
+"kind": "odd",
+"look": "paper",
+"who": [
+"eyes eagle",
+"eyes hamster",
+"eyes hedgehog",
+"eyes lion",
+"eyes swan"
 ]
 }
 ],
