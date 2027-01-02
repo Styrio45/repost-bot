@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T11:43:40+00:00",
+ "updated": "2027-01-02T14:41:21+00:00",
  "release": 505074495,
  "ready": 0,
  "waiting": 0,
@@ -56,18 +56,26 @@
    "list": false
   },
   {
-   "id": "9dB3IEFNJwg",
-   "title": "IMPERIAL GUARD and the FALL OF CADIA explained in 60 SECONDS - Warhammer 40k Lore",
+   "id": "-4jJGd6t8KU",
+   "title": "Angron and Lorgar talk on Nuceria from \"Betrayer\" - A 40k Dramatic Reading",
+   "by": "RufusJuice",
+   "sec": 340,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
+   "id": "MTF8B4Z0XNM",
+   "title": "EMPEROR of MANKIND explained in 60 SECONDS - Warhammer 40k Lore",
    "by": "dingus40k",
    "sec": 60,
    "kind": "lore",
    "list": false
   },
   {
-   "id": "-4jJGd6t8KU",
-   "title": "Angron and Lorgar talk on Nuceria from \"Betrayer\" - A 40k Dramatic Reading",
-   "by": "RufusJuice",
-   "sec": 340,
+   "id": "Kjr2RUITDTM",
+   "title": "PERTURABO teaches his brother ANGRON a lesson | Warhammer 40k Voice Acting",
+   "by": "Alpharegon",
+   "sec": 114,
    "kind": "voice-over",
    "list": false
   },
@@ -80,10 +88,10 @@
    "list": true
   },
   {
-   "id": "Kjr2RUITDTM",
-   "title": "PERTURABO teaches his brother ANGRON a lesson | Warhammer 40k Voice Acting",
-   "by": "Alpharegon",
-   "sec": 114,
+   "id": "GGAZTnyr0aw",
+   "title": "Khârn and Angron meet once more from \"Betrayer\" - A 40k Dramatic Reading",
+   "by": "RufusJuice",
+   "sec": 72,
    "kind": "voice-over",
    "list": false
   },
@@ -93,22 +101,6 @@
    "by": "Spud",
    "sec": 43,
    "kind": "animation",
-   "list": true
-  },
-  {
-   "id": "GGAZTnyr0aw",
-   "title": "Khârn and Angron meet once more from \"Betrayer\" - A 40k Dramatic Reading",
-   "by": "RufusJuice",
-   "sec": 72,
-   "kind": "voice-over",
-   "list": false
-  },
-  {
-   "id": "j3Z2WcYzvRY",
-   "title": "THEY ARE MY SPACE MARINES! (Warhammer 40k Edit)",
-   "by": "Jäger",
-   "sec": 54,
-   "kind": "edit",
    "list": true
   },
   {
@@ -128,6 +120,22 @@
    "list": false
   },
   {
+   "id": "j3Z2WcYzvRY",
+   "title": "THEY ARE MY SPACE MARINES! (Warhammer 40k Edit)",
+   "by": "Jäger",
+   "sec": 54,
+   "kind": "edit",
+   "list": true
+  },
+  {
+   "id": "5hNDDcJ8w3A",
+   "title": "🎙️ ANGRON & LORGAR - (Excerpt from ‘BETRAYER’) 🎙️",
+   "by": "Tales Of Terra VA",
+   "sec": 454,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
    "id": "shTQ77fmDQM",
    "title": "WARHAMMER 40K Astra Militarum vs Ork Army Battle Scene Cinematic 4K",
    "by": "AFGuidesHD",
@@ -136,10 +144,18 @@
    "list": true
   },
   {
-   "id": "5hNDDcJ8w3A",
-   "title": "🎙️ ANGRON & LORGAR - (Excerpt from ‘BETRAYER’) 🎙️",
+   "id": "QlTBoVbBPEs",
+   "title": "KONRAD CURZE & SANGUINIUS - Warhammer 40k Voice Over (Excerpt from PHAROS)",
    "by": "Tales Of Terra VA",
-   "sec": 454,
+   "sec": 588,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
+   "id": "y_ZQIvjgTec",
+   "title": "MORTARION & JAGHATAI KHAN - Warhammer 40k Voice Over (Excerpt from SCARS)",
+   "by": "Tales Of Terra VA",
+   "sec": 546,
    "kind": "voice-over",
    "list": false
   },
@@ -152,10 +168,10 @@
    "list": true
   },
   {
-   "id": "QlTBoVbBPEs",
-   "title": "KONRAD CURZE & SANGUINIUS - Warhammer 40k Voice Over (Excerpt from PHAROS)",
-   "by": "Tales Of Terra VA",
-   "sec": 588,
+   "id": "8CYU2TQD2ZQ",
+   "title": "Courage and Honour | Betrayer | Warhammer 40K",
+   "by": "Chris Glass",
+   "sec": 197,
    "kind": "voice-over",
    "list": false
   },
@@ -168,26 +184,34 @@
    "list": true
   },
   {
-   "id": "y_ZQIvjgTec",
-   "title": "MORTARION & JAGHATAI KHAN - Warhammer 40k Voice Over (Excerpt from SCARS)",
+   "id": "m8cob5tI8CE",
+   "title": "🎙️ Magnus The Red and Perturabo - (Excerpt from ‘Master of Prospero’) 🎙️",
    "by": "Tales Of Terra VA",
-   "sec": 546,
+   "sec": 469,
    "kind": "voice-over",
    "list": false
   },
   {
-   "id": "COgcKLx47xA",
-   "title": "TYRANIDS and the OCTARIUS WAR explained in 60 SECONDS - Warhammer 40k Lore",
-   "by": "dingus40k",
-   "sec": 59,
+   "id": "v23WN_Y_NVk",
+   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
+   "by": "The Remembrancer",
+   "sec": 155,
    "kind": "lore",
    "list": false
   },
   {
-   "id": "8CYU2TQD2ZQ",
-   "title": "Courage and Honour | Betrayer | Warhammer 40K",
-   "by": "Chris Glass",
-   "sec": 197,
+   "id": "778gUHQG1hg",
+   "title": "Son of the Forest - The Lion meets Dante  || Voice Over",
+   "by": "Christoffer Skoog",
+   "sec": 378,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
+   "id": "a8zjU695ZdE",
+   "title": "The Angel Falls  - Sanguinius and Horus",
+   "by": "Naturally RP Voiceover",
+   "sec": 326,
    "kind": "voice-over",
    "list": false
   },
@@ -200,10 +224,10 @@
    "list": true
   },
   {
-   "id": "m8cob5tI8CE",
-   "title": "🎙️ Magnus The Red and Perturabo - (Excerpt from ‘Master of Prospero’) 🎙️",
-   "by": "Tales Of Terra VA",
-   "sec": 469,
+   "id": "wCxc3J8T_3Y",
+   "title": "Konrad Curze confronts Sanguinius on Ultramar - Powerful Voice Acting",
+   "by": "The Voice of 40k",
+   "sec": 189,
    "kind": "voice-over",
    "list": false
   },
@@ -216,10 +240,10 @@
    "list": true
   },
   {
-   "id": "778gUHQG1hg",
-   "title": "Son of the Forest - The Lion meets Dante  || Voice Over",
-   "by": "Christoffer Skoog",
-   "sec": 378,
+   "id": "y1qzyJ3c5Q4",
+   "title": "\"The eighth Legion's way\"",
+   "by": "Art_Va",
+   "sec": 318,
    "kind": "voice-over",
    "list": false
   },
@@ -232,60 +256,12 @@
    "list": true
   },
   {
-   "id": "a8zjU695ZdE",
-   "title": "The Angel Falls  - Sanguinius and Horus",
-   "by": "Naturally RP Voiceover",
-   "sec": 326,
-   "kind": "voice-over",
-   "list": false
-  },
-  {
-   "id": "wCxc3J8T_3Y",
-   "title": "Konrad Curze confronts Sanguinius on Ultramar - Powerful Voice Acting",
-   "by": "The Voice of 40k",
-   "sec": 189,
-   "kind": "voice-over",
-   "list": false
-  },
-  {
-   "id": "6NF8cJnLgLM",
-   "title": "Returning to Cadia - A Warhammer 40k Animation",
-   "by": "DukeNuked",
-   "sec": 81,
-   "kind": "animation",
-   "list": true
-  },
-  {
-   "id": "y1qzyJ3c5Q4",
-   "title": "\"The eighth Legion's way\"",
-   "by": "Art_Va",
-   "sec": 318,
-   "kind": "voice-over",
-   "list": false
-  },
-  {
-   "id": "snHj9bvedQk",
-   "title": "OLLANIUS 'OLLY' PIERS - Dauntless Mortal - #Shorts | Warhammer 40k Lore",
-   "by": "The Remembrancer",
-   "sec": 172,
-   "kind": "lore",
-   "list": false
-  },
-  {
    "id": "GEVTGNArSok",
    "title": "THE 8TH LEGION - Konrad Curze & Sevatar",
    "by": "Naturally RP Voiceover",
    "sec": 288,
    "kind": "voice-over",
    "list": false
-  },
-  {
-   "id": "GwgNS23SiXM",
-   "title": "Cadia Stands — Inspection  |  Beholder OST [Warhammer 40k]",
-   "by": "Atheneus",
-   "sec": 244,
-   "kind": "edit",
-   "list": true
   },
   {
    "id": "6PcwPRFYwyc",
@@ -296,10 +272,10 @@
    "list": false
   },
   {
-   "id": "nYJmQ29-2-Y",
-   "title": "The Last Krieger (Warhammer 40K Animation)",
-   "by": "Ghost of Youtube",
-   "sec": 88,
+   "id": "6NF8cJnLgLM",
+   "title": "Returning to Cadia - A Warhammer 40k Animation",
+   "by": "DukeNuked",
+   "sec": 81,
    "kind": "animation",
    "list": true
   },
@@ -320,12 +296,12 @@
    "list": false
   },
   {
-   "id": "G6lfrEx2bw4",
-   "title": "Sanguinius vs Angron | Judas [AMV]",
-   "by": "Arg8sha",
-   "sec": 180,
-   "kind": "edit",
-   "list": true
+   "id": "COgcKLx47xA",
+   "title": "TYRANIDS and the OCTARIUS WAR explained in 60 SECONDS - Warhammer 40k Lore",
+   "by": "dingus40k",
+   "sec": 59,
+   "kind": "lore",
+   "list": false
   },
   {
    "id": "HUDQKYNaIr8",
@@ -334,6 +310,30 @@
    "sec": 121,
    "kind": "voice-over",
    "list": false
+  },
+  {
+   "id": "GwgNS23SiXM",
+   "title": "Cadia Stands — Inspection  |  Beholder OST [Warhammer 40k]",
+   "by": "Atheneus",
+   "sec": 244,
+   "kind": "edit",
+   "list": true
+  },
+  {
+   "id": "t9nsCopHazU",
+   "title": "KHARN THE BETRAYER fights EREBUS | Warhammer 40k Voice Acting",
+   "by": "Alpharegon",
+   "sec": 131,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
+   "id": "nYJmQ29-2-Y",
+   "title": "The Last Krieger (Warhammer 40K Animation)",
+   "by": "Ghost of Youtube",
+   "sec": 88,
+   "kind": "animation",
+   "list": true
   }
  ]
 }

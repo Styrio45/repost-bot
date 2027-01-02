@@ -11449,6 +11449,30 @@
       "buffer": "6b36040abb0f54f22dbb5d7b",
       "kind": "voice-over",
       "number": "7092422669701874730"
+    },
+    {
+      "key": "tiktok:7717581414266342687",
+      "url": "https://www.tiktok.com/@kinofanboy/video/7717581414266342687",
+      "title": "Tyranids edit",
+      "uploader": "kinofanboy",
+      "label": "warhammer",
+      "fit_score": 100,
+      "hashes": [
+        "c993363c3c69694d",
+        "c5c1143ff66e1859",
+        "e994962a2b4c1f75",
+        "806e2a5efef8d00e",
+        "9a946427996659db"
+      ],
+      "posted_at": "2027-01-02T13:04:59+01:00",
+      "results": {
+        "tiktok": "7726180190136634663"
+      },
+      "errors": {},
+      "link": "https://www.tiktok.com/@astraquantinutum40k/video/7726180190136634663",
+      "buffer": "6b357836bb0f54f22d85a9f4",
+      "kind": "edit",
+      "duration": 21.0
     }
   ],
   "rejected": {
@@ -11942,7 +11966,8 @@
     "2027-01-01T13:00:00+01:00",
     "2027-01-01T16:00:00+01:00",
     "2027-01-01T20:00:00+01:00",
-    "2027-01-01T22:00:00+01:00"
+    "2027-01-01T22:00:00+01:00",
+    "2027-01-02T13:00:00+01:00"
   ],
   "events": {
     "release-tiktok": {
