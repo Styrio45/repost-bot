@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T00:39:55+00:00",
+ "updated": "2027-01-02T00:52:30+00:00",
  "release": 505074495,
  "ready": 0,
  "waiting": 0,
@@ -56,10 +56,10 @@
    "list": false
   },
   {
-   "id": "v23WN_Y_NVk",
-   "title": "RETRIBUTORS - Austere Astartes - #Shorts | Warhammer 40k Lore",
-   "by": "The Remembrancer",
-   "sec": 155,
+   "id": "Y5FrhvWnuc0",
+   "title": "BLACK TEMPLAR   워해머Warhammer40K SODAZ Reupload 1080p",
+   "by": "ChaplinWrecker",
+   "sec": 164,
    "kind": "lore",
    "list": false
   },
@@ -112,18 +112,18 @@
    "list": true
   },
   {
-   "id": "DWjP3Kw5Zuc",
-   "title": "Talos Valcoran Speech - Night Lords | Warhammer 40K",
+   "id": "noRKtL3KZrc",
+   "title": "Mortarion and Guilliman Confrontation | Dark Imperium: Plague War | Warhammer 40K",
    "by": "Chris Glass",
-   "sec": 129,
+   "sec": 570,
    "kind": "voice-over",
    "list": false
   },
   {
-   "id": "5hNDDcJ8w3A",
-   "title": "🎙️ ANGRON & LORGAR - (Excerpt from ‘BETRAYER’) 🎙️",
-   "by": "Tales Of Terra VA",
-   "sec": 454,
+   "id": "DWjP3Kw5Zuc",
+   "title": "Talos Valcoran Speech - Night Lords | Warhammer 40K",
+   "by": "Chris Glass",
+   "sec": 129,
    "kind": "voice-over",
    "list": false
   },
@@ -136,10 +136,10 @@
    "list": true
   },
   {
-   "id": "QlTBoVbBPEs",
-   "title": "KONRAD CURZE & SANGUINIUS - Warhammer 40k Voice Over (Excerpt from PHAROS)",
+   "id": "5hNDDcJ8w3A",
+   "title": "🎙️ ANGRON & LORGAR - (Excerpt from ‘BETRAYER’) 🎙️",
    "by": "Tales Of Terra VA",
-   "sec": 588,
+   "sec": 454,
    "kind": "voice-over",
    "list": false
   },
@@ -152,10 +152,10 @@
    "list": true
   },
   {
-   "id": "y_ZQIvjgTec",
-   "title": "MORTARION & JAGHATAI KHAN - Warhammer 40k Voice Over (Excerpt from SCARS)",
+   "id": "QlTBoVbBPEs",
+   "title": "KONRAD CURZE & SANGUINIUS - Warhammer 40k Voice Over (Excerpt from PHAROS)",
    "by": "Tales Of Terra VA",
-   "sec": 546,
+   "sec": 588,
    "kind": "voice-over",
    "list": false
   },
@@ -168,26 +168,26 @@
    "list": true
   },
   {
-   "id": "8CYU2TQD2ZQ",
-   "title": "Courage and Honour | Betrayer | Warhammer 40K",
-   "by": "Chris Glass",
-   "sec": 197,
+   "id": "y_ZQIvjgTec",
+   "title": "MORTARION & JAGHATAI KHAN - Warhammer 40k Voice Over (Excerpt from SCARS)",
+   "by": "Tales Of Terra VA",
+   "sec": 546,
    "kind": "voice-over",
    "list": false
   },
   {
-   "id": "MYu4xbdsY98",
-   "title": "FALL OF THE ELDAR explained in 60 SECONDS - Warhammer 40k Lore",
+   "id": "9dB3IEFNJwg",
+   "title": "IMPERIAL GUARD and the FALL OF CADIA explained in 60 SECONDS - Warhammer 40k Lore",
    "by": "dingus40k",
    "sec": 60,
    "kind": "lore",
    "list": false
   },
   {
-   "id": "m8cob5tI8CE",
-   "title": "🎙️ Magnus The Red and Perturabo - (Excerpt from ‘Master of Prospero’) 🎙️",
-   "by": "Tales Of Terra VA",
-   "sec": 469,
+   "id": "8CYU2TQD2ZQ",
+   "title": "Courage and Honour | Betrayer | Warhammer 40K",
+   "by": "Chris Glass",
+   "sec": 197,
    "kind": "voice-over",
    "list": false
   },
@@ -200,10 +200,10 @@
    "list": true
   },
   {
-   "id": "778gUHQG1hg",
-   "title": "Son of the Forest - The Lion meets Dante  || Voice Over",
-   "by": "Christoffer Skoog",
-   "sec": 378,
+   "id": "m8cob5tI8CE",
+   "title": "🎙️ Magnus The Red and Perturabo - (Excerpt from ‘Master of Prospero’) 🎙️",
+   "by": "Tales Of Terra VA",
+   "sec": 469,
    "kind": "voice-over",
    "list": false
   },
@@ -216,10 +216,10 @@
    "list": true
   },
   {
-   "id": "a8zjU695ZdE",
-   "title": "The Angel Falls  - Sanguinius and Horus",
-   "by": "Naturally RP Voiceover",
-   "sec": 326,
+   "id": "778gUHQG1hg",
+   "title": "Son of the Forest - The Lion meets Dante  || Voice Over",
+   "by": "Christoffer Skoog",
+   "sec": 378,
    "kind": "voice-over",
    "list": false
   },
@@ -230,6 +230,14 @@
    "sec": 87,
    "kind": "edit",
    "list": true
+  },
+  {
+   "id": "a8zjU695ZdE",
+   "title": "The Angel Falls  - Sanguinius and Horus",
+   "by": "Naturally RP Voiceover",
+   "sec": 326,
+   "kind": "voice-over",
+   "list": false
   },
   {
    "id": "wCxc3J8T_3Y",
@@ -256,26 +264,18 @@
    "list": false
   },
   {
-   "id": "GEVTGNArSok",
-   "title": "THE 8TH LEGION - Konrad Curze & Sevatar",
-   "by": "Naturally RP Voiceover",
-   "sec": 288,
-   "kind": "voice-over",
-   "list": false
-  },
-  {
-   "id": "V5slncal0aY",
-   "title": "The Story of Warhammer 40k in less than 3 minutes",
-   "by": "GrimDark Sun",
-   "sec": 152,
+   "id": "QW7ZiWQDqMA",
+   "title": "DRUKHARI / DARK ELDAR explained in 60 SECONDS - Warhammer 40k Lore",
+   "by": "dingus40k",
+   "sec": 59,
    "kind": "lore",
    "list": false
   },
   {
-   "id": "6PcwPRFYwyc",
-   "title": "EPIK VOICE ACTING: Only In Death Does Duty End | GUILLIMAN and THE EMPEROR",
-   "by": "EPÏKUS",
-   "sec": 271,
+   "id": "GEVTGNArSok",
+   "title": "THE 8TH LEGION - Konrad Curze & Sevatar",
+   "by": "Naturally RP Voiceover",
+   "sec": 288,
    "kind": "voice-over",
    "list": false
   },
@@ -288,10 +288,10 @@
    "list": true
   },
   {
-   "id": "LcpFigq4hwE",
-   "title": "KONRAD CURZE speaks with THE EMPEROR | Warhammer 40k Voice Acting",
-   "by": "Alpharegon",
-   "sec": 163,
+   "id": "6PcwPRFYwyc",
+   "title": "EPIK VOICE ACTING: Only In Death Does Duty End | GUILLIMAN and THE EMPEROR",
+   "by": "EPÏKUS",
+   "sec": 271,
    "kind": "voice-over",
    "list": false
   },
@@ -304,18 +304,18 @@
    "list": true
   },
   {
-   "id": "oJuYw8j73_k",
-   "title": "‘HE IS NOT MY FATHER’ - Guilliman & Frator Mathieu",
-   "by": "Naturally RP Voiceover",
-   "sec": 364,
+   "id": "LcpFigq4hwE",
+   "title": "KONRAD CURZE speaks with THE EMPEROR | Warhammer 40k Voice Acting",
+   "by": "Alpharegon",
+   "sec": 163,
    "kind": "voice-over",
    "list": false
   },
   {
-   "id": "HUDQKYNaIr8",
-   "title": "EPIK VOICE ACTING: Keeping People Safe | LION EL'JOHNSON",
-   "by": "EPÏKUS",
-   "sec": 121,
+   "id": "oJuYw8j73_k",
+   "title": "‘HE IS NOT MY FATHER’ - Guilliman & Frator Mathieu",
+   "by": "Naturally RP Voiceover",
+   "sec": 364,
    "kind": "voice-over",
    "list": false
   },
@@ -328,10 +328,10 @@
    "list": true
   },
   {
-   "id": "t9nsCopHazU",
-   "title": "KHARN THE BETRAYER fights EREBUS | Warhammer 40k Voice Acting",
-   "by": "Alpharegon",
-   "sec": 131,
+   "id": "HUDQKYNaIr8",
+   "title": "EPIK VOICE ACTING: Keeping People Safe | LION EL'JOHNSON",
+   "by": "EPÏKUS",
+   "sec": 121,
    "kind": "voice-over",
    "list": false
   }

@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T01:49:27+01:00",
+ "updated": "2027-01-02T01:52:36+01:00",
  "mode": "buffer",
  "queue": [
   {
@@ -64,7 +64,7 @@
   },
   {
    "at": "2027-01-05T13:00:00+01:00",
-   "title": "Angron is Confronted by Argel Tal and Khârn, from the book \"Betrayer\" from the Horus Heresy, all rights to Games…",
+   "title": "Angron is Confronted by Argel Tal and Khârn, from the book \"Betrayer\" from the Horus Heresy",
    "creator": "voicesof40k"
   },
   {
@@ -446,9 +446,9 @@
   }
  ],
  "reserve": {
-  "ready": 208,
-  "later": 413,
-  "creators": 82
+  "ready": 204,
+  "later": 417,
+  "creators": 81
  },
  "aside": {
   "total": 226,
