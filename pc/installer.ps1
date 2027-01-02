@@ -78,7 +78,8 @@
             if (Invoke-Astra 'gh' "-Tell $say") { return $true }
             if ($text -match 'Authentication complete|Logged in') { Write-Host '      Ce compte n''a pas accès à ton robot : il faut le compte Styrio45.' -ForegroundColor Red }
             else { Write-Host '      Le code n''a pas servi.' -ForegroundColor Red }
-            if ($null -eq (Read-Host '      Appuie sur Entrée pour recommencer')) { break }
+            Write-Host '      Appuie sur Entrée pour recommencer.' -ForegroundColor Yellow
+            if ($null -eq (Read-Host)) { break }
         }
         $false
     }
