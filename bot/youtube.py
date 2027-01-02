@@ -240,7 +240,7 @@ def show(cfg: dict, hist: dict, q: dict, now: datetime) -> None:
         "updated": now.astimezone(timezone.utc).isoformat(timespec="seconds"), "release": BOX.get("id") or old.get("release"),
         "ready": len(FILES.keys() - {i["key"] for i in waiting}), "waiting": len(waiting),
         "posted": sum(is_one(p) and str((p.get("results") or {}).get("tiktok", "")) != "" for p in hist["posted"]),
-        "pc": {k: pc[k] for k in ("seen", "given", "say", "version") if k in pc} if pc else None,
+        "pc": {k: pc[k] for k in ("seen", "given", "say", "version", "until") if pc.get(k) not in (None, "")} if pc else None,
         "wanted": [{"id": c["key"].split(":", 1)[1], "title": c.get("title") or ("La vidéo que tu as donnée en exemple" if c.get("example") else ""),
                     "by": c.get("uploader") or "", "sec": c.get("duration"), "kind": c["kind"], "list": bool(c.get("list")),
                     **({"example": True} if c.get("example") else {})} for c in ask]}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
