@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T14:41:21+00:00",
+ "updated": "2027-01-02T14:44:38+00:00",
  "release": 505074495,
  "ready": 0,
  "waiting": 0,
@@ -232,6 +232,14 @@
    "list": false
   },
   {
+   "id": "y1qzyJ3c5Q4",
+   "title": "\"The eighth Legion's way\"",
+   "by": "Art_Va",
+   "sec": 318,
+   "kind": "voice-over",
+   "list": false
+  },
+  {
    "id": "yrJ-XjvFaAU",
    "title": "Orks when fighting (Mr Incredible becoming canny)",
    "by": "Tonderai Nomad",
@@ -240,10 +248,10 @@
    "list": true
   },
   {
-   "id": "y1qzyJ3c5Q4",
-   "title": "\"The eighth Legion's way\"",
-   "by": "Art_Va",
-   "sec": 318,
+   "id": "GEVTGNArSok",
+   "title": "THE 8TH LEGION - Konrad Curze & Sevatar",
+   "by": "Naturally RP Voiceover",
+   "sec": 288,
    "kind": "voice-over",
    "list": false
   },
@@ -254,14 +262,6 @@
    "sec": 87,
    "kind": "edit",
    "list": true
-  },
-  {
-   "id": "GEVTGNArSok",
-   "title": "THE 8TH LEGION - Konrad Curze & Sevatar",
-   "by": "Naturally RP Voiceover",
-   "sec": 288,
-   "kind": "voice-over",
-   "list": false
   },
   {
    "id": "6PcwPRFYwyc",
@@ -328,12 +328,12 @@
    "list": false
   },
   {
-   "id": "nYJmQ29-2-Y",
-   "title": "The Last Krieger (Warhammer 40K Animation)",
-   "by": "Ghost of Youtube",
-   "sec": 88,
-   "kind": "animation",
-   "list": true
+   "id": "dLUU1bgr-FY",
+   "title": "Angron Confronts Fulgrim before the Drop Site Massacre || Voice Over",
+   "by": "The Voice of 40k",
+   "sec": 446,
+   "kind": "voice-over",
+   "list": false
   }
  ]
 }

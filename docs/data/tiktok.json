@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-02T15:43:06+01:00",
+ "updated": "2027-01-02T15:44:43+01:00",
  "account": {
   "username": "astraquantinutum40k",
   "followers": 275,
   "following": 0,
-  "likes": 6915,
+  "likes": 6918,
   "videos": 48
  },
  "history": [
@@ -110,8 +110,8 @@
   {
    "d": "2027-01-02",
    "followers": 275,
-   "likes": 6915,
-   "views": 81916,
+   "likes": 6918,
+   "views": 81929,
    "videos": 50,
    "up": 10,
    "down": 0
@@ -341,6 +341,10 @@
   {
    "t": "2027-01-02T15:43:06+01:00",
    "followers": 275
+  },
+  {
+   "t": "2027-01-02T15:44:43+01:00",
+   "followers": 275
   }
  ],
  "videos": [
@@ -348,7 +352,7 @@
    "id": "7726180190136634663",
    "t": "2027-01-02T13:04:59+01:00",
    "title": "Tyranids edit All credits to @kinofanboy #warhammer #tyranids #40k #astraquantinutum40k #warhammer40k",
-   "views": 165,
+   "views": 169,
    "likes": 8,
    "comments": 0,
    "shares": 0,
@@ -376,7 +380,7 @@
    "id": "7725917698546257185",
    "t": "2027-01-01T20:04:55+01:00",
    "title": "Aeldari edit All credits to @femboy_licker #warhammer #40kedit #40kfans #astraquantinutum40k #warhammer40k",
-   "views": 276,
+   "views": 277,
    "likes": 26,
    "comments": 1,
    "shares": 2,
@@ -404,8 +408,8 @@
    "id": "7725808751726333217",
    "t": "2027-01-01T13:03:35+01:00",
    "title": "Fulgrim and Konrad Curze discuss each of their own methods with each other! All credits to @voicesof40k #fulgrim #konradcurze #warhammer40klore #astr…",
-   "views": 1482,
-   "likes": 178,
+   "views": 1487,
+   "likes": 179,
    "comments": 3,
    "shares": 12,
    "saves": 35,
@@ -446,8 +450,8 @@
    "id": "7725484922051333409",
    "t": "2026-12-31T16:06:56+01:00",
    "title": "The Hateful Eighth All credits to @primarchs.on.top #wahammer40k #nightlords #warhammercommunity #astraquantinutum40k #warhammer40k",
-   "views": 6675,
-   "likes": 1306,
+   "views": 6678,
+   "likes": 1308,
    "comments": 91,
    "shares": 59,
    "saves": 280,
@@ -1008,7 +1012,7 @@
    "title": "The World Eaters are one of the Traitor Legions of Chaos Space Marines who now inhabit the Warp rift known as the Eye of Terror in the Imperium of Ma…",
    "views": 15900,
    "likes": 791,
-   "comments": 6,
+   "comments": 7,
    "shares": 17,
    "saves": 101,
    "duration": 60,

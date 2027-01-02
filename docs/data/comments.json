@@ -1,13 +1,13 @@
 {
- "updated": "2027-01-02T14:41:21+00:00",
- "total": 171,
- "week": 148,
+ "updated": "2027-01-02T14:44:38+00:00",
+ "total": 172,
+ "week": 149,
  "kinds": {
   "ask": 3,
   "maybe": 2,
   "question": 7,
   "bad": 2,
-  "nice": 28,
+  "nice": 29,
   "other": 55,
   "sticker": 74
  },
@@ -63,7 +63,7 @@
    "sticker": 2
   },
   "7725484922051333409": {
-   "nice": 26,
+   "nice": 27,
    "sticker": 51,
    "other": 41,
    "question": 4,
